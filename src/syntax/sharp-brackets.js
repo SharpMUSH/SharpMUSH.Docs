@@ -21,41 +21,58 @@ function codeStart(text) {
   return prompt ? prompt[0].length : 0;
 }
 
-/** Where the code after a $-command or ^-listen pattern starts, or `from` when there is no pattern. */
-function afterPattern(text, from) {
+/**
+ * Where the code of a line starts, and whether it is an action list whose commands are split at
+ * top-level semicolons: the actions after a $-command or ^-listen pattern (up to its first unescaped
+ * colon), or an attribute set to @-commands.
+ */
+function codeOf(text) {
+  const from = codeStart(text);
   const attribute = /^\s*&[^\s=]+[^=]*=\s*/.exec(text.slice(from));
   let at = attribute ? from + attribute[0].length : from;
-  while (text[at] === ' ') at++;
-  if (text[at] !== '$' && text[at] !== '^') {
-    return from;
+  while (at < text.length && /\s/.test(text[at])) at++;
+  if (text[at] === '$' || text[at] === '^') {
+    for (at++; at < text.length; at++) {
+      if (text[at] === '\\') at++;
+      else if (text[at] === ':') return { start: at + 1, actions: true };
+    }
+    return { start: from, actions: false };
   }
-  for (at++; at < text.length; at++) {
-    if (text[at] === '\\') at++;
-    else if (text[at] === ':') return at + 1;
-  }
-  return from;
+  return attribute && text[at] === '@' ? { start: at, actions: true } : { start: from, actions: false };
+}
+
+/** The first character at or after `at` that is not white space. */
+function skipSpaces(text, at) {
+  while (at < text.length && /\s/.test(text[at])) at++;
+  return at;
 }
 
 /**
  * The matched delimiters of one line of code, as `{ offset, depth }`: an opener and its closer share
- * a depth. Nothing in a comment, an escape or a pattern is a delimiter.
+ * a depth. Nothing in a comment, an escape or a pattern is a delimiter. A command that starts with @@
+ * is a comment to the end of the line, or, in an action list, to the next top-level semicolon.
  */
 export function matchedDelimiters(text) {
   const stack = [];
   const found = [];
-  let commentUntilSemicolon = false;
-  for (let at = afterPattern(text, codeStart(text)); at < text.length; at++) {
+  const { start, actions } = codeOf(text);
+  let commandStart = skipSpaces(text, start);
+  let comment = false;
+  for (let at = start; at < text.length; at++) {
     const character = text[at];
-    if (commentUntilSemicolon) {
-      if (character === ';' && stack.length === 0) commentUntilSemicolon = false;
+    if (at === commandStart && character === '@' && text[at + 1] === '@' && /^(\s|;|$)/.test(text.slice(at + 2))) {
+      comment = true;
+    }
+    if (actions && character === ';' && stack.length === 0) {
+      comment = false;
+      commandStart = skipSpaces(text, at + 1);
+      continue;
+    }
+    if (comment) {
       continue;
     }
     if (character === '\\') {
       at++;
-      continue;
-    }
-    if (character === '@' && text[at + 1] === '@' && /(^|[\s;])$/.test(text.slice(0, at))) {
-      commentUntilSemicolon = true;
       continue;
     }
     if (character in closerOf) {

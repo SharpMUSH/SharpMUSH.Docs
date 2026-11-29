@@ -18,6 +18,12 @@ test('escapes, patterns, comments and parentheses without a function name are no
   assert.equal(pairs('> say (hello)'), '');
 });
 
+test('a comment runs to the end of its command', () => {
+  assert.equal(pairs('&CMD me=$hi:@@ add(1,2);think add(3,4)'), '(0 )0');
+  assert.equal(pairs('> @@ note; add(1,2)'), '');
+  assert.equal(pairs('\t$[x]:think [add(1,2)]'), '[0 (1 )1 ]0');
+});
+
 test('the transformer paints each delimiter as its own token and leaves output lines alone', () => {
   const token = (content, offset) => ({ content, offset, color: '#ccc' });
   const lines = [
