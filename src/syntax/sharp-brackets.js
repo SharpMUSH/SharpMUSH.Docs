@@ -58,21 +58,25 @@ export function matchedDelimiters(text) {
   const { start, actions } = codeOf(text);
   let commandStart = skipSpaces(text, start);
   let comment = false;
+  let commentDepth = 0;
   for (let at = start; at < text.length; at++) {
     const character = text[at];
     if (at === commandStart && character === '@' && text[at + 1] === '@' && /^(\s|;|$)/.test(text.slice(at + 2))) {
       comment = true;
+      commentDepth = 0;
     }
-    if (actions && character === ';' && stack.length === 0) {
+    if (character === '\\') {
+      at++;
+      continue;
+    }
+    if (actions && character === ';' && stack.length === 0 && commentDepth === 0) {
       comment = false;
       commandStart = skipSpaces(text, at + 1);
       continue;
     }
     if (comment) {
-      continue;
-    }
-    if (character === '\\') {
-      at++;
+      if (character in closerOf) commentDepth++;
+      else if (commentDepth > 0 && (character === ')' || character === ']' || character === '}')) commentDepth--;
       continue;
     }
     if (character in closerOf) {
