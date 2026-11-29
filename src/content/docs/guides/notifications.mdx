@@ -105,9 +105,11 @@ until something runs [`@push`](#push).
 
 ### What the server needs
 
-- **Outgoing HTTPS** to the browsers' push services: `fcm.googleapis.com` (Chrome), `updates.push.services.mozilla.com` (Firefox), `*.push.apple.com` (Safari) and
-  `*.notify.windows.com` (Edge on Windows). The server refuses a device that names any other host.
-  `WebPush__AdditionalHosts__0` adds one, for a browser that uses a push service of its own.
+- **Outgoing HTTPS** to the browsers' push services, such as `fcm.googleapis.com` (Chrome),
+  `updates.push.services.mozilla.com` (Firefox), `*.push.apple.com` (Safari) and `*.notify.windows.com`
+  (Edge on Windows). Each browser names its own, and the server sends to it only on a public address.
+  `WebPush__PrivateHosts__0` names a push service the server may reach on a private address, such as
+  one on the game's own network.
 - **A contact address**. Every notification carries one, so a push service can reach whoever runs
   the game. The server uses `mud_url` when it is an `https` address. Set `WebPush__Subject` to a
   `mailto:` or `https:` address to use a different one. Without either, the server logs a warning,
