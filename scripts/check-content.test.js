@@ -157,3 +157,10 @@ test('checks each copy of a diagram against its own paragraph', () => {
   const root = diagramFixture('<svg/>', `${image}\n\nIntroduction\n${image}\nExplanation`);
   assert.equal(validateContent({ root, requiredRoutes: ['guides/test'] }).length, 1);
 });
+
+test('accepts root-relative links to pages Astro renders from src/pages', () => {
+  const root = fixture('[Games](/about/games/)');
+  fs.mkdirSync(path.join(root, 'src/pages/about'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'src/pages/about/games.astro'), '---\n---');
+  assert.deepEqual(validateContent({ root, requiredRoutes: ['guides/test'] }), []);
+});

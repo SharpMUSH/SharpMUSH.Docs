@@ -1,0 +1,125 @@
+---
+// Rendered on Netlify per request and cached at its CDN for 15 minutes (cacheHeaders), so visitors
+// get a plain page from this site and only Netlify reads MUIndex.
+export const prerender = false;
+
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { fetchGames, splitByReach, reachedAgo, cacheHeaders, MUINDEX, RECENT_DAYS } from '../../lib/muindex.js';
+import '../../styles/games.css';
+
+const adult = Astro.url.searchParams.get('adult') === '1';
+
+let result = null;
+try {
+	result = await fetchGames({ adult });
+} catch (error) {
+	console.error('MUIndex could not be read:', error);
+}
+
+for (const [name, value] of Object.entries(cacheHeaders(result !== null))) {
+	Astro.response.headers.set(name, value);
+}
+Astro.response.headers.set('Netlify-Vary', 'query=adult');
+
+const now = new Date();
+const { recent, former } = result ? splitByReach(result.games, now) : { recent: [], former: [] };
+const asOf = result?.generatedAt
+	? new Date(result.generatedAt).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' })
+	: null;
+const search = `${MUINDEX}/games?codebase=SharpMUSH`;
+
+const headings = [
+	...(result && recent.length ? [{ depth: 2, slug: 'listed', text: 'Games' }] : []),
+	...(former.length ? [{ depth: 2, slug: 'former', text: 'Former' }] : []),
+];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Games Running SharpMUSH',
+		description: 'Games that run SharpMUSH, with where to connect and how many people are on, from the MUIndex directory.',
+	}}
+	headings={headings}
+>
+	<p>
+		These games run SharpMUSH. The list comes from <a href={MUINDEX}>MUIndex</a>, a directory that
+		connects to each game and reads what it reports. A game appears here once MUIndex has found it; see
+		<a href="/guides/mssp/">Listing Your Game</a>.
+	</p>
+
+	<p class="games-toggle">
+		{adult
+			? <a href="/about/games/">Hide games for adults</a>
+			: <a href="/about/games/?adult=1">Show games for adults</a>}
+	</p>
+
+	{result === null && (
+		<p class="games-notice">
+			The list can't be loaded right now. <a href={search}>See SharpMUSH games on MUIndex</a>.
+		</p>
+	)}
+
+	{result !== null && recent.length === 0 && (
+		<p class="games-notice">
+			No game has been listed in the past {RECENT_DAYS} days yet. Yours could be the first:
+			see <a href="/guides/mssp/">Listing Your Game</a>.
+		</p>
+	)}
+
+	{recent.length > 0 && (
+		<>
+			<h2 id="listed">Games</h2>
+			<ul class="games-list">
+				{recent.map((game) => (
+					<li class="game">
+						<h3 class="game-name"><a href={game.page}>{game.name}</a></h3>
+						{game.address && (
+							<p class="game-connect">
+								<span class="game-label">Connect</span> <code>{game.address}</code>
+								{game.tlsPort && <span class="game-tls">TLS on port {game.tlsPort}</span>}
+							</p>
+						)}
+						{game.website && (
+							<p class="game-site"><a href={game.website}>{game.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></p>
+						)}
+						<p class="game-facts">
+							<span>
+								{game.players === null
+									? 'Players online unknown'
+									: `${game.players} ${game.players === 1 ? 'player' : 'players'} online`}
+								{game.players !== null && game.playersSource && (
+									<span class="game-muted"> ({game.playersSource}{game.playersAge ? `, ${game.playersAge} ago` : ''})</span>
+								)}
+							</span>
+							{game.status && <span>{game.status}</span>}
+							{game.genre && <span>{game.genre}</span>}
+							<span>Reached {reachedAgo(game.lastReachableAt, now)}</span>
+							{game.version && <span class="game-muted">{game.version}</span>}
+						</p>
+					</li>
+				))}
+			</ul>
+		</>
+	)}
+
+	{former.length > 0 && (
+		<>
+			<h2 id="former">Former</h2>
+			<p>MUIndex hasn't reached these games in the past {RECENT_DAYS} days.</p>
+			<ul class="games-former">
+				{former.map((game) => (
+					<li>
+						<a href={game.page}>{game.name}</a>
+						<span class="game-muted">
+							{game.lastReachableAt ? ` last reached ${reachedAgo(game.lastReachableAt, now)}` : ' never reached'}
+						</span>
+					</li>
+				))}
+			</ul>
+		</>
+	)}
+
+	<p class="games-credit">
+		Data from <a href={MUINDEX}>MUIndex</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{asOf ? `, as of ${asOf}` : ''}.
+	</p>
+</StarlightPage>

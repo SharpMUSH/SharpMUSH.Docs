@@ -10,7 +10,10 @@ const markdownFiles = (root) => fs.readdirSync(root, { recursive: true, withFile
 
 const routeCandidates = (docsRoot, route) => {
   const clean = route.replace(/^\//, '').replace(/\/$/, '');
-  return [path.join(docsRoot, `${clean}.mdx`), path.join(docsRoot, `${clean}.md`), path.join(docsRoot, clean, 'index.mdx'), path.join(docsRoot, clean, 'index.md')];
+  // A page under src/pages (rendered by Astro rather than the docs collection) is a route too.
+  const pagesRoot = path.join(docsRoot, '..', '..', 'pages');
+  return [path.join(docsRoot, `${clean}.mdx`), path.join(docsRoot, `${clean}.md`), path.join(docsRoot, clean, 'index.mdx'), path.join(docsRoot, clean, 'index.md'),
+    path.join(pagesRoot, `${clean}.astro`), path.join(pagesRoot, clean, 'index.astro')];
 };
 
 const relativeLinkCandidates = (directory, target) => {

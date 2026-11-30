@@ -1,0 +1,20 @@
+---
+// The front page's "Join N other games running SharpMUSH" line. Rendered as a server island, so the
+// front page stays static and this line is read from MUIndex on Netlify, cached like the games page.
+import { fetchGames, splitByReach, joinLine, cacheHeaders } from '../lib/muindex.js';
+
+let line = null;
+let ok = true;
+try {
+	const { games } = await fetchGames();
+	line = joinLine(splitByReach(games).recent.length);
+} catch (error) {
+	ok = false;
+	console.error('MUIndex could not be read:', error);
+}
+for (const [name, value] of Object.entries(cacheHeaders(ok))) {
+	Astro.response.headers.set(name, value);
+}
+---
+
+{line && <p class="front-games"><a href="/about/games/">{line}</a></p>}
