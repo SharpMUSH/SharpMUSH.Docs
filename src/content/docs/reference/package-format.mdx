@@ -299,7 +299,8 @@ Output: `1`
 The installer gives the object the role when it installs the package, and the review screen shows it
 as `Staff level: admin (wizard role)` in the object's details. When an administrator switches the game's staff roles in setup,
 every installed object moves to the role its level is under the new set, and the server checks this
-again each time it starts. An upgrade that changes the level moves the role, and a rollback puts back
+again each time it starts. A WIZARD HTTP or event handler is at `admin` too and moves with them, so a
+route on the handler can still `@force` the package's objects. An upgrade that changes the level moves the role, and a rollback puts back
 the level of the version it returns to.
 
 Don't write a WIZARD or ROYALTY flag next to `privilege:`; the manifest is refused, since both give the
