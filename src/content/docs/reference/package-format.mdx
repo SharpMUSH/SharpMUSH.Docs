@@ -23,7 +23,7 @@ back.
 Every top-level key a softcode package can use, with the format version that added it:
 
 ```yaml
-format: "1.24"                  # format version (omit = 1; see Format versions for what each one adds)
+format: "1.25"                  # format version (omit = 1; see Format versions for what each one adds)
 package: myrddins-bbs           # required: lowercase letters, digits and hyphens, up to 64 characters
 version: 2.4.1                  # required: a version number (see Versions below)
 title: Bulletin Board           # required from 1.16: the name people see in lists
@@ -73,6 +73,7 @@ objects:                        # required: at least one object
     location: "{{?bbs_storage}}"  # optional for things; required for exits
     previous_refs: [bbs_main]   # optional: names this object had before (for renames)
     flags: [no_command]         # optional: object flags
+    privilege: admin            # optional (1.25): admin | staff | builder, the staff level it works at
     powers: [Send_OOB]          # optional: object powers
     locks:                      # optional: locks by lock type
       use: "{{bbs_parent}}"
@@ -139,7 +140,7 @@ The sections below cover the manifest itself. The blocks from `categories:` on, 
 
 `format:` names the version of this format the manifest is written for. A server warns about a newer
 minor version and ignores the keys it doesn't know; it refuses a newer major version. This server reads
-format 1.24.
+format 1.25.
 
 | Format | Adds |
 |---|---|
@@ -168,6 +169,7 @@ format 1.24.
 | 1.22 | [Theme packages](/reference/package-kinds#theme-packages): `kind: theme` and `themes:` |
 | 1.23 | [A json preference's `version`](/reference/package-declarations#json-values-and-their-version) |
 | 1.24 | [`commands:`](/reference/package-declarations#commands-format-124) |
+| 1.25 | [An object's `privilege:`](#staff-level-format-125) |
 
 Write `"1.10"`, `"1.20"` and `"1.22"` in quotes, so YAML tools don't read them as 1.1 and 1.2.
 
@@ -261,6 +263,49 @@ objects:
 Flags, powers and attribute flags merge on upgrade the way attributes do. One the new version adds
 is set, one it drops is cleared, and one an administrator cleared by hand stays cleared while the
 package still declares it. Flags and powers the package never declared are left alone.
+
+## Staff level (format 1.25)
+
+An object that has to act as staff, such as one that writes attributes on players' characters, says
+which staff level it works at with `privilege:`. The level is named by its job, so the same package
+works on every game, whichever staff roles the game chose in setup:
+
+| `privilege:` | SharpMUSH staff roles | RhostMUSH levels |
+|---|---|---|
+| `admin` | Wizard | Immortal |
+| `staff` | Royalty | Wizard |
+| `builder` | Builder | Architect |
+
+`admin` is the level just below God. Use it for an object that must control every player, as most
+bundled packages do. Use `staff` or `builder` when the object needs less.
+
+```yaml
+objects:
+  - ref: onboarding
+    type: thing
+    name: Onboarding
+    location: "{{$master_room}}"
+    privilege: admin
+```
+
+On a game with SharpMUSH's staff roles, the object then holds the Wizard role:
+
+```sharp
+think [hasflag(Onboarding,WIZARD)]
+```
+
+Output: `1`
+
+The installer gives the object the role when it installs the package, and the review screen shows it
+as `Staff level: admin (wizard role)` in the object's details. When an administrator switches the game's staff roles in setup,
+every installed object moves to the role its level is under the new set, and the server checks this
+again each time it starts. A WIZARD HTTP or event handler is at `admin` too and moves with them, so a
+route on the handler can still `@force` the package's objects. An upgrade that changes the level moves the role, and a rollback puts back
+the level of the version it returns to.
+
+Don't write a WIZARD or ROYALTY flag next to `privilege:`; the manifest is refused, since both give the
+object a staff role. An attach entry can't have `privilege:`. Below format 1.25 the key is ignored with
+a warning, and the object gets no staff role.
 
 ## Managing attributes on an object you didn't create
 
@@ -364,7 +409,8 @@ that isn't a valid plugin id. In format 1.8: an `index:` that isn't `true`, `fal
 `@attribute/index` takes, or one on an entry with `internal` in its flags. In format 1.9: a `watch:` that isn't `true`, `false` or
 the attribute wildcards `@attribute/watch` takes. In format 1.10: a `category:` longer
 than 40 characters. In format 1.20: a `subcategory:` longer than 40 characters, a `bridge:` that
-isn't `true` or `false`, or a bridge with fewer than two packages in `depends:`.
+isn't `true` or `false`, or a bridge with fewer than two packages in `depends:`. In format 1.25: a
+`privilege:` other than `admin`, `staff` or `builder`, or one beside a WIZARD or ROYALTY flag.
 
 **Warnings** (the manifest is accepted): unknown keys (likely typos); reserved keys (`provides`,
 `recommends`, `suggests`, configure `pattern`); configure questions nothing uses; more than 5
@@ -373,7 +419,7 @@ below `requires_server` or above `maximum_server`; a plugin listed twice in `plu
 manifest whose `format` is below 1.8, which is ignored; a `watch:` in a manifest whose `format` is below
 1.9, which is ignored; a `category:` in a manifest whose `format`
 is below 1.10, which is ignored; a `subcategory:` or `bridge:` in a manifest whose `format` is below
-1.20, which is ignored; a permission or
+1.20, which is ignored; a `privilege:` in a manifest whose `format` is below 1.25, which is ignored; a permission or
 role naming a category the package doesn't declare, or a role allowing a permission the package
 doesn't declare (the game must already have it, or the install stops).
 
