@@ -45,6 +45,7 @@ export default defineConfig({
                     { label: 'Design Premise', slug: 'about/design-premise' },
                     { label: 'Get Started', slug: 'guides/get-started' },
                     { label: 'Try It on Your Computer', slug: 'guides/try-locally' },
+                    { label: 'Games Running SharpMUSH', link: '/about/games/' },
                     { label: 'Live Example Game', link: 'https://mush.sharpmush.com', attrs: { target: '_blank', rel: 'noopener' } }
                 ]
               },

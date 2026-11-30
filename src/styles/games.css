@@ -1,0 +1,64 @@
+/* Games Running SharpMUSH, and the front page's count. Colours come from Starlight's tokens. */
+.games-list {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+}
+.games-list .game {
+	margin: 0;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	background: var(--sl-color-gray-7, var(--sl-color-black));
+}
+.game-name {
+	margin: 0;
+	font-size: var(--sl-text-h4);
+}
+.game p {
+	margin-top: 0.4rem;
+}
+.game-label {
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+}
+.game-tls {
+	margin-inline-start: 0.75rem;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+}
+.game-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	font-size: var(--sl-text-sm);
+}
+.game-muted,
+.games-credit {
+	color: var(--sl-color-gray-3);
+}
+.games-credit {
+	font-size: var(--sl-text-sm);
+	margin-top: 2rem;
+}
+.games-toggle {
+	font-size: var(--sl-text-sm);
+}
+.games-notice {
+	padding: 0.75rem 1rem;
+	border-inline-start: 4px solid var(--sl-color-accent);
+	background: var(--sl-color-accent-low);
+}
+.games-former {
+	padding-inline-start: 1.25rem;
+}
+.front-games {
+	text-align: center;
+	font-size: var(--sl-text-lg);
+	margin-block: 1.5rem 0;
+}
+.games-list .game > :last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
