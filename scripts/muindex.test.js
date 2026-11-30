@@ -99,6 +99,18 @@ test('fetchGames asks for SharpMUSH games with details and pages to the total', 
   assert.equal(asked[1].searchParams.get('offset'), '50');
 });
 
+test('fetchGames sends the reader key only when one is set', async () => {
+  const sent = [];
+  const fetchImpl = async (url, init) => {
+    sent.push(init.headers);
+    return { ok: true, json: async () => ({ total: 0, count: 0, games: [] }) };
+  };
+  await fetchGames({ fetchImpl, readerKey: 'k' });
+  await fetchGames({ fetchImpl, readerKey: null });
+  assert.equal(sent[0]['x-mui-reader-key'], 'k');
+  assert.equal('x-mui-reader-key' in sent[1], false);
+});
+
 test('fetchGames throws when MUIndex refuses, so the page shows the failure', async () => {
   const fetchImpl = async () => ({ ok: false, status: 429 });
   await assert.rejects(fetchGames({ fetchImpl }), /429/);

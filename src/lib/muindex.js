@@ -7,6 +7,10 @@ export const MUINDEX = 'https://mu-index.com';
 // Where the API is read from: MUIndex itself, unless MUINDEX_API names a stand-in for local runs.
 const API = (typeof process !== 'undefined' && process.env?.MUINDEX_API) || MUINDEX;
 
+// MUIndex's reader key, set in Netlify's environment. With it, MUIndex's limits on filtered listings
+// (which crawlers fill) don't apply; without it (local runs, forks) the page reads under those limits.
+const READER_KEY = (typeof process !== 'undefined' && process.env?.MUINDEX_READER_KEY) || null;
+
 // A game MUIndex reached within this many days is listed; one last reached longer ago is under Former.
 export const RECENT_DAYS = 30;
 
@@ -19,7 +23,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * Every non-archived SharpMUSH game MUIndex knows, most players first.
  * Throws when MUIndex cannot be read; the caller shows that, never an empty list.
  */
-export async function fetchGames({ adult = false, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
+export async function fetchGames({ adult = false, fetchImpl = fetch, timeoutMs = 8000, readerKey = READER_KEY } = {}) {
   const games = [];
   let generatedAt = null;
   for (let offset = 0; ; offset += PAGE) {
@@ -32,7 +36,7 @@ export async function fetchGames({ adult = false, fetchImpl = fetch, timeoutMs =
     if (adult) url.searchParams.set('adult', '1');
 
     const response = await fetchImpl(url, {
-      headers: { accept: 'application/json' },
+      headers: { accept: 'application/json', ...(readerKey ? { 'x-mui-reader-key': readerKey } : {}) },
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) throw new Error(`MUIndex answered ${response.status}`);
