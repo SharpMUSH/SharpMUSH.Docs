@@ -44,7 +44,8 @@ In the game, as that character, they type `@discord/speak` and the channel's id:
 
 From then on, each message they post in the channel comes into the game as a line on its
 feed, spoken by that character. The member's own message is deleted and the game's version
-posted in its place, so the channel shows what actually arrived in the game.
+posted in its place, so the channel shows what actually arrived in the game. A message with a
+file attached stays as it is, because Discord deletes a message's files with it.
 
 ![@discord/speak refused for a channel that is not linked, then chosen for #rp-general. Two messages posted in Discord arrive on the feed as God says "Hello from Discord, @Bob! Has anyone seen the map? :wave:" and God waves from across the bridge. @discord/speak/off then stops it.](../../../assets/guide/discord-speak.webp)
 
@@ -74,8 +75,10 @@ How a message reads in the game:
 | `:waves.` or `;'s here.` at the start | a pose or a semipose |
 | a mention of a member | `@` and the name of the character they speak as in that channel, or their Discord name |
 | a mention of a channel or role | `#channel` or `@role` |
-| a custom emoji | `:name:` |
+| a custom emoji | its picture, the size of the text; `:name:` for a client that shows no pictures |
+| a sticker | its picture; `Sticker: <name>` for a client that shows no pictures, or for an animated sticker |
 | a masked link `[text](https://...)` | a link |
-| a file | a link to it, named for the file |
+| an image | that picture, linked to the file; its file name for a client that shows no pictures |
+| any other file | a link to it, named for the file |
 | a reply | `(replying to Name)` before the text |
 | code, spoilers, game code such as `[pemit(me,hi)]` | the text as typed; nothing is ever run |
