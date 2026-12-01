@@ -103,7 +103,6 @@
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-white);
 	text-decoration: none;
-	transition: border-color 0.2s, background-color 0.2s;
 }
 .front-games-names a:hover {
 	border-color: var(--sl-color-accent);
@@ -121,7 +120,6 @@
 	font-weight: 600;
 	text-decoration: none;
 	white-space: nowrap;
-	transition: background-color 0.2s;
 }
 .front-games-cta:hover { background: var(--sl-color-accent-high); }
 .front-games a:focus-visible {
@@ -134,7 +132,4 @@
 		padding: 1.25rem;
 	}
 	.front-games-cta { justify-self: start; }
-}
-@media (prefers-reduced-motion: reduce) {
-	.front-games a { transition: none; }
 }
