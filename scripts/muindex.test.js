@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fetchGames, splitByReach, toGame, webAddress, joinLine, reachedAgo, cacheHeaders } from '../src/lib/muindex.js';
+import { fetchGames, splitByReach, toGame, webAddress, playersOnline, reachedAgo, cacheHeaders } from '../src/lib/muindex.js';
 
 const now = new Date('2026-11-30T12:00:00Z');
 
@@ -67,10 +67,9 @@ test('games not reached in 30 days, or never, are former', () => {
   assert.deepEqual(former.map((g) => g.name), ['B', 'C']);
 });
 
-test('the front page line counts other games, and says nothing with none', () => {
-  assert.equal(joinLine(0), null);
-  assert.equal(joinLine(1), 'Join 1 other game running SharpMUSH.');
-  assert.equal(joinLine(7), 'Join 7 other games running SharpMUSH.');
+test('players online adds the games that report a number', () => {
+  assert.equal(playersOnline([]), 0);
+  assert.equal(playersOnline([{ players: 14 }, { players: null }, { players: 6 }]), 20);
 });
 
 test('reach reads as days, then as a date', () => {

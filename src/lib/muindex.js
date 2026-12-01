@@ -111,10 +111,9 @@ export function reachedAgo(iso, now = new Date()) {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** The front page's line, or null when there is no other game to join. */
-export function joinLine(count) {
-  if (count <= 0) return null;
-  return `Join ${count} other ${count === 1 ? 'game' : 'games'} running SharpMUSH.`;
+/** Players online across the games, counting only games that report a number. */
+export function playersOnline(games) {
+  return games.reduce((sum, game) => sum + (game.players ?? 0), 0);
 }
 
 /** Cache headers: 15 minutes at Netlify's CDN, one minute when MUIndex could not be read. */
