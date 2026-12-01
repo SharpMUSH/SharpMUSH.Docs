@@ -1,13 +1,16 @@
 ---
-// The front page's "Join N other games running SharpMUSH" line. Rendered as a server island, so the
-// front page stays static and this line is read from MUIndex on Netlify, cached like the games page.
-import { fetchGames, splitByReach, joinLine, cacheHeaders } from '../lib/muindex.js';
+// The front page's "Join N other games running SharpMUSH" panel. Rendered as a server island, so the
+// front page stays static and this panel is read from MUIndex on Netlify, cached like the games page.
+import { fetchGames, splitByReach, playersOnline, cacheHeaders } from '../lib/muindex.js';
 
-let line = null;
+// How many game names the panel shows before "and N more".
+const SHOWN = 4;
+
+let recent = [];
 let ok = true;
 try {
 	const { games } = await fetchGames();
-	line = joinLine(splitByReach(games).recent.length);
+	recent = splitByReach(games).recent;
 } catch (error) {
 	ok = false;
 	console.error('MUIndex could not be read:', error);
@@ -15,6 +18,32 @@ try {
 for (const [name, value] of Object.entries(cacheHeaders(ok))) {
 	Astro.response.headers.set(name, value);
 }
+
+const count = recent.length;
+const players = playersOnline(recent);
+const shown = recent.slice(0, SHOWN);
+const more = recent.length - shown.length;
 ---
 
-{line && <p class="front-games"><a href="/about/games/">{line}</a></p>}
+{count > 0 && (
+	<section class="front-games" aria-labelledby="front-games-title">
+		<div class="front-games-body">
+			<p class="front-games-eyebrow"><span class="front-games-dot" aria-hidden="true"></span>Games running now</p>
+			<h2 id="front-games-title" class="front-games-title">
+				Join <span class="front-games-count">{count}</span> other {count === 1 ? 'game' : 'games'} running SharpMUSH
+			</h2>
+			<p class="front-games-meta">
+				{players > 0 && <span>{`${players} ${players === 1 ? 'player' : 'players'} online at last count`}</span>}
+				<span>Listed by <a href="https://mu-index.com">MUIndex</a></span>
+			</p>
+			<ul class="front-games-names">
+				{shown.map((game) => <li><a href={game.page}>{game.name}</a></li>)}
+				{more > 0 && <li class="front-games-more"><a href="/about/games/">{`and ${more} more`}</a></li>}
+			</ul>
+		</div>
+		<a class="front-games-cta" href="/about/games/">
+			See the games
+			<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17.92 11.62a1 1 0 0 0-.21-.33l-5-5a1 1 0 0 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg>
+		</a>
+	</section>
+)}
