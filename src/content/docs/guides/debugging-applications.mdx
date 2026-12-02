@@ -1,0 +1,144 @@
+---
+title: Debugging Portal Applications
+description: Watch what a portal application sends and receives in your browser's developer console, with the softcode trace of each request.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A portal application talks to the game in several ways at once. Its page reads a description
+and data from softcode routes, its buttons send answers back, a hosted page talks to the portal
+through a bridge, and packages arrive over the play connection. When something goes wrong, the
+page usually shows only the end result. This guide shows how to see each step in your browser's
+developer console.
+
+It is for whoever builds or looks after an application: staff, and players who write their own
+softcode. You need [Building Portal Applications](/guides/building-applications) for the parts
+an application is made of.
+
+## Turn logging on
+
+Logging is kept in your browser only. Turning it on changes nothing for anyone else, and it
+stays on in that browser until you turn it off.
+
+**As staff**, open **Admin › Applications**, pick the application, and under **Debugging**
+turn on **Log traffic in this browser**.
+
+![The Training Hall application on the Applications page, with Log traffic in this browser turned on under Debugging](../../../assets/guide/debugging-apps-switch.webp)
+
+**As anyone**, open the developer console (F12, then **Console**) on any portal page and type:
+
+```js
+SharpMUSH.appTraffic.on('hall')
+```
+
+`hall` is the application's slug, the last part of its address (`/apps/hall`). More commands:
+
+| Command | What it does |
+|---|---|
+| `SharpMUSH.appTraffic.on('hall')` | Logs the `hall` application. |
+| `SharpMUSH.appTraffic.on()` | Logs every application. |
+| `SharpMUSH.appTraffic.off('hall')` | Stops logging `hall`. |
+| `SharpMUSH.appTraffic.off()` | Stops logging everything. |
+| `SharpMUSH.appTraffic.list()` | Lists what is logged. |
+
+While an application is logged, its page says **Logging traffic** in the header, with a
+**Stop logging** button.
+
+![The Training Hall page header showing Logging traffic and a Stop logging button](../../../assets/guide/debugging-apps-notice.webp)
+
+<Aside>
+Type **url:app-traffic** in the console's **Filter** box to hide everything else the portal
+writes there.
+</Aside>
+
+## What a request looks like
+
+Each request is one line in the console that opens when you click it. The line names the
+application, how it talked to the game, the direction, and the request:
+
+```
+hall http → GET /http/hall/schema · 200 · 16 ms
+```
+
+Opened, it shows what was **Sent** and what was **Received**. JSON is shown as an object you
+can unfold. A request to a softcode route (an address starting `/http/`) also has a
+**Softcode trace**: the same lines `dbg/verbose` shows, for every object your character
+controls that the request ran on. Each function and what it returned is listed in order.
+
+![The console with the schema request open, showing what came back and the softcode trace of GET`HALL`SCHEMA](../../../assets/guide/debugging-apps-trace.webp)
+
+The trace for this request comes from these attributes on the HTTP handler:
+
+```
+&GET`HALL`SCHEMA #8=@respond/type application/json;think v(HALL`SCHEMA)
+&GET`HALL`DATA #8=@respond/type application/json;think json(object,fields,json(object,name,json(object,value,json(string,name(%<viewer>))),discipline,json(object,value,json(string,Blade))))
+```
+
+The server keeps a request's trace for two minutes and hands it over once, only to the
+character who made the request. A trace covers at most 2,000 lines; one that ran longer says
+**cut short**.
+
+## Private fields
+
+A field marked `"private": true` in the page description has its value replaced with
+`•••• (private)` everywhere in the log: in what was sent, in what came back, and in any trace
+line that repeats it.
+
+```json
+{ "kind": "field", "key": "passphrase", "label": "Hall passphrase", "type": "text", "private": true }
+```
+
+![A Roll strength request: the Sent object and the trace line that repeats the request body both show the passphrase as •••• (private)](../../../assets/guide/debugging-apps-private.webp)
+
+The page itself still shows what the player typed. Only the log hides it, so a screenshot or a
+copied log can be shared safely.
+
+## When an answer says no
+
+A route that turns an answer down answers with `"ok": false` and the reason, as described in
+[What a button's route answers](/guides/building-applications/#what-a-buttons-route-answers).
+The log shows the reply as it came back, so you can tell whether the page or the softcode made
+the decision.
+
+```
+&POST`HALL`SUBMIT #8=@respond/type application/json;think if(gt(strlen(json_query(%<body>,get,name)),2),json(object,ok,true,message,json(string,Welcome to the hall.)),json(object,ok,false,errors,json(object,name,json(string,Give your fighter a name.))))
+```
+
+![Submitting with an empty name: the page marks the Name box, and the console shows the reply with ok set to false and the error for the name](../../../assets/guide/debugging-apps-refused.webp)
+
+## As a player
+
+A player who is not staff turns logging on from the console as shown above. Their trace lists
+only objects their character controls. For an application run by a staff object, it is empty,
+and the log says so:
+
+> The softcode trace is empty: it shows only objects your character controls, and this request
+> ran on none.
+
+![Tamsin's console: the schema request with a note that the trace shows only objects the character controls](../../../assets/guide/debugging-apps-player.webp)
+
+## Play packages and hosted pages
+
+An application that listens to the play connection (its **Play packages**, or `subscribes`
+in a hosted page's `ui.json`) gets a line for each package it could hear. A delivered package
+says **Delivered to 1 subscription**. One that was not delivered is shown in red, with the
+reason:
+
+| Note | What to change |
+|---|---|
+| Not delivered: the player's own softcode sent it, and no subscription accepts packages it sends itself (AcceptSelfSent). | Send it from an object, not with `think oob(me, …)`, or subscribe with `AcceptSelfSent`. |
+| Not delivered: the application does not declare it (Subscribes, or subscribes in a hosted page's ui.json). | Add the package to the application's **Play packages**, or to `subscribes` in `ui.json`. |
+| Not delivered: the application declares it, but none of its subscriptions asks for it. | Add it to the subscription the page makes. |
+
+A hosted page's messages to the portal and the portal's replies are logged as `bridge`
+lines. A request the portal refuses is shown in red, with **Refused:** and the reason.
+
+![The Dice Tray page says Rolled., while the console shows its command refused with This package may not run commands., the rolls it received, and a weather package it does not declare](../../../assets/guide/debugging-apps-play.webp)
+
+In this example the page reports **Rolled.** because it does not check the reply. The log
+shows the command never ran.
+
+## Turning it off
+
+Use **Stop logging** on the application's page, the switch on the Applications page, or
+`SharpMUSH.appTraffic.off()` in the console.
