@@ -1,6 +1,6 @@
 ---
 title: Debugging Portal Applications
-description: Watch what a portal application sends and receives in your browser's developer console, with the softcode trace of each request, and read the background terminal.
+description: Watch what a portal application sends and receives in your browser's developer console, with the softcode trace of each request.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -138,21 +138,7 @@ lines. A request the portal refuses is shown in red, with **Refused:** and the r
 In this example the page reports **Rolled.** because it does not check the reply. The log
 shows the command never ran.
 
-## The background terminal
-
-Every portal tab keeps a connection to the game logged in behind its pages. A command an
-application runs, and anything said to your character, arrives there too. To read it, open the
-account menu (your picture at the bottom of the side bar) and turn on **Terminal**.
-
-![The account menu with the Terminal switch](../../../assets/guide/debugging-apps-menu.webp)
-
-The terminal is docked along the bottom of the window until you close it or reload the page.
-It shows only what the connection receives. To type commands, use **Play**.
-
-![The background terminal along the bottom of the Dice Tray page, showing a line the game sent](../../../assets/guide/debugging-apps-terminal.webp)
-
 ## Turning it off
 
 Use **Stop logging** on the application's page, the switch on the Applications page, or
-`SharpMUSH.appTraffic.off()` in the console. Turn the terminal off from the account menu or
-with the close button on its bar.
+`SharpMUSH.appTraffic.off()` in the console.
