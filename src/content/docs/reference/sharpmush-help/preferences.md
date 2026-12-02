@@ -1,0 +1,116 @@
+---
+title: "Preferences"
+description: "SharpMUSH documentation for Preferences"
+---
+
+<!-- help-article
+{
+  "corpus": "help",
+  "id": "preferences",
+  "lookup": "preferences",
+  "aliases": ["preference groups"],
+  "sections": [
+    {"id": "storage", "heading": "Where a preference is kept", "lookup": "preferences storage"},
+    {"id": "softcode", "heading": "Preferences in softcode", "lookup": "preferences softcode"},
+    {"id": "json", "heading": "JSON preferences and their version", "lookup": "preferences json"},
+    {"id": "play", "heading": "Play's settings", "lookup": "preferences play"},
+    {"id": "notices", "heading": "Pop-up notices", "lookup": "preferences notices"}
+  ]
+}
+-->
+## Preferences
+
+A package can let each player choose settings of their own: keyboard shortcuts, a client's sounds, how a sheet is shown. It declares them as preference groups. Each group has an id, `<package>.<group>`, and a set of keys, each with a type, a default and the values it allows.
+
+Players change them on the portal's Game preferences page, which lists each group and opens it on a page of its own, and a portal application reads and writes its own group through `api/preferences`. Both check each value against the declaration. The values are ordinary attributes, so softcode reads and writes them with the attribute functions and commands.
+
+- [preferences storage](/reference/sharpmush-help/preferences/#where-a-preference-is-kept): account and character groups, and the attributes that hold them
+- [preferences softcode](/reference/sharpmush-help/preferences/#preferences-in-softcode): reading and writing a preference in softcode
+- [preferences json](/reference/sharpmush-help/preferences/#json-preferences-and-their-version): a JSON value and the version of its shape
+- [preferences play](/reference/sharpmush-help/preferences/#plays-settings): the portal's Play group, `portal.play`
+- [preferences notices](/reference/sharpmush-help/preferences/#pop-up-notices): the portal's pop-up notices, `portal.notices`
+
+### Where a preference is kept
+
+Each group says where its values live:
+
+- `account`: on the player's account, `#acct:<key>`. Every character on the account, and every computer, sees the same value.
+- `character`: on the character, so each has its own.
+
+A value is the attribute ``PREF`<PACKAGE>`<GROUP>`<KEY>`` there, set NO_COMMAND. A character on no account has no account preferences, and `account()` returns nothing for it.
+
+A `json` value is stored with the version of its shape; see [preferences json](/reference/sharpmush-help/preferences/#json-preferences-and-their-version).
+
+Uninstalling a package leaves its players' values in place, and installing it again picks them up.
+
+### Preferences in softcode
+
+A preference is an attribute, so [get()](/reference/sharpmush-help/sharpfunc/#get) reads it and [default()](/reference/sharpmush-help/sharpfunc/#default) reads it with a fallback while the player has set none. An account group's values are on `account(<player>)`; a character group's are on the character.
+
+Example:
+```sharp
+> think default(account(%#)/PREF`CLIENT-PREFS`KEYBOARD`VOLUME, 70)
+```
+Output: "70" while the player has set nothing.
+
+Example:
+```sharp
+> think default(%#/PREF`SHEET-DISPLAY`NOTICES`TAGLINE, none)
+```
+Output: the tagline the character set, or "none".
+
+Example:
+```sharp
+> think if(account(%#), default(account(%#)/PREF`CLIENT-PREFS`KEYBOARD`VOLUME, 70), 70)
+```
+Output: "70" for a character on no account too, for which `account()` returns nothing.
+
+The usual attribute permissions apply: a player reads their own account's attributes, and another player's only with `players.view`. A character sets its own character preferences with `&`, and its account's on `account(me)`, unless staff locked the attribute with [@attribute](/reference/sharpmush-help/attribute-command/#attribute). A package's command object that sets an account's value for a player needs `players.moderate`. Softcode setting an attribute directly is not checked against the declaration, so code reading it should cope with a value outside it.
+
+### JSON preferences and their version
+
+A `json` value is stored with the version of its shape: `{"version":<n>,"value":<the JSON>}`. The package declares the version on the key (`version:`, 1 unless given). When a new release of the package changes what a JSON value holds, the package raises the version. Its code then converts a value of an older version to the new shape when it reads one. A JSON value stored without a version, such as one softcode wrote directly, counts as version 1.
+
+Example:
+```sharp
+> think json_query(get(account(%#)/PREF`CLIENT-PREFS`KEYBOARD`TRIGGERS), get, value)
+```
+Output: `[{"match":"page"}]` once the player has saved that list.
+
+Example:
+```sharp
+> think json_query(get(account(%#)/PREF`CLIENT-PREFS`KEYBOARD`TRIGGERS), get, version)
+```
+Output: "2" for a value saved while the key was at version 2.
+
+### Play's settings
+
+The portal's group `portal.play` is kept on the account. It holds the Play page settings that follow the player from computer to computer: echo (`echo`), keeping pages and channel lines out of the main output (`hide_pages`, `hide_channels`), the examples in the empty input boxes (`input_examples`), the channel groups (`commgroups`), and the input shortcuts' keys, channel leads and escape character (`shortcuts`, `channel_leads`, `escape`). The JSON lists are stored with their version. Changing one on Play changes it for every computer and every character on the account. A tab open elsewhere shows the change when it comes back into view. Settings that only suit one screen, such as the width and the input box's height, stay in that browser.
+
+No package may use the id `portal`.
+
+Example:
+```sharp
+> think default(account(%#)/PREF`PORTAL`PLAY`HIDE_PAGES, 0)
+```
+Output: "1" once the player has turned on Hide pages in Play.
+
+### Pop-up notices
+
+The portal's group `portal.notices` is kept on the account. Its one key, `mail_fades`, decides what a new-mail pop-up does: on (the default), it closes by itself after 10 seconds, and stays open while the pointer rests on it; off, it stays until the player closes it or clicks Read. The unread count on the Mail icon stays either way. Players change it on Game preferences, under Notices.
+
+Example:
+```sharp
+> think default(account(%#)/PREF`PORTAL`NOTICES`MAIL_FADES, 1)
+```
+Output: "0" once the player has turned off New mail pop-ups close by themselves.
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)
+- [accounts attribute permissions](/reference/sharpmush-help/accounts/#who-reads-and-writes-account-attributes)
+- [default()](/reference/sharpmush-help/sharpfunc/#default)
+
+</nav>
+

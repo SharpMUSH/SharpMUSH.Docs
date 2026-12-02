@@ -196,6 +196,8 @@ description: "SharpMUSH documentation for Functions"
 | [UNIQUE()](/reference/sharpmush-help/sharpfunc/#unique)      | [WHILE()](/reference/sharpmush-help/while-function/#while)       | [WORDPOS()](/reference/sharpmush-help/sharpfunc/#wordpos)     | [WORDS()](/reference/sharpmush-help/sharpfunc/#words)       |
 | [WRAPCOLUMNS()](/reference/sharpmush-help/wrapcolumns-function/#wrapcolumns) |                 |                 |                 |
 
+  For trees and graphs, see [GRAPH FUNCTIONS](/reference/sharpmush-help/graph-functions/#graph-functions): [GRAPH_REACH()](/reference/sharpmush-help/graph-reach-function/#graph_reach), [GRAPH_PATH()](/reference/sharpmush-help/graph-path-function/#graph_path), [GRAPH_FOLD()](/reference/sharpmush-help/graph-fold-function/#graph_fold) and [GRAPH_COMPONENTS()](/reference/sharpmush-help/graph-components-function/#graph_components).
+
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
@@ -340,8 +342,8 @@ description: "SharpMUSH documentation for Functions"
 | [ETIMEFMT()](/reference/sharpmush-help/etimefmt-function/#etimefmt)    | [EXPTIME()](/reference/sharpmush-help/exptime-function/#exptime)     | [ISDAYLIGHT()](/reference/sharpmush-help/sharpfunc/#isdaylight)  | [MOON()](/reference/sharpmush-help/sharpfunc/#moon)        |
 | [MTIME()](/reference/sharpmush-help/sharpfunc/#mtime)       | [RESTARTSECS()](/reference/sharpmush-help/sharpfunc/#starttime) | [RESTARTTIME()](/reference/sharpmush-help/sharpfunc/#starttime) | [SECS()](/reference/sharpmush-help/sharpfunc/#secs)        |
 | [SINGLETIME()](/reference/sharpmush-help/exptime-function/#exptime)  | [STARTTIME()](/reference/sharpmush-help/sharpfunc/#starttime)   | [STRINGSECS()](/reference/sharpmush-help/sharpfunc/#stringsecs)  | [TIME()](/reference/sharpmush-help/time-function/#time)        |
-| [TIMECALC()](/reference/sharpmush-help/timecalc-function/#timecalc)    | [TIMEFMT()](/reference/sharpmush-help/timefmt-function/#timefmt)     | [TIMESTRING()](/reference/sharpmush-help/sharpfunc/#timestring)  | [UPTIME()](/reference/sharpmush-help/sharpfunc/#uptime)      |
-| [UTCTIME()](/reference/sharpmush-help/time-function/#time)     | [WRITETIME()](/reference/sharpmush-help/exptime-function/#exptime)   |                 |                 |
+| [TIMECALC()](/reference/sharpmush-help/timecalc-function/#timecalc)    | [TIMEFMT()](/reference/sharpmush-help/timefmt-function/#timefmt)     | [TIMESTRING()](/reference/sharpmush-help/sharpfunc/#timestring)  | [TIMEZONE()](/reference/sharpmush-help/sharpfunc/#timezone)    |
+| [UPTIME()](/reference/sharpmush-help/sharpfunc/#uptime)      | [UTCTIME()](/reference/sharpmush-help/time-function/#time)     | [WRITETIME()](/reference/sharpmush-help/exptime-function/#exptime)   |                 |
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
@@ -442,14 +444,16 @@ You say, "2"
 ## account()
 `account(<player>[, <field>])`
 
-  Returns the account `<player>` is linked to, or nothing when it is on no account. `<field>` is `id` (the default), the account's id, which never changes and is what to store or compare; `ref`, the `#acct:<key>` that holds the account's attributes (see [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)); or `name`, the account's username.
+  Returns the account `<player>` is linked to, or nothing when it is on no account. `<field>` is `ref` (the default), the account's `#acct:<key>`, which never changes, is what to store or compare, and holds the account's attributes (see [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)); or `name`, the account's username.
 
-  Asking for the id or the ref needs the `players.view` permission, unless you are `<player>` or another character on the same account. The name is half of a login, so it always needs `players.view`. Otherwise it returns #-1 PERMISSION DENIED.
+  Asking for the ref needs the `players.view` permission, unless you are `<player>` or another character on the same account. The name is half of a login, so it always needs `players.view`. Otherwise it returns #-1 PERMISSION DENIED.
 
   Example:
 ```sharp
 think account(*Ariel, name)
 ariel-plays
+think account(*Ariel)
+#acct:3
 think strmatch(account(*Ariel), account(*Brand))
 1
 ```
@@ -795,7 +799,7 @@ You say, "r baz"
 
   Example:
 ```sharp
-think attrib_set(account(*Ariel, ref)/XP, 12)[get(account(*Ariel, ref)/XP)]
+think attrib_set(account(*Ariel)/XP, 12)[get(account(*Ariel)/XP)]
 12
 ```
 
@@ -1650,6 +1654,8 @@ think decompose(box(Hello,Greeting,30,{{"border":"ascii"}}))
   This function returns the value of the first possible `<obj>`/`<attr>`, as if retrieved via the get() function, if the attribute exists and is readable by you. Otherwise, it evaluates `<default>`, and returns that. Note that `<default>` is only evaluated if none of the given attributes exist or can be read. Note further than an empty attribute counts as an existing attribute.
 
   This is useful for code that needs to return the value of an attribute, or an error message or default case, if that attribute does not exist.
+
+  `<obj>` can be an account's `#acct:<key>`, which [account()](/reference/sharpmush-help/sharpfunc/#account) returns, as for [get()](/reference/sharpmush-help/sharpfunc/#get).
 
   Examples:
 ```sharp
@@ -2596,7 +2602,7 @@ This is [a test].
 
     Example:
 ```sharp
-think get(account(me, ref)/XP)
+think get(account(me)/XP)
 10
 ```
 
@@ -4253,7 +4259,7 @@ You say, "ABcdEF"
 
   message() is the function form of @message/silent, and sends a message, formatted through an attribute, to a list of objects. See [@message](/reference/sharpmush-help/message-command/#message) for more information.
 
-  `<switches>` is a space-separated list of one or more of "nospoof", "spoof", "oemit" and "remit", and makes message() behaviour as per @message/`<switches>`. For backwards-compatability reasons, all ten `<arg>` arguments must be given (even if empty) to use `<switches>`.
+  `<switches>` is a space-separated list of one or more of "nospoof", "spoof", "oemit", "remit", "say", "pose", "semipose" and "emit", and makes message() behaviour as per @message/`<switches>`. For backwards-compatability reasons, all ten `<arg>` arguments must be given (even if empty) to use `<switches>`.
 
   Examples:
 ```sharp
@@ -7198,7 +7204,9 @@ a          b          areallylon d
 |-------------------|-------------------|-------------------|-------------------|
 | [ISJSON()](/reference/sharpmush-help/sharpfunc/#isjson)        | [JSON()](/reference/sharpmush-help/json-function/#json)          | [JSON_ARRAY()](/reference/sharpmush-help/json-array-function/#json_array)    | [JSON_FILL()](/reference/sharpmush-help/json-fill-function/#json_fill)     |
 | [JSON_GROUP_BY()](/reference/sharpmush-help/sharpfunc/#json_group_by) | [JSON_MAP()](/reference/sharpmush-help/json-map-function/#json_map)      | [JSON_MOD()](/reference/sharpmush-help/json-mod-function/#json_mod)      | [JSON_QUERY()](/reference/sharpmush-help/json-query-function/#json_query)    |
-| [APPFIELDS()](/reference/sharpmush-help/application-drafts/#appdraft)     |                   |                   |                   |
+| [JSON_WALK()](/reference/sharpmush-help/json-walk-function/#json_walk)     | [APPFIELDS()](/reference/sharpmush-help/application-drafts/#appdraft)     |                   |                   |
+
+  For JSON graphs, see [graph functions json graphs](/reference/sharpmush-help/graph-functions/#json-graphs): [JSON_GRAPH_REACH()](/reference/sharpmush-help/json-graph-reach-function/#json_graph_reach), [JSON_GRAPH_PATH()](/reference/sharpmush-help/json-graph-path-function/#json_graph_path), [JSON_GRAPH_FOLD()](/reference/sharpmush-help/json-graph-fold-function/#json_graph_fold), [JSON_GRAPH_COMPONENTS()](/reference/sharpmush-help/json-graph-components-function/#json_graph_components), [GRAPH_JSON()](/reference/sharpmush-help/graph-json-function/#graph_json) and [JSON_TREE_GRAPH()](/reference/sharpmush-help/json-tree-graph-function/#json_tree_graph).
 
   oob() sends a JSON object to GMCP and WebSocket connections, and wsjson() embeds one in a line for WebSocket connections. gmcpsupports() says which GMCP packages a client asked for, and exitmap() builds the exits object a client's mapper reads.
 
@@ -7389,6 +7397,28 @@ You say, "301"
 - [etimefmt()](/reference/sharpmush-help/etimefmt-function/#etimefmt)
 - [CONVTIME()](/reference/sharpmush-help/convtime-function/#convtime)
 - [ETIME()](/reference/sharpmush-help/sharpfunc/#etime)
+
+</nav>
+
+## timezone()
+`timezone(<object>)`
+
+  Returns the time zone time(`<object>`) uses, as its TZ attribute names it: the object's own TZ, or, for a player with none, the TZ of the player's account. It reads TZ as get() does. It returns nothing when neither has a TZ, which is when time() uses the server's zone. `<object>` may also be an account, `#acct:<key>`.
+
+  A TZ that is not visual is read only by those who may examine its holder. To anyone else timezone() returns #-1 NO PERMISSION TO GET ATTRIBUTE, and time() uses the server's zone. A player whose own TZ you may not read does not show you the account's either.
+
+  Example, for a player whose account keeps the zone:
+```sharp
+think timezone(*Ariel)
+Europe/Paris
+```
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [time()](/reference/sharpmush-help/time-function/#time)
+- [timezones](/reference/sharpmush-help/timezones/#timezones)
+- [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)
 
 </nav>
 

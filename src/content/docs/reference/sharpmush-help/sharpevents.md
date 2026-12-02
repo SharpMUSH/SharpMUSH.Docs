@@ -118,8 +118,8 @@ To announce a restart to every connected player first, and dump on USR2:
 **Note**: A sitelock rule with deny_silent will not trigger http\`blocked
 
 ## Room Events
-- **room\`contents** (*room*, *cause*)
-- Triggered, for the room rather than for whoever moved, whenever what is in a room changes: something enters or leaves it, or a player connects or disconnects in it. *&lt;cause&gt;* is one of move-in, move-out, connect, disconnect or resume. %# is whoever caused it: the mover, or the wizard who `@tel`'d them. resume is a web connection that came back to its session, still logged in (a page reload, or a dropped connection): nothing in the room changed, %# is that player, and only they need the room again.
+- **room\`contents** (*room*, *cause*, *mover*)
+- Triggered, for the room rather than for whoever moved, whenever what is in a room changes: something enters or leaves it, or a player connects or disconnects in it. *&lt;cause&gt;* is one of move-in, move-out, connect, disconnect or resume. %# is whoever caused it: the mover, or the wizard who `@tel`'d them. *&lt;mover&gt;* is the objid of what moved, for move-in and move-out, and empty for the other causes. resume is a web connection that came back to its session, still logged in (a page reload, or a dropped connection): nothing in the room changed, %# is that player, and only they need the room again.
 
 ## Channel Events
 - **channel\`message** (*channel*, *speaker*, *style*, *name*, *message*, *recipients*, *time*, *id*, *picture*)
@@ -133,8 +133,8 @@ To announce a restart to every connected player first, and dump on USR2:
 - Triggered after a page reaches at least one recipient. *&lt;recipients&gt;* is the objids of the players it reached: one who is not connected, is HAVEN, refuses pages from the pager, or whose page lock the pager fails is not among them. *&lt;style&gt;* is one of say, pose or semipose. *&lt;name&gt;* is as the recipients' terminal shows it, with the page alias when page_aliases is on. *&lt;message&gt;* keeps its colour. *&lt;time&gt;* is milliseconds since 1970. *&lt;id&gt;* is the page's id, from the sequence channel line ids come from; when the page_log option is on, it is the id the page log keeps the page under (see [page log](/reference/sharpmush-help/page/#page-log)).
 
 ## Mail Events
-- **mail\`received** (*recipient*, *sender*, *number*, *subject*, *urgent*)
-- Triggered after @mail is delivered to a player's mailbox, once for each recipient, before their MAILFILTER files it. *&lt;number&gt;* is the message's number in the recipient's inbox, *&lt;subject&gt;* keeps its colour, and *&lt;urgent&gt;* is 1 for `@mail/urgent`. %# is the sender. The body is not passed: read it with mail() as the recipient if you need it.
+- **mail\`received** (*recipient*, *sender*, *number*, *subject*, *urgent*, *thread*)
+- Triggered after @mail is delivered to a player's mailbox, once for each recipient, before their MAILFILTER files it. *&lt;number&gt;* is the message's number in the recipient's inbox, *&lt;subject&gt;* keeps its colour, *&lt;urgent&gt;* is 1 for `@mail/urgent`, and *&lt;thread&gt;* is the conversation's id (see [@mail/thread](/reference/sharpmush-help/sharpmail/#mail-threads)). %# is the sender. The body is not passed: read it with mail() as the recipient if you need it.
 
 ### Example
 ```sharp
@@ -185,3 +185,18 @@ To announce a restart to every connected player first, and dump on USR2:
 ```
 
 See [gallery](/reference/sharpmush-help/gallery/#gallery).
+## Portrait Events
+While "gallery_portrait_approval" is on, a player's new portrait waits for staff (see [gallery portraits](/reference/sharpmush-help/gallery/#portrait-approval)).
+
+- **gallery\`submit** (*objid*, *asset*, *url*)
+- Triggered when a player asks for an image to be their character's portrait while "gallery_portrait_approval" is on. %# is the player who asked, *&lt;objid&gt;* is the character, and *&lt;asset&gt;* and *&lt;url&gt;* name the image waiting for staff. Staff decide it at `/admin/portraits` on the portal.
+
+- **gallery\`portrait** (*objid*, *action*, *asset*, *url*)
+- Triggered when staff decide a character's portrait on the web portal. %# is the staff member. *&lt;action&gt;* is approve (the image becomes the portrait and is marked official art), decline (the waiting image stays in the gallery and is not the portrait) or clear (no portrait; *&lt;asset&gt;* and *&lt;url&gt;* are empty).
+
+### Example
+```sharp
+> &GALLERY`SUBMIT #9=@wizwall/emit [name(%<objid>)] asked for a new portrait: %<url>
+```
+
+See [gallery portraits](/reference/sharpmush-help/gallery/#portrait-approval).

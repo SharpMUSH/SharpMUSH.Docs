@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-11-11T01:48:17.846Z",
+    "generatedAt": "2026-12-02T23:00:10.805Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -8,6 +8,7 @@
       "accounts.md",
       "action-lists.md",
       "activity-function.md",
+      "addcommand-command.md",
       "administration.md",
       "aindex-function.md",
       "align.md",
@@ -19,6 +20,7 @@
       "ascii-command.md",
       "attribute-command.md",
       "attribute-flags.md",
+      "attribute-keys.md",
       "attribute-trees.md",
       "attributes.md",
       "attrwatch-function.md",
@@ -31,6 +33,8 @@
       "break-command.md",
       "bullets-function.md",
       "butlast-function.md",
+      "bypass-function.md",
+      "cache-function.md",
       "cansee-function.md",
       "capabilities.md",
       "caplist-function.md",
@@ -49,6 +53,7 @@
       "clients.md",
       "cloak-function.md",
       "clone-command.md",
+      "colordepth-function.md",
       "colors-function.md",
       "columns-function.md",
       "command-output.md",
@@ -59,8 +64,10 @@
       "compatibility-commands.md",
       "compatibility-config.md",
       "compatibility-defects.md",
+      "compatibility-dialects.md",
       "compatibility-economy.md",
       "compatibility-identity.md",
+      "compatibility-left-out.md",
       "compatibility-mail.md",
       "compatibility-names.md",
       "compatibility-output.md",
@@ -71,14 +78,17 @@
       "config-cosmetic-command.md",
       "config-debug-command.md",
       "config-file-command.md",
+      "config-gallery-command.md",
       "config-limits-command.md",
       "config-net-command.md",
+      "config-oauth-command.md",
       "config-onboarding-command.md",
       "config-parameters-command.md",
       "config-textfile-command.md",
       "config-tiny-command.md",
       "config-wiki-command.md",
       "connlog-function.md",
+      "connstats-function.md",
       "context-command.md",
       "context-function.md",
       "convtime-function.md",
@@ -90,10 +100,12 @@
       "datacolumns-function.md",
       "datatable-function.md",
       "dateparse-function.md",
+      "dbg-command.md",
       "debug.md",
       "decompile-command.md",
       "delextract-function.md",
       "destroy-command.md",
+      "dialect-switches.md",
       "dig-command.md",
       "discord-command.md",
       "discord-functions.md",
@@ -102,6 +114,7 @@
       "editor-command.md",
       "element-function.md",
       "elementpos-function.md",
+      "email-command.md",
       "escapex-function.md",
       "etimefmt-function.md",
       "eval-command.md",
@@ -111,6 +124,7 @@
       "events.md",
       "execution-budget.md",
       "exitmap-function.md",
+      "exptime-function.md",
       "failure.md",
       "fbetween-function.md",
       "feed-command.md",
@@ -120,6 +134,7 @@
       "filter-command.md",
       "flag-command.md",
       "flag-list.md",
+      "flagdef-command.md",
       "flags.md",
       "flex-function.md",
       "fn-function.md",
@@ -137,6 +152,12 @@
       "globalroom-function.md",
       "gmcpsupports-function.md",
       "gradient-function.md",
+      "graph-components-function.md",
+      "graph-fold-function.md",
+      "graph-functions.md",
+      "graph-json-function.md",
+      "graph-path-function.md",
+      "graph-reach-function.md",
       "graphics.md",
       "gs-chat.md",
       "gs-mail.md",
@@ -144,12 +165,16 @@
       "gs-talking.md",
       "halt-command.md",
       "hasarg.md",
+      "hasdepower-function.md",
+      "hasquota-function.md",
+      "hastoggle-function.md",
       "help-search.md",
       "hook.md",
       "http-command.md",
       "http-examples.md",
       "http-routing.md",
       "http.md",
+      "icmd-command.md",
       "if-command.md",
       "ilev-function.md",
       "image-attributes.md",
@@ -166,13 +191,21 @@
       "json-array-function.md",
       "json-fill-function.md",
       "json-function.md",
+      "json-graph-components-function.md",
+      "json-graph-fold-function.md",
+      "json-graph-path-function.md",
+      "json-graph-reach-function.md",
       "json-map-function.md",
       "json-mod-function.md",
       "json-query-function.md",
+      "json-tree-graph-function.md",
+      "json-walk-function.md",
       "keepflags-function.md",
       "keeptype-function.md",
       "ladd-function.md",
       "land-function.md",
+      "last-command.md",
+      "lastcreate-function.md",
       "lattr-function.md",
       "layout-borders.md",
       "layout-functions.md",
@@ -189,6 +222,7 @@
       "listen-command.md",
       "listening.md",
       "listflags-function.md",
+      "listtoggles-function.md",
       "literal-command.md",
       "livewire-command.md",
       "livewire-function.md",
@@ -197,19 +231,25 @@
       "lock-evaluation-command.md",
       "lock-keys.md",
       "lock-zone-command.md",
+      "lockencode-function.md",
       "lockfilter-function.md",
       "locking.md",
       "locktypes.md",
       "look.md",
+      "lookup-site-function.md",
       "lpage-command.md",
       "lsearch-function.md",
+      "ltoggles-function.md",
+      "lzone-function.md",
       "mail-other.md",
       "mailalias-function.md",
       "malias-command.md",
       "map-function.md",
       "mapsql-command.md",
       "mapsql-function.md",
+      "markdown.md",
       "mask-function.md",
+      "memo-function.md",
       "message-command.md",
       "messages.md",
       "mix-function.md",
@@ -221,6 +261,7 @@
       "mrpage-command.md",
       "munge-function.md",
       "mushcode.md",
+      "mux-mail-functions.md",
       "named-arguments.md",
       "nameq-function.md",
       "nameqm-function.md",
@@ -228,14 +269,19 @@
       "notice-function.md",
       "notify-command.md",
       "nsiter-function.md",
+      "nummember-function.md",
       "numpos-function.md",
       "oemit-command.md",
+      "ofparse-function.md",
+      "oob-command.md",
       "oob-function.md",
       "ooc-command.md",
       "page-functions.md",
       "page.md",
       "pageformat-command.md",
       "palette.md",
+      "parenmatch-function.md",
+      "parenstr-function.md",
       "parent.md",
       "parents-function.md",
       "parsestr-function.md",
@@ -244,25 +290,35 @@
       "permission-command.md",
       "pfind-function.md",
       "pfun-function.md",
+      "pid-function.md",
       "pipe-command.md",
       "piping.md",
       "player-events.md",
       "playmem-function.md",
       "plugin-command.md",
       "plugin-help.md",
+      "plus-compose.md",
+      "pose-function.md",
       "pose.md",
       "power-command.md",
+      "preferences.md",
       "printf-function.md",
       "privatize-function.md",
       "profile-command.md",
+      "program-command.md",
+      "progreset-command.md",
       "ps-command.md",
       "pueblo.md",
+      "puebloclient.md",
       "puppets.md",
       "push-command.md",
+      "pushregs-function.md",
+      "query-command.md",
       "queue-budgets.md",
       "queue.md",
       "queuecontrol.md",
       "quota-command.md",
+      "randpos-function.md",
       "reality.md",
       "recover-command.md",
       "regexp-classes.md",
@@ -274,10 +330,12 @@
       "regmatch-function.md",
       "render-markdown-custom.md",
       "render-markdown.md",
+      "renderplayers-function.md",
       "respond.md",
       "restrict.md",
       "restrictedexpr.md",
       "retry-command.md",
+      "rhost-mail-functions.md",
       "rhostmush-arguments.md",
       "role-command.md",
       "roles.md",
@@ -295,6 +353,7 @@
       "rxdesc-function.md",
       "rxlevel-command.md",
       "rxlevel-function.md",
+      "sandbox-function.md",
       "scene-command.md",
       "scene-functions.md",
       "scene-system.md",
@@ -304,6 +363,7 @@
       "screenreader-support.md",
       "screenreader.md",
       "search-command.md",
+      "searchng-function.md",
       "secret-command.md",
       "securex-function.md",
       "security.md",
@@ -311,6 +371,7 @@
       "set-command.md",
       "setq-function.md",
       "setqm-function.md",
+      "setqmatch-function.md",
       "sha1-function.md",
       "sharpchat.md",
       "sharpcmd.md",
@@ -346,6 +407,7 @@
       "strlenraw-function.md",
       "subeval-function.md",
       "substitutions.md",
+      "successes-function.md",
       "swatch-function.md",
       "switch-command.md",
       "switch-function.md",
@@ -362,11 +424,16 @@
       "timezones.md",
       "tinymux-forms.md",
       "tobin-function.md",
+      "toggle-command.md",
+      "toggle-function.md",
+      "toggledef-command.md",
+      "toggles.md",
       "tone-function.md",
       "topics.md",
       "totcmds-function.md",
       "totmember-function.md",
       "totpos-function.md",
+      "trace-function.md",
       "translate-function.md",
       "tree-function.md",
       "trigger-command.md",
@@ -401,10 +468,16 @@
       "wrap-function.md",
       "wrapcolumns-function.md",
       "wshtml-function.md",
+      "wsjson-function.md",
+      "zchildren-function.md",
+      "zfun2local-function.md",
+      "zlcon-function.md",
       "zone-masters.md",
-      "zones.md"
+      "zonecmd-function.md",
+      "zones.md",
+      "zsearch-function.md"
     ],
-    "totalMappings": 1491
+    "totalMappings": 1581
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -413,6 +486,7 @@
     "ACCOUNTS": "accounts",
     "ACTION LISTS": "action-lists",
     "ACTIVITY()": "activity-function",
+    "@ADDCOMMAND": "addcommand-command",
     "ADMINISTRATION": "administration",
     "AINDEX()": "aindex-function",
     "ALIGN()": "align",
@@ -424,6 +498,7 @@
     "@ASCII": "ascii-command",
     "@ATTRIBUTE": "attribute-command",
     "ATTRIBUTE FLAGS": "attribute-flags",
+    "ATTRIBUTE KEYS": "attribute-keys",
     "ATTRIBUTE TREES": "attribute-trees",
     "ATTRIBUTES": "attributes",
     "ATTRWATCH()": "attrwatch-function",
@@ -436,6 +511,8 @@
     "@BREAK": "break-command",
     "BULLETS()": "bullets-function",
     "BUTLAST()": "butlast-function",
+    "BYPASS()": "bypass-function",
+    "CACHE()": "cache-function",
     "CANSEE()": "cansee-function",
     "ADMINISTRATIVE CAPABILITIES": "capabilities",
     "CAPLIST()": "caplist-function",
@@ -454,6 +531,7 @@
     "CLIENTS": "clients",
     "CLOAK()": "cloak-function",
     "@CLONE": "clone-command",
+    "COLORDEPTH()": "colordepth-function",
     "COLORS()": "colors-function",
     "COLUMNS()": "columns-function",
     "COMMAND OUTPUT": "command-output",
@@ -464,8 +542,10 @@
     "COMPATIBILITY COMMANDS": "compatibility-commands",
     "COMPATIBILITY CONFIG": "compatibility-config",
     "COMPATIBILITY DEFECTS": "compatibility-defects",
+    "COMPATIBILITY DIALECTS": "compatibility-dialects",
     "COMPATIBILITY ECONOMY": "compatibility-economy",
     "COMPATIBILITY IDENTITY": "compatibility-identity",
+    "COMPATIBILITY LEFT OUT": "compatibility-left-out",
     "COMPATIBILITY MAIL": "compatibility-mail",
     "COMPATIBILITY NAMES": "compatibility-names",
     "COMPATIBILITY OUTPUT": "compatibility-output",
@@ -476,14 +556,17 @@
     "@CONFIG COSMETIC": "config-cosmetic-command",
     "@CONFIG DEBUG": "config-debug-command",
     "@CONFIG FILE": "config-file-command",
+    "@CONFIG GALLERY": "config-gallery-command",
     "@CONFIG LIMITS": "config-limits-command",
     "@CONFIG NET": "config-net-command",
+    "@CONFIG OAUTH": "config-oauth-command",
     "@CONFIG ONBOARDING": "config-onboarding-command",
     "@CONFIG PARAMETERS": "config-parameters-command",
     "@CONFIG TEXTFILE": "config-textfile-command",
     "@CONFIG TINY": "config-tiny-command",
     "@CONFIG WIKI": "config-wiki-command",
     "CONNLOG()": "connlog-function",
+    "CONNTOTAL()": "connstats-function",
     "@CONTEXT": "context-command",
     "CONTEXT()": "context-function",
     "CONVTIME()": "convtime-function",
@@ -495,10 +578,12 @@
     "DATACOLUMNS()": "datacolumns-function",
     "DATATABLE()": "datatable-function",
     "DATEPARSE()": "dateparse-function",
+    "DBG": "dbg-command",
     "DEBUG": "debug",
     "@DECOMPILE": "decompile-command",
     "DELEXTRACT()": "delextract-function",
     "@DESTROY": "destroy-command",
+    "DIALECT SWITCHES": "dialect-switches",
     "@DIG": "dig-command",
     "@DISCORD": "discord-command",
     "DISCORDLINK()": "discord-functions",
@@ -507,6 +592,7 @@
     "@EDITOR": "editor-command",
     "ELEMENT()": "element-function",
     "ELEMENTPOS()": "elementpos-function",
+    "@EMAIL": "email-command",
     "ESCAPEX()": "escapex-function",
     "ETIMEFMT()": "etimefmt-function",
     "@EVAL": "eval-command",
@@ -516,6 +602,7 @@
     "EVENTS": "events",
     "EXECUTION BUDGET": "execution-budget",
     "EXITMAP()": "exitmap-function",
+    "EXPTIME()": "exptime-function",
     "FAILURE": "failure",
     "FBETWEEN()": "fbetween-function",
     "@FEED": "feed-command",
@@ -525,6 +612,7 @@
     "@FILTER": "filter-command",
     "@FLAG": "flag-command",
     "FLAG LIST": "flag-list",
+    "@FLAGDEF": "flagdef-command",
     "FLAGS": "flags",
     "FLEX()": "flex-function",
     "FN()": "fn-function",
@@ -542,6 +630,12 @@
     "GLOBALROOM()": "globalroom-function",
     "GMCPSUPPORTS()": "gmcpsupports-function",
     "GRADIENT()": "gradient-function",
+    "GRAPH_COMPONENTS()": "graph-components-function",
+    "GRAPH_FOLD()": "graph-fold-function",
+    "GRAPH FUNCTIONS": "graph-functions",
+    "GRAPH_JSON()": "graph-json-function",
+    "GRAPH_PATH()": "graph-path-function",
+    "GRAPH_REACH()": "graph-reach-function",
     "GRAPHICS": "graphics",
     "GETTING STARTED: CHAT": "gs-chat",
     "GETTING STARTED: MAIL": "gs-mail",
@@ -549,12 +643,16 @@
     "GETTING STARTED: TALKING": "gs-talking",
     "@HALT": "halt-command",
     "HASARG()": "hasarg",
+    "HASDEPOWER()": "hasdepower-function",
+    "HASQUOTA()": "hasquota-function",
+    "HASTOGGLE()": "hastoggle-function",
     "HELP SEARCH": "help-search",
     "@HOOK": "hook",
     "@HTTP": "http-command",
     "HTTP EXAMPLES": "http-examples",
     "HTTP ROUTING": "http-routing",
     "HTTP": "http",
+    "@ICMD": "icmd-command",
     "@IF": "if-command",
     "ILEV()": "ilev-function",
     "IMAGE": "image-attributes",
@@ -571,13 +669,21 @@
     "JSON_ARRAY()": "json-array-function",
     "JSON_FILL()": "json-fill-function",
     "JSON()": "json-function",
+    "JSON_GRAPH_COMPONENTS()": "json-graph-components-function",
+    "JSON_GRAPH_FOLD()": "json-graph-fold-function",
+    "JSON_GRAPH_PATH()": "json-graph-path-function",
+    "JSON_GRAPH_REACH()": "json-graph-reach-function",
     "JSON_MAP()": "json-map-function",
     "JSON_MOD()": "json-mod-function",
     "JSON_QUERY()": "json-query-function",
+    "JSON_TREE_GRAPH()": "json-tree-graph-function",
+    "JSON_WALK()": "json-walk-function",
     "KEEPFLAGS() AND REMFLAGS()": "keepflags-function",
     "KEEPTYPE() AND REMTYPE()": "keeptype-function",
     "LADD()": "ladd-function",
     "LAND()": "land-function",
+    "@LAST": "last-command",
+    "LASTCREATE()": "lastcreate-function",
     "LATTR()": "lattr-function",
     "LAYOUT BORDERS": "layout-borders",
     "THEMES()": "layout-functions",
@@ -604,6 +710,7 @@
     "@LISTEN": "listen-command",
     "LISTENING": "listening",
     "LISTFLAGS()": "listflags-function",
+    "LISTTOGGLES()": "listtoggles-function",
     "@LIVEWIRE": "livewire-command",
     "LIVEWIRE()": "livewire-function",
     "LOCALFUN": "localfun",
@@ -611,19 +718,25 @@
     "@LOCK-EVALUATION": "lock-evaluation-command",
     "LOCK KEYS": "lock-keys",
     "@LOCK/ZONE": "lock-zone-command",
+    "LOCKENCODE()": "lockencode-function",
     "LOCKFILTER()": "lockfilter-function",
     "LOCKING": "locking",
     "LOCK TYPES": "locktypes",
     "LOOK": "look",
+    "LOOKUP_SITE()": "lookup-site-function",
     "LPAGE": "lpage-command",
     "LSEARCH()": "lsearch-function",
+    "LTOGGLES()": "ltoggles-function",
+    "LZONE()": "lzone-function",
     "OTHER MAIL COMMANDS": "mail-other",
     "MAILALIAS()": "mailalias-function",
     "@MALIAS": "malias-command",
     "MAP()": "map-function",
     "@MAPSQL": "mapsql-command",
     "MAPSQL()": "mapsql-function",
+    "MARKDOWN": "markdown",
     "MASK()": "mask-function",
+    "MEMO()": "memo-function",
     "@MESSAGE": "message-command",
     "MESSAGES": "messages",
     "MIX()": "mix-function",
@@ -635,6 +748,7 @@
     "MRPAGE": "mrpage-command",
     "MUNGE()": "munge-function",
     "MUSHCODE": "mushcode",
+    "TINYMUX MAIL FUNCTIONS": "mux-mail-functions",
     "NAMED ARGUMENTS": "named-arguments",
     "NAMEQ()": "nameq-function",
     "NAMEQM()": "nameqm-function",
@@ -642,14 +756,19 @@
     "NOTICE()": "notice-function",
     "@NOTIFY": "notify-command",
     "NSITER()": "nsiter-function",
+    "NUMMEMBER()": "nummember-function",
     "NUMPOS()": "numpos-function",
     "@OEMIT": "oemit-command",
+    "OFPARSE()": "ofparse-function",
+    "@OOB": "oob-command",
     "OOB()": "oob-function",
     "OOC": "ooc-command",
     "PAGE FUNCTIONS": "page-functions",
     "PAGE": "page",
     "@PAGEFORMAT": "pageformat-command",
     "PALETTE ENTRIES": "palette",
+    "PARENMATCH()": "parenmatch-function",
+    "PARENSTR()": "parenstr-function",
     "PARENTS": "parent",
     "PARENTS()": "parents-function",
     "PARSESTR()": "parsestr-function",
@@ -658,24 +777,34 @@
     "@PERMISSION": "permission-command",
     "PFIND()": "pfind-function",
     "PFUN()": "pfun-function",
+    "PID()": "pid-function",
     "@PIPE": "pipe-command",
     "PIPING": "piping",
     "PLAYER EVENTS": "player-events",
     "PLAYMEM()": "playmem-function",
     "@PLUGIN": "plugin-command",
     "PLUGIN HELP": "plugin-help",
+    "+COMPOSE": "plus-compose",
+    "POSE()": "pose-function",
     "@POWER": "power-command",
+    "PREFERENCES": "preferences",
     "PRINTF()": "printf-function",
     "PRIVATIZE()": "privatize-function",
     "@PROFILE": "profile-command",
+    "@PROGRAM": "program-command",
+    "@PROGRESET": "progreset-command",
     "@PS": "ps-command",
     "PUEBLO": "pueblo",
+    "PUEBLOCLIENT": "puebloclient",
     "PUPPETS": "puppets",
     "@PUSH": "push-command",
+    "PUSHREGS()": "pushregs-function",
+    "@QUERY": "query-command",
     "QUEUE BUDGETS": "queue-budgets",
     "QUEUE": "queue",
     "@QUEUE": "queuecontrol",
     "@QUOTA": "quota-command",
+    "RANDPOS()": "randpos-function",
     "@REALITY": "reality",
     "@RECOVER": "recover-command",
     "REGULAR EXPRESSION CLASSES": "regexp-classes",
@@ -687,10 +816,12 @@
     "REGMATCH()": "regmatch-function",
     "RENDERMARKDOWNCUSTOM()": "render-markdown-custom",
     "RENDERMARKDOWN()": "render-markdown",
+    "RENDERPLAYERS()": "renderplayers-function",
     "@RESPOND": "respond",
     "RESTRICT": "restrict",
     "RESTRICTEDEXPR()": "restrictedexpr",
     "@RETRY": "retry-command",
+    "RHOSTMUSH MAIL FUNCTIONS": "rhost-mail-functions",
     "RHOSTMUSH ARGUMENTS": "rhostmush-arguments",
     "@ROLE": "role-command",
     "ROLES": "roles",
@@ -708,6 +839,7 @@
     "RXDESC()": "rxdesc-function",
     "@RXLEVEL": "rxlevel-command",
     "RXLEVEL()": "rxlevel-function",
+    "SANDBOX()": "sandbox-function",
     "@SCENE": "scene-command",
     "SCENE FUNCTIONS": "scene-functions",
     "SCENE SYSTEM": "scene-system",
@@ -717,6 +849,7 @@
     "SCREEN READER SUPPORT": "screenreader-support",
     "SCREEN READERS": "screenreader",
     "@SEARCH": "search-command",
+    "SEARCHNG()": "searchng-function",
     "@SECRET": "secret-command",
     "SECUREX()": "securex-function",
     "SECURITY": "security",
@@ -724,6 +857,7 @@
     "@SET": "set-command",
     "SETQ()": "setq-function",
     "SETQM()": "setqm-function",
+    "SETQMATCH()": "setqmatch-function",
     "SHA1()": "sha1-function",
     "CHAT": "sharpchat",
     "CHAT SYSTEM": "sharpchat",
@@ -1052,6 +1186,8 @@
     "EVENT BACKUP": "sharpevents",
     "GALLERY EVENTS": "sharpevents",
     "EVENT GALLERY": "sharpevents",
+    "PORTRAIT EVENTS": "sharpevents",
+    "EVENT PORTRAIT": "sharpevents",
     "ABODE": "sharpflag",
     "ANSI": "sharpflag",
     "AUDIBLE": "sharpflag",
@@ -1536,6 +1672,7 @@
     "SQUISH()": "sharpfunc",
     "STARTTIME()": "sharpfunc",
     "RESTARTTIME()": "sharpfunc",
+    "RESTARTSECS()": "sharpfunc",
     "RESTARTS()": "sharpfunc",
     "SSL()": "sharpfunc",
     "STEP()": "sharpfunc",
@@ -1578,6 +1715,7 @@
     "ETIME()": "sharpfunc",
     "TIMESTRING()": "sharpfunc",
     "STRINGSECS()": "sharpfunc",
+    "TIMEZONE()": "sharpfunc",
     "TR()": "sharpfunc",
     "TRIGGER()": "sharpfunc",
     "TRUNC()": "sharpfunc",
@@ -1697,6 +1835,14 @@
     "MAIL-SENDING": "sharpmail",
     "@MAIL/SEND": "sharpmail",
     "@MAIL/FWD": "sharpmail",
+    "REPLYING TO MAIL": "sharpmail",
+    "MAIL-REPLYING": "sharpmail",
+    "@MAIL/REPLY": "sharpmail",
+    "@MAIL/REPLYALL": "sharpmail",
+    "@MAIL/QUOTE": "sharpmail",
+    "MAIL THREADS": "sharpmail",
+    "MAIL-THREADS": "sharpmail",
+    "@MAIL/THREAD": "sharpmail",
     "MAIL FOLDERS": "sharpmail",
     "MAIL-FOLDERS": "sharpmail",
     "@MAIL/FOLDER": "sharpmail",
@@ -1721,6 +1867,7 @@
     "MAILTIME()": "sharpmail",
     "MAILSTATUS()": "sharpmail",
     "MAILSUBJECT()": "sharpmail",
+    "MAILTHREAD()": "sharpmail",
     "MAILSTATS()": "sharpmail",
     "MAILDSTATS()": "sharpmail",
     "MAILFSTATS()": "sharpmail",
@@ -1734,6 +1881,8 @@
     "TAG()": "sharppueb",
     "ENDTAG()": "sharppueb",
     "CMDLINK()": "sharppueb",
+    "CMDMENU()": "sharppueb",
+    "LCMDMENU()": "sharppueb",
     "MEDIA FUNCTIONS": "sharppueb",
     "SOUND()": "sharppueb",
     "MUSIC()": "sharppueb",
@@ -1813,6 +1962,8 @@
     "DESCRIPTOR": "sharptop",
     "PORT": "sharptop",
     "UNICODE": "sharptop",
+    "WIKIMEMBERS()": "sharpwiki",
+    "WIKIMEMBER()": "sharpwiki",
     "WIKICATEGORY()": "sharpwiki",
     "WIKILIST()": "sharpwiki",
     "WIKISEARCH()": "sharpwiki",
@@ -1841,6 +1992,7 @@
     "STRLENRAW()": "strlenraw-function",
     "SUBEVAL()": "subeval-function",
     "SUBSTITUTIONS": "substitutions",
+    "SUCCESSES()": "successes-function",
     "SWATCH()": "swatch-function",
     "@SWITCH": "switch-command",
     "SWITCH()": "switch-function",
@@ -1857,11 +2009,16 @@
     "TIMEZONES": "timezones",
     "TINYMUX FORMS": "tinymux-forms",
     "TOBIN()": "tobin-function",
+    "@TOGGLE": "toggle-command",
+    "TOGGLE()": "toggle-function",
+    "@TOGGLEDEF": "toggledef-command",
+    "TOGGLES": "toggles",
     "TONE()": "tone-function",
     "TOPICS": "topics",
     "TOTCMDS()": "totcmds-function",
     "TOTMEMBER()": "totmember-function",
     "TOTPOS()": "totpos-function",
+    "TRACE()": "trace-function",
     "TRANSLATE()": "translate-function",
     "TREE()": "tree-function",
     "@TRIGGER": "trigger-command",
@@ -1896,8 +2053,14 @@
     "WRAP()": "wrap-function",
     "WRAPCOLUMNS()": "wrapcolumns-function",
     "WSHTML()": "wshtml-function",
+    "WSJSON()": "wsjson-function",
+    "ZCHILDREN()": "zchildren-function",
+    "ZFUN2LOCAL()": "zfun2local-function",
+    "ZLCON()": "zlcon-function",
     "ZONE MASTERS": "zone-masters",
-    "ZONES": "zones"
+    "ZONECMD()": "zonecmd-function",
+    "ZONES": "zones",
+    "ZSEARCH()": "zsearch-function"
   },
   "index": {
     "accent-function": [
@@ -1934,6 +2097,12 @@
       {
         "original": "activity()",
         "normalized": "ACTIVITY()"
+      }
+    ],
+    "addcommand-command": [
+      {
+        "original": "@addcommand",
+        "normalized": "@ADDCOMMAND"
       }
     ],
     "administration": [
@@ -2000,6 +2169,12 @@
       {
         "original": "Attribute Flags",
         "normalized": "ATTRIBUTE FLAGS"
+      }
+    ],
+    "attribute-keys": [
+      {
+        "original": "Attribute Keys",
+        "normalized": "ATTRIBUTE KEYS"
       }
     ],
     "attribute-trees": [
@@ -2072,6 +2247,18 @@
       {
         "original": "butlast()",
         "normalized": "BUTLAST()"
+      }
+    ],
+    "bypass-function": [
+      {
+        "original": "bypass()",
+        "normalized": "BYPASS()"
+      }
+    ],
+    "cache-function": [
+      {
+        "original": "cache()",
+        "normalized": "CACHE()"
       }
     ],
     "cansee-function": [
@@ -2182,6 +2369,12 @@
         "normalized": "@CLONE"
       }
     ],
+    "colordepth-function": [
+      {
+        "original": "colordepth()",
+        "normalized": "COLORDEPTH()"
+      }
+    ],
     "colors-function": [
       {
         "original": "colors()",
@@ -2242,6 +2435,12 @@
         "normalized": "COMPATIBILITY DEFECTS"
       }
     ],
+    "compatibility-dialects": [
+      {
+        "original": "Compatibility Dialects",
+        "normalized": "COMPATIBILITY DIALECTS"
+      }
+    ],
     "compatibility-economy": [
       {
         "original": "Compatibility Economy",
@@ -2252,6 +2451,12 @@
       {
         "original": "Compatibility Identity",
         "normalized": "COMPATIBILITY IDENTITY"
+      }
+    ],
+    "compatibility-left-out": [
+      {
+        "original": "Compatibility Left Out",
+        "normalized": "COMPATIBILITY LEFT OUT"
       }
     ],
     "compatibility-mail": [
@@ -2314,6 +2519,12 @@
         "normalized": "@CONFIG FILE"
       }
     ],
+    "config-gallery-command": [
+      {
+        "original": "@config gallery",
+        "normalized": "@CONFIG GALLERY"
+      }
+    ],
     "config-limits-command": [
       {
         "original": "@config limits",
@@ -2324,6 +2535,12 @@
       {
         "original": "@config net",
         "normalized": "@CONFIG NET"
+      }
+    ],
+    "config-oauth-command": [
+      {
+        "original": "@config oauth",
+        "normalized": "@CONFIG OAUTH"
       }
     ],
     "config-onboarding-command": [
@@ -2360,6 +2577,12 @@
       {
         "original": "connlog()",
         "normalized": "CONNLOG()"
+      }
+    ],
+    "connstats-function": [
+      {
+        "original": "conntotal()",
+        "normalized": "CONNTOTAL()"
       }
     ],
     "context-command": [
@@ -2428,6 +2651,12 @@
         "normalized": "DATEPARSE()"
       }
     ],
+    "dbg-command": [
+      {
+        "original": "dbg",
+        "normalized": "DBG"
+      }
+    ],
     "debug": [
       {
         "original": "DEBUG",
@@ -2450,6 +2679,12 @@
       {
         "original": "@destroy",
         "normalized": "@DESTROY"
+      }
+    ],
+    "dialect-switches": [
+      {
+        "original": "Dialect Switches",
+        "normalized": "DIALECT SWITCHES"
       }
     ],
     "dig-command": [
@@ -2498,6 +2733,12 @@
       {
         "original": "elementpos()",
         "normalized": "ELEMENTPOS()"
+      }
+    ],
+    "email-command": [
+      {
+        "original": "@email",
+        "normalized": "@EMAIL"
       }
     ],
     "escapex-function": [
@@ -2554,6 +2795,12 @@
         "normalized": "EXITMAP()"
       }
     ],
+    "exptime-function": [
+      {
+        "original": "exptime()",
+        "normalized": "EXPTIME()"
+      }
+    ],
     "failure": [
       {
         "original": "Failure",
@@ -2606,6 +2853,12 @@
       {
         "original": "Flag List",
         "normalized": "FLAG LIST"
+      }
+    ],
+    "flagdef-command": [
+      {
+        "original": "@flagdef",
+        "normalized": "@FLAGDEF"
       }
     ],
     "flags": [
@@ -2710,6 +2963,42 @@
         "normalized": "GRADIENT()"
       }
     ],
+    "graph-components-function": [
+      {
+        "original": "graph_components()",
+        "normalized": "GRAPH_COMPONENTS()"
+      }
+    ],
+    "graph-fold-function": [
+      {
+        "original": "graph_fold()",
+        "normalized": "GRAPH_FOLD()"
+      }
+    ],
+    "graph-functions": [
+      {
+        "original": "Graph Functions",
+        "normalized": "GRAPH FUNCTIONS"
+      }
+    ],
+    "graph-json-function": [
+      {
+        "original": "graph_json()",
+        "normalized": "GRAPH_JSON()"
+      }
+    ],
+    "graph-path-function": [
+      {
+        "original": "graph_path()",
+        "normalized": "GRAPH_PATH()"
+      }
+    ],
+    "graph-reach-function": [
+      {
+        "original": "graph_reach()",
+        "normalized": "GRAPH_REACH()"
+      }
+    ],
     "graphics": [
       {
         "original": "graphics",
@@ -2752,6 +3041,24 @@
         "normalized": "HASARG()"
       }
     ],
+    "hasdepower-function": [
+      {
+        "original": "hasdepower()",
+        "normalized": "HASDEPOWER()"
+      }
+    ],
+    "hasquota-function": [
+      {
+        "original": "hasquota()",
+        "normalized": "HASQUOTA()"
+      }
+    ],
+    "hastoggle-function": [
+      {
+        "original": "hastoggle()",
+        "normalized": "HASTOGGLE()"
+      }
+    ],
     "help-search": [
       {
         "original": "Help Search",
@@ -2786,6 +3093,12 @@
       {
         "original": "HTTP",
         "normalized": "HTTP"
+      }
+    ],
+    "icmd-command": [
+      {
+        "original": "@icmd",
+        "normalized": "@ICMD"
       }
     ],
     "if-command": [
@@ -2884,6 +3197,30 @@
         "normalized": "JSON()"
       }
     ],
+    "json-graph-components-function": [
+      {
+        "original": "json_graph_components()",
+        "normalized": "JSON_GRAPH_COMPONENTS()"
+      }
+    ],
+    "json-graph-fold-function": [
+      {
+        "original": "json_graph_fold()",
+        "normalized": "JSON_GRAPH_FOLD()"
+      }
+    ],
+    "json-graph-path-function": [
+      {
+        "original": "json_graph_path()",
+        "normalized": "JSON_GRAPH_PATH()"
+      }
+    ],
+    "json-graph-reach-function": [
+      {
+        "original": "json_graph_reach()",
+        "normalized": "JSON_GRAPH_REACH()"
+      }
+    ],
     "json-map-function": [
       {
         "original": "json_map()",
@@ -2900,6 +3237,18 @@
       {
         "original": "json_query()",
         "normalized": "JSON_QUERY()"
+      }
+    ],
+    "json-tree-graph-function": [
+      {
+        "original": "json_tree_graph()",
+        "normalized": "JSON_TREE_GRAPH()"
+      }
+    ],
+    "json-walk-function": [
+      {
+        "original": "json_walk()",
+        "normalized": "JSON_WALK()"
       }
     ],
     "keepflags-function": [
@@ -2924,6 +3273,18 @@
       {
         "original": "land()",
         "normalized": "LAND()"
+      }
+    ],
+    "last-command": [
+      {
+        "original": "@last",
+        "normalized": "@LAST"
+      }
+    ],
+    "lastcreate-function": [
+      {
+        "original": "lastcreate()",
+        "normalized": "LASTCREATE()"
       }
     ],
     "lattr-function": [
@@ -3062,6 +3423,12 @@
         "normalized": "LISTFLAGS()"
       }
     ],
+    "listtoggles-function": [
+      {
+        "original": "listtoggles()",
+        "normalized": "LISTTOGGLES()"
+      }
+    ],
     "livewire-command": [
       {
         "original": "@livewire",
@@ -3104,6 +3471,12 @@
         "normalized": "@LOCK/ZONE"
       }
     ],
+    "lockencode-function": [
+      {
+        "original": "lockencode()",
+        "normalized": "LOCKENCODE()"
+      }
+    ],
     "lockfilter-function": [
       {
         "original": "lockfilter()",
@@ -3128,6 +3501,12 @@
         "normalized": "LOOK"
       }
     ],
+    "lookup-site-function": [
+      {
+        "original": "lookup_site()",
+        "normalized": "LOOKUP_SITE()"
+      }
+    ],
     "lpage-command": [
       {
         "original": "lpage",
@@ -3138,6 +3517,18 @@
       {
         "original": "lsearch()",
         "normalized": "LSEARCH()"
+      }
+    ],
+    "ltoggles-function": [
+      {
+        "original": "ltoggles()",
+        "normalized": "LTOGGLES()"
+      }
+    ],
+    "lzone-function": [
+      {
+        "original": "lzone()",
+        "normalized": "LZONE()"
       }
     ],
     "mail-other": [
@@ -3176,10 +3567,22 @@
         "normalized": "MAPSQL()"
       }
     ],
+    "markdown": [
+      {
+        "original": "Markdown",
+        "normalized": "MARKDOWN"
+      }
+    ],
     "mask-function": [
       {
         "original": "mask()",
         "normalized": "MASK()"
+      }
+    ],
+    "memo-function": [
+      {
+        "original": "memo()",
+        "normalized": "MEMO()"
       }
     ],
     "message-command": [
@@ -3248,6 +3651,12 @@
         "normalized": "MUSHCODE"
       }
     ],
+    "mux-mail-functions": [
+      {
+        "original": "TinyMUX Mail Functions",
+        "normalized": "TINYMUX MAIL FUNCTIONS"
+      }
+    ],
     "named-arguments": [
       {
         "original": "Named Arguments",
@@ -3290,6 +3699,12 @@
         "normalized": "NSITER()"
       }
     ],
+    "nummember-function": [
+      {
+        "original": "nummember()",
+        "normalized": "NUMMEMBER()"
+      }
+    ],
     "numpos-function": [
       {
         "original": "numpos()",
@@ -3300,6 +3715,18 @@
       {
         "original": "@oemit",
         "normalized": "@OEMIT"
+      }
+    ],
+    "ofparse-function": [
+      {
+        "original": "ofparse()",
+        "normalized": "OFPARSE()"
+      }
+    ],
+    "oob-command": [
+      {
+        "original": "@oob",
+        "normalized": "@OOB"
       }
     ],
     "oob-function": [
@@ -3336,6 +3763,18 @@
       {
         "original": "Palette Entries",
         "normalized": "PALETTE ENTRIES"
+      }
+    ],
+    "parenmatch-function": [
+      {
+        "original": "parenmatch()",
+        "normalized": "PARENMATCH()"
+      }
+    ],
+    "parenstr-function": [
+      {
+        "original": "parenstr()",
+        "normalized": "PARENSTR()"
       }
     ],
     "parent": [
@@ -3386,6 +3825,12 @@
         "normalized": "PFUN()"
       }
     ],
+    "pid-function": [
+      {
+        "original": "pid()",
+        "normalized": "PID()"
+      }
+    ],
     "pipe-command": [
       {
         "original": "@pipe",
@@ -3422,10 +3867,28 @@
         "normalized": "PLUGIN HELP"
       }
     ],
+    "plus-compose": [
+      {
+        "original": "+compose",
+        "normalized": "+COMPOSE"
+      }
+    ],
+    "pose-function": [
+      {
+        "original": "pose()",
+        "normalized": "POSE()"
+      }
+    ],
     "power-command": [
       {
         "original": "@power",
         "normalized": "@POWER"
+      }
+    ],
+    "preferences": [
+      {
+        "original": "Preferences",
+        "normalized": "PREFERENCES"
       }
     ],
     "printf-function": [
@@ -3446,6 +3909,18 @@
         "normalized": "@PROFILE"
       }
     ],
+    "program-command": [
+      {
+        "original": "@program",
+        "normalized": "@PROGRAM"
+      }
+    ],
+    "progreset-command": [
+      {
+        "original": "@progreset",
+        "normalized": "@PROGRESET"
+      }
+    ],
     "ps-command": [
       {
         "original": "@ps",
@@ -3458,6 +3933,12 @@
         "normalized": "PUEBLO"
       }
     ],
+    "puebloclient": [
+      {
+        "original": "PUEBLOCLIENT",
+        "normalized": "PUEBLOCLIENT"
+      }
+    ],
     "puppets": [
       {
         "original": "Puppets",
@@ -3468,6 +3949,18 @@
       {
         "original": "@push",
         "normalized": "@PUSH"
+      }
+    ],
+    "pushregs-function": [
+      {
+        "original": "pushregs()",
+        "normalized": "PUSHREGS()"
+      }
+    ],
+    "query-command": [
+      {
+        "original": "@query",
+        "normalized": "@QUERY"
       }
     ],
     "queue-budgets": [
@@ -3492,6 +3985,12 @@
       {
         "original": "@quota",
         "normalized": "@QUOTA"
+      }
+    ],
+    "randpos-function": [
+      {
+        "original": "randpos()",
+        "normalized": "RANDPOS()"
       }
     ],
     "reality": [
@@ -3560,6 +4059,12 @@
         "normalized": "RENDERMARKDOWN()"
       }
     ],
+    "renderplayers-function": [
+      {
+        "original": "renderplayers()",
+        "normalized": "RENDERPLAYERS()"
+      }
+    ],
     "respond": [
       {
         "original": "@respond",
@@ -3582,6 +4087,12 @@
       {
         "original": "@retry",
         "normalized": "@RETRY"
+      }
+    ],
+    "rhost-mail-functions": [
+      {
+        "original": "RhostMUSH Mail Functions",
+        "normalized": "RHOSTMUSH MAIL FUNCTIONS"
       }
     ],
     "rhostmush-arguments": [
@@ -3686,6 +4197,12 @@
         "normalized": "RXLEVEL()"
       }
     ],
+    "sandbox-function": [
+      {
+        "original": "sandbox()",
+        "normalized": "SANDBOX()"
+      }
+    ],
     "scene-command": [
       {
         "original": "@scene",
@@ -3740,6 +4257,12 @@
         "normalized": "@SEARCH"
       }
     ],
+    "searchng-function": [
+      {
+        "original": "searchng()",
+        "normalized": "SEARCHNG()"
+      }
+    ],
     "secret-command": [
       {
         "original": "@secret",
@@ -3780,6 +4303,12 @@
       {
         "original": "setqm()",
         "normalized": "SETQM()"
+      }
+    ],
+    "setqmatch-function": [
+      {
+        "original": "setqmatch()",
+        "normalized": "SETQMATCH()"
       }
     ],
     "sha1-function": [
@@ -5104,6 +5633,14 @@
       {
         "original": "Event Gallery",
         "normalized": "EVENT GALLERY"
+      },
+      {
+        "original": "Portrait Events",
+        "normalized": "PORTRAIT EVENTS"
+      },
+      {
+        "original": "Event Portrait",
+        "normalized": "EVENT PORTRAIT"
       }
     ],
     "sharpflag": [
@@ -7046,6 +7583,10 @@
         "normalized": "RESTARTTIME()"
       },
       {
+        "original": "restartsecs()",
+        "normalized": "RESTARTSECS()"
+      },
+      {
         "original": "restarts()",
         "normalized": "RESTARTS()"
       },
@@ -7212,6 +7753,10 @@
       {
         "original": "stringsecs()",
         "normalized": "STRINGSECS()"
+      },
+      {
+        "original": "timezone()",
+        "normalized": "TIMEZONE()"
       },
       {
         "original": "tr()",
@@ -7694,6 +8239,38 @@
         "normalized": "@MAIL/FWD"
       },
       {
+        "original": "Replying to Mail",
+        "normalized": "REPLYING TO MAIL"
+      },
+      {
+        "original": "Mail-replying",
+        "normalized": "MAIL-REPLYING"
+      },
+      {
+        "original": "@mail/reply",
+        "normalized": "@MAIL/REPLY"
+      },
+      {
+        "original": "@mail/replyall",
+        "normalized": "@MAIL/REPLYALL"
+      },
+      {
+        "original": "@mail/quote",
+        "normalized": "@MAIL/QUOTE"
+      },
+      {
+        "original": "Mail Threads",
+        "normalized": "MAIL THREADS"
+      },
+      {
+        "original": "Mail-threads",
+        "normalized": "MAIL-THREADS"
+      },
+      {
+        "original": "@mail/thread",
+        "normalized": "@MAIL/THREAD"
+      },
+      {
         "original": "Mail Folders",
         "normalized": "MAIL FOLDERS"
       },
@@ -7790,6 +8367,10 @@
         "normalized": "MAILSUBJECT()"
       },
       {
+        "original": "mailthread()",
+        "normalized": "MAILTHREAD()"
+      },
+      {
         "original": "mailstats()",
         "normalized": "MAILSTATS()"
       },
@@ -7844,6 +8425,14 @@
       {
         "original": "cmdlink()",
         "normalized": "CMDLINK()"
+      },
+      {
+        "original": "cmdmenu()",
+        "normalized": "CMDMENU()"
+      },
+      {
+        "original": "lcmdmenu()",
+        "normalized": "LCMDMENU()"
       },
       {
         "original": "Media Functions",
@@ -8166,6 +8755,14 @@
     ],
     "sharpwiki": [
       {
+        "original": "wikimembers()",
+        "normalized": "WIKIMEMBERS()"
+      },
+      {
+        "original": "wikimember()",
+        "normalized": "WIKIMEMBER()"
+      },
+      {
         "original": "wikicategory()",
         "normalized": "WIKICATEGORY()"
       },
@@ -8320,6 +8917,12 @@
         "normalized": "SUBSTITUTIONS"
       }
     ],
+    "successes-function": [
+      {
+        "original": "successes()",
+        "normalized": "SUCCESSES()"
+      }
+    ],
     "swatch-function": [
       {
         "original": "swatch()",
@@ -8420,6 +9023,30 @@
         "normalized": "TOBIN()"
       }
     ],
+    "toggle-command": [
+      {
+        "original": "@toggle",
+        "normalized": "@TOGGLE"
+      }
+    ],
+    "toggle-function": [
+      {
+        "original": "toggle()",
+        "normalized": "TOGGLE()"
+      }
+    ],
+    "toggledef-command": [
+      {
+        "original": "@toggledef",
+        "normalized": "@TOGGLEDEF"
+      }
+    ],
+    "toggles": [
+      {
+        "original": "Toggles",
+        "normalized": "TOGGLES"
+      }
+    ],
     "tone-function": [
       {
         "original": "tone()",
@@ -8448,6 +9075,12 @@
       {
         "original": "totpos()",
         "normalized": "TOTPOS()"
+      }
+    ],
+    "trace-function": [
+      {
+        "original": "trace()",
+        "normalized": "TRACE()"
       }
     ],
     "translate-function": [
@@ -8654,16 +9287,52 @@
         "normalized": "WSHTML()"
       }
     ],
+    "wsjson-function": [
+      {
+        "original": "wsjson()",
+        "normalized": "WSJSON()"
+      }
+    ],
+    "zchildren-function": [
+      {
+        "original": "zchildren()",
+        "normalized": "ZCHILDREN()"
+      }
+    ],
+    "zfun2local-function": [
+      {
+        "original": "zfun2local()",
+        "normalized": "ZFUN2LOCAL()"
+      }
+    ],
+    "zlcon-function": [
+      {
+        "original": "zlcon()",
+        "normalized": "ZLCON()"
+      }
+    ],
     "zone-masters": [
       {
         "original": "Zone Masters",
         "normalized": "ZONE MASTERS"
       }
     ],
+    "zonecmd-function": [
+      {
+        "original": "zonecmd()",
+        "normalized": "ZONECMD()"
+      }
+    ],
     "zones": [
       {
         "original": "Zones",
         "normalized": "ZONES"
+      }
+    ],
+    "zsearch-function": [
+      {
+        "original": "zsearch()",
+        "normalized": "ZSEARCH()"
       }
     ]
   }

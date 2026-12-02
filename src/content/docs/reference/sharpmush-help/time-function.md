@@ -33,7 +33,7 @@ description: "SharpMUSH documentation for time()"
 
 time() gives you the current time on the MUSH. By default this is the time on the server the MUSH is running on, and not the time of the caller.
 
-With an argument, time() returns the time in the specified timezone, or in the timezone set in the specified object's TZ attribute; for more information, see [timezones](/reference/sharpmush-help/timezones/#timezones).
+With an argument, time() returns the time in the specified timezone, or in the timezone set in the specified object's TZ attribute, or for a player without one, its account's; for more information, see [timezones](/reference/sharpmush-help/timezones/#timezones).
 
 utctime() is an alias for time(utc).
 
@@ -66,6 +66,7 @@ Fri Mar 02 03:19:54.125 2012
 - [TIMESTRING()](/reference/sharpmush-help/sharpfunc/#timestring)
 - [CONVSECS()](/reference/sharpmush-help/sharpfunc/#convsecs)
 - [CONVTIME()](/reference/sharpmush-help/convtime-function/#convtime)
+- [timezone()](/reference/sharpmush-help/sharpfunc/#timezone)
 - [timezones](/reference/sharpmush-help/timezones/#timezones)
 
 </nav>
