@@ -102,6 +102,7 @@ export default defineConfig({
                       { label: 'Portal Applications', slug: 'guides/applications' },
                       { label: 'The Application Builder', slug: 'guides/app-builder' },
                       { label: 'Building Portal Applications', slug: 'guides/building-applications' },
+                      { label: 'Debugging Portal Applications', slug: 'guides/debugging-applications' },
                       { label: 'Character Galleries', slug: 'guides/galleries' },
                       { label: 'Portal Themes', slug: 'guides/portal-themes' },
                       { label: 'Visual Layouts and Images', slug: 'guides/visual-layouts' },
