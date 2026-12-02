@@ -60,7 +60,7 @@ description: "SharpMUSH documentation for Compatibility Arguments"
 -->
 ## Compatibility Arguments
 
-Functions that accept a different number of arguments here. Every one of these is **additive**: the call you would write for PennMUSH keeps its PennMUSH meaning, and the extra argument is optional.
+Functions that accept a different number of arguments here. Each one only adds: a call written for PennMUSH keeps its PennMUSH meaning, and the extra argument is optional.
 
 `SharpMUSH.Tests/PennMUSH/function-arity.tsv` holds PennMUSH's own declared arity for every function, and a test compares it against the registered arity on every run, so this list cannot silently grow. See `docs/guides/registry-parity-and-coverage.md`.
 
@@ -104,7 +104,7 @@ Functions that accept a different number of arguments here. Every one of these i
 **A choice.**
 
 **PennMUSH** sends the package to every connection that speaks GMCP.<br>
-**SharpMUSH** does the same, unless a fourth argument `supported` asks it to skip a telnet client that listed GMCP modules in Core.Supports without this package's. A client that listed nothing, and a WebSocket, still get it.<br>
+**SharpMUSH** does the same, unless a fourth argument `supported` asks it to skip a client that listed GMCP modules in Core.Supports without this package's. A client that listed nothing still gets it.<br>
 **Why.** A client that says which modules it wants should not be sent the rest, but most clients never say, and Mudlet uses some packages it does not list.<br>
 **Workaround.** Omit it.
 
@@ -180,7 +180,7 @@ PennMUSH spells "the last argument swallows the rest, commas and all" as a negat
 
 **PennMUSH** refuses these calls: `switch(x,default)` and `add(5)` are argument-count errors, as are `and()`, `or()`, `xor()`, `cand()`, `cor()` and `mul()` with one argument. `itext()` and `lnum()` with no argument are errors, and so are `eval()`, `before()` and `after()` with one. `wrap()` takes at most four arguments, and its third must be a number. A set function's fourth argument is its sort type and its fifth the output separator, so `setunion(B a c,b, ,|,a)` joins the result with `a`: `Baaabac`.<br>
 **SharpMUSH** answers them as TinyMUX does; [tinymux forms](/reference/sharpmush-help/tinymux-forms/#tinymux-forms) says how it reads each one.<br>
-**Why.** TinyMUX code that uses these forms runs. All but the set functions' order are errors in PennMUSH, so no working PennMUSH code changes; a set function changes only when its fourth argument names no sort type and its fifth names one, which PennMUSH would use as the separator.<br>
+**Why.** TinyMUX code that uses these forms runs. All of them except the set functions' order are errors in PennMUSH, so no working PennMUSH code changes. A set function's answer changes only when its fourth argument names no sort type and its fifth names one, which PennMUSH would use as the separator.<br>
 **Workaround.** Give PennMUSH's arguments for code that has to run on both: a default with a pattern before it, two numbers, a level for `itext()`, a number as `wrap()`'s third argument, and a sort type before the output separator.
 
 ```sharp

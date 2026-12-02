@@ -20,9 +20,9 @@ description: "SharpMUSH documentation for HTTP Examples"
 -->
 ## HTTP Examples
 
-These examples show the **simple, direct-verb** style: the whole `&GET`/`&POST` attribute answers the request itself. Note this *replaces* the seeded verb routers, so the examples set up their own dedicated handler to avoid clobbering the pre-populated #8 routers. For a real game you would usually keep the seeded routers on #8 and add routed sub-attributes instead (see [http routing](/reference/sharpmush-help/http-routing/#http-routing)).
+These examples answer each request with the whole `&GET` or `&POST` attribute. That replaces the routers seeded on #8, so the examples use a handler of their own and leave #8 alone. A real game usually keeps #8's routers and adds routed attributes under them instead (see [http routing](/reference/sharpmush-help/http-routing/#http-routing)).
 
-Examples all assume the following dedicated handler:
+Every example uses this handler:
 
 ```sharp
 > @pcreate HTTPHandler=digest(md5,rand())

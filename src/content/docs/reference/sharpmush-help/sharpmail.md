@@ -32,6 +32,7 @@ A *&lt;player-list&gt;* is a space-separated list of recipients, which may be:
 <span class="help-see-also-label">See Also</span>
 
 - [MAIL-SENDING](/reference/sharpmush-help/sharpmail/#sending-mail)
+- [MAIL-REPLYING](/reference/sharpmush-help/sharpmail/#replying-to-mail)
 - [MAIL-READING](/reference/sharpmush-help/sharpmail/#reading-mail)
 - [MAIL-FOLDERS](/reference/sharpmush-help/sharpmail/#mail-folders)
 - [@mail/fwd](/reference/sharpmush-help/sharpmail/#sending-mail)
@@ -82,14 +83,58 @@ The following switches are available:
 
 If you have an [@mailsignature](/reference/sharpmush-help/sharpmail/#mailsignature) attribute set on yourself, its contents will be evaluated and appended to the message unless the /nosig switch is given.
 
-There is no `/reply` switch. To answer a message, send one to its sender:
+To write a longer message a line at a time, with prompts for its recipients and subject, use [+compose](/reference/sharpmush-help/plus-compose/#compose) where the game has it.
 
-```
-@mail Bob=Re: Dinner/Thanks, I'll be there.
-```
+A message number in *&lt;player-list&gt;* replies to its sender; see [MAIL-REPLYING](/reference/sharpmush-help/sharpmail/#replying-to-mail).
 
 - `@mail/fwd <msg-list>=<player-list>`
 * This sends a copy of all the messages in *&lt;msg-list&gt;* to all the players in *&lt;player-list&gt;*. The copy will appear to have been sent by you (not the original sender), and its status will be "Forwarded". `/forward` is the same switch.
+
+## Replying to Mail
+
+- `@mail/reply[/<switches>] <msg #>=<message>`
+- `@mail/replyall[/<switches>] <msg #>=<message>`
+- `@mail <msg #>=[<subject>/]<message>`
+
+`@mail/reply` sends *&lt;message&gt;* to the sender of *<msg #>*. `@mail/replyall` sends it to the sender and to everyone else the sender addressed, except you. If the sender used a mail alias, the reply goes to that alias, and its members get it if you may use the alias.
+
+The reply's subject is the original's with `Re: ` in front, added only once. To give another subject, use `@mail <msg #>=<subject>/<message>`. The reply joins the original's conversation (see [@mail/thread](/reference/sharpmush-help/sharpmail/#mail-threads)).
+
+Switches:
+* `/quote` - add the original below your message, each line starting with `> `
+* `/urgent`, `/silent`, `/nosig`, `/noeval` - as for [@mail/send](/reference/sharpmush-help/sharpmail/#sending-mail)
+
+Both switches also take the id of a message you hold in place of *<msg #>*, as the website does. The reply then answers that message even if your mail is renumbered. You can't reply to anonymous mail, or to mail whose sender no longer exists, but `@mail/replyall` still reaches the other recipients.
+
+### Example
+```
+> @mail/replyall 4=Count me in.
+MAIL: You sent your message to Bob.
+MAIL: You sent your message to Ann.
+```
+
+## Mail Threads
+
+- `@mail/thread <msg #>`
+- `@mail/thread <thread id>`
+
+Every message belongs to a conversation, called a thread. A message sent to several players is one message in one thread. A reply joins the thread of the message it answers. A new message starts a thread of its own, and so does a forward.
+
+`@mail/thread` lists the thread a message is in: every message in it that you sent or received, with each reply under the message it answers. A number such as `0:13` is the folder and number of your copy. A message without one is mail you sent and do not hold. Replies you were not sent are not shown. The last line gives the thread's id, which [mailthread()](/reference/sharpmush-help/sharpmail/#mailthread) also returns and `@mail/thread` takes in place of a message number.
+
+### Example
+Ann and Bob reply to each other on their own, then Ann replies to everyone:
+```
+> @mail/thread 13
+=< Mail thread: Lunch >========================================
+0:13 Bob to Ann, Cy * Sat Nov 28 00:45
+|- Ann to Bob * Sat Nov 28 00:45
+|  `- 0:14 Bob to Ann * Sat Nov 28 00:46
+`- Ann to Bob, Cy * Sat Nov 28 00:46
+===============================================================
+4 messages. Thread 01a21f9d-5ec1-7700-b6a9-ed0b1fdef88b
+```
+Cy sees only `0:8 Bob to Ann, Cy` and Ann's reply to everyone under it.
 
 ## Mail Folders
 
@@ -225,7 +270,8 @@ Mail functions work with @mail. Some come from TinyMUX (see [tinymux mail functi
 | [MAILFROM()](/reference/sharpmush-help/sharpmail/#mailfrom)      | [MAILFSTATS()](/reference/sharpmush-help/sharpmail/#mailstats)    | [MAILINFO()](/reference/sharpmush-help/mux-mail-functions/#mailinfo)      | [MAILLIST()](/reference/sharpmush-help/sharpmail/#maillist)      |
 | [MAILQUICK()](/reference/sharpmush-help/rhost-mail-functions/#mailquick)     | [MAILQUOTA()](/reference/sharpmush-help/rhost-mail-functions/#mailquota)     | [MAILREAD()](/reference/sharpmush-help/rhost-mail-functions/#mailread)      | [MAILREVIEW()](/reference/sharpmush-help/mux-mail-functions/#mailreview)    |
 | [MAILSEND()](/reference/sharpmush-help/sharpmail/#mailsend)      | [MAILSIZE()](/reference/sharpmush-help/mux-mail-functions/#mailcount)      | [MAILSTATS()](/reference/sharpmush-help/sharpmail/#mailstats)     | [MAILSTATUS()](/reference/sharpmush-help/sharpmail/#mailfrom)    |
-| [MAILSUBJECT()](/reference/sharpmush-help/sharpmail/#mailfrom)   | [MAILTIME()](/reference/sharpmush-help/sharpmail/#mailfrom)      | [MALIAS()](/reference/sharpmush-help/sharpmail/#malias)        | [MSIZETOT()](/reference/sharpmush-help/rhost-mail-functions/#mailquota)      |
+| [MAILSUBJECT()](/reference/sharpmush-help/sharpmail/#mailfrom)   | [MAILTHREAD()](/reference/sharpmush-help/sharpmail/#mailthread)    | [MAILTIME()](/reference/sharpmush-help/sharpmail/#mailfrom)      | [MALIAS()](/reference/sharpmush-help/sharpmail/#malias)        |
+| [MSIZETOT()](/reference/sharpmush-help/rhost-mail-functions/#mailquota)      |                   |                   |                   |
 
 ## folderstats()
 
@@ -316,6 +362,26 @@ maillist() returns a list of all *&lt;player&gt;*'s @mail messages which match t
 
 - [MAIL](/reference/sharpmush-help/sharpmail/#mail)
 - [maillist()](/reference/sharpmush-help/sharpmail/#maillist)
+
+</nav>
+
+
+## mailthread()
+
+- `mailthread([<player>, ][<folder #>:]<mail message #>)`
+
+mailthread() returns the id of the thread a message is in, which [@mail/thread](/reference/sharpmush-help/sharpmail/#mail-threads) takes. Every copy of a message, and every reply to it, has the same thread id.
+
+### Example
+```sharp
+> think mailthread(6)
+01a21f66-7e2c-79b0-b543-c4f7a4ceee69
+```
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [@mail/thread](/reference/sharpmush-help/sharpmail/#mail-threads)
 
 </nav>
 

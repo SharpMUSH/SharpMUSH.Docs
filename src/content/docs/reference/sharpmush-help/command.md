@@ -86,11 +86,11 @@ The `/quiet` switch can be used to suppress output from @command.
 
 ### Making changes permanent
 
-Everything these switches change lasts until the server restarts. A permanent alias belongs in the `command_aliases` configuration option, and a permanent restriction in `command_restrictions`. Changing `command_restrictions` takes effect at once, and puts every command it names, before or after the change, back to the restriction it was made with before applying the new setting, so a live `@command/restrict` on one of those commands lasts only until the next restart or change to `command_restrictions`. HUH_COMMAND, @CHAT and GOTO are run by the game itself and cannot be disabled, and @command is always enabled.
+Everything these switches change lasts until the server restarts. To make a change permanent, put an alias in the `command_aliases` configuration option and a restriction in `command_restrictions`. A permanent added command, hooked to a $-command, goes in a package's `commands:` list, which the server adds again on every start. Changing `command_restrictions` takes effect at once. It first puts every command it names, before or after the change, back to its original restriction, then applies the new setting. A live `@command/restrict` on one of those commands lasts only until the next restart or the next change to `command_restrictions`. HUH_COMMAND, @CHAT and GOTO are run by the game itself and cannot be disabled, and @command is always enabled.
 
 ### Adding commands
 
-`@command/add` is a powerful tool that lets you create new commands which are matched before normal $-commands, and which can be set not to parse their arguments, but (via @hook) can still execute softcode like an $-command.
+`@command/add` creates new commands which are matched before normal $-commands, and which can be set not to parse their arguments, but (via @hook) can still execute softcode like an $-command.
 
 You can use these additional switches, along with `@command/add`, to control how the new command parses its arguments:
 

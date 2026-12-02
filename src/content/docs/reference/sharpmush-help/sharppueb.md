@@ -60,8 +60,9 @@ HTML Functions are used to output HTML tags to HTML capable users: Pueblo and MX
 
 |                    |                    |                    |                    |
 |--------------------|--------------------|--------------------|--------------------|
-| [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink)        | [ENDTAG()](/reference/sharpmush-help/sharppueb/#endtag)         | [HTML()](/reference/sharpmush-help/sharppueb/#html-1)           | [TAG()](/reference/sharpmush-help/sharppueb/#tag)            |
-| [TAGWRAP()](/reference/sharpmush-help/tagwrap-function/#tagwrap)        | [WSHTML()](/reference/sharpmush-help/wshtml-function/#wshtml)         | [WSJSON()](/reference/sharpmush-help/wsjson-function/#wsjson)         |                    |
+| [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink)        | [CMDMENU()](/reference/sharpmush-help/sharppueb/#cmdmenu)        | [ENDTAG()](/reference/sharpmush-help/sharppueb/#endtag)         | [HTML()](/reference/sharpmush-help/sharppueb/#html-1)           |
+| [LCMDMENU()](/reference/sharpmush-help/sharppueb/#lcmdmenu)       | [TAG()](/reference/sharpmush-help/sharppueb/#tag)            | [TAGWRAP()](/reference/sharpmush-help/tagwrap-function/#tagwrap)        | [WSHTML()](/reference/sharpmush-help/wshtml-function/#wshtml)         |
+| [WSJSON()](/reference/sharpmush-help/wsjson-function/#wsjson)         |                    |                    |                    |
 
 Things a client may have that are not tags (a sound, a picture, a pane, a screen to clear) are written once and rendered by each client in its own way. See [MEDIA FUNCTIONS](/reference/sharpmush-help/sharppueb/#media-functions).
 
@@ -137,15 +138,73 @@ cmdlink() is SharpMUSH's own. Anyone may use it, so a room, a description or a p
 
 Clicking a link sends *&lt;command&gt;* as if the reader had typed it, so it runs as whoever clicks, not as the object that made the link, and anyone can type the same line. A command behind a link checks who is running it (`%#`) the way any command does. [Chat Cards](https://sharpmush.com/guides/chat-cards/) on the SharpMUSH documentation site works through an example.
 
+All of *&lt;string&gt;* is the link, spaces included. To line a link up in a column, pad outside it: `ljust(cmdlink(Look,look),20)` links only `Look`.
+
 ### Example
 ```sharp
 > think cmdlink(Who is online?,+who,List the connected players)
+> think [ljust(cmdlink(Look,look),20)]|Next field
 ```
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
+- [CMDMENU()](/reference/sharpmush-help/sharppueb/#cmdmenu)
 - [TAGWRAP()](/reference/sharpmush-help/tagwrap-function/#tagwrap)
+- [HTML FUNCTIONS](/reference/sharpmush-help/sharppueb/#html-functions)
+
+</nav>
+
+
+## cmdmenu()
+
+`cmdmenu(<string>, <command>[, <label>, <command>, <label>...])`
+
+Outputs *&lt;string&gt;* as a menu of commands, each command followed by its label. A command with an empty label, or none at the end, is shown as itself. The web portal shows each choice's command as its tooltip. [lcmdmenu()](/reference/sharpmush-help/sharppueb/#lcmdmenu) takes the commands and labels as two lists instead.
+
+MXP clients such as Mudlet and MUSHclient run the first command on a click and list them all on a right-click. The web portal lists them all on a click, and runs a menu of one command at once. Pueblo clients, which have no menus, get a link to the first command, as [cmdlink()](/reference/sharpmush-help/sharppueb/#cmdlink) makes. Every other client gets *&lt;string&gt;* alone.
+
+cmdmenu() is open to everyone, as cmdlink() is: a choice runs as whoever clicks it, as if they typed it. Empty commands are left out, and with none left cmdmenu() returns *&lt;string&gt;*. A command containing a control character is `#-1 INVALID ARGUMENT`, and more than 20 commands is `#-1 TOO MANY CHOICES`.
+
+### Example
+```sharp
+> think cmdmenu(Wren,look Wren,Look,+finger Wren,Finger)
+Wren
+```
+
+Output: `Wren`. A Mudlet player clicks it to look at Wren, or right-clicks it to choose Look or Finger.
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [LCMDMENU()](/reference/sharpmush-help/sharppueb/#lcmdmenu)
+- [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink)
+- [HTML FUNCTIONS](/reference/sharpmush-help/sharppueb/#html-functions)
+
+</nav>
+
+
+## lcmdmenu()
+
+`lcmdmenu(<string>, <commands>[, <labels>[, <hint>]])`
+
+Outputs *&lt;string&gt;* as a menu, as [cmdmenu()](/reference/sharpmush-help/sharppueb/#cmdmenu) does, from two lists separated by `|`: *&lt;labels&gt;* has one label at each command's place. A command with no label is shown as itself. *&lt;hint&gt;*, when given, is shown as a tooltip.
+
+A command cannot contain `|`, since that separates them. Empty commands are left out, a control character is `#-1 INVALID ARGUMENT`, and more than 20 commands is `#-1 TOO MANY CHOICES`.
+
+### Example
+```sharp
+> think lcmdmenu(Wren,look Wren|+finger Wren,Look|Finger,Wren of the Marsh)
+Wren
+```
+
+Output: `Wren`, with the tooltip "Wren of the Marsh". A Mudlet player right-clicks it to choose Look or Finger.
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [CMDMENU()](/reference/sharpmush-help/sharppueb/#cmdmenu)
+- [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink)
 - [HTML FUNCTIONS](/reference/sharpmush-help/sharppueb/#html-functions)
 
 </nav>

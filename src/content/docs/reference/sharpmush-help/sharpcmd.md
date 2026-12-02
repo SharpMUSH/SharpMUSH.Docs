@@ -65,14 +65,14 @@ These '@' commands are general utility and programming commands:
 | [@lemit](/reference/sharpmush-help/sharpcmd/#lemit)     | [@list](/reference/sharpmush-help/list-command/#list)      | [@listmotd](/reference/sharpmush-help/motd-command/#motd)  | [@locale](/reference/sharpmush-help/sharpcmd/#locale)    | [@ltag](/reference/sharpmush-help/tag-command/#tag)      |
 | [@mail](/reference/sharpmush-help/sharpmail/#mail)      | [@malias](/reference/sharpmush-help/malias-command/#malias)    | [@map](/reference/sharpmush-help/sharpcmd/#map)       | [@message](/reference/sharpmush-help/message-command/#message)   | [@notify](/reference/sharpmush-help/notify-command/#notify)    |
 | [@nsemit](/reference/sharpmush-help/sharpcmd/#nspemit)    | [@nslemit](/reference/sharpmush-help/sharpcmd/#nspemit)   | [@nsoemit](/reference/sharpmush-help/sharpcmd/#nspemit)   | [@nspemit](/reference/sharpmush-help/sharpcmd/#nspemit)   | [@nsprompt](/reference/sharpmush-help/sharpcmd/#nspemit)  |
-| [@nsremit](/reference/sharpmush-help/sharpcmd/#nspemit)   | [@nszemit](/reference/sharpmush-help/sharpcmd/#nspemit)   | [@oemit](/reference/sharpmush-help/oemit-command/#oemit)     | [@password](/reference/sharpmush-help/sharpcmd/#password)  | [@pemit](/reference/sharpmush-help/pemit-command/#pemit)     |
-| [@pipe](/reference/sharpmush-help/pipe-command/#pipe)      | [@profile](/reference/sharpmush-help/profile-command/#profile)   | [@program](/reference/sharpmush-help/program-command/#program)   | [@progreset](/reference/sharpmush-help/progreset-command/#progreset) | [@prompt](/reference/sharpmush-help/sharpcmd/#prompt)    |
-| [@ps](/reference/sharpmush-help/ps-command/#ps)        | [@queue](/reference/sharpmush-help/queuecontrol/#queue)     | [@remit](/reference/sharpmush-help/sharpcmd/#remit)     | [@restart](/reference/sharpmush-help/sharpcmd/#restart)   | [@retry](/reference/sharpmush-help/retry-command/#retry)     |
-| [@roll](/reference/sharpmush-help/roll-command/#roll)      | [@rollback](/reference/sharpmush-help/rollback-command/#rollback)  | [@scan](/reference/sharpmush-help/sharpcmd/#scan)      | [@search](/reference/sharpmush-help/search-command/#search)    | [@select](/reference/sharpmush-help/switch-command/#switch)    |
-| [@sockset](/reference/sharpmush-help/sockset-command/#sockset)   | [@stats](/reference/sharpmush-help/sharpcmd/#stats)     | [@sweep](/reference/sharpmush-help/sharpcmd/#sweep)     | [@switch](/reference/sharpmush-help/switch-command/#switch)    | [@teleport](/reference/sharpmush-help/teleport-command/#teleport)  |
-| [@theme](/reference/sharpmush-help/theme-command/#theme)     | [@toggle](/reference/sharpmush-help/toggle-command/#toggle)    | [@trigger](/reference/sharpmush-help/trigger-command/#trigger)   | [@verb](/reference/sharpmush-help/verb-command/#verb)      | [@version](/reference/sharpmush-help/sharpcmd/#version)   |
-| [@wait](/reference/sharpmush-help/wait-command/#wait)      | [@warnings](/reference/sharpmush-help/warnings-command/#warnings)  | [@wcheck](/reference/sharpmush-help/sharpcmd/#wcheck)    | [@whereis](/reference/sharpmush-help/sharpcmd/#whereis)   | [@wiki](/reference/sharpmush-help/wiki/#wiki)      |
-| [@zemit](/reference/sharpmush-help/sharpcmd/#zemit)     |              |              |              |              |
+| [@nsremit](/reference/sharpmush-help/sharpcmd/#nspemit)   | [@nszemit](/reference/sharpmush-help/sharpcmd/#nspemit)   | [@oemit](/reference/sharpmush-help/oemit-command/#oemit)     | [@oob](/reference/sharpmush-help/oob-command/#oob)       | [@password](/reference/sharpmush-help/sharpcmd/#password)  |
+| [@pemit](/reference/sharpmush-help/pemit-command/#pemit)     | [@pipe](/reference/sharpmush-help/pipe-command/#pipe)      | [@profile](/reference/sharpmush-help/profile-command/#profile)   | [@program](/reference/sharpmush-help/program-command/#program)   | [@progreset](/reference/sharpmush-help/progreset-command/#progreset) |
+| [@prompt](/reference/sharpmush-help/sharpcmd/#prompt)    | [@ps](/reference/sharpmush-help/ps-command/#ps)        | [@queue](/reference/sharpmush-help/queuecontrol/#queue)     | [@remit](/reference/sharpmush-help/sharpcmd/#remit)     | [@restart](/reference/sharpmush-help/sharpcmd/#restart)   |
+| [@retry](/reference/sharpmush-help/retry-command/#retry)     | [@roll](/reference/sharpmush-help/roll-command/#roll)      | [@rollback](/reference/sharpmush-help/rollback-command/#rollback)  | [@scan](/reference/sharpmush-help/sharpcmd/#scan)      | [@search](/reference/sharpmush-help/search-command/#search)    |
+| [@select](/reference/sharpmush-help/switch-command/#switch)    | [@sockset](/reference/sharpmush-help/sockset-command/#sockset)   | [@stats](/reference/sharpmush-help/sharpcmd/#stats)     | [@sweep](/reference/sharpmush-help/sharpcmd/#sweep)     | [@switch](/reference/sharpmush-help/switch-command/#switch)    |
+| [@teleport](/reference/sharpmush-help/teleport-command/#teleport)  | [@theme](/reference/sharpmush-help/theme-command/#theme)     | [@toggle](/reference/sharpmush-help/toggle-command/#toggle)    | [@trigger](/reference/sharpmush-help/trigger-command/#trigger)   | [@verb](/reference/sharpmush-help/verb-command/#verb)      |
+| [@version](/reference/sharpmush-help/sharpcmd/#version)   | [@wait](/reference/sharpmush-help/wait-command/#wait)      | [@warnings](/reference/sharpmush-help/warnings-command/#warnings)  | [@wcheck](/reference/sharpmush-help/sharpcmd/#wcheck)    | [@whereis](/reference/sharpmush-help/sharpcmd/#whereis)   |
+| [@wiki](/reference/sharpmush-help/wiki/#wiki)      | [@zemit](/reference/sharpmush-help/sharpcmd/#zemit)     |              |              |              |
 
 From plugins: [@discord](/reference/sharpmush-help/discord-command/#discord)
 
@@ -1402,9 +1402,11 @@ You may wish to use the @search command instead, which can filter the results mo
 </nav>
 
 ## @forwardlist
-`@forwardlist <object>[=<list of dbrefs>]`
+`@forwardlist <object>[=<list of objects>]`
 
-If `<object>` is set AUDIBLE, any sound it hears which passes its @filter and @lock/filter is forwarded (prefixed with its @prefix) to each of the dbrefs given in its @forwardlist attribute, in much the same way as puppets forward sound to their owners. A room in the list passes the sound to everything in it.
+If `<object>` is set AUDIBLE, any sound it hears which passes its @filter and @lock/filter is forwarded (prefixed with its @prefix) to each of the objects given in its @forwardlist attribute, in much the same way as puppets forward sound to their owners. A room in the list passes the sound to everything in it.
+
+The list is separated by spaces. Each entry can be a dbref, `me`, `here`, or a name you could use to find the object, such as `*Bob` for a player. A name is stored as that object's objid, so the list still names the same object after it moves or is renamed.
 
 In order to forward to an object, you must either control it, have the pemit_all power, or pass its @lock/forward. (If you want to allow all objects you own to forward to you, regardless of whether or not they control you, use `@lock/forward me=$me`)
 
@@ -1422,11 +1424,18 @@ In order to forward to an object, you must either control it, have the pemit_all
 </nav>
 
 ## @debugforwardlist
-`@debugforwardlist <object>[=<list of dbrefs>]`
+`@debugforwardlist <object>[=<list of objects>]`
 
-When `<object>` has an @debugforwardlist attribute set, any debug output it produces (either because it has the DEBUG flag set, or because an attribute with the DEBUG attribute flag is evaluated) is forwarded to all the dbrefs listed in the debugforwardlist.
+When `<object>` has an @debugforwardlist attribute set, any debug output it produces (either because it has the DEBUG flag set, or because an attribute with the DEBUG attribute flag is evaluated) is forwarded to all the objects listed in the debugforwardlist.
 
-The @debugforwardlist must be a space-seperated list of dbrefs. In order to forward to an object, you must either control it, have the pemit_all power, or pass its @lock/forward.
+The list is separated by spaces. Each entry can be a dbref, `me`, `here`, or a name you could use to find the object, such as `*Bob` for a player. A name is stored as that object's objid. In order to forward to an object, you must either control it, have the pemit_all power, or pass its @lock/forward.
+
+```sharp
+> @lock/forward me=$me
+> @debugforwardlist Welcome Bot=me
+> think get(Welcome Bot/DEBUGFORWARDLIST)
+```
+Output: the objid of whoever set it, such as `#12:1764455103000`. The lock lets objects you own forward to you; a thing does not control its owner.
 
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
@@ -2810,9 +2819,11 @@ The `/silent` switch suppresses the confirmation message, and `/noisy` causes it
 
 ## ahelp
 `ahelp[/search] [<topic>]`<br>
-`anews[/search] [<topic>]`
+`ahelp/query[/brief] <query>`<br>
+`anews[/search] [<topic>]`<br>
+`anews/query[/brief] <query>`
 
-These commands, if enabled, show the admin-only help or news files for the MUSH. Only Wizards may use them. `ahelp/search` and `anews/search` list the entries whose text contains `<topic>`, as `help/search` does.
+These commands, if enabled, show the admin-only help or news files for the MUSH. Only Wizards may use them. `ahelp/search` and `anews/search` list the entries whose text contains `<topic>`, as `help/search` does. `ahelp/query` and `anews/query` search them by words and phrases, as `help/query` does; see [help query](/reference/sharpmush-help/help-search/#full-text-query).
 ## brief
 `brief[/opaque] [<object>]`
 
@@ -3237,9 +3248,11 @@ The NO_LEAVE flag may be enabled on some MUSHes. Objects set with this flag cann
 
 LOGOUT is similar to QUIT, but instead of disconnecting you from the game completely, it merely disconnects you from your current character and returns you to the opening welcome screen. This is useful if you want to disconnect and then reconnect to another character. Unlike most commands, it is case-sensitive and must be typed in all caps.
 ## news
-`news [<topic>]`
+`news [<topic>]`<br>
+`news/search <text>`<br>
+`news/query[/brief] <query>`
 
-The news system works just like the help system. Many MUSHes use it to provide standard information on the rules, theme, and customized commands of the particular MUSH. It is highly recommended that you read it regularly.
+The news system works just like the help system, switches included (see [help search](/reference/sharpmush-help/help-search/#help-search) and [help query](/reference/sharpmush-help/help-search/#full-text-query)). Many MUSHes use it to provide standard information on the rules, theme, and customized commands of the particular MUSH. It is highly recommended that you read it regularly.
 ## "
 `say[/noeval] <message>`<br>
 `"<message>`
@@ -3602,7 +3615,7 @@ Attempts to run a user-defined command on a specific object. If the `/room` swit
 
 This socket command shows what the game reports to MUD crawlers and bots through the MUD Server Status Protocol (MSSP), as tab-separated `NAME<tab>value` lines between `MSSP-REPLY-START` and `MSSP-REPLY-END`. The MSSP telnet option sends the same report.
 
-The server fills in what it knows: the game's name (`mud_name`), the players connected, when it started, its ports (`port`, `ssl_port`), its website (`mud_url`) and telnet over WebSocket at that address's `/telnet`, the codebase, and the protocols it speaks. Everything else (genre, contact address, Discord, and so on) is the `mssp` configuration option, set from the portal's MSSP page under Configuration. A PennMUSH `mush.cnf` import carries over its `mssp name/value` lines.
+The server fills in what it knows: the game's name (`mud_name`), the players connected, when it started, its ports (`port`, `ssl_port`), its website (`mud_url`) and telnet over WebSocket at that address's `/telnet`, the codebase, and the protocols it speaks. It also reports `CREATED` as the year the world was created, `WIKI` as the portal's wiki at the website's `/wiki`, and adds `I3` to `INTERMUD` once the game has joined Intermud-3; a value set on the MSSP page is reported instead of the server's `CREATED` or `WIKI`. Everything else (description, genre, contact address, Discord, and so on) is the `mssp` configuration option, set from the portal's MSSP page under Configuration. A PennMUSH `mush.cnf` import carries over its `mssp name/value` lines.
 
 A variable with several values repeats its name on one line per value, the default last. For the variables crawlers read, see https://tintin.mudhalla.net/protocols/mssp/
 
