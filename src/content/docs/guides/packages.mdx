@@ -190,7 +190,9 @@ same way. For a server that wants a user name with the token, such as Bitbucket 
 
 The token is stored encrypted with the server's other [secrets](/guides/secrets), and is never shown again. It is sent
 only to the host in the remote's URL, and only over HTTPS. Changing the remote's URL or removing the remote removes
-its token. Under each remote's name, the list shows whether it uses a token, and since when.
+its stored token. A token given from outside the game (below) is not stored, so the portal cannot remove it: while
+one is set, the remote's URL cannot be changed. Remove the variable or file first. Under each remote's name, the
+list shows whether it uses a token, where it comes from, and since when.
 
 | What you see | What to do |
 |---|---|
@@ -202,8 +204,10 @@ its token. Under each remote's name, the list shows whether it uses a token, and
 Browsing, installing and checking for updates all use the token, so a token that expires stops updates
 until it is replaced; installed packages keep working.
 
-The token is the secret `packages.remote.<name>`, the remote's name in lower case with spaces and punctuation
-written as `.`: the remote **Acme Private** uses `packages.remote.acme.private`. An operator can supply it from
+The token is the secret `packages.remote.<name>`. `<name>` is the remote's name in lower case, keeping the letters
+`a`-`z` and the digits; each run of any other characters between them becomes one `.`, and any at the start or end
+is dropped. **Acme Private** and **Acme -- Private** both use `packages.remote.acme.private`, which is why the portal
+refuses a second remote whose name differs from another's only that way. An operator can supply it from
 outside the game instead, as `SHARPMUSH_SECRET_PACKAGES_REMOTE_ACME_PRIVATE` or a file in `/run/secrets`, and
 `@secret` sets it in the game.
 
