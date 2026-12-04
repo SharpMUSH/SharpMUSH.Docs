@@ -206,7 +206,8 @@ until it is replaced; installed packages keep working.
 
 To replace a token, select the key button, paste the new one and select **Save token**. To stop using one, select
 **Remove token** there, or type `@secret/clear packages.remote.<name>` in the game; the remote is then read without
-a token.
+a token. A token given from outside the game (below) is used in place of the stored one, so it is changed or removed
+only where the operator set it.
 
 The token is the secret `packages.remote.<name>`. `<name>` is the remote's name in lower case, keeping the letters
 `a`-`z` and the digits; each run of any other characters between them becomes one `.`, and any at the start or end
