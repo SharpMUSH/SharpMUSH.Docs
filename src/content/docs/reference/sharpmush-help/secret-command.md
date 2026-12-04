@@ -14,6 +14,7 @@ description: "SharpMUSH documentation for @secret"
     {"id": "storing", "heading": "Storing and clearing a value", "lookup": "@secret storing", "aliases": ["@secret/clear"]},
     {"id": "hosts", "heading": "Hosts for @http", "lookup": "@secret host", "aliases": ["@secret/host"]},
     {"id": "overrides", "heading": "Overrides from outside the game", "lookup": "@secret overrides"},
+    {"id": "packages", "heading": "Package remote tokens", "lookup": "@secret packages"},
     {"id": "examples", "heading": "Examples", "lookup": "@secret examples"},
     {"id": "listing-example", "heading": "Listing and clearing example", "lookup": "@secret listing example"}
   ]
@@ -38,6 +39,7 @@ Using @secret needs the `config.admin` permission. A plugin may name another per
 - [@secret storing](/reference/sharpmush-help/secret-command/#storing-and-clearing-a-value): setting a value and removing it
 - [@secret host](/reference/sharpmush-help/secret-command/#hosts-for-http): the hosts @http may send a secret to
 - [@secret overrides](/reference/sharpmush-help/secret-command/#overrides-from-outside-the-game): environment variables, secret files, and mush.cnf imports
+- [@secret packages](/reference/sharpmush-help/secret-command/#package-remote-tokens): the access token of a package remote
 - [@secret examples](/reference/sharpmush-help/secret-command/#examples): storing a token and naming its hosts
 - [@secret listing example](/reference/sharpmush-help/secret-command/#listing-and-clearing-example): what the listing looks like, then clearing the token
 
@@ -67,6 +69,15 @@ With no argument, or `/list`, @secret lists every secret the server or a plugin 
 An operator can set a secret outside the game instead, and that overrides the stored value: an environment variable `SHARPMUSH_SECRET_<NAME>` (the name in upper case, with `.` written as `_`, so `sql.password` is `SHARPMUSH_SECRET_SQL_PASSWORD`), or a file named for the secret in `/run/secrets` (where Docker and Kubernetes put secrets; `SHARPMUSH_SECRETS_PATH` names another directory).
 
 Importing a PennMUSH `mush.cnf` in the web portal stores its `sql_password` as the `sql.password` secret, never as a configuration option.
+
+### Package remote tokens
+
+A package remote that reads a private repository signs in with an access token, stored as the secret `packages.remote.<name>`: the remote's name in lower case, keeping a-z and 0-9, with each run of other characters between them written as one `.` and any at either end dropped. The remote `Acme Private` uses `packages.remote.acme.private`. The token is sent only to the host in the remote's URL, and only over https. The web portal sets it under Admin, Packages, Remotes; @secret sets it too:
+
+```sharp
+> @secret packages.remote.acme.private=github_pat_example
+packages.remote.acme.private is set. Its value is never shown again.
+```
 
 ### Examples
 
