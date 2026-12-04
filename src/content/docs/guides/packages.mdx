@@ -204,6 +204,10 @@ list shows whether it uses a token, where it comes from, and since when.
 Browsing, installing and checking for updates all use the token, so a token that expires stops updates
 until it is replaced; installed packages keep working.
 
+To replace a token, select the key button, paste the new one and select **Save token**. To stop using one, select
+**Remove token** there, or type `@secret/clear packages.remote.<name>` in the game; the remote is then read without
+a token.
+
 The token is the secret `packages.remote.<name>`. `<name>` is the remote's name in lower case, keeping the letters
 `a`-`z` and the digits; each run of any other characters between them becomes one `.`, and any at the start or end
 is dropped. **Acme Private** and **Acme -- Private** both use `packages.remote.acme.private`, which is why the portal
