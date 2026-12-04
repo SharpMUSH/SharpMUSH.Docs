@@ -175,6 +175,42 @@ somewhere else.
 The official repository also carries a curated **community directory**, so games can discover
 third-party package repos from the admin panel along with their trust tier.
 
+### Private repositories
+
+A remote can be a private repository. Give it an access token: in **Admin → Packages → Remotes**, fill in
+**Access token** when you add the remote, or select the key button on a remote already in the list. The
+server reads the repository with the token right away and says how many packages it found, or why it could
+not read it.
+
+On GitHub, make a fine-grained personal access token (**Settings → Developer settings → Personal access
+tokens → Fine-grained tokens**) for the repository, with read-only access to **Contents** and nothing else. Use the repository's `https://`
+address as the remote's URL, such as `https://github.com/acme/mush-packages.git`. GitLab project tokens work the
+same way. For a server that wants a user name with the token, such as Bitbucket or Gitea, enter
+`<user>:<token>`.
+
+The token is stored encrypted with the server's other [secrets](/guides/secrets), and is never shown again. It is sent
+only to the host in the remote's URL, and only over HTTPS. Changing the remote's URL or removing the remote removes
+its stored token. A token given from outside the game (below) is not stored, so the portal cannot remove it: while
+one is set, the remote cannot be moved to another URL or removed. Remove the variable or file first. Under each remote's name, the
+list shows whether it uses a token, where it comes from, and since when.
+
+| What you see | What to do |
+|---|---|
+| *the repository asks to sign in* | The repository is private and the remote has no token. Add one. |
+| *the access token was refused* | The token is wrong, expired or revoked. Make a new one and save it with the key button. |
+| *not found with this access token* | The token works but may not read this repository. Give it access to the repository, or check the URL. |
+| *the token would be sent unencrypted* | The URL starts with `http://`. Use the `https://` address. |
+
+Browsing, installing and checking for updates all use the token, so a token that expires stops updates
+until it is replaced; installed packages keep working.
+
+The token is the secret `packages.remote.<name>`. `<name>` is the remote's name in lower case, keeping the letters
+`a`-`z` and the digits; each run of any other characters between them becomes one `.`, and any at the start or end
+is dropped. **Acme Private** and **Acme -- Private** both use `packages.remote.acme.private`, which is why the portal
+refuses a second remote whose name differs from another's only that way. An operator can supply it from
+outside the game instead, as `SHARPMUSH_SECRET_PACKAGES_REMOTE_ACME_PRIVATE` or a file in `/run/secrets`, and
+`@secret` sets it in the game.
+
 ### The bundled catalogue
 
 Some packages are built into the server and appear in the portal under the reserved remote name
