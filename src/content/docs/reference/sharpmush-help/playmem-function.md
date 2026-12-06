@@ -18,7 +18,7 @@ description: "SharpMUSH documentation for playmem()"
 
 `playmem([<player>])`
 
-The TinyMUX form of [playermem()](/reference/sharpmush-help/sharpfunc/#playermem): *&lt;player&gt;* is optional and defaults to you. A player you cannot examine gives `#-1 PERMISSION DENIED`. SharpMUSH does not count memory per object, so the answer is 0.
+The TinyMUX form of [playermem()](/reference/sharpmush-help/sharpfunc/#playermem): *&lt;player&gt;* is optional and defaults to you. It returns how many bytes everything *&lt;player&gt;* owns holds, counted as [objmem()](/reference/sharpmush-help/sharpfunc/#objmem) counts. A player you cannot examine gives `#-1 PERMISSION DENIED`.
 
 This function comes from TinyMUX.
 
