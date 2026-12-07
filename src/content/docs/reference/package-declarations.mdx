@@ -153,8 +153,8 @@ wiki:
 - **Page text is literal Markdown.** `{{ref}}` tokens are not substituted in it, and softcode does
   not read it.
 - **`requires`** names, per action, the permissions a reader needs on top of the wiki's own rules:
-  a built-in one (`wiki.admin`) or a custom one, declared in the same manifest's `permissions:` or
-  already in the game.
+  a built-in one (`wiki.admin`) or a custom one, declared in the same manifest's `permissions:`, by a
+  package under `depends:`, or already in the game.
 - **`locale`** is the language the pages are written in.
 
 A plugin or UI package can't declare `wiki:`. Pages are written as the Package Manager wizard, and
@@ -171,6 +171,33 @@ the review screen lists every page with what the install does to it.
 - **Dropped pages and uninstall.** A page nobody changed is deleted, and its category is unpinned
   if the package pinned it. A page staff changed stays as the game's page.
 - **Rollback** leaves wiki pages as they are; a page's own history is the way back for its text.
+
+### Private pages (format 1.26)
+
+A package page can be private: read only by its members and by staff with `wiki.admin`.
+
+```yaml
+wiki:
+  - page: main:council_minutes
+    title: Council minutes
+    file: wiki/council-minutes.md
+    private:
+      lead: "{{$package_manager}}"      # optional; this is the default
+      members:
+        - role:harbour-council/contributor
+        - "{{coast-archive/archivist}}/reader"
+```
+
+- **`lead`** is a ref the package can name. It defaults to the Package Manager.
+- **`members`** are `<principal>/<level>`, quoted when they start with `{{`. The principal is a ref,
+  or `role:<slug>` for everyone holding the role. The level is `reader`, `contributor` or `lead`. A
+  role must be declared under `roles:` or exist in the game; the plan checks, and a missing role
+  stops it. A principal listed twice is an error.
+- A manifest below format 1.26 warns and ignores `private:`.
+- **Upgrade.** Members merge as a set. A member staff added stays, and so does a level staff
+  changed. A member the new version drops is removed, unless staff changed that member's level. The
+  page always keeps a lead.
+- **Uninstall.** A private page that stays keeps its members.
 
 ## Attribute entries (format 1.5)
 
