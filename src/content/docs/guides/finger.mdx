@@ -19,6 +19,7 @@ a single line.
 | A player | look someone up | [Reading a profile](#reading-a-profile) |
 | A player | fill in your own | [Filling in your profile](#filling-in-your-profile) |
 | A player | keep a field to yourself | [Hiding a field](#hiding-a-field) |
+| A player | show your picture | [Your picture](#your-picture) |
 | Staff | set a player's field | [Staff](#staff) |
 | Staff | change the fields | [Choosing the fields](#choosing-the-fields) |
 
@@ -178,6 +179,51 @@ shown.
 Each field is an attribute on your character, ``PROFILE`<KEY>``, and hiding it clears the
 attribute's `visual` flag. `` @set me/PROFILE`AGE=!visual `` does the same as `+finger/hide age`.
 
+## Your picture
+
+With the `finger-picture` package installed, your picture shows on a line of its own above your
+`+finger` and `+oocfinger`. It is your portrait: the avatar you choose in your gallery on the web
+portal, or an address you set yourself.
+
+- `&IMAGE me=<address>` sets it: an `https:` address, or one on the game's own site.
+- `` &IMAGE`ALT me=<words> `` says what it shows, for a reader who cannot see it. Your name is used
+  when there is none.
+- `@set me/IMAGE=!visual` keeps it off your profile, and `@set me/IMAGE=visual` puts it back.
+
+```
+> &IMAGE me=https://example.com/wren.png
+Wren/IMAGE - Set.
+> &IMAGE`ALT me=Wren, in a grey travelling cloak
+Wren/IMAGE`ALT - Set.
+```
+
+Each reader sees it the way their client can. The portal, and MUD clients that draw pictures over
+Pueblo or MXP, show the picture. A terminal that draws none shows its address, which most terminals
+let you open:
+
+```
+> +finger Wren
+https://example.com/wren.png
+===================================< Wren >===================================
+Full Name: Wren Ash-Hollow               Occupation: Ferry pilot
+Species:   Human
+===================================< Quote >==================================
+The river doesn't care who you were.
+==============================================================================
++oocfinger Wren
+==============================================================================
+```
+
+A screen reader reads the words from ``IMAGE`ALT`` instead.
+
+![Wren's +finger in the portal's Play page: her portrait above the bordered card with her fields and quote](../../../assets/guide/finger-picture-portal.webp)
+
+The picture is never inside the card. A client such as BeipMU draws a picture on a line of its own,
+so anything set beside it would be pushed apart.
+
+A picture shows once the character is approved, and only from sites the game allows (the
+[`image_hosts`](/reference/sharpmush-help/config-cosmetic-command/) option).
+
 ## Staff
 
 Staff with the `softcode.finger.edit` permission look after profiles. The package gives it to
@@ -224,6 +270,7 @@ installs it from the portal:
 
 1. Open **Packages** in the admin area and choose **Browse**.
 2. Install `finger`. Its `+help` topics and `+config` settings come with it, through the `finger-help` and `finger-config` bridges, wherever `+help` and `+config` are installed.
+3. To show characters' pictures, also install `finger-picture`. See [Your picture](#your-picture).
 
 It adds the commands `+finger` and `+oocfinger` for everyone. They are game commands, which are
 matched before softcode `$`-commands, so a `+finger` your game already has in softcode stops
@@ -328,6 +375,11 @@ with `get()`, never `u()` or `s()`, so nothing a player typed is ever run.
 
 Another package can add fields the same way: it puts its own ``FIELD`` and ``SHOW`` attributes
 on the Finger object, and they go away when that package is uninstalled.
+
+A package can also add to the whole card with a ``FILTER`CARD`<NAME>`` attribute on the Finger
+object. Each one is run in name order through [`chain()`](/reference/sharpmush-help/chain-function/),
+with `%0` the card so far, `%1` the player, `%2` the reader and `%3` the view (`IC` or `OOC`), and
+returns the card to show. `finger-picture` is one: it puts the picture above the card.
 
 ### Settings
 
