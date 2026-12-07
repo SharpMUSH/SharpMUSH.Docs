@@ -170,7 +170,7 @@ format 1.26.
 | 1.23 | [A json preference's `version`](/reference/package-declarations#json-values-and-their-version) |
 | 1.24 | [`commands:`](/reference/package-declarations#commands-format-124) |
 | 1.25 | [An object's `privilege:`](#staff-level-format-125) |
-| 1.26 | [Wiki packages](/reference/package-kinds#wiki-packages): `kind: wiki` and `pin_order:`; [a page's `private:`](/reference/package-declarations#private-pages-format-126) |
+| 1.26 | [Wiki packages](/reference/package-kinds#wiki-packages): `kind: wiki` and `pin_order:`; [a page's `private:`](/reference/package-declarations#private-pages-format-126); [`images:`](/reference/package-declarations#pictures-format-126) |
 
 Write `"1.10"`, `"1.20"` and `"1.22"` in quotes, so YAML tools don't read them as 1.1 and 1.2.
 
@@ -414,7 +414,8 @@ isn't `true` or `false`, or a bridge with fewer than two packages in `depends:`.
 `privilege:` other than `admin`, `staff` or `builder`, or one beside a WIZARD or ROYALTY flag. In
 format 1.26: `kind: wiki` with no `wiki:` pages or with a key that kind refuses, a `private:` lead
 that isn't one ref, a member that isn't a ref or a `role:` with a level of `reader`, `contributor` or
-`lead`, or a member listed twice.
+`lead`, a member listed twice, or an `images:` entry that isn't a picture path in the package, is
+listed twice, or is in a package with no `wiki:` pages.
 
 **Warnings** (the manifest is accepted): unknown keys (likely typos); reserved keys (`provides`,
 `recommends`, `suggests`, configure `pattern`); configure questions nothing uses; more than 5
@@ -424,7 +425,7 @@ manifest whose `format` is below 1.8, which is ignored; a `watch:` in a manifest
 1.9, which is ignored; a `category:` in a manifest whose `format`
 is below 1.10, which is ignored; a `subcategory:` or `bridge:` in a manifest whose `format` is below
 1.20, which is ignored; a `privilege:` in a manifest whose `format` is below 1.25, which is ignored; a `private:` in a
-manifest whose `format` is below 1.26, which is ignored; a `pin_order:` key the package doesn't pin, or one listed
+manifest whose `format` is below 1.26, which is ignored, as is an `images:` there; a `pin_order:` key the package doesn't pin, or one listed
 twice; a permission or
 role naming a category the package doesn't declare, or a role allowing a permission the package
 doesn't declare (the game must already have it, or the install stops).

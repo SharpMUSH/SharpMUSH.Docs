@@ -238,6 +238,7 @@ kind: wiki
 settings:                          # optional: the wiki home's heading
   wiki_home_title: Coastline
   wiki_home_tagline: The coast, its towns and the people who sail it.
+  wiki_home_image: images/harbour.webp
 wiki:                              # required for kind: wiki
   - page: main:coastline
     title: Coastline
@@ -256,10 +257,12 @@ wiki:                              # required for kind: wiki
     pin: true
     file: wiki/category/towns.md
 pin_order: [setting, towns]        # optional: the order of this package's pins
+images:                            # optional: pictures the pages and settings show
+  - images/harbour.webp
 ```
 
 - **Keys.** Besides the common keys it takes `depends`, `conflicts`, `wiki`, `wiki_properties`,
-  `categories`, `permissions`, `roles`, `grants`, `settings` and `pin_order`. `objects:`,
+  `categories`, `permissions`, `roles`, `grants`, `settings`, `pin_order` and `images`. `objects:`,
   `application:`, `binaries:`, `themes:`, `commands:`, `attributes:`, `plugins:`, `configure:`,
   `preferences:`, `wiki_collection_name` and `wiki_landing_page` are refused.
 - **One per game.** A game has at most one wiki package. Planning a second one is blocked and names
@@ -270,8 +273,10 @@ pin_order: [setting, towns]        # optional: the order of this package's pins
 - **`pin_order`** lists category keys. Categories an install or upgrade pins go after the ones
   already pinned, in this order; pins already there keep the order staff gave them.
 - **`settings:`** sets game options as in any package. `wiki_home_title` (at most 80 characters)
-  and `wiki_home_tagline` (at most 200) replace the portal's heading and line on the wiki home.
-  Uninstalling puts the game's values back.
+  and `wiki_home_tagline` (at most 200) replace the portal's heading and line on the wiki home, and
+  `wiki_home_image` the picture behind them. Uninstalling puts the game's values back.
+- **[`images:`](/reference/package-declarations#pictures-format-126)** carries the pictures the
+  pages and the banner show.
 - **[`private:`](/reference/package-declarations#private-pages-format-126)** makes a page readable
   by its members and staff only.
 - **Uninstall.** Pages nobody changed are deleted, and pages staff changed stay as the game's. The
