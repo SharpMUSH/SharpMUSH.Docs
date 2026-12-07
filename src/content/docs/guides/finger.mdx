@@ -181,9 +181,9 @@ attribute's `visual` flag. `` @set me/PROFILE`AGE=!visual `` does the same as `+
 
 ## Your picture
 
-With the `finger-picture` package installed, your picture shows on a line of its own above your
-`+finger` and `+oocfinger`. It is your portrait: the avatar you choose in your gallery on the web
-portal, or an address you set yourself.
+With the `finger-picture` package installed, your picture shows at the top right of your
+`+finger` and `+oocfinger`, with your fields beside it. It is your portrait: the avatar you choose
+in your gallery on the web portal, or an address you set yourself.
 
 - `&IMAGE me=<address>` sets it: an `https:` address, or one on the game's own site.
 - `` &IMAGE`ALT me=<words> `` says what it shows, for a reader who cannot see it. Your name is used
@@ -201,13 +201,17 @@ Wren/IMAGE - Set.
 Wren/IMAGE`ALT - Set.
 ```
 
-Each reader sees it the way their client can. The portal, and MUD clients that draw pictures over
-Pueblo or MXP, show the picture, 160 pixels wide at the right. A terminal that draws none shows its address, which most terminals
-let you open:
+It shows to readers whose client draws a picture beside text: the web portal, a terminal that
+draws pictures, and an MXP client that draws them. It is 14 characters wide and at most 6 lines
+tall; a picture of another shape shrinks to fit without stretching.
+
+![Wren's +finger in the portal's Play page: the bordered card with Wren's fields, and the portrait at its top right](../../../assets/guide/finger-picture-portal.webp)
+
+Every other reader, in a Pueblo client such as BeipMU, a plain terminal or a screen reader, sees the
+card without it:
 
 ```
 > +finger Wren
-https://example.com/wren.png
 ===================================< Wren >===================================
 Full Name: Wren Ash-Hollow               Occupation: Ferry pilot
 Species:   Human
@@ -218,16 +222,10 @@ The river doesn't care who you were.
 ==============================================================================
 ```
 
-A screen reader reads the words from ``IMAGE`ALT`` instead.
-
-![Wren's +finger in the portal's Play page: the portrait at the right, above the bordered card with Wren's fields and quote](../../../assets/guide/finger-picture-portal.webp)
-
-The picture is never inside the card. A client such as BeipMU draws a picture on a line of its own,
-so anything set beside it would be pushed apart.
-
 Every character's picture shows, read and drawn with the Finger object's own rights. It shows only
 from sites the game allows (the
-[`image_hosts`](/reference/sharpmush-help/config-cosmetic-command/) option).
+[`image_hosts`](/reference/sharpmush-help/config-cosmetic-command/) option). Staff change its size
+with `` &DATA`PICTURE`SIZE <Finger object>=<width> <lines> ``.
 
 ## Staff
 
@@ -381,10 +379,13 @@ with `get()`, never `u()` or `s()`, so nothing a player typed is ever run.
 Another package can add fields the same way: it puts its own ``FIELD`` and ``SHOW`` attributes
 on the Finger object, and they go away when that package is uninstalled.
 
-A package can also add to the whole card with a ``FILTER`CARD`<NAME>`` attribute on the Finger
-object. Each one is run in name order through [`chain()`](/reference/sharpmush-help/chain-function/),
-with `%0` the card so far, `%1` the player, `%2` the reader and `%3` the view (`IC` or `OOC`), and
-returns the card to show. `finger-picture` is one: it puts the picture above the card.
+A package can also change the card through two filter points on the Finger object. Each
+attribute is run in name order through [`chain()`](/reference/sharpmush-help/chain-function/),
+with `%1` the player, `%2` the reader and `%3` the view (`IC` or `OOC`), and returns what to show:
+
+- ``FILTER`FIELDS`<NAME>``: `%0` is the fields at the top of the card, laid side by side (empty
+  when there are none). `finger-picture` is one: it sets the picture at their right.
+- ``FILTER`CARD`<NAME>``: `%0` is the whole card.
 
 ### Settings
 
