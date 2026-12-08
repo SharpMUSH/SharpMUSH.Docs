@@ -7,8 +7,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 A **chat card** is a short message drawn as a small panel, with one or more commands the reader can
 click. Dice results with a button to apply the damage, a scene invitation with Accept and Decline, a
-staff request with Approve: each is a chat card. SharpMUSH has no card feature of its own. A card is
-two things the game already has, put together:
+staff request with Approve: each is a chat card. A chat card is two things the game already has,
+put together:
 
 - a [layout](/reference/sharpmush-help/box-function/) such as `box()` and `fields()`, which
   each client draws in its own way;
@@ -104,6 +104,9 @@ recycled dbref can never match.
 - `fields()` lays out who sent it and what it is for.
 - `rule()` on a line of its own divides the box above the links.
 - `cmdlink(<text>, <command>, <hint>)` is a link. The hint is the tooltip in clients that show one.
+
+`card()` draws the same kind of panel, with the links in its footer under a divider; see
+[Cards, Tabs and Other Page Forms](/guides/page-forms/).
 
 The card reads the invitation from the desk each time it is drawn. The invitation's text came from
 the sender, and `get()` returns it as it was stored, without evaluating it again.
