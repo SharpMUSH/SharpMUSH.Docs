@@ -1,6 +1,6 @@
 ---
 title: Application, Plugin, UI and Theme Packages
-description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages and portal theme packages.
+description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages and wiki packages.
 ---
 
 Most packages are softcode packages, described in [Package Format](/reference/package-format).
@@ -220,3 +220,68 @@ Some changes wait for an administrator:
 - A theme package has no rollback; apply the version you want instead.
 
 [Theme packages](/guides/portal-themes#themes-from-packages) in the themes guide covers writing one.
+
+## Wiki packages
+
+A **wiki** package (`kind: wiki`, format 1.26) is the game's own wiki, kept in a repository. Its
+pages join the game's pages rather than a collection of their own: the wiki home and
+`/wiki/collections/game` list them with the game's, and the categories it pins sit on the wiki home
+beside the ones staff pinned. Install, upgrade, the three-way merge, revisions, rollback and
+uninstall work as for any [package with wiki pages](/reference/package-declarations#wiki-pages-format-14).
+
+```yaml
+format: "1.26"
+package: coastline-wiki
+title: Coastline wiki
+version: 1.0.0
+kind: wiki
+settings:                          # optional: the wiki home's heading
+  wiki_home_title: Coastline
+  wiki_home_tagline: The coast, its towns and the people who sail it.
+  wiki_home_image: images/harbour.webp
+wiki:                              # required for kind: wiki
+  - page: main:coastline
+    title: Coastline
+    file: wiki/coastline.md
+  - page: main:council_minutes
+    title: Council minutes
+    file: wiki/council-minutes.md
+    private:
+      members: [role:harbour-council/contributor]
+  - page: category:setting
+    title: Setting
+    pin: true
+    file: wiki/category/setting.md
+  - page: category:towns
+    title: Towns
+    pin: true
+    file: wiki/category/towns.md
+pin_order: [setting, towns]        # optional: the order of this package's pins
+images:                            # optional: pictures the pages and settings show
+  - images/harbour.webp
+```
+
+- **Keys.** Besides the common keys it takes `depends`, `conflicts`, `wiki`, `wiki_properties`,
+  `categories`, `permissions`, `roles`, `grants`, `settings`, `pin_order` and `images`. `objects:`,
+  `application:`, `binaries:`, `themes:`, `commands:`, `attributes:`, `plugins:`, `configure:`,
+  `preferences:`, `wiki_collection_name` and `wiki_landing_page` are refused.
+- **One per game.** A game has at most one wiki package. Planning a second one is blocked and names
+  the installed one; uninstall that first to switch. A new version of the installed one upgrades as
+  usual.
+- **`page:` is the page's identity.** The title never decides the slug, so `Final Kingdom χ` can
+  be `main:final_kingdom`.
+- **`pin_order`** lists category keys. Categories an install or upgrade pins go after the ones
+  already pinned, in this order; pins already there keep the order staff gave them.
+- **`settings:`** sets game options as in any package. `wiki_home_title` (at most 80 characters)
+  and `wiki_home_tagline` (at most 200) replace the portal's heading and line on the wiki home, and
+  `wiki_home_image` the picture behind them. Uninstalling puts the game's values back, except an
+  option the game has changed since, which is left alone
+  ([Configuration options](/reference/package-declarations#configuration-options-format-13)).
+- **[`images:`](/reference/package-declarations#pictures-format-126)** carries the pictures the
+  pages and the banner show.
+- **[`private:`](/reference/package-declarations#private-pages-format-126)** makes a page readable
+  by its members and staff only.
+- **Uninstall.** Pages nobody changed are deleted, and pages staff changed stay as the game's. The
+  package's pins are removed. A page that stays keeps its members.
+
+The review screen says that the pages become the game's own wiki.

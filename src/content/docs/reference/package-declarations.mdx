@@ -153,8 +153,8 @@ wiki:
 - **Page text is literal Markdown.** `{{ref}}` tokens are not substituted in it, and softcode does
   not read it.
 - **`requires`** names, per action, the permissions a reader needs on top of the wiki's own rules:
-  a built-in one (`wiki.admin`) or a custom one, declared in the same manifest's `permissions:` or
-  already in the game.
+  a built-in one (`wiki.admin`) or a custom one, declared in the same manifest's `permissions:`, by a
+  package under `depends:`, or already in the game.
 - **`locale`** is the language the pages are written in.
 
 A plugin or UI package can't declare `wiki:`. Pages are written as the Package Manager wizard, and
@@ -171,6 +171,72 @@ the review screen lists every page with what the install does to it.
 - **Dropped pages and uninstall.** A page nobody changed is deleted, and its category is unpinned
   if the package pinned it. A page staff changed stays as the game's page.
 - **Rollback** leaves wiki pages as they are; a page's own history is the way back for its text.
+
+### Private pages (format 1.26)
+
+A package page can be private: read only by its members and by staff with `wiki.admin`.
+
+```yaml
+wiki:
+  - page: main:council_minutes
+    title: Council minutes
+    file: wiki/council-minutes.md
+    private:
+      lead: "{{$package_manager}}"      # optional; this is the default
+      members:
+        - role:harbour-council/contributor
+        - "{{coast-archive/archivist}}/reader"
+```
+
+- **`lead`** is a ref the package can name. It defaults to the Package Manager.
+- **`members`** are `<principal>/<level>`, quoted when they start with `{{`. The principal is a ref,
+  or `role:<slug>` for everyone holding the role. The level is `reader`, `contributor` or `lead`. A
+  role must be declared under `roles:` or exist in the game; the plan checks, and a missing role
+  stops it. A principal listed twice is an error.
+- A manifest below format 1.26 warns and ignores `private:`.
+- **Upgrade.** Members merge as a set. A member staff added stays, and so does a level staff
+  changed. A member the new version drops is removed, unless staff changed that member's level. The
+  page always keeps a lead.
+- **Uninstall.** A private page that stays keeps its members.
+- A reader who is not a member and opens the page on the portal, from a link or its address, sees
+  that it is restricted to its members, with no text. A reader who may not read the wiki at all, or
+  who opens an unpublished page they may not see, is told there is no such page instead. Search, categories and page lists leave it out.
+
+### Pictures (format 1.26)
+
+A package with wiki pages can carry the pictures they show. It lists them under `images:`, and a
+page names one by its path in the package.
+
+```yaml
+settings:
+  wiki_home_image: images/harbour.webp
+wiki:
+  - page: main:greywater
+    title: Greywater
+    file: wiki/greywater.md        # ![The harbour at Greywater](images/greywater.jpg)
+images:
+  - images/harbour.webp
+  - images/greywater.jpg
+```
+
+- `images` lists PNG, JPEG, GIF, WebP, AVIF or SVG files, at most 50 a package, 4 MB each and
+  32 MB in all. A picture whose bytes are not what its name says, or an SVG holding script, is
+  refused. Only a package with `wiki:` pages may list them.
+- A page names a picture as an image or link target (`![..](path)` or `[..](./path)`), a
+  reference definition (`[map]: path`) or an `<img src="path">`. A setting names one by a value
+  that is only its path. A category page's first picture is its cover on the wiki home.
+- Installing stores each picture with the game's media, private and owned by the Package Manager,
+  and points the pages and settings at where the game serves it. A page that shows a path the
+  package doesn't list is a warning.
+- **Upgrade.** A picture with the same name and bytes keeps its address, so a page that shows it
+  doesn't change. A changed picture is stored again. A picture the new version no longer shows is
+  deleted, unless a page staff changed or a game option still shows it.
+- **Uninstall** deletes the package's pictures that no page or option shows.
+- A package whose pages show its pictures can't be rolled back; install the version you want
+  instead.
+
+The review screen lists each picture, its size, and whether it is added, updated, unchanged or
+removed.
 
 ## Attribute entries (format 1.5)
 
