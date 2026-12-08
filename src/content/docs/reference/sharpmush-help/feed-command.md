@@ -141,7 +141,7 @@ A feed's members are who its lines go to. The engine keeps them so each system d
 - `/join` adds a member. The object must pass the kind's and the feed's read locks. A member starts with nothing unread.
 - `/leave` removes one.
 - `/gag` keeps a member who receives nothing until `/ungag`.
-- `/seen` moves a member's last-seen mark to a line id, or to the newest line. [feedunread()](/reference/sharpmush-help/feed-functions/#feedunread) counts the lines after it.
+- `/seen` moves a member's last-seen mark to a line id, or to the newest line. [feedunread()](/reference/sharpmush-help/feedunread-function/#feedunread) counts the lines after it.
 
 `@feed/who <kind>/<key>` lists the members, their marks, the newest line id when they joined, and how far they have read. `@feed/delete <kind>/<key>` removes the feed with its members and lines.
 
@@ -151,7 +151,7 @@ A feed's members are who its lines go to. The engine keeps them so each system d
 
 A feed's lines and members are stored under its key. Sending to a new key starts a new, empty feed, and the old key keeps its lines (still counted by `@storage` and `@feed/list`) and its members until it is moved or deleted.
 
-`@feed/rename radio/101.5=102.1` moves a feed to a new key of the same kind. Every line keeps its id, so ids already handed out still work with [feedmsg()](/reference/sharpmush-help/feed-functions/#feedmsg), and each member keeps how far they have read. If a feed is already at the new key, `@feed/rename` refuses, and `@feed/rename/override` merges the two: the lines go together in id order, a member of both keeps their place on the new key, and the new key keeps its own settings and locks.
+`@feed/rename radio/101.5=102.1` moves a feed to a new key of the same kind. Every line keeps its id, so ids already handed out still work with [feedmsg()](/reference/sharpmush-help/feedmsg-function/#feedmsg), and each member keeps how far they have read. If a feed is already at the new key, `@feed/rename` refuses, and `@feed/rename/override` merges the two: the lines go together in id order, a member of both keeps their place on the new key, and the new key keeps its own settings and locks.
 
 A key is best something that never changes, such as a number, with the name players see kept in the system's own attribute. Renaming then changes only that attribute, and nothing in the feed moves. Code that saved the old key (a list of feeds, a ROUTE attribute, a tap that files lines by key) must be changed by the system.
 
@@ -181,7 +181,7 @@ The default line is `<radio/101.5> Ann says, "Coming in."`, or `<radio/101.5> An
 
 ### Tie-in attributes
 
-These attributes on the kind's owner decide where a line goes and how it reads. Each is named after the kind, and each is optional. They are evaluated as the owner, with the speaker as enactor (`%#`). Each line has been stored by then, so [feedmsg()](/reference/sharpmush-help/feed-functions/#feedmsg) can read it from `%<id>`.
+These attributes on the kind's owner decide where a line goes and how it reads. Each is named after the kind, and each is optional. They are evaluated as the owner, with the speaker as enactor (`%#`). Each line has been stored by then, so [feedmsg()](/reference/sharpmush-help/feedmsg-function/#feedmsg) can read it from `%<id>`.
 
 An unrestricted Discord channel may supply an external speaker with no game object. Its speaker and enactor are `#-1`; its stored name and display name identify the Discord member. Formats and taps should use `%<name>` or `feedmsg(%<id>,name)` rather than calling `name(%<speaker>)`. External members cannot pass a configured kind or feed send lock. Normal membership gag settings still apply; the default delivery also skips recipients with a configured Interact lock, since an external identity cannot satisfy an object-based lock. A custom DELIVER remains responsible for its own delivery rules, as for ordinary feed lines. Use `help @discord channels` while the Discord plugin is installed for its channel controls.
 

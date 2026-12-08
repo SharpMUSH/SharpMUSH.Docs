@@ -45,57 +45,9 @@ Mail functions from TinyMUX. Each reads your own mailbox, or the mailbox of a pl
 
 In the examples, Alice has sent Bob four messages, and Bob has filed one in another folder. Bob asks, except where Alice does.
 
-### mailcount()
-
-`mailcount([<player>])`<br>
-`mailsize(<player>)`
-
-- **mailcount()**: how many messages are in the inbox (folder 0), cleared ones included.
-- **mailsize()**: the length of every message in the mailbox added up, plus 1 for each message.
-
-```sharp
-> think [mailcount()] [mailsize(me)]
-3 93
-```
-
-### mailflags()
-
-`mailflags(<message>[, <player>])`
-
-The message's flags, as letters: `R`ead, `U`rgent, `C`leared, `T`agged and `F`orwarded. An unread message with no flags gives nothing.
-
-```sharp
-> think mailflags(2)
-UT
-```
-
-### mailinfo()
-
-`mailinfo(<message>, <field>[, <player>])`
-
-One field of the message: `from` (the sender's dbref, `#-1` when anonymous), `to` (the mailbox's player), `tolist` (the same player, as a number), `subject`, `time`, `body`, `size`, `flags` (as mailflags() gives them) or `read` (1 or 0). Another field answers `#-1 INVALID FIELD`.
-
-```sharp
-> think mailinfo(1,subject)
-Meeting
-```
-
-### mailreview()
-
-`mailreview(<player>[, <message>])`
-
-How many of the messages you sent are in *\<player\>*'s mailbox, or the text of the *\<message\>*th of them. You may ask about your own mail to anyone. Alice asks:
-
-```sharp
-> think mailreview(*Bob)
-4
-```
-
-<nav class="help-see-also help-see-also-names" aria-label="See also">
-<span class="help-see-also-label">See Also</span>
-
-- [Mail Functions](/reference/sharpmush-help/mail-functions/#mail-functions)
-- [mail()](/reference/sharpmush-help/mail-function/#mail)
-
-</nav>
-
+<div hidden>
+<a class="help-topic-moved" id="mailcount" href="/reference/sharpmush-help/mailcount-function/" tabindex="-1">mailcount()</a>
+<a class="help-topic-moved" id="mailflags" href="/reference/sharpmush-help/mailflags-function/" tabindex="-1">mailflags()</a>
+<a class="help-topic-moved" id="mailinfo" href="/reference/sharpmush-help/mailinfo-function/" tabindex="-1">mailinfo()</a>
+<a class="help-topic-moved" id="mailreview" href="/reference/sharpmush-help/mailreview-function/" tabindex="-1">mailreview()</a>
+</div>

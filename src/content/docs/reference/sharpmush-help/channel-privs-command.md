@@ -58,7 +58,7 @@ These are privileges, not locks. A privilege says which *kind* of thing the chan
 
 - [@channel joining](/reference/sharpmush-help/channel-joining-command/#channel-joining)
 - [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock)
-- [cflags()](/reference/sharpmush-help/channel-functions/#cflags)
+- [cflags()](/reference/sharpmush-help/cflags-function/#cflags)
 
 </nav>
 

@@ -81,7 +81,7 @@ The same changes can be made from softcode with the [scene write functions](/ref
 - `@scene/list [<filter>]`
 - `@scene/get <scene id>[/<key>]`
 
-`/list` says how many scenes match, then shows each one's summary line. The filter is `active`, `finished`, `scheduled`, `upcoming`, `mine` (scenes you are a member of), or empty for every scene but the cancelled ones; [scenelist()](/reference/sharpmush-help/scene-functions/#scenelist) says what each holds. It shows at most 50.
+`/list` says how many scenes match, then shows each one's summary line. The filter is `active`, `finished`, `scheduled`, `upcoming`, `mine` (scenes you are a member of), or empty for every scene but the cancelled ones; [scenelist()](/reference/sharpmush-help/scenelist-function/#scenelist) says what each holds. It shows at most 50.
 
 `/get` shows a scene's summary line, or with a key, that key's value. The keys are `status`, `public`, `hidden` and `istemp` (1 or 0), `scheduledfor`, `startedat` and `lastactivityat` (times), `room`, `owner` and `starter` (names), `posecount`, and any other key the scene holds, such as `title`, which is empty when unset.
 
@@ -131,7 +131,7 @@ Live scene views show each new pose and edit as it happens.
 - `@scene/move <pose id>=[<after pose id>]`
 - `@scene/delete <pose id>`
 
-Every edit of a pose is kept as a version, which [scenepose()](/reference/sharpmush-help/scene-functions/#scenepose) lists as its `edits`. `/undo` shows the version before the current one again, and `/redo` the one after it; each warns when there is none. An edit made after an undo drops the versions that were undone.
+Every edit of a pose is kept as a version, which [scenepose()](/reference/sharpmush-help/scenepose-function/#scenepose) lists as its `edits`. `/undo` shows the version before the current one again, and `/redo` the one after it; each warns when there is none. An edit made after an undo drops the versions that were undone.
 
 `/move` puts the pose right after another pose of the same scene, or first in the scene when nothing follows the `=`.
 

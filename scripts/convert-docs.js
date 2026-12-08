@@ -161,9 +161,17 @@ export function splitTopics(pages) {
   const taken = new Set(Object.keys(pages));
   const split = {};
   const indexes = {};
+  const sections = {};
   for (const doc of Object.keys(pages).sort()) {
     const content = pages[doc];
-    const topics = /^<!-- help-article/.test(content) ? [] : topicGroups(content);
+    if (/^<!-- help-article/.test(content)) {
+      const { rest, moved } = splitSections(content, taken);
+      split[doc] = rest;
+      for (const section of moved) split[section.page] = section.content;
+      if (moved.length > 0) sections[doc] = moved.map(({ content: _, ...entry }) => entry);
+      continue;
+    }
+    const topics = topicGroups(content);
     if (topics.length < 2) {
       split[doc] = content;
       continue;
@@ -176,7 +184,67 @@ export function splitTopics(pages) {
       return { names: topic.names, page, id: ids[i].id };
     });
   }
-  return { pages: split, indexes };
+  return { pages: split, indexes, sections };
+}
+
+// An article that gathers several functions or commands, such as channel functions, gives each one a
+// ## section with its own lookup. Each of those sections gets a page of its own, as a topic of a
+// collection does, and points back to the article; the article keeps its other sections. An article
+// that is itself a function or command (@config and its switches) stays whole.
+const NAMES_ONE = (lookup) => typeof lookup === 'string' && (/^[^\s()]+\(\)$/.test(lookup) || /^@[^\s/]+$/.test(lookup));
+
+function splitSections(content, taken) {
+  const block = content.match(/^<!-- help-article\s*\n([\s\S]*?)\n-->/);
+  let article;
+  try {
+    article = JSON.parse(block[1]);
+  } catch {
+    return { rest: content, moved: [] };
+  }
+  const chosen = (article.sections ?? []).filter((section) => NAMES_ONE(section.lookup));
+  if (NAMES_ONE(article.lookup) || chosen.length < 2) return { rest: content, moved: [] };
+  const ids = headingIds(content);
+  const lines = content.split('\n');
+  // Where each unfenced # or ## heading starts, so a section runs to the next one.
+  const starts = [];
+  let fenced = false;
+  lines.forEach((line, i) => {
+    if (/^[ \t]*```/.test(line)) fenced = !fenced;
+    const heading = !fenced && line.replace(/\r$/, '').match(/^(#{1,2}) (.+)/);
+    if (heading) starts.push({ i, level: heading[1].length, text: heading[2].trim() });
+  });
+  const moved = [];
+  const drop = new Set();
+  for (const section of chosen) {
+    const at = starts.findIndex((start) => start.level === 2 && start.text === section.heading);
+    if (at < 0) continue;
+    const from = starts[at].i;
+    const to = starts[at + 1]?.i ?? lines.length;
+    for (let i = from; i < to; i++) drop.add(i);
+    let inFence = false;
+    const body = lines.slice(from + 1, to).map((line) => {
+      if (/^[ \t]*```/.test(line)) inFence = !inFence;
+      return !inFence && /^###+ /.test(line) ? line.slice(1) : line;
+    }).join('\n').replace(/\n*$/, '');
+    const names = [section.heading, ...(section.aliases ?? []).filter((name) => typeof name === 'string')];
+    const page = topicPageName(section.lookup, taken);
+    taken.add(page);
+    moved.push({
+      names,
+      page,
+      id: ids.find((heading) => heading.level === 2 && heading.text === section.heading)?.id,
+      content: `${names.map((name) => `# ${name}`).join('\n')}\n${body}\n\n::: seealso\n- [${article.lookup}]\n:::\n`,
+    });
+  }
+  return { rest: lines.filter((_, i) => !drop.has(i)).join('\n'), moved };
+}
+
+// Anchors for an article's sections that moved to pages of their own, carrying their old ids, so the
+// site's script follows an old link such as channel-functions/#cwho to cwho()'s page.
+export function movedSectionAnchors(entries) {
+  const anchors = entries.filter((entry) => entry.id)
+    .map((entry) => `<a class="help-topic-moved" id="${entry.id}" href="/reference/sharpmush-help/${entry.page}/" tabindex="-1">${entry.names[0].replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a>`);
+  return anchors.length > 0 ? `\n<div hidden>\n${anchors.join('\n')}\n</div>\n` : '';
 }
 
 // The topics in a file: each starts at a # heading that does not follow another one (a # heading
@@ -574,7 +642,7 @@ async function ensureDirectoryExists(dirPath) {
   }
 }
 
-async function convertFile(source, targetFile, { hidden = false } = {}) {
+async function convertFile(source, targetFile, { hidden = false, append = '' } = {}) {
   const sourceFile = path.basename(targetFile);
   try {
     let content = source;
@@ -592,7 +660,7 @@ async function convertFile(source, targetFile, { hidden = false } = {}) {
     content = convertHelpContainers(content);
     
     // Add Starlight frontmatter
-    content = addFrontmatter(content, sourceFile, { hidden });
+    content = addFrontmatter(content, sourceFile, { hidden }) + append;
     
     // Ensure target directory exists
     await ensureDirectoryExists(path.dirname(targetFile));
@@ -700,15 +768,15 @@ async function convertAllDocs() {
     }
 
     // A collection of topics becomes one page per topic plus an index of them.
-    const { pages, indexes } = splitTopics(source);
+    const { pages, indexes, sections } = splitTopics(source);
     TOPIC_ANCHORS = topicAnchors(pages);
     HELP_LOOKUPS = helpLookups(pages);
-    const splitOut = new Set(Object.values(indexes).flat().map((entry) => entry.page));
+    const splitOut = new Set([...Object.values(indexes), ...Object.values(sections)].flat().map((entry) => entry.page));
 
-    console.log(`Found ${markdownFiles.length} help files: ${Object.keys(pages).length} pages, ${splitOut.size} of them topics split out of ${Object.keys(indexes).length} collections`);
+    console.log(`Found ${markdownFiles.length} help files: ${Object.keys(pages).length} pages, ${splitOut.size} of them topics split out of ${Object.keys(indexes).length} collections and ${Object.keys(sections).length} articles`);
 
     for (const [page, content] of Object.entries(pages)) {
-      await convertFile(content, path.join(OUTPUT_DOCS_PATH, `${page}.md`), { hidden: splitOut.has(page) });
+      await convertFile(content, path.join(OUTPUT_DOCS_PATH, `${page}.md`), { hidden: splitOut.has(page), append: movedSectionAnchors(sections[page] ?? []) });
     }
     for (const [doc, entries] of Object.entries(indexes)) {
       const title = FILE_TITLES[`${doc}.md`] ?? entries[0].names[0];
