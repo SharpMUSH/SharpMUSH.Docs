@@ -68,3 +68,10 @@
 .sl-markdown-content .help-topic-aliases {
 	color: var(--sl-color-gray-3);
 }
+
+/* The release that introduced a function or command, under its heading: "Since SharpMUSH 1.0.3". */
+.sl-markdown-content p.help-since {
+	margin-top: 0.25rem;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}

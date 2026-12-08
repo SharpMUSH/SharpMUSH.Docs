@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { convertHelpContainers, convertInternalLinks, escapeArgumentTags, helpLookups, splitTopics, topicAnchors, topicIndexPage, topicPageName, useLinkData } from './convert-docs.js';
+import { addSinceLines, convertHelpContainers, convertInternalLinks, escapeArgumentTags, helpLookups, splitTopics, topicAnchors, topicIndexPage, topicPageName, useLinkData } from './convert-docs.js';
 
 test('links a help topic in plain text', () => {
   assert.equal(convertInternalLinks('See [@lock].'), 'See [@lock](/reference/sharpmush-help/sharpcmd/#lock).');
@@ -229,4 +229,39 @@ test('a # line in code before the first topic is not a topic', () => {
   const { pages, indexes } = splitTopics({ sharpcode: '```\n# a comment\n```\n\n# A\n\nText.\n\n# B\n' });
   assert.deepEqual(indexes.sharpcode.map((entry) => [entry.names, entry.page, entry.id]), [[['A'], 'a', 'a'], [['B'], 'b', 'b']]);
   assert.equal(pages.a, '```\n# a comment\n```\n\n# A\n\nText.\n');
+});
+
+test('says under a declared article\'s title and its own sections which release introduced them', () => {
+  const page = [
+    '<!-- help-article',
+    '{"corpus":"help","id":"channel-functions","lookup":"channel functions","aliases":[],',
+    ' "sections":[{"id":"cowner","heading":"cowner()","lookup":"cowner()","since":"0.9.0"},',
+    ' {"id":"cnew","heading":"cnew()","lookup":"cnew()","since":"unreleased"},',
+    ' {"id":"notes","heading":"Notes","lookup":"channel notes"}]}',
+    '-->',
+    '## Channel functions',
+    '',
+    'Overview.',
+    '',
+    '### cowner()',
+    '',
+    '### cnew()',
+    '',
+    '```',
+    '### cowner()',
+    '```',
+    '### Notes',
+  ].join('\n');
+  const out = addSinceLines(page);
+  assert.match(out, /### cowner\(\)\n\n<p class="help-since">Since SharpMUSH 0\.9\.0<\/p>\n/);
+  assert.match(out, /### cnew\(\)\n\n<p class="help-since">Unreleased: in the next SharpMUSH release<\/p>/);
+  assert.equal(out.match(/help-since/g).length, 2, 'the title has no release of its own, nor Notes, nor code');
+  assert.match(addSinceLines(page.replace('"aliases":[],', '"since":"1.0.3","aliases":[],')),
+    /## Channel functions\n\n<p class="help-since">Since SharpMUSH 1\.0\.3<\/p>\n/);
+});
+
+test('turns the since line under a topic without a block into the line the site shows', () => {
+  assert.equal(addSinceLines('## wsjson()\n<!-- since: 1.0.3 -->\n`wsjson(<json>)`\n'),
+    '## wsjson()\n\n<p class="help-since">Since SharpMUSH 1.0.3</p>\n\n`wsjson(<json>)`\n');
+  assert.equal(addSinceLines('```\n<!-- since: 1.0.3 -->\n```\n'), '```\n<!-- since: 1.0.3 -->\n```\n');
 });
