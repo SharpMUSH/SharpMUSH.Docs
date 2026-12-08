@@ -47,9 +47,9 @@ isdbref() returns 1 if `<string>` is the dbref or objid of an existing object. A
 <span class="help-see-also-label">See Also</span>
 
 - [database](/reference/sharpmush-help/database/#database)
-- [OBJIDS](/reference/sharpmush-help/sharptop/#object-ids)
-- [NUM()](/reference/sharpmush-help/sharpfunc/#num)
-- [OBJID()](/reference/sharpmush-help/sharpfunc/#objid)
+- [OBJIDS](/reference/sharpmush-help/object-ids/#object-ids)
+- [NUM()](/reference/sharpmush-help/num-function/#num)
+- [OBJID()](/reference/sharpmush-help/objid-function/#objid)
 
 </nav>
 

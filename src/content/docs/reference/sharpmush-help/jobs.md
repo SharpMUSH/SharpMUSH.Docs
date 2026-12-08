@@ -74,7 +74,7 @@ The sections below cover:
 - `@job/schedule <job-id>=<schedule>|<timezone>` - change when it fires
 - `@job/delete <job-id>` - remove it
 
-`<object>` is matched like any other object: a name, `me`, `here`, a dbref or an objid. The job stores the object's full identity, `#<number>:<creation>`, as [OBJID()](/reference/sharpmush-help/sharpfunc/#objid) returns it, so if the object is destroyed and its dbref reused, the job does not fire on the new object.
+`<object>` is matched like any other object: a name, `me`, `here`, a dbref or an objid. The job stores the object's full identity, `#<number>:<creation>`, as [OBJID()](/reference/sharpmush-help/objid-function/#objid) returns it, so if the object is destroyed and its dbref reused, the job does not fire on the new object.
 
 Add `/all` to `/disable`, `/enable`, `/schedule` or `/delete` to select another account's job. The portal's Recurring jobs page has the same controls.
 

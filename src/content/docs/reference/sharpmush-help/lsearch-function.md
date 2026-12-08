@@ -74,9 +74,9 @@ search() and lsearch() also take the one-argument form RhostMUSH and TinyMUSH us
 
 - [indexed()](/reference/sharpmush-help/indexed-function/#indexed)
 - [@search](/reference/sharpmush-help/search-command/#search)
-- [@find](/reference/sharpmush-help/sharpcmd/#find)
-- [LPARENT()](/reference/sharpmush-help/sharpfunc/#lparent)
-- [LSTATS()](/reference/sharpmush-help/sharpfunc/#lstats)
+- [@find](/reference/sharpmush-help/find-command/#find)
+- [LPARENT()](/reference/sharpmush-help/lparent-function/#lparent)
+- [LSTATS()](/reference/sharpmush-help/lstats-function/#lstats)
 - [cache()](/reference/sharpmush-help/cache-function/#cache)
 
 </nav>

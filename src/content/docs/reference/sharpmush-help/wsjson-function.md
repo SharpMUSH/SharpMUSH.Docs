@@ -48,7 +48,7 @@ description: "SharpMUSH documentation for wsjson()"
 - [OOB()](/reference/sharpmush-help/oob-function/#oob)
 - [WSHTML()](/reference/sharpmush-help/wshtml-function/#wshtml)
 - [WEBSOCKETS](/reference/sharpmush-help/websockets/#websockets)
-- [JSON FUNCTIONS](/reference/sharpmush-help/sharpfunc/#json-functions)
+- [JSON FUNCTIONS](/reference/sharpmush-help/json-functions/#json-functions)
 
 </nav>
 

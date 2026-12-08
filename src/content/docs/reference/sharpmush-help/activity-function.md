@@ -56,7 +56,7 @@ Read one value with [json_query()](/reference/sharpmush-help/json-query-function
 <span class="help-see-also-label">See Also</span>
 
 - [json_query()](/reference/sharpmush-help/json-query-function/#json_query)
-- [isapproved()](/reference/sharpmush-help/sharpfunc/#isapproved)
+- [isapproved()](/reference/sharpmush-help/isapproved-function/#isapproved)
 - [roles](/reference/sharpmush-help/roles/#roles)
 
 </nav>

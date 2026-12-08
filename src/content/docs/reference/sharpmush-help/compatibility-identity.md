@@ -101,7 +101,7 @@ A PennMUSH objid is `<dbref>:<creation time in seconds>`. An object imported fro
 **A choice.**
 
 **PennMUSH** puts a purged object's dbref, now garbage, on a free list; `new_object()` takes from it first (`free_get()`, `src/db.c`, `src/destroy.c`), so the last dbref purged is the next one created, about twenty minutes after the `@destroy`.<br>
-**SharpMUSH** keeps the purged object on the recover list under its dbref (see [@recover](/reference/sharpmush-help/recover-command/#recover)) for 30 days, or for good if it is a character. Once the entry is gone the dbref is free, and new objects take the free dbref that has waited longest (see [garbage](/reference/sharpmush-help/sharptop/#garbage)).<br>
+**SharpMUSH** keeps the purged object on the recover list under its dbref (see [@recover](/reference/sharpmush-help/recover-command/#recover)) for 30 days, or for good if it is a character. Once the entry is gone the dbref is free, and new objects take the free dbref that has waited longest (see [garbage](/reference/sharpmush-help/garbage/#garbage)).<br>
 **Why.** Code that stored the bare dbref would silently point at the next object to take it. Reusing late and oldest first gives a game time to notice; `@recover/refs` lists such code.<br>
 **Workaround.** Store objids (`objid()`) rather than bare dbrefs: an objid stops matching once its object is gone, whatever takes the number.
 

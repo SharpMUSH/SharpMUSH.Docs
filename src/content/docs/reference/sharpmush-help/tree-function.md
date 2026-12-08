@@ -32,7 +32,7 @@ description: "SharpMUSH documentation for tree()"
 
 `tree(<options>, <item1>[, ... , <itemN>])`
 
-Items with the items under them, joined by guide lines. The top-level items sit at the left edge; each level below is drawn after a guide. An item is any text or layout, or a [NODE()](/reference/sharpmush-help/layout-functions/#node) with items of its own. An item too long for its line wraps under itself. In the web portal it is a nested list with the guides drawn as lines.
+Items with the items under them, joined by guide lines. The top-level items sit at the left edge; each level below is drawn after a guide. An item is any text or layout, or a [NODE()](/reference/sharpmush-help/node-function/#node) with items of its own. An item too long for its line wraps under itself. In the web portal it is a nested list with the guides drawn as lines.
 
 - [tree() options](/reference/sharpmush-help/tree-function/#options): borders, theme, width, guide style and guide pieces
 - [tree() examples](/reference/sharpmush-help/tree-function/#examples): channels, and a board with rounded guides
@@ -41,8 +41,8 @@ Items with the items under them, joined by guide lines. The top-level items sit 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [NODE()](/reference/sharpmush-help/layout-functions/#node)
-- [LTREE()](/reference/sharpmush-help/layout-functions/#ltree)
+- [NODE()](/reference/sharpmush-help/node-function/#node)
+- [LTREE()](/reference/sharpmush-help/ltree-function/#ltree)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 

@@ -253,7 +253,7 @@ A feed has two locks, ordinary locks evaluated as if they were on the kind's own
 - `read` decides who may be joined, checked against the object being joined.
 - `send` decides who may speak, checked against the speaker.
 
-`@feed/lock` sets one, and `@feed/unlock` clears it. A lock on a kind needs `feed.admin`; a lock on one feed needs only control of the owner, and applies on top of the kind's lock. A lock that is not set passes everyone. Any other rule about who may do what, such as who moderates a radio frequency, belongs to the system: it keeps its own locks and checks them with [testlock()](/reference/sharpmush-help/sharpfunc/#testlock) before it runs @feed.
+`@feed/lock` sets one, and `@feed/unlock` clears it. A lock on a kind needs `feed.admin`; a lock on one feed needs only control of the owner, and applies on top of the kind's lock. A lock that is not set passes everyone. Any other rule about who may do what, such as who moderates a radio frequency, belongs to the system: it keeps its own locks and checks them with [testlock()](/reference/sharpmush-help/testlock-function/#testlock) before it runs @feed.
 
 An evaluation lock (`<attribute>/<value>`) gets `%0` the feed key and `%1` the kind, so one attribute on the owner can answer for every feed: with `` @feed/lock radio/send=LK`MEMBER/1 ``, `` LK`MEMBER `` can look `%0` up in the radio's own member lists.
 

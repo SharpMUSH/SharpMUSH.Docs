@@ -25,7 +25,7 @@ The server connects with the sql_platform, sql_host, sql_database and sql_userna
 
 `@sql` outputs the query's result, as it shows it.
 
-Generally, the sql() function is more useful for coding, as it delimits its return values, but @sql is handy for INSERT-type queries and quick checks. If you pass arbitrary data to @sql, call sqlescape() on it, or use `/prepare`; see [SQL Examples](/reference/sharpmush-help/sharpfunc/#sql-examples).
+Generally, the sql() function is more useful for coding, as it delimits its return values, but @sql is handy for INSERT-type queries and quick checks. If you pass arbitrary data to @sql, call sqlescape() on it, or use `/prepare`; see [SQL Examples](/reference/sharpmush-help/sql-examples/#sql-examples).
 
 - [@sql prepare](/reference/sharpmush-help/sql-command/#prepared-statements): placeholders and parameters against SQL injection
 - [@sql examples](/reference/sharpmush-help/sql-command/#examples): listing tables, and prepared inserts and updates
@@ -58,7 +58,7 @@ Prepared statements:
 <span class="help-see-also-label">See Also</span>
 
 - [SQL()](/reference/sharpmush-help/sql-function/#sql)
-- [SQLESCAPE()](/reference/sharpmush-help/sharpfunc/#sqlescape)
+- [SQLESCAPE()](/reference/sharpmush-help/sqlescape-function/#sqlescape)
 - [MAPSQL()](/reference/sharpmush-help/mapsql-function/#mapsql)
 - [@mapsql](/reference/sharpmush-help/mapsql-command/#mapsql)
 

@@ -56,9 +56,9 @@ To clone a room and all its exits, use code like:
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@create](/reference/sharpmush-help/sharpcmd/#create)
-- [CLONE()](/reference/sharpmush-help/sharpfunc/#clone)
-- [CREATE()](/reference/sharpmush-help/sharpfunc/#create)
+- [@create](/reference/sharpmush-help/create-command/#create)
+- [CLONE()](/reference/sharpmush-help/clone-function/#clone)
+- [CREATE()](/reference/sharpmush-help/create-function/#create)
 - [@cpattr](/reference/sharpmush-help/cpattr-command/#cpattr)
 
 </nav>

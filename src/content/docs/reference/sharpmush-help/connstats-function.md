@@ -50,7 +50,7 @@ These functions come from TinyMUX, and a TinyMUX import keeps each player's reco
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [CONN()](/reference/sharpmush-help/sharpfunc/#conn)
+- [CONN()](/reference/sharpmush-help/conn-function/#conn)
 - [CONNLOG()](/reference/sharpmush-help/connlog-function/#connlog)
 - [TOTCMDS()](/reference/sharpmush-help/totcmds-function/#totcmds)
 

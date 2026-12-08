@@ -58,12 +58,12 @@ b a B A
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SORT()](/reference/sharpmush-help/sharpfunc/#sort)
-- [SORTBY()](/reference/sharpmush-help/sharpfunc/#sortby)
-- [SORTKEY()](/reference/sharpmush-help/sharpfunc/#sortkey)
-- [SETUNION()](/reference/sharpmush-help/sharpfunc/#setunion)
-- [SETINTER()](/reference/sharpmush-help/sharpfunc/#setinter)
-- [SETDIFF()](/reference/sharpmush-help/sharpfunc/#setdiff)
+- [SORT()](/reference/sharpmush-help/sort-function/#sort)
+- [SORTBY()](/reference/sharpmush-help/sortby-function/#sortby)
+- [SORTKEY()](/reference/sharpmush-help/sortkey-function/#sortkey)
+- [SETUNION()](/reference/sharpmush-help/setunion-function/#setunion)
+- [SETINTER()](/reference/sharpmush-help/setinter-function/#setinter)
+- [SETDIFF()](/reference/sharpmush-help/setdiff-function/#setdiff)
 
 </nav>
 

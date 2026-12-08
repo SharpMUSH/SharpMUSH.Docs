@@ -100,7 +100,7 @@ Output: `[SCENE] 12/status = active`
 
 `/set` sets one key of a scene; an empty value clears it. These keys are the scene's own fields:
 
-- `status`: any word; see [scene events](/reference/sharpmush-help/sharpevents/#scene-events) for the ones the package uses
+- `status`: any word; see [scene events](/reference/sharpmush-help/scene-events/#scene-events) for the ones the package uses
 - `public`, `istemp`: `1`, `true`, `yes` or `on` for yes, anything else for no
 - `scheduledfor`: a UTC time in milliseconds; empty clears it
 - `room`, `owner`: a dbref
@@ -108,7 +108,7 @@ Output: `[SCENE] 12/status = active`
 - `joinpolicy`: `open`, `invite-only`, or `limited`, which needs a player cap
 - `playercap`: 0 (no cap) to 10000, never below the members already seated
 
-Any other key, such as `title` or `summary` (the pitch), is kept as text. A value these keys refuse is not stored, and the warning says why. Making a scene or changing its status raises the ``scene`status`` event, and changing any other key but `plot` raises ``scene`change`` (see [scene events](/reference/sharpmush-help/sharpevents/#scene-events)).
+Any other key, such as `title` or `summary` (the pitch), is kept as text. A value these keys refuse is not stored, and the warning says why. Making a scene or changing its status raises the ``scene`status`` event, and changing any other key but `plot` raises ``scene`change`` (see [scene events](/reference/sharpmush-help/scene-events/#scene-events)).
 
 ### Writing poses
 

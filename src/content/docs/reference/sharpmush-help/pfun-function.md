@@ -66,9 +66,9 @@ This function is particularly useful when you want to inherit an attribute tree 
 <span class="help-see-also-label">See Also</span>
 
 - [u()](/reference/sharpmush-help/u-function/#u)
-- [GET()](/reference/sharpmush-help/sharpfunc/#get)
-- [PARENT()](/reference/sharpmush-help/sharpfunc/#parent)
-- [ZFUN()](/reference/sharpmush-help/sharpfunc/#zfun)
+- [GET()](/reference/sharpmush-help/get-function/#get)
+- [PARENT()](/reference/sharpmush-help/parent-function/#parent)
+- [ZFUN()](/reference/sharpmush-help/zfun-function/#zfun)
 - [parent](/reference/sharpmush-help/parent/#parents)
 
 </nav>

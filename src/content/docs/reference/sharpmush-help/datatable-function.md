@@ -48,8 +48,8 @@ Rows under headings. The headings and each row's cells are split by `|`, or by t
 <span class="help-see-also-label">See Also</span>
 
 - [DATACOLUMNS()](/reference/sharpmush-help/datacolumns-function/#datacolumns)
-- [LDATATABLE()](/reference/sharpmush-help/layout-functions/#ldatatable)
-- [GRID()](/reference/sharpmush-help/layout-functions/#grid)
+- [LDATATABLE()](/reference/sharpmush-help/ldatatable-function/#ldatatable)
+- [GRID()](/reference/sharpmush-help/grid-function/#grid)
 - [FIELDS()](/reference/sharpmush-help/fields-function/#fields)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 

@@ -16,7 +16,7 @@ description: "SharpMUSH documentation for @config file"
 
 Files the server reads. These options cannot be changed with `@config/set`.
 
-- `dict_file=<string>`: A file of words, one per line, loaded into the `words` category of [@suggest](/reference/sharpmush-help/sharpcmd/#suggest) at startup, and again whenever the file has changed.
+- `dict_file=<string>`: A file of words, one per line, loaded into the `words` category of [@suggest](/reference/sharpmush-help/suggest-command/#suggest) at startup, and again whenever the file has changed.
 - `access_file=<string>`: Accepted but ignored. Site rules are the `sitelock_rules` option: see [@sitelock](/reference/sharpmush-help/sitelock-command/#sitelock).
 - `names_file=<string>`: Accepted but ignored. Banned names are the `banned_names` option, kept on the web portal's Banned Names page.
 - `colors_file=<string>`: Accepted but ignored. Colour names come from the colors.json file beside the server.

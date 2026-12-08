@@ -65,12 +65,12 @@ en
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [WIKICATEGORY()](/reference/sharpmush-help/sharpwiki/#wikicategory)
-- [WIKILIST()](/reference/sharpmush-help/sharpwiki/#wikilist)
-- [WIKISEARCH()](/reference/sharpmush-help/sharpwiki/#wikisearch)
-- [WIKIRECENT()](/reference/sharpmush-help/sharpwiki/#wikirecent)
-- [WIKIACCESS()](/reference/sharpmush-help/sharpwiki/#wikiaccess)
-- [WIKIMEMBERS()](/reference/sharpmush-help/sharpwiki/#wikimembers)
+- [WIKICATEGORY()](/reference/sharpmush-help/wikicategory-function/#wikicategory)
+- [WIKILIST()](/reference/sharpmush-help/wikilist-function/#wikilist)
+- [WIKISEARCH()](/reference/sharpmush-help/wikisearch-function/#wikisearch)
+- [WIKIRECENT()](/reference/sharpmush-help/wikirecent-function/#wikirecent)
+- [WIKIACCESS()](/reference/sharpmush-help/wikiaccess-function/#wikiaccess)
+- [WIKIMEMBERS()](/reference/sharpmush-help/wikimembers-function/#wikimembers)
 
 </nav>
 

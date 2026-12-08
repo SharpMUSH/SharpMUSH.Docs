@@ -56,10 +56,10 @@ ladd(), lsub(), lmul(), ldiv(), lavg(), lmax() and lmin() come from RhostMUSH an
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LMATH()](/reference/sharpmush-help/sharpfunc/#lmath)
-- [ADD()](/reference/sharpmush-help/sharpfunc/#add)
-- [FDIV()](/reference/sharpmush-help/sharpfunc/#div)
-- [MEAN()](/reference/sharpmush-help/sharpfunc/#avg)
+- [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [ADD()](/reference/sharpmush-help/add-function/#add)
+- [FDIV()](/reference/sharpmush-help/div-function/#div)
+- [MEAN()](/reference/sharpmush-help/avg-function/#avg)
 - [land()](/reference/sharpmush-help/land-function/#land)
 
 </nav>

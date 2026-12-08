@@ -54,10 +54,10 @@ As a special case, using "home" as the `<room>` has the same effect as the home 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [JUMP_OK](/reference/sharpmush-help/sharpflag/#jump_ok)
+- [JUMP_OK](/reference/sharpmush-help/jump_ok/#jump_ok)
 - `[NO_TEL]`
 - `[Z_TEL]`
-- [@atport](/reference/sharpmush-help/sharpcmd/#atport)
+- [@atport](/reference/sharpmush-help/atport-command/#atport)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
 
 </nav>

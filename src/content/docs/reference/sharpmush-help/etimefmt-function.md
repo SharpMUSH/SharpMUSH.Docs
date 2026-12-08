@@ -51,9 +51,9 @@ think etimefmt($2mm $2ss, 500) - [timestring(500)]
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [TIMESTRING()](/reference/sharpmush-help/sharpfunc/#timestring)
+- [TIMESTRING()](/reference/sharpmush-help/timestring-function/#timestring)
 - [timefmt()](/reference/sharpmush-help/timefmt-function/#timefmt)
-- [ETIME()](/reference/sharpmush-help/sharpfunc/#etime)
+- [ETIME()](/reference/sharpmush-help/etime-function/#etime)
 
 </nav>
 

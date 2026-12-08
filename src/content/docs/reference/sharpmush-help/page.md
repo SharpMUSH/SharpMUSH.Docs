@@ -157,11 +157,11 @@ PAGE: End of list
 <span class="help-see-also-label">See Also</span>
 
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
-- [@alias](/reference/sharpmush-help/sharpcmd/#alias)
+- [@alias](/reference/sharpmush-help/alias-command/#alias)
 - [@pageformat](/reference/sharpmush-help/pageformat-command/#pageformat)
 - `pose` and `semipose` (`:` and `;`): [:](/reference/sharpmush-help/pose/)
-- [HAVEN](/reference/sharpmush-help/sharpflag/#haven)
-- [NOSPOOF](/reference/sharpmush-help/sharpflag/#nospoof)
+- [HAVEN](/reference/sharpmush-help/haven/#haven)
+- [NOSPOOF](/reference/sharpmush-help/nospoof/#nospoof)
 - [flags](/reference/sharpmush-help/flags/#flags)
 - [pagerecall()](/reference/sharpmush-help/page-functions/#pagerecall)
 - [pageconversations()](/reference/sharpmush-help/page-functions/#pageconversations)

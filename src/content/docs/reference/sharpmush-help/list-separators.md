@@ -145,9 +145,9 @@ PennMUSH, RhostMUSH and TinyMUX have no `%*` substitution and print `*<|>` for `
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [unmark()](/reference/sharpmush-help/sharpfunc/#unmark)
-- [SHOW_SEPARATORS](/reference/sharpmush-help/sharpflag/#show_separators)
-- [decompose()](/reference/sharpmush-help/sharpfunc/#decompose)
+- [unmark()](/reference/sharpmush-help/unmark-function/#unmark)
+- [SHOW_SEPARATORS](/reference/sharpmush-help/show_separators/#show_separators)
+- [decompose()](/reference/sharpmush-help/decompose-function/#decompose)
 - [@dolist](/reference/sharpmush-help/dolist-command/#dolist)
 - [iter()](/reference/sharpmush-help/iter-function/#iter)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)

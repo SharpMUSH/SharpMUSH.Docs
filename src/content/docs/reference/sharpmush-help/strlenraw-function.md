@@ -32,7 +32,7 @@ strlenraw() comes from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [strlen()](/reference/sharpmush-help/sharpfunc/#strlen)
+- [strlen()](/reference/sharpmush-help/strlen-function/#strlen)
 - [ansi()](/reference/sharpmush-help/ansi-function/#ansi)
 
 </nav>

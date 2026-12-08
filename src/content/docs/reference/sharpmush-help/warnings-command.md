@@ -42,7 +42,7 @@ For examples, see [@warnings building warning profiles](/reference/sharpmush-hel
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@wcheck](/reference/sharpmush-help/sharpcmd/#wcheck)
+- [@wcheck](/reference/sharpmush-help/wcheck-command/#wcheck)
 - `[NO_WARN]`
 
 </nav>

@@ -7,6 +7,10 @@ import remarkInlineDiagrams from './scripts/remark-inline-diagrams.js';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://sharpmush.com',
+  // The HTML and media help file was sharppueb.md.
+  redirects: {
+    '/reference/sharpmush-help/sharppueb': '/reference/sharpmush-help/sharpmedia',
+  },
   markdown: {
       remarkPlugins: [remarkInlineDiagrams],
   },
@@ -22,6 +26,9 @@ export default defineConfig({
               { tag: 'meta', attrs: { property: 'og:image:alt', content: 'SharpMUSH Docs: guides for your next text world. Sharpie shows an illustrated world-building manual.' } },
               { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://sharpmush.com/social/sharpie-docs.png' } },
               { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'SharpMUSH Docs: guides for your next text world. Sharpie shows an illustrated world-building manual.' } },
+              // A help collection's page (sharpfunc, sharpcmd, ...) keeps each topic's old heading id on the
+              // link to the topic's own page, so a link such as sharpfunc/#image goes on to image()'s page.
+              { tag: 'script', content: "addEventListener('DOMContentLoaded',()=>{let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const a=id&&document.getElementById(id);if(a&&a.classList.contains('help-topic-moved'))location.replace(a.href)})" },
           ],
           logo: { src : './src/assets/logo.svg' },
           customCss: ['./src/styles/colors.css', './src/styles/diagrams.css', './src/styles/help.css'],

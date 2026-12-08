@@ -63,9 +63,9 @@ Creates columns of text, each column designated by `<col>` arguments. Each `<col
 <span class="help-see-also-label">See Also</span>
 
 - [CENTER()](/reference/sharpmush-help/center-function/#center)
-- [LJUST()](/reference/sharpmush-help/sharpfunc/#ljust)
-- [RJUST()](/reference/sharpmush-help/sharpfunc/#rjust)
-- [TABLE()](/reference/sharpmush-help/sharpfunc/#table)
+- [LJUST()](/reference/sharpmush-help/ljust-function/#ljust)
+- [RJUST()](/reference/sharpmush-help/rjust-function/#rjust)
+- [TABLE()](/reference/sharpmush-help/table-function/#table)
 
 </nav>
 

@@ -61,7 +61,7 @@ You can control where to look with:<br>
     m - If `<name>` is "me", return `<looker>`'s dbref<br>
     n - Match `<name>` against the names of objects in `<looker>`'s location<br>
     p - If `<name>` begins with a *, match the rest against player names<br>
-    z - English-style matching (my 2nd book) of `<name>` (see [MATCHING](/reference/sharpmush-help/sharptop/#matching))<br>
+    z - English-style matching (my 2nd book) of `<name>` (see [MATCHING](/reference/sharpmush-help/matching/#matching))<br>
     * - All of the above (try a complete match). Default when no match parameters are given.<br>
     y - Match `<name>` against player names whether it begins with a * or not<br>
     x - Only match objects with the exact name `<name>`, no partial matches<br>
@@ -72,13 +72,13 @@ Just string all the parameters together. Spaces are ignored, so you can use spac
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [NUM()](/reference/sharpmush-help/sharpfunc/#num)
-- [RNUM()](/reference/sharpmush-help/sharpfunc/#rnum)
-- [PMATCH()](/reference/sharpmush-help/sharpfunc/#pmatch)
-- [ROOM()](/reference/sharpmush-help/sharpfunc/#room)
-- [WHERE()](/reference/sharpmush-help/sharpfunc/#where)
-- [RLOC()](/reference/sharpmush-help/sharpfunc/#rloc)
-- [FINDABLE()](/reference/sharpmush-help/sharpfunc/#findable)
+- [NUM()](/reference/sharpmush-help/num-function/#num)
+- [RNUM()](/reference/sharpmush-help/rnum-function/#rnum)
+- [PMATCH()](/reference/sharpmush-help/pmatch-function/#pmatch)
+- [ROOM()](/reference/sharpmush-help/room-function/#room)
+- [WHERE()](/reference/sharpmush-help/where-function/#where)
+- [RLOC()](/reference/sharpmush-help/rloc-function/#rloc)
+- [FINDABLE()](/reference/sharpmush-help/findable-function/#findable)
 
 </nav>
 

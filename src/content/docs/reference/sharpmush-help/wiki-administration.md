@@ -14,7 +14,7 @@ description: "SharpMUSH documentation for Wiki Administration"
     {"id": "permissions", "heading": "Wiki permissions", "lookup": "wiki permissions", "aliases": ["WIKI-PERMISSIONS"]},
     {"id": "combining", "heading": "How requirements combine", "lookup": "wiki requirements combined"},
     {"id": "requirements", "heading": "Wiki requirements", "lookup": "wiki requirements", "aliases": ["@WIKI/REQUIRE", "@WIKI/ACCESS"]},
-    {"id": "private-pages", "heading": "Private pages", "lookup": "wiki private pages", "aliases": ["@WIKI/MEMBER", "@WIKI/PRIVATE", "WIKI-MEMBERS"]}
+    {"id": "private-pages", "heading": "Private pages", "lookup": "wiki private pages", "aliases": ["@WIKI/MEMBER", "@WIKI/PRIVATE", "@WIKI/PUBLIC", "WIKI-MEMBERS"]}
   ],
   "redirects": {"wiki administration commands": "wiki administration"}
 }
@@ -100,7 +100,7 @@ From softcode, `wikiaccess(<page>, <action>[, <player>])` returns 1 or 0.
 <span class="help-see-also-label">See Also</span>
 
 - [wiki administration](/reference/sharpmush-help/wiki-administration/#wiki-administration)
-- [WIKIACCESS()](/reference/sharpmush-help/sharpwiki/#wikiaccess)
+- [WIKIACCESS()](/reference/sharpmush-help/wikiaccess-function/#wikiaccess)
 - [roles](/reference/sharpmush-help/roles/#roles)
 - [@permission](/reference/sharpmush-help/permission-command/#permission)
 
@@ -111,10 +111,13 @@ From softcode, `wikiaccess(<page>, <action>[, <player>])` returns 1 or 0.
 
 - `@wiki/create/private <title>=<markdown>`
 - `@wiki/member <page>[=<player or role:slug>[/<level>]]`
+- `@wiki/public <page>`
 
 A private page is read only by its members and `wiki.admin` holders; to anyone else it does not exist. A member is a character, or everyone holding a role (`role:<slug>`). A `reader` reads, a `contributor` also edits, and a `lead` also lets people in and out. Membership never lifts other requirements: a contributor still needs `wiki.edit`.
 
 `/create/private` makes you the page's lead. `@wiki/member <page>` lists the members; `=<who>/<level>` lets someone in or changes their level, and `=<who>` takes them out. Only a lead does these, and the page always keeps one character as its lead. Only `wiki.admin` makes a public page private. Someone who may not see a private page is told only that its title is taken.
+
+`@wiki/public <page>` makes a private page public again: every member is taken out at once, and what the page requires to read or edit it stays. A lead of the page or a `wiki.admin` holder does it.
 
 ```sharp
 > @wiki/member Harbour Fire=Ines/contributor
@@ -126,8 +129,8 @@ Output: one line. The `casefiles` package builds its case files on private pages
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [WIKIMEMBERS()](/reference/sharpmush-help/sharpwiki/#wikimembers)
-- [WIKIMEMBER()](/reference/sharpmush-help/sharpwiki/#wikimember)
+- [WIKIMEMBERS()](/reference/sharpmush-help/wikimembers-function/#wikimembers)
+- [WIKIMEMBER()](/reference/sharpmush-help/wikimember-function/#wikimember)
 
 </nav>
 

@@ -56,7 +56,7 @@ God can add, delete, and otherwise manipulate power definitions.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [POWERS()](/reference/sharpmush-help/sharpfunc/#powers)
+- [POWERS()](/reference/sharpmush-help/powers-function/#powers)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)
 - [roles](/reference/sharpmush-help/roles/#roles)
 
@@ -109,6 +109,6 @@ A new power starts out applying to players only, with no single-letter abbreviat
 
 `@power/letter <power>=<letter>`: the power's one-character abbreviation, which must not collide with that of another power applying to the same object type(s). A power with no letter does not appear in a list of power characters, but can still be tested for by name.<br>
 `@power/type <power>=<type(s)>`: the comma- or space-separated list of types the power applies to: one or more of 'room', 'thing', 'player', 'exit'.<br>
-`@power/restrict <power>=<permissions>`: the list of permissions governing who can set, see and reset the power. See [flag permissions](/reference/sharpmush-help/sharpcmd/#flag-permissions) for details.
+`@power/restrict <power>=<permissions>`: the list of permissions governing who can set, see and reset the power. See [flag permissions](/reference/sharpmush-help/flag-permissions/#flag-permissions) for details.
 
 Powers added with `@power/add` are stored in the database, and do not need to be re-added at startup. They are treated exactly as any other power in the server, except that they are never system powers and so remain deletable and disableable.

@@ -29,7 +29,7 @@ Returns `<text>`, sent as `<stand-in>` to a client that cannot show it. A client
 
 - [CHARSET](/reference/sharpmush-help/charset/#charset)
 - [@ASCII](/reference/sharpmush-help/ascii-command/#ascii)
-- [STRIPACCENTS()](/reference/sharpmush-help/sharpfunc/#stripaccents)
+- [STRIPACCENTS()](/reference/sharpmush-help/stripaccents-function/#stripaccents)
 
 </nav>
 

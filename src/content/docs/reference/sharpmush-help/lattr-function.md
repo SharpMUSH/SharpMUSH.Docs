@@ -41,12 +41,12 @@ With the `rhost_lattr` option on, lattr() and lattrp() take RhostMUSH's argument
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [NATTR()](/reference/sharpmush-help/sharpfunc/#nattr)
-- [XATTR()](/reference/sharpmush-help/sharpfunc/#xattr)
-- [HASATTR()](/reference/sharpmush-help/sharpfunc/#hasattr)
-- [examine](/reference/sharpmush-help/sharpcmd/#examine)
+- [NATTR()](/reference/sharpmush-help/nattr-function/#nattr)
+- [XATTR()](/reference/sharpmush-help/xattr-function/#xattr)
+- [HASATTR()](/reference/sharpmush-help/hasattr-function/#hasattr)
+- [examine](/reference/sharpmush-help/examine/#examine)
 - [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)
-- [GREP()](/reference/sharpmush-help/sharpfunc/#grep)
+- [GREP()](/reference/sharpmush-help/grep-function/#grep)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 
 </nav>

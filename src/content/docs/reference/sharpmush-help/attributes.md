@@ -44,18 +44,18 @@ Standard Attributes: (see `@list/attribs` for the complete list)
 
 |                |              |                  |                |                |
 |----------------|--------------|------------------|----------------|----------------|
-| [@AAHEAR](/reference/sharpmush-help/sharpcmd/#ahear)      | [@ACLONE](/reference/sharpmush-help/sharpcmd/#aclone)    | [@ACONNECT](/reference/sharpmush-help/sharpcmd/#aconnect)      | [@ADESCRIBE](/reference/sharpmush-help/sharpcmd/#adescribe)   | [@ADISCONNECT](/reference/sharpmush-help/sharpcmd/#adisconnect) |
-| [@ADROP](/reference/sharpmush-help/sharpcmd/#adrop)       | [@AEFAIL](/reference/sharpmush-help/sharpcmd/#aefail)    | [@AENTER](/reference/sharpmush-help/sharpcmd/#aenter)        | [@AFAILURE](/reference/sharpmush-help/sharpcmd/#afailure)    | [@AHEAR](/reference/sharpmush-help/sharpcmd/#ahear)       |
-| [@ALEAVE](/reference/sharpmush-help/sharpcmd/#leave)      | [@ALFAIL](/reference/sharpmush-help/sharpcmd/#lfail)    | [@AMHEAR](/reference/sharpmush-help/sharpcmd/#ahear)        | [@AMOVE](/reference/sharpmush-help/sharpcmd/#move)       | [@APAYMENT](/reference/sharpmush-help/sharpcmd/#apayment)    |
-| [@ASUCCESS](/reference/sharpmush-help/sharpcmd/#asuccess)    | [@AWAY](/reference/sharpmush-help/sharpcmd/#away)      | [@CHARGES](/reference/sharpmush-help/charges-command/#charges)       | [@COST](/reference/sharpmush-help/sharpcmd/#cost)        | [@DESCRIBE](/reference/sharpmush-help/sharpcmd/#describe)    |
-| [@DROP](/reference/sharpmush-help/sharpcmd/#adrop)        | [@EALIAS](/reference/sharpmush-help/sharpcmd/#ealias)    | [@EFAIL](/reference/sharpmush-help/sharpcmd/#aefail)         | [@ENTER](/reference/sharpmush-help/sharpcmd/#aenter)       | [@FAILURE](/reference/sharpmush-help/sharpcmd/#afailure)     |
-| [@FORWARDLIST](/reference/sharpmush-help/sharpcmd/#forwardlist) | [@HAVEN](/reference/sharpmush-help/sharpcmd/#haven)     | [@IDESCRIBE](/reference/sharpmush-help/sharpcmd/#idescribe)     | [@IDLE](/reference/sharpmush-help/sharpcmd/#idle)        | [@LALIAS](/reference/sharpmush-help/sharpcmd/#ealias)      |
-| [LAST](/reference/sharpmush-help/sharptop/#last) (*)     | [LASTIP](/reference/sharpmush-help/sharptop/#lastsite) (*) | [LASTLOGOUT](/reference/sharpmush-help/sharptop/#last) (*) | [LASTSITE](/reference/sharpmush-help/sharptop/#lastsite) (*) | [@LEAVE](/reference/sharpmush-help/sharpcmd/#leave)       |
-| [@LFAIL](/reference/sharpmush-help/sharpcmd/#lfail)       | [@LISTEN](/reference/sharpmush-help/listen-command/#listen)    | [@MOVE](/reference/sharpmush-help/sharpcmd/#move)          | [@ODESCRIBE](/reference/sharpmush-help/sharpcmd/#adescribe)   | [@ODROP](/reference/sharpmush-help/sharpcmd/#adrop)       |
-| [@OEFAIL](/reference/sharpmush-help/sharpcmd/#aefail)      | [@OENTER](/reference/sharpmush-help/sharpcmd/#aenter)    | [@OFAILURE](/reference/sharpmush-help/sharpcmd/#afailure)      | [@OLEAVE](/reference/sharpmush-help/sharpcmd/#leave)      | [@OLFAIL](/reference/sharpmush-help/sharpcmd/#lfail)      |
-| [@OMOVE](/reference/sharpmush-help/sharpcmd/#move)       | [@OPAYMENT](/reference/sharpmush-help/sharpcmd/#apayment)  | [@OSUCCESS](/reference/sharpmush-help/sharpcmd/#asuccess)      | [@OXENTER](/reference/sharpmush-help/sharpcmd/#aenter)     | [@OXLEAVE](/reference/sharpmush-help/sharpcmd/#leave)     |
-| [@OXMOVE](/reference/sharpmush-help/sharpcmd/#move)      | [@PAYMENT](/reference/sharpmush-help/sharpcmd/#apayment)   | [QUEUE](/reference/sharpmush-help/queue/#queue) (*)      | [RQUOTA](/reference/sharpmush-help/sharptop/#rquota) (*)   | [@RUNOUT](/reference/sharpmush-help/charges-command/#charges)      |
-| [@SEX](/reference/sharpmush-help/sharpcmd/#sex)         | [@STARTUP](/reference/sharpmush-help/sharpcmd/#startup)   | [@SUCCESS](/reference/sharpmush-help/sharpcmd/#asuccess)       | TFPREFIX       |                |
+| [@AAHEAR](/reference/sharpmush-help/ahear-command/#ahear)      | [@ACLONE](/reference/sharpmush-help/aclone-command/#aclone)    | [@ACONNECT](/reference/sharpmush-help/aconnect-command/#aconnect)      | [@ADESCRIBE](/reference/sharpmush-help/adescribe-command/#adescribe)   | [@ADISCONNECT](/reference/sharpmush-help/adisconnect-command/#adisconnect) |
+| [@ADROP](/reference/sharpmush-help/adrop-command/#adrop)       | [@AEFAIL](/reference/sharpmush-help/aefail-command/#aefail)    | [@AENTER](/reference/sharpmush-help/aenter-command/#aenter)        | [@AFAILURE](/reference/sharpmush-help/afailure-command/#afailure)    | [@AHEAR](/reference/sharpmush-help/ahear-command/#ahear)       |
+| [@ALEAVE](/reference/sharpmush-help/leave-command/#leave)      | [@ALFAIL](/reference/sharpmush-help/lfail-command/#lfail)    | [@AMHEAR](/reference/sharpmush-help/ahear-command/#ahear)        | [@AMOVE](/reference/sharpmush-help/move-command/#move)       | [@APAYMENT](/reference/sharpmush-help/apayment-command/#apayment)    |
+| [@ASUCCESS](/reference/sharpmush-help/asuccess-command/#asuccess)    | [@AWAY](/reference/sharpmush-help/away-command/#away)      | [@CHARGES](/reference/sharpmush-help/charges-command/#charges)       | [@COST](/reference/sharpmush-help/cost-command/#cost)        | [@DESCRIBE](/reference/sharpmush-help/describe-command/#describe)    |
+| [@DROP](/reference/sharpmush-help/adrop-command/#adrop)        | [@EALIAS](/reference/sharpmush-help/ealias-command/#ealias)    | [@EFAIL](/reference/sharpmush-help/aefail-command/#aefail)         | [@ENTER](/reference/sharpmush-help/aenter-command/#aenter)       | [@FAILURE](/reference/sharpmush-help/afailure-command/#afailure)     |
+| [@FORWARDLIST](/reference/sharpmush-help/forwardlist-command/#forwardlist) | [@HAVEN](/reference/sharpmush-help/haven-command/#haven)     | [@IDESCRIBE](/reference/sharpmush-help/idescribe-command/#idescribe)     | [@IDLE](/reference/sharpmush-help/idle-command/#idle)        | [@LALIAS](/reference/sharpmush-help/ealias-command/#ealias)      |
+| [LAST](/reference/sharpmush-help/last/#last) (*)     | [LASTIP](/reference/sharpmush-help/lastsite/#lastsite) (*) | [LASTLOGOUT](/reference/sharpmush-help/last/#last) (*) | [LASTSITE](/reference/sharpmush-help/lastsite/#lastsite) (*) | [@LEAVE](/reference/sharpmush-help/leave-command/#leave)       |
+| [@LFAIL](/reference/sharpmush-help/lfail-command/#lfail)       | [@LISTEN](/reference/sharpmush-help/listen-command/#listen)    | [@MOVE](/reference/sharpmush-help/move-command/#move)          | [@ODESCRIBE](/reference/sharpmush-help/adescribe-command/#adescribe)   | [@ODROP](/reference/sharpmush-help/adrop-command/#adrop)       |
+| [@OEFAIL](/reference/sharpmush-help/aefail-command/#aefail)      | [@OENTER](/reference/sharpmush-help/aenter-command/#aenter)    | [@OFAILURE](/reference/sharpmush-help/afailure-command/#afailure)      | [@OLEAVE](/reference/sharpmush-help/leave-command/#leave)      | [@OLFAIL](/reference/sharpmush-help/lfail-command/#lfail)      |
+| [@OMOVE](/reference/sharpmush-help/move-command/#move)       | [@OPAYMENT](/reference/sharpmush-help/apayment-command/#apayment)  | [@OSUCCESS](/reference/sharpmush-help/asuccess-command/#asuccess)      | [@OXENTER](/reference/sharpmush-help/aenter-command/#aenter)     | [@OXLEAVE](/reference/sharpmush-help/leave-command/#leave)     |
+| [@OXMOVE](/reference/sharpmush-help/move-command/#move)      | [@PAYMENT](/reference/sharpmush-help/apayment-command/#apayment)   | [QUEUE](/reference/sharpmush-help/queue/#queue) (*)      | [RQUOTA](/reference/sharpmush-help/rquota/#rquota) (*)   | [@RUNOUT](/reference/sharpmush-help/charges-command/#charges)      |
+| [@SEX](/reference/sharpmush-help/sex-command/#sex)         | [@STARTUP](/reference/sharpmush-help/startup-command/#startup)   | [@SUCCESS](/reference/sharpmush-help/asuccess-command/#asuccess)       | TFPREFIX       |                |
 
 ### Attribute contents
 
@@ -66,7 +66,7 @@ Standard attributes can be set using one of the following commands:<br>
     `@set` `<object>`=`<attribute name>`:`<content>`<br>
     &`<attribute name>` `<object>`=`<content>`
 
-It is also possible to have non-standard attributes, which can be named anything you like. Please see [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/sharptop/#non-standard-attributes) for more information on those.
+It is also possible to have non-standard attributes, which can be named anything you like. Please see [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/non-standard-attributes/#non-standard-attributes) for more information on those.
 
 ### Abbreviating names
 
@@ -82,7 +82,7 @@ will set your ADESCRIBE attribute just as
   ```
 would.
 
-To see the attributes that are set on you or on any of the objects you own, you should use the "examine" command. See [examine](/reference/sharpmush-help/sharpcmd/#examine).
+To see the attributes that are set on you or on any of the objects you own, you should use the "examine" command. See [examine](/reference/sharpmush-help/examine/#examine).
 
 ### Attribute ownership
 
@@ -93,16 +93,16 @@ In addition to the standard attributes with pre-set effects, there are some spec
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ATTRIB-OWNERSHIP](/reference/sharpmush-help/sharptop/#attribute-ownership)
+- [ATTRIB-OWNERSHIP](/reference/sharpmush-help/attribute-ownership/#attribute-ownership)
 - [@set](/reference/sharpmush-help/set-command/#set)
-- [examine](/reference/sharpmush-help/sharpcmd/#examine)
-- [@atrchown](/reference/sharpmush-help/sharpcmd/#atrchown)
-- [@atrlock](/reference/sharpmush-help/sharpcmd/#atrlock)
-- [HASATTR()](/reference/sharpmush-help/sharpfunc/#hasattr)
-- [GET()](/reference/sharpmush-help/sharpfunc/#get)
-- [V()](/reference/sharpmush-help/sharpfunc/#v)
-- [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/sharptop/#non-standard-attributes)
-- [SETTING-ATTRIBUTES](/reference/sharpmush-help/sharptop/#setting-attributes)
+- [examine](/reference/sharpmush-help/examine/#examine)
+- [@atrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
+- [@atrlock](/reference/sharpmush-help/atrlock-command/#atrlock)
+- [HASATTR()](/reference/sharpmush-help/hasattr-function/#hasattr)
+- [GET()](/reference/sharpmush-help/get-function/#get)
+- [V()](/reference/sharpmush-help/v-function/#v)
+- [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/non-standard-attributes/#non-standard-attributes)
+- [SETTING-ATTRIBUTES](/reference/sharpmush-help/setting-attributes/#setting-attributes)
 - [attribute trees](/reference/sharpmush-help/attribute-trees/#attribute-trees)
 
 </nav>

@@ -19,7 +19,7 @@ description: "SharpMUSH documentation for charset"
 `SOCKSET charset=<utf-8|latin-1|ascii|auto>`<br>
 `@SOCKSET [me|<descriptor>]=charset,<utf-8|latin-1|ascii|auto>`
 
-SharpMUSH writes to your connection in UTF-8 when your client agrees to it during telnet negotiation, says it can in the terminal type it reports, or is a terminal SharpMUSH knows (see [TERMINAL](/reference/sharpmush-help/sharpcmd/#terminal)). A client that agrees to Latin-1 is written in Latin-1, and one that says neither is sent plain ASCII.
+SharpMUSH writes to your connection in UTF-8 when your client agrees to it during telnet negotiation, says it can in the terminal type it reports, or is a terminal SharpMUSH knows (see [TERMINAL](/reference/sharpmush-help/terminal/#terminal)). A client that agrees to Latin-1 is written in Latin-1, and one that says neither is sent plain ASCII.
 
 'SOCKSET charset' names the character set yourself, for a client SharpMUSH guesses wrong. 'auto' goes back to what your client negotiated or reported. 'SOCKSET stripaccents=yes' sends ASCII whatever this is set to.
 
@@ -52,7 +52,7 @@ A game can choose its own stand-ins, which come before the ones above; see [@ASC
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
 - [TERMINFO()](/reference/sharpmush-help/terminfo-function/#terminfo)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
-- [STRIPACCENTS()](/reference/sharpmush-help/sharpfunc/#stripaccents)
+- [STRIPACCENTS()](/reference/sharpmush-help/stripaccents-function/#stripaccents)
 - [@ASCII](/reference/sharpmush-help/ascii-command/#ascii)
 
 </nav>

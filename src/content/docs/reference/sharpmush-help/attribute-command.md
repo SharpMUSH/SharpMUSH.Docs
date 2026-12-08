@@ -268,8 +268,8 @@ Output: once the package is installed, ``@attribute HP`` shows ``Watch: WATCH`HP
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
 - [@set](/reference/sharpmush-help/set-command/#set)
-- [@atrchown](/reference/sharpmush-help/sharpcmd/#atrchown)
-- [@atrlock](/reference/sharpmush-help/sharpcmd/#atrlock)
+- [@atrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
+- [@atrlock](/reference/sharpmush-help/atrlock-command/#atrlock)
 - [@list](/reference/sharpmush-help/list-command/#list)
 
 </nav>

@@ -35,12 +35,12 @@ The `/spoof` switch causes nospoof notifications to show the enactor's dbref ins
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@emit](/reference/sharpmush-help/sharpcmd/#emit)
+- [@emit](/reference/sharpmush-help/emit-command/#emit)
 - [@pemit](/reference/sharpmush-help/pemit-command/#pemit)
-- [@nspemit](/reference/sharpmush-help/sharpcmd/#nspemit)
-- [OEMIT()](/reference/sharpmush-help/sharpfunc/#oemit)
-- [NOSPOOF](/reference/sharpmush-help/sharpflag/#nospoof)
-- [SPOOFING](/reference/sharpmush-help/sharptop/#spoofing)
+- [@nspemit](/reference/sharpmush-help/nspemit-command/#nspemit)
+- [OEMIT()](/reference/sharpmush-help/oemit-function/#oemit)
+- [NOSPOOF](/reference/sharpmush-help/nospoof/#nospoof)
+- [SPOOFING](/reference/sharpmush-help/spoofing/#spoofing)
 
 </nav>
 

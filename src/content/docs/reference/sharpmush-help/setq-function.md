@@ -66,12 +66,12 @@ With exactly three arguments, the third is a label: another name for the registe
 <span class="help-see-also-label">See Also</span>
 
 - [setqm()](/reference/sharpmush-help/setqm-function/#setqm)
-- [R()](/reference/sharpmush-help/sharpfunc/#r)
-- [LISTQ()](/reference/sharpmush-help/sharpfunc/#listq)
-- [LETQ()](/reference/sharpmush-help/sharpfunc/#letq)
-- [LOCALIZE()](/reference/sharpmush-help/sharpfunc/#localize)
+- [R()](/reference/sharpmush-help/r-function/#r)
+- [LISTQ()](/reference/sharpmush-help/listq-function/#listq)
+- [LETQ()](/reference/sharpmush-help/letq-function/#letq)
+- [LOCALIZE()](/reference/sharpmush-help/localize-function/#localize)
 - [ulocal()](/reference/sharpmush-help/ulocal-function/#ulocal)
-- [REGISTERS()](/reference/sharpmush-help/sharpfunc/#registers)
+- [REGISTERS()](/reference/sharpmush-help/registers-function/#registers)
 - [nameq()](/reference/sharpmush-help/nameq-function/#nameq)
 
 </nav>

@@ -29,7 +29,7 @@ New telnet connections start with graphics=auto. Before the connect screen Sharp
 
 ### Drawing methods
 
-- auto: chooses a drawing method (see [TERMINAL](/reference/sharpmush-help/sharpcmd/#terminal)): kitty first, then iterm2, then sixel, then blocks. Setting it asks a known terminal for its capabilities; replies take priority over client-profile assumptions. A MUD client or an unknown client is not asked, because it would print the questions; without evidence it gets blocks. Also accepted as 'on' or 'yes'.
+- auto: chooses a drawing method (see [TERMINAL](/reference/sharpmush-help/terminal/#terminal)): kitty first, then iterm2, then sixel, then blocks. Setting it asks a known terminal for its capabilities; replies take priority over client-profile assumptions. A MUD client or an unknown client is not asked, because it would print the questions; without evidence it gets blocks. Also accepted as 'on' or 'yes'.
 - detect: selects auto and asks the client what it can draw, whatever the client is. An unknown terminal can use Sixel or Kitty when it answers; a MUD client may print the questions. Replies are processed immediately, without Enter or another command. Setting auto again repeats the probe for a known terminal. A silent client remains unknown; silence is not a rejection.
 - kitty: the Kitty graphics protocol (kitty, Ghostty, Rio). The picture is sent once per connection and drawn in its cells as text, so it scrolls and wraps like text.
 - iterm2: iTerm2 inline images (iTerm2, WezTerm, Konsole, mintty, Visual Studio Code, Rio, mlterm).
@@ -43,7 +43,7 @@ Kitty pictures and half blocks are only sent to a connection receiving UTF-8. A 
 
 While pictures are off, a picture is written as its address, which you can open and which some clients show as a picture of their own. A figure with text art shows its art. A screen reader gets the picture's description instead; SOCKSET alttext=on asks for descriptions, and alttext=off for addresses, either way. The game's own pictures have an address only once mud_url is set.
 
-A picture appears in the space its text art takes, so whatever is laid out around it stays where it is. The first time a picture is shown it may appear as its text art while the game fetches it. A moving picture shows its first frame unless animation is on; see [ANIMATION](/reference/sharpmush-help/sharpcmd/#animation).
+A picture appears in the space its text art takes, so whatever is laid out around it stays where it is. The first time a picture is shown it may appear as its text art while the game fetches it. A moving picture shows its first frame unless animation is on; see [ANIMATION](/reference/sharpmush-help/animation/#animation).
 
 Example:
 ```sharp
@@ -61,9 +61,9 @@ Use [graphics methods](/reference/sharpmush-help/graphics/#drawing-methods) to s
 <span class="help-see-also-label">See Also</span>
 
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
-- [ANIMATION](/reference/sharpmush-help/sharpcmd/#animation)
-- [TERMINAL](/reference/sharpmush-help/sharpcmd/#terminal)
-- [HYPERLINKS](/reference/sharpmush-help/sharpcmd/#hyperlinks)
+- [ANIMATION](/reference/sharpmush-help/animation/#animation)
+- [TERMINAL](/reference/sharpmush-help/terminal/#terminal)
+- [HYPERLINKS](/reference/sharpmush-help/hyperlinks/#hyperlinks)
 - [TERMINFO()](/reference/sharpmush-help/terminfo-function/#terminfo)
 - [FIGURE()](/reference/sharpmush-help/figure-function/#figure)
 

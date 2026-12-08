@@ -29,7 +29,7 @@ description: "SharpMUSH documentation for tagref()"
 
 Functions over the tags [@tag](/reference/sharpmush-help/tag-command/#tag) and `@ltag` keep. A tag is looked up as `#<tag>` is: the world's tag of that name, else one of your own.
 
-- `tagref()` returns the dbref `<tag>` names, or `#-1`. A leading `#` is allowed. RhostMUSH calls it `tag()`; here [tag()](/reference/sharpmush-help/sharppueb/#tag) writes HTML.
+- `tagref()` returns the dbref `<tag>` names, or `#-1`. A leading `#` is allowed. RhostMUSH calls it `tag()`; here [tag()](/reference/sharpmush-help/tag-function/#tag) writes HTML.
 - `istag()` returns 1 when `<string>` is `#` followed by a tag that names an object, else 0.
 - `listtags()` returns every tag as `<tag>|<dbref>`. Given `<object>`, it returns the names of the tags that name it.
 - `tagmatch()` returns the names of the tags that match the wildcard `<pattern>`.

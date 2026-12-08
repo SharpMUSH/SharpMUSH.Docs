@@ -45,8 +45,8 @@ These functions come from TinyMUX, and inzone()'s second form from RhostMUSH.
 <span class="help-see-also-label">See Also</span>
 
 - [LZONE()](/reference/sharpmush-help/lzone-function/#lzone)
-- [ZFIND()](/reference/sharpmush-help/sharpfunc/#zfind)
-- [ZONE()](/reference/sharpmush-help/sharpfunc/#zone)
+- [ZFIND()](/reference/sharpmush-help/zfind-function/#zfind)
+- [ZONE()](/reference/sharpmush-help/zone-function/#zone)
 - [zones](/reference/sharpmush-help/zones/#zones)
 
 </nav>

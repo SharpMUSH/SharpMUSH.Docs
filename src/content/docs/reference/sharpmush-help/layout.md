@@ -60,7 +60,7 @@ description: "SharpMUSH documentation for Layout Functions"
 -->
 ## Layout Functions
 
-Boxes, titled rules, columns, labelled fields, trees and pictures, described once. A telnet client gets box art, the same kind [ALIGN()](/reference/sharpmush-help/align/#align), [CENTER()](/reference/sharpmush-help/center-function/#center) and [REPEAT()](/reference/sharpmush-help/sharpfunc/#repeat) draw. The web portal draws the same layout as page structure: a bordered card, columns that wrap on a narrow screen, a definition list, a nested list, a real picture.
+Boxes, titled rules, columns, labelled fields, trees and pictures, described once. A telnet client gets box art, the same kind [ALIGN()](/reference/sharpmush-help/align/#align), [CENTER()](/reference/sharpmush-help/center-function/#center) and [REPEAT()](/reference/sharpmush-help/repeat-function/#repeat) draw. The web portal draws the same layout as page structure: a bordered card, columns that wrap on a narrow screen, a definition list, a nested list, a real picture.
 
 The l-prefixed forms take their items as one list instead of an argument each, for code that only knows how many there are when it runs, such as a row per player from one [ITER()](/reference/sharpmush-help/iter-function/#iter).
 
@@ -80,20 +80,20 @@ The l-prefixed forms take their items as one list instead of an argument each, f
 |---|---|
 | [BOX()](/reference/sharpmush-help/box-function/#box) | a frame with a title in its top edge |
 | [RULE()](/reference/sharpmush-help/rule-function/#rule) | a line across, with a title in it |
-| [FLEX()](/reference/sharpmush-help/flex-function/#flex), [LFLEX()](/reference/sharpmush-help/layout-functions/#lflex) and [ITEM()](/reference/sharpmush-help/layout-functions/#item) | things side by side |
-| [FIELDS()](/reference/sharpmush-help/fields-function/#fields) and [LFIELDS()](/reference/sharpmush-help/layout-functions/#lfields) | labels and values, the values lined up |
-| [TREE()](/reference/sharpmush-help/tree-function/#tree), [LTREE()](/reference/sharpmush-help/layout-functions/#ltree), [NODE()](/reference/sharpmush-help/layout-functions/#node) and [LNODE()](/reference/sharpmush-help/layout-functions/#lnode) | items under their parents |
+| [FLEX()](/reference/sharpmush-help/flex-function/#flex), [LFLEX()](/reference/sharpmush-help/lflex-function/#lflex) and [ITEM()](/reference/sharpmush-help/item-function/#item) | things side by side |
+| [FIELDS()](/reference/sharpmush-help/fields-function/#fields) and [LFIELDS()](/reference/sharpmush-help/lfields-function/#lfields) | labels and values, the values lined up |
+| [TREE()](/reference/sharpmush-help/tree-function/#tree), [LTREE()](/reference/sharpmush-help/ltree-function/#ltree), [NODE()](/reference/sharpmush-help/node-function/#node) and [LNODE()](/reference/sharpmush-help/lnode-function/#lnode) | items under their parents |
 | [FIGURE()](/reference/sharpmush-help/figure-function/#figure) | a picture, with text art for a terminal |
 | [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge) | a bar filled to a value |
 | [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets) | a bulleted or numbered list |
-| [GRID()](/reference/sharpmush-help/layout-functions/#grid) | short items in as many columns as fit |
-| [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable), [LDATATABLE()](/reference/sharpmush-help/layout-functions/#ldatatable) and [DATACOLUMNS()](/reference/sharpmush-help/datacolumns-function/#datacolumns) | a table that gives way on a narrow screen, given by rows or by columns |
+| [GRID()](/reference/sharpmush-help/grid-function/#grid) | short items in as many columns as fit |
+| [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable), [LDATATABLE()](/reference/sharpmush-help/ldatatable-function/#ldatatable) and [DATACOLUMNS()](/reference/sharpmush-help/datacolumns-function/#datacolumns) | a table that gives way on a narrow screen, given by rows or by columns |
 | [SCHEMARENDER()](/reference/sharpmush-help/schema-functions/#schemarender) | a portal view or form, from the same document and data |
 | [GRADIENT()](/reference/sharpmush-help/gradient-function/#gradient) | text shaded through colours |
-| [BADGE()](/reference/sharpmush-help/layout-functions/#badge) | a coloured status tag |
+| [BADGE()](/reference/sharpmush-help/badge-function/#badge) | a coloured status tag |
 | [TONE()](/reference/sharpmush-help/tone-function/#tone) | text in a theme colour, which each reader sees in their own theme |
 | [NOTICE()](/reference/sharpmush-help/notice-function/#notice) | a message led by the badge of the system it comes from |
-| [THEMES()](/reference/sharpmush-help/layout-functions/#themes), [THEME()](/reference/sharpmush-help/layout-functions/#theme) and [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch) | colour themes for layouts; see [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes) |
+| [THEMES()](/reference/sharpmush-help/themes-function/#themes), [THEME()](/reference/sharpmush-help/theme-function/#theme) and [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch) | colour themes for layouts; see [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes) |
 
 ### Text and nesting
 
@@ -112,11 +112,11 @@ Layouts nest. A `flex()`, `fields()` or `tree()` on a line of its own inside a `
 - [FIGURE()](/reference/sharpmush-help/figure-function/#figure)
 - [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge)
 - [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets)
-- [GRID()](/reference/sharpmush-help/layout-functions/#grid)
+- [GRID()](/reference/sharpmush-help/grid-function/#grid)
 - [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable)
 - [DATACOLUMNS()](/reference/sharpmush-help/datacolumns-function/#datacolumns)
 - [GRADIENT()](/reference/sharpmush-help/gradient-function/#gradient)
-- [BADGE()](/reference/sharpmush-help/layout-functions/#badge)
+- [BADGE()](/reference/sharpmush-help/badge-function/#badge)
 - [NOTICE()](/reference/sharpmush-help/notice-function/#notice)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)

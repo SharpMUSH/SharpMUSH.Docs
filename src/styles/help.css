@@ -48,3 +48,23 @@
 .sl-markdown-content nav.help-see-also-names a:focus-visible {
 	border-color: var(--sl-color-accent);
 }
+
+/* A collection's page (sharpfunc, sharpcmd, ...) lists its topics, each on a page of its own, in
+   columns of names as the game's help index does. */
+.sl-markdown-content ul.help-topic-index {
+	columns: 14rem;
+	column-gap: 2rem;
+	padding: 0;
+	list-style: none;
+	font-family: var(--__sl-font-mono);
+	font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content ul.help-topic-index > li {
+	margin: 0 0 0.25rem;
+	break-inside: avoid;
+}
+
+.sl-markdown-content .help-topic-aliases {
+	color: var(--sl-color-gray-3);
+}

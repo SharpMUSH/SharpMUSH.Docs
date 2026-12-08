@@ -42,7 +42,7 @@ Output: a client that draws 256 colours.
 <span class="help-see-also-label">See Also</span>
 
 - [terminfo()](/reference/sharpmush-help/terminfo-function/#terminfo)
-- [width()](/reference/sharpmush-help/sharpfunc/#width)
+- [width()](/reference/sharpmush-help/width-function/#width)
 - [ansi()](/reference/sharpmush-help/ansi-function/#ansi)
 
 </nav>

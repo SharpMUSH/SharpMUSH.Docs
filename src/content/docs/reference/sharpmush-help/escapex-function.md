@@ -44,8 +44,8 @@ escapex() comes from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [escape()](/reference/sharpmush-help/sharpfunc/#escape)
-- [secure()](/reference/sharpmush-help/sharpfunc/#secure)
+- [escape()](/reference/sharpmush-help/escape-function/#escape)
+- [secure()](/reference/sharpmush-help/secure-function/#secure)
 
 </nav>
 

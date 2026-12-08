@@ -18,7 +18,7 @@ description: "SharpMUSH documentation for limath()"
 
 `limath(<operation>, <list>[, <delimiter>])`
 
-The integer form of [lmath()](/reference/sharpmush-help/sharpfunc/#lmath): applies *&lt;operation&gt;* to every integer in *&lt;list&gt;*. Any item that is not an integer gives `#-1 ARGUMENTS MUST BE INTEGERS`, and an empty list gives 0. The arithmetic is 64-bit and wraps around when it overflows.
+The integer form of [lmath()](/reference/sharpmush-help/lmath-function/#lmath): applies *&lt;operation&gt;* to every integer in *&lt;list&gt;*. Any item that is not an integer gives `#-1 ARGUMENTS MUST BE INTEGERS`, and an empty list gives 0. The arithmetic is 64-bit and wraps around when it overflows.
 
 *&lt;operation&gt;* is one of:
 
@@ -26,7 +26,7 @@ The integer form of [lmath()](/reference/sharpmush-help/sharpfunc/#lmath): appli
 - `sub`: the first value minus the rest.
 - `mul`: the product.
 - `div`: the first value divided by each of the rest, dropping any fraction.
-- `mod`: the remainder of the first value by each of the rest, with the sign of the divisor, as [mod()](/reference/sharpmush-help/sharpfunc/#mod) gives it.
+- `mod`: the remainder of the first value by each of the rest, with the sign of the divisor, as [mod()](/reference/sharpmush-help/mod-function/#mod) gives it.
 - `min` and `max`: the smallest and largest value.
 - `median`: the middle value; for an even count, the average of the two middle values, rounded down.
 
@@ -44,10 +44,10 @@ This function comes from TinyMUX.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LMATH()](/reference/sharpmush-help/sharpfunc/#lmath)
-- [DIV()](/reference/sharpmush-help/sharpfunc/#div)
-- [MOD()](/reference/sharpmush-help/sharpfunc/#mod)
-- [MEDIAN()](/reference/sharpmush-help/sharpfunc/#median)
+- [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [DIV()](/reference/sharpmush-help/div-function/#div)
+- [MOD()](/reference/sharpmush-help/mod-function/#mod)
+- [MEDIAN()](/reference/sharpmush-help/median-function/#median)
 
 </nav>
 

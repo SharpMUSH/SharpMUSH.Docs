@@ -35,7 +35,7 @@ description: "SharpMUSH documentation for regmatch()"
 `regmatch(<string>, <regexp>[, <register list>])`<br>
 `regmatchi(<string>, <regexp>[, <register list>])`
 
-`regmatch()` searches `<string>` for any substring matching `<regexp>`, returning 1 if it finds a match and 0 otherwise. `regmatchi()` performs the same search case-insensitively. Use `\A` and `\z` anchors for strict whole-string validation (`^` and `$` are commonly used, but `$` permits a final newline); an unanchored match alone does not validate the whole input. For wildcard full-string matching, see [STRMATCH()](/reference/sharpmush-help/sharpfunc/#strmatch); for regular-expression matching over a list, see [reglmatch()](/reference/sharpmush-help/reglmatch-function/#reglmatch).
+`regmatch()` searches `<string>` for any substring matching `<regexp>`, returning 1 if it finds a match and 0 otherwise. `regmatchi()` performs the same search case-insensitively. Use `\A` and `\z` anchors for strict whole-string validation (`^` and `$` are commonly used, but `$` permits a final newline); an unanchored match alone does not validate the whole input. For wildcard full-string matching, see [STRMATCH()](/reference/sharpmush-help/strmatch-function/#strmatch); for regular-expression matching over a list, see [reglmatch()](/reference/sharpmush-help/reglmatch-function/#reglmatch).
 
 ```sharp
 > think regmatch(abc123,123)
@@ -50,11 +50,11 @@ An invalid `<regexp>` returns `#-1 REGEXP ERROR: INVALID REGULAR EXPRESSION`. A 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [GRAB()](/reference/sharpmush-help/sharpfunc/#grab)
-- [REGEDIT()](/reference/sharpmush-help/sharpfunc/#regedit)
+- [GRAB()](/reference/sharpmush-help/grab-function/#grab)
+- [REGEDIT()](/reference/sharpmush-help/regedit-function/#regedit)
 - [valid()](/reference/sharpmush-help/valid-function/#valid)
-- [RESWITCH()](/reference/sharpmush-help/sharpfunc/#reswitch)
-- [STRMATCH()](/reference/sharpmush-help/sharpfunc/#strmatch)
+- [RESWITCH()](/reference/sharpmush-help/reswitch-function/#reswitch)
+- [STRMATCH()](/reference/sharpmush-help/strmatch-function/#strmatch)
 - [regexp syntax](/reference/sharpmush-help/regexp-syntax/#regular-expression-syntax)
 
 </nav>

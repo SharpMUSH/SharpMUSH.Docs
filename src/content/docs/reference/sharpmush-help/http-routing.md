@@ -88,7 +88,7 @@ The roster is `/http/characters`.
 The connection list is `/http/online`.
 
 
-``&GET`ONLINE`` answers the **connection list**, with the same row shape as `/http/characters` (`{name, objid, created, category, image}`). It is built on [lwho()](/reference/sharpmush-help/sharpfunc/#lwho), the same registry `WHO` reads, so an object that never binds a connection cannot appear here however it is flagged. Visibility comes from ``&FUN`PROFILE`ONLINEVISIBLE``, which by default applies the ``&FUN`PROFILE`CHARACTERVISIBLE`` rules plus hiding DARK players. lwho() lists the players its caller can see, and the handler is a wizard, so without that rule DARK players would be listed to anonymous web visitors. Redefine it to suit your game's policy.
+``&GET`ONLINE`` answers the **connection list**, with the same row shape as `/http/characters` (`{name, objid, created, category, image}`). It is built on [lwho()](/reference/sharpmush-help/lwho-function/#lwho), the same registry `WHO` reads, so an object that never binds a connection cannot appear here however it is flagged. Visibility comes from ``&FUN`PROFILE`ONLINEVISIBLE``, which by default applies the ``&FUN`PROFILE`CHARACTERVISIBLE`` rules plus hiding DARK players. lwho() lists the players its caller can see, and the handler is a wizard, so without that rule DARK players would be listed to anonymous web visitors. Redefine it to suit your game's policy.
 
 ### Row separators
 

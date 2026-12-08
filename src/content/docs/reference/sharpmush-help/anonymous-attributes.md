@@ -114,7 +114,7 @@ Finally, a multiple argument example of #apply, which requires less escaping tha
 
 The following functions support anonymous attributes:
 
-- [FILTER()](/reference/sharpmush-help/sharpfunc/#filter)
+- [FILTER()](/reference/sharpmush-help/filter-function/#filter)
 - [fold()](/reference/sharpmush-help/fold-function/#fold)
 - [foreach()](/reference/sharpmush-help/foreach-function/#foreach)
 - [GRAPH_COMPONENTS()](/reference/sharpmush-help/graph-components-function/#graph_components)
@@ -129,8 +129,8 @@ The following functions support anonymous attributes:
 - [MAPSQL()](/reference/sharpmush-help/mapsql-function/#mapsql)
 - [mix()](/reference/sharpmush-help/mix-function/#mix)
 - [munge()](/reference/sharpmush-help/munge-function/#munge)
-- [NAMELIST()](/reference/sharpmush-help/sharpfunc/#namelist)
-- [SORTBY()](/reference/sharpmush-help/sharpfunc/#sortby)
-- [SORTKEY()](/reference/sharpmush-help/sharpfunc/#sortkey)
+- [NAMELIST()](/reference/sharpmush-help/namelist-function/#namelist)
+- [SORTBY()](/reference/sharpmush-help/sortby-function/#sortby)
+- [SORTKEY()](/reference/sharpmush-help/sortkey-function/#sortkey)
 - [speak()](/reference/sharpmush-help/speak/#speak)
-- [STEP()](/reference/sharpmush-help/sharpfunc/#step)
+- [STEP()](/reference/sharpmush-help/step-function/#step)

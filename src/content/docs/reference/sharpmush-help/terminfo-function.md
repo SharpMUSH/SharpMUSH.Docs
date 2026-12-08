@@ -51,14 +51,14 @@ These elements describe what the client can draw:
 
 | Element | Present when |
 | --- | --- |
-| `prompt_newlines` | see [PROMPT_NEWLINES](/reference/sharpmush-help/sharpcmd/#prompt_newlines) |
+| `prompt_newlines` | see [PROMPT_NEWLINES](/reference/sharpmush-help/prompt_newlines/#prompt_newlines) |
 | `stripaccents` | the client is sent 7-bit ASCII, with no accented characters |
-| `hyperlinks` | web links are sent as clickable OSC 8 links; see [HYPERLINKS](/reference/sharpmush-help/sharpcmd/#hyperlinks) |
-| `commandlinks` | command links are sent as clickable MSLP links; see [HYPERLINKS](/reference/sharpmush-help/sharpcmd/#hyperlinks) |
+| `hyperlinks` | web links are sent as clickable OSC 8 links; see [HYPERLINKS](/reference/sharpmush-help/hyperlinks/#hyperlinks) |
+| `commandlinks` | command links are sent as clickable MSLP links; see [HYPERLINKS](/reference/sharpmush-help/hyperlinks/#hyperlinks) |
 | one of `kitty`, `iterm2`, `sixel` or `blocks` | pictures are drawn that way; see [GRAPHICS](/reference/sharpmush-help/graphics/#graphics) |
-| `animation` | moving pictures play; see [ANIMATION](/reference/sharpmush-help/sharpcmd/#animation) |
+| `animation` | moving pictures play; see [ANIMATION](/reference/sharpmush-help/animation/#animation) |
 
-One of the color styles shown in [COLORSTYLE](/reference/sharpmush-help/sharpcmd/#colorstyle) will also be included.
+One of the color styles shown in [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle) will also be included.
 
 ### Who sees what
 
@@ -78,9 +78,9 @@ SHARPMUSH-PORTAL screenreader websocket commandlinks truecolor
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [PUEBLO()](/reference/sharpmush-help/sharppueb/#pueblo)
-- [WIDTH()](/reference/sharpmush-help/sharpfunc/#width)
-- [SSL()](/reference/sharpmush-help/sharpfunc/#ssl)
+- [PUEBLO()](/reference/sharpmush-help/pueblo-function/#pueblo)
+- [WIDTH()](/reference/sharpmush-help/width-function/#width)
+- [SSL()](/reference/sharpmush-help/ssl-function/#ssl)
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
 - [OOB()](/reference/sharpmush-help/oob-function/#oob)
 

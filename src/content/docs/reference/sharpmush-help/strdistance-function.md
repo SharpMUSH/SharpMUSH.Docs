@@ -58,9 +58,9 @@ Each input can be at most 65,536 characters long and hold at most 4,096 characte
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SUGGEST()](/reference/sharpmush-help/sharpfunc/#suggest)
-- [GRAPHEMECOUNT()](/reference/sharpmush-help/sharpfunc/#graphemecount)
-- [GRAPHEMES()](/reference/sharpmush-help/sharpfunc/#graphemes)
+- [SUGGEST()](/reference/sharpmush-help/suggest-function/#suggest)
+- [GRAPHEMECOUNT()](/reference/sharpmush-help/graphemecount-function/#graphemecount)
+- [GRAPHEMES()](/reference/sharpmush-help/graphemes-function/#graphemes)
 
 </nav>
 

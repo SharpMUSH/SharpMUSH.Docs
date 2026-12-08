@@ -46,7 +46,7 @@ More forms that support semaphores on arbitrary attributes are described in [@wa
 <span class="help-see-also-label">See Also</span>
 
 - [semaphores](/reference/sharpmush-help/semaphores/#semaphores)
-- [@drain](/reference/sharpmush-help/sharpcmd/#drain)
+- [@drain](/reference/sharpmush-help/drain-command/#drain)
 - [@notify](/reference/sharpmush-help/notify-command/#notify)
 
 </nav>

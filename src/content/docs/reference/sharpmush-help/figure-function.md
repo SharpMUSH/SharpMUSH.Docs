@@ -41,8 +41,8 @@ A picture, the text art a terminal shows instead of it, and the text that goes b
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [IMAGE()](/reference/sharpmush-help/sharppueb/#image)
-- [MEDIA FUNCTIONS](/reference/sharpmush-help/sharppueb/#media-functions)
+- [IMAGE()](/reference/sharpmush-help/image-function/#image)
+- [MEDIA FUNCTIONS](/reference/sharpmush-help/media-functions/#media-functions)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 
 </nav>
@@ -50,7 +50,7 @@ A picture, the text art a terminal shows instead of it, and the text that goes b
 
 ### Arguments
 
-- *&lt;address&gt;* - the picture, as for [IMAGE()](/reference/sharpmush-help/sharppueb/#image).
+- *&lt;address&gt;* - the picture, as for [IMAGE()](/reference/sharpmush-help/image-function/#image).
 - *&lt;description&gt;* - what it shows, for a reader who cannot see it.
 - *&lt;art&gt;* - the text art a telnet client sees; its lines keep their own spacing.
 - *&lt;float&gt;* - `none` (the default: the picture on its own lines, *&lt;beside&gt;* under it), `left` or `right`.

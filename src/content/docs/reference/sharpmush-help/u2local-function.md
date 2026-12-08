@@ -36,7 +36,7 @@ u2() and u2local() come from RhostMUSH and take the same arguments. RhostMUSH's 
 - [u()](/reference/sharpmush-help/u-function/#u)
 - [ULOCAL()](/reference/sharpmush-help/ulocal-function/#ulocal)
 - [u2default()](/reference/sharpmush-help/u2default-function/#u2default)
-- [LOCALIZE()](/reference/sharpmush-help/sharpfunc/#localize)
+- [LOCALIZE()](/reference/sharpmush-help/localize-function/#localize)
 - [privatize()](/reference/sharpmush-help/privatize-function/#privatize)
 
 </nav>

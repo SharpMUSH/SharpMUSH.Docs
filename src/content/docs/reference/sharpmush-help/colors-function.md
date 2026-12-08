@@ -48,7 +48,7 @@ With two arguments, colors() returns information about specific colors. It can b
 
 - [ansi()](/reference/sharpmush-help/ansi-function/#ansi)
 - [valid()](/reference/sharpmush-help/valid-function/#valid)
-- [COLORSTYLE](/reference/sharpmush-help/sharpcmd/#colorstyle)
+- [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)
 
 </nav>
 

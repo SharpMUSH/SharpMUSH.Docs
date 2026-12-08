@@ -42,7 +42,7 @@ keeptype() and remtype() come from RhostMUSH.
 <span class="help-see-also-label">See Also</span>
 
 - [keepflags()](/reference/sharpmush-help/keepflags-function/#keepflags-and-remflags)
-- [type()](/reference/sharpmush-help/sharpfunc/#type)
+- [type()](/reference/sharpmush-help/type-function/#type)
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
 
 </nav>

@@ -68,8 +68,8 @@ A user-defined function may be as complex as you want it to be, subject to limit
 <span class="help-see-also-label">See Also</span>
 
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
-- [UDEFAULT()](/reference/sharpmush-help/sharpfunc/#udefault)
-- [GET()](/reference/sharpmush-help/sharpfunc/#get)
+- [UDEFAULT()](/reference/sharpmush-help/udefault-function/#udefault)
+- [GET()](/reference/sharpmush-help/get-function/#get)
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [ulocal()](/reference/sharpmush-help/ulocal-function/#ulocal)
 - [pfun()](/reference/sharpmush-help/pfun-function/#pfun)

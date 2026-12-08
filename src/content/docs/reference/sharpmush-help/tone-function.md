@@ -42,7 +42,7 @@ description: "SharpMUSH documentation for tone()"
 
 - [@THEME](/reference/sharpmush-help/theme-command/#theme)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
-- [BADGE()](/reference/sharpmush-help/layout-functions/#badge)
+- [BADGE()](/reference/sharpmush-help/badge-function/#badge)
 - [ANSI()](/reference/sharpmush-help/ansi-function/#ansi)
 
 </nav>

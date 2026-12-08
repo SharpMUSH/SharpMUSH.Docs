@@ -221,7 +221,7 @@ Publishing the same key again updates the event while it is still to come. Once 
 The JSON object given to `@discord/event <key>=<json>` holds:
 
 - `name`: up to 100 characters (required)
-- `start`: seconds since 1970 UTC, as [secs()](/reference/sharpmush-help/sharpfunc/#secs) gives it, still to come (required)
+- `start`: seconds since 1970 UTC, as [secs()](/reference/sharpmush-help/secs-function/#secs) gives it, still to come (required)
 - `end`: seconds since 1970 UTC, after the start; three hours after the start if left out
 - `location`: up to 100 characters (required)
 - `description`: up to 1000 characters

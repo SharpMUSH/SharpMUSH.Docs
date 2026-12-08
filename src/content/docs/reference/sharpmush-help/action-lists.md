@@ -34,7 +34,7 @@ Separating two commands with `;|` instead of `;` passes what the first one shows
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@-ATTRIBUTES](/reference/sharpmush-help/sharpcmd/#-attributes)
+- [@-ATTRIBUTES](/reference/sharpmush-help/attributes-command/#-attributes)
 - [verbs](/reference/sharpmush-help/verbs/#verbs)
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
 - [piping](/reference/sharpmush-help/piping/#piping)
@@ -70,7 +70,7 @@ Example 2:
 
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [%](/reference/sharpmush-help/substitutions/#substitutions)
-- [@asuccess](/reference/sharpmush-help/sharpcmd/#asuccess)
+- [@asuccess](/reference/sharpmush-help/asuccess-command/#asuccess)
 - [@dolist](/reference/sharpmush-help/dolist-command/#dolist)
 
 </nav>

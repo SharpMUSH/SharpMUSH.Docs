@@ -46,7 +46,7 @@ Some suggested uses of shared players:
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SHARED](/reference/sharpmush-help/sharpflag/#shared)
+- [SHARED](/reference/sharpmush-help/shared/#shared)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
 - [zone masters](/reference/sharpmush-help/zone-masters/#zone-masters)
 

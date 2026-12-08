@@ -63,10 +63,10 @@ Fri Mar 02 03:19:54.125 2012
 <span class="help-see-also-label">See Also</span>
 
 - [timefmt()](/reference/sharpmush-help/timefmt-function/#timefmt)
-- [TIMESTRING()](/reference/sharpmush-help/sharpfunc/#timestring)
-- [CONVSECS()](/reference/sharpmush-help/sharpfunc/#convsecs)
+- [TIMESTRING()](/reference/sharpmush-help/timestring-function/#timestring)
+- [CONVSECS()](/reference/sharpmush-help/convsecs-function/#convsecs)
 - [CONVTIME()](/reference/sharpmush-help/convtime-function/#convtime)
-- [timezone()](/reference/sharpmush-help/sharpfunc/#timezone)
+- [timezone()](/reference/sharpmush-help/timezone-function/#timezone)
 - [timezones](/reference/sharpmush-help/timezones/#timezones)
 
 </nav>

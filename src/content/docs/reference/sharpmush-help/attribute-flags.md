@@ -56,7 +56,7 @@ These flags restrict access or alter attribute behavior. Propagation depends on 
 - `wizard_dark`       Only God can read it or set the flag (TinyMUX's `dark`).
 - `wizard (w)`        Attribute can only be set by wizards. This flag can only be set by royalty and wizards.
 - `veiled (V)`        Attribute value won't be shown on default examine, but is still otherwise accessible (for spammy attribs).
-- `nearby (n)`        Even if the attribute is visual, it can only be retrieved if you're near the object (see **[NEARBY()](/reference/sharpmush-help/sharpfunc/#nearby)**).
+- `nearby (n)`        Even if the attribute is visual, it can only be retrieved if you're near the object (see **[NEARBY()](/reference/sharpmush-help/nearby-function/#nearby)**).
 - `locked (+)`        Attribute is locked with `@atrlock`.
 - `safe (S)`          Attribute can't be modified without unsetting this flag.
 
@@ -128,8 +128,8 @@ What sits between `{ ... }` braces is prose to the formatter: a `,` or `;` there
 - [@set](/reference/sharpmush-help/set-command/#set)
 - [@attribute](/reference/sharpmush-help/attribute-command/#attribute)
 - [attribute trees](/reference/sharpmush-help/attribute-trees/#attribute-trees)
-- [examine](/reference/sharpmush-help/sharpcmd/#examine)
-- [@grep](/reference/sharpmush-help/sharpcmd/#grep)
+- [examine](/reference/sharpmush-help/examine/#examine)
+- [@grep](/reference/sharpmush-help/grep-command/#grep)
 
 </nav>
 

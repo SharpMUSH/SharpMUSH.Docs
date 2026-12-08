@@ -50,7 +50,7 @@ The avatar and the banner are copied into `IMAGE` and ``IMAGE`BANNER``, and the 
 <span class="help-see-also-label">See Also</span>
 
 - [IMAGE](/reference/sharpmush-help/image-attributes/#image)
-- [event gallery](/reference/sharpmush-help/sharpevents/#gallery-events)
+- [event gallery](/reference/sharpmush-help/gallery-events/#gallery-events)
 - [@config gallery](/reference/sharpmush-help/config-gallery-command/#config-gallery)
 
 </nav>
@@ -89,7 +89,7 @@ At the harbour rail
 
 ### Reports and new images
 
-Two events let the game decide what happens to the gallery's images (see [event gallery](/reference/sharpmush-help/sharpevents/#gallery-events)):
+Two events let the game decide what happens to the gallery's images (see [event gallery](/reference/sharpmush-help/gallery-events/#gallery-events)):
 
 - ``GALLERY`ADD`` runs after an image is added. Use it to tell staff about new pictures.
 - ``GALLERY`REPORT`` runs when someone signed in to the portal reports an image. The portal offers Report only while the event handler has ``GALLERY`REPORT`` or a package's attribute under it. The bundled jobs package sets ``GALLERY`REPORT`JOBS``, which files a job in its Staff bucket.
@@ -120,4 +120,4 @@ Staff approve or decline requests at `/admin/portraits`, or in the image viewer.
 
 While this is on, no image becomes the avatar by being first, and removing the avatar leaves none.
 
-``GALLERY`SUBMIT`` runs when a player asks, and ``GALLERY`PORTRAIT`` when staff decide (see [event portrait](/reference/sharpmush-help/sharpevents/#portrait-events)).
+``GALLERY`SUBMIT`` runs when a player asks, and ``GALLERY`PORTRAIT`` when staff decide (see [event portrait](/reference/sharpmush-help/portrait-events/#portrait-events)).

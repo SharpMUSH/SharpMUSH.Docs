@@ -64,24 +64,24 @@ An account is one login for the web portal and the account menu at the connect s
 
 A character can reach an account four ways:
 
-- `create <character> <password>` at the account menu, or New character on the portal, creates one already linked. See [create](/reference/sharpmush-help/sharpcmd/#create-1).
+- `create <character> <password>` at the account menu, or New character on the portal, creates one already linked. See [create](/reference/sharpmush-help/create/#create).
 - `claim <character> <password>` at the account menu, `@account/claim <character>=<password>` in the game, or Claim an existing character on the portal, links one that already exists. See [accounts claiming](/reference/sharpmush-help/accounts/#claiming-a-character-you-already-have).
 - Staff link one with `@account/link` or the portal's character page. See [accounts staff](/reference/sharpmush-help/accounts/#linking-a-character-for-someone).
 - The first person to finish the portal's setup claims character #1.
 
-A character on no account still plays the PennMUSH way, with [connect](/reference/sharpmush-help/sharpcmd/#connect) and its own password. Linking it changes nothing about that: its password, its objects and its dbref stay the same.
+A character on no account still plays the PennMUSH way, with [connect](/reference/sharpmush-help/connect/#connect) and its own password. Linking it changes nothing about that: its password, its objects and its dbref stay the same.
 
 ### Claiming a character you already have
 
-A character made by staff with [@pcreate](/reference/sharpmush-help/sharpcmd/#pcreate), or brought over in a PennMUSH import, has no account. Its holder adds it to theirs by proving they know its password:
+A character made by staff with [@pcreate](/reference/sharpmush-help/pcreate-command/#pcreate), or brought over in a PennMUSH import, has no account. Its holder adds it to theirs by proving they know its password:
 
-- At the connect screen, `login` to the account, then type `claim <character> <password>`. See [claim](/reference/sharpmush-help/sharpcmd/#claim).
+- At the connect screen, `login` to the account, then type `claim <character> <password>`. See [claim](/reference/sharpmush-help/claim/#claim).
 - In the game, while playing a character on the account, type `@account/claim <character>=<password>`.
 - On the portal, open Account, then Claim an existing character, and give the character's name and password.
 
-The character then appears in your list, and [play](/reference/sharpmush-help/sharpcmd/#play) connects to it.
+The character then appears in your list, and [play](/reference/sharpmush-help/play/#play) connects to it.
 
-A character already on another account moves only with that account's password, so you can bring a character over from a second account of your own; its own password is not enough. A character with no password on no account cannot be claimed, since nothing proves who owns it: set one with [@password](/reference/sharpmush-help/sharpcmd/#password) while connected to it, or ask staff to link it.
+A character already on another account moves only with that account's password, so you can bring a character over from a second account of your own; its own password is not enough. A character with no password on no account cannot be claimed, since nothing proves who owns it: set one with [@password](/reference/sharpmush-help/password-command/#password) while connected to it, or ask staff to link it.
 
 ### Linking a character for someone
 
@@ -92,11 +92,11 @@ Staff link a character to an account without its password, for a player who lost
 
 A character on another account has to be unlinked from it first. The account takes on the character's roles, so only God links God and only a wizard links a wizard. Both are recorded in the audit log.
 
-Softcode reads links with [account()](/reference/sharpmush-help/sharpfunc/#account) and [accountchars()](/reference/sharpmush-help/sharpfunc/#accountchars), and hears about them through the player\`link and player\`unlink events (see [events](/reference/sharpmush-help/events/#events)).
+Softcode reads links with [account()](/reference/sharpmush-help/account-function/#account) and [accountchars()](/reference/sharpmush-help/accountchars-function/#accountchars), and hears about them through the player\`link and player\`unlink events (see [events](/reference/sharpmush-help/events/#events)).
 
 ### Account attributes
 
-An account keeps attributes of its own on `#acct:<key>`, which `account(<player>)` returns. Use them for what belongs to the player rather than to one character: experience shared between alts, a badge, a staff note. The reference is not an object: it has no dbref, flags, location or owner of its own, and no code runs on it, so `u()`, [@trigger](/reference/sharpmush-help/trigger-command/#trigger) and `$`-commands never reach it. Only the attribute commands and functions find it: `&`, [@set](/reference/sharpmush-help/set-command/#set) (attributes only), [@atrlock](/reference/sharpmush-help/sharpcmd/#atrlock), [@wipe](/reference/sharpmush-help/sharpcmd/#wipe), [@cpattr](/reference/sharpmush-help/cpattr-command/#cpattr), [@mvattr](/reference/sharpmush-help/cpattr-command/#cpattr), [@edit](/reference/sharpmush-help/edit-command/#edit), [@atrchown](/reference/sharpmush-help/sharpcmd/#atrchown), [examine](/reference/sharpmush-help/sharpcmd/#examine), [@decompile](/reference/sharpmush-help/decompile-command/#decompile), [get()](/reference/sharpmush-help/sharpfunc/#get), [xget()](/reference/sharpmush-help/sharpfunc/#get), [default()](/reference/sharpmush-help/sharpfunc/#default), [lattr()](/reference/sharpmush-help/lattr-function/#lattr), [nattr()](/reference/sharpmush-help/sharpfunc/#nattr), [hasattr()](/reference/sharpmush-help/sharpfunc/#hasattr), [hasflag()](/reference/sharpmush-help/sharpfunc/#hasflag) (`#acct:<key>/<attribute>`), [lflags()](/reference/sharpmush-help/sharpfunc/#lflags), [set()](/reference/sharpmush-help/sharpfunc/#set), [attrib_set()](/reference/sharpmush-help/sharpfunc/#attrib_set) and [wipe()](/reference/sharpmush-help/sharpfunc/#wipe).
+An account keeps attributes of its own on `#acct:<key>`, which `account(<player>)` returns. Use them for what belongs to the player rather than to one character: experience shared between alts, a badge, a staff note. The reference is not an object: it has no dbref, flags, location or owner of its own, and no code runs on it, so `u()`, [@trigger](/reference/sharpmush-help/trigger-command/#trigger) and `$`-commands never reach it. Only the attribute commands and functions find it: `&`, [@set](/reference/sharpmush-help/set-command/#set) (attributes only), [@atrlock](/reference/sharpmush-help/atrlock-command/#atrlock), [@wipe](/reference/sharpmush-help/wipe-command/#wipe), [@cpattr](/reference/sharpmush-help/cpattr-command/#cpattr), [@mvattr](/reference/sharpmush-help/cpattr-command/#cpattr), [@edit](/reference/sharpmush-help/edit-command/#edit), [@atrchown](/reference/sharpmush-help/atrchown-command/#atrchown), [examine](/reference/sharpmush-help/examine/#examine), [@decompile](/reference/sharpmush-help/decompile-command/#decompile), [get()](/reference/sharpmush-help/get-function/#get), [xget()](/reference/sharpmush-help/get-function/#get), [default()](/reference/sharpmush-help/default-function/#default), [lattr()](/reference/sharpmush-help/lattr-function/#lattr), [nattr()](/reference/sharpmush-help/nattr-function/#nattr), [hasattr()](/reference/sharpmush-help/hasattr-function/#hasattr), [hasflag()](/reference/sharpmush-help/hasflag-function/#hasflag) (`#acct:<key>/<attribute>`), [lflags()](/reference/sharpmush-help/lflags-function/#lflags), [set()](/reference/sharpmush-help/set-function/#set), [attrib_set()](/reference/sharpmush-help/attrib_set-function/#attrib_set) and [wipe()](/reference/sharpmush-help/wipe-function/#wipe).
 
 In the portal's Softcode Editor, search for `account(*<name>)` to open an account's attributes.
 
@@ -149,7 +149,7 @@ Attribute flags and the attribute table work as on an object:
 - `wizard` lets only holders of `game.wizard` change it, so a moderator cannot.
 - `visual` lets anyone read it, characters on other accounts included.
 - `nearby` keeps it from everyone but those who may read the account anyway: an account is in no room, so nobody is near it.
-- [@atrlock](/reference/sharpmush-help/sharpcmd/#atrlock) and the `locked` flag work as they do on an object.
+- [@atrlock](/reference/sharpmush-help/atrlock-command/#atrlock) and the `locked` flag work as they do on an object.
 - [@attribute](/reference/sharpmush-help/attribute-command/#attribute) defaults apply: `@attribute/access WIZNOTE=mortal_dark` makes every new WIZNOTE on an account mortal_dark, and an `@attribute/enum` limits its values.
 
 Example:
@@ -170,7 +170,7 @@ Example:
 ```
 Output: Ariel and every other character on Ariel's account may enter the Club.
 
-An attribute lock such as `XP:>5` reads the character trying the lock, not its account. To test an account attribute, use an evaluation lock. The lock runs as the locked object, so give that object `players.view`; without it, [account()](/reference/sharpmush-help/sharpfunc/#account) and [get()](/reference/sharpmush-help/sharpfunc/#get) refuse it.
+An attribute lock such as `XP:>5` reads the character trying the lock, not its account. To test an account attribute, use an evaluation lock. The lock runs as the locked object, so give that object `players.view`; without it, [account()](/reference/sharpmush-help/account-function/#account) and [get()](/reference/sharpmush-help/get-function/#get) refuse it.
 
 Example:
 ```sharp
@@ -195,17 +195,17 @@ Output: 1 when Ariel's account has an XP of 5 or more, otherwise 0. A character 
 ```
 Output: Morgan may now set the XP of every account, and of every object. Morgan may not clear it, change its flags, or set any other account attribute. The account's own characters fail the key, so they cannot set or clear their XP.
 
-The key covers the write. Naming another character's account with [account()](/reference/sharpmush-help/sharpfunc/#account), as Morgan does in the last line, needs `players.view`, which the role's first permission gives. It also lets Morgan read every account attribute.
+The key covers the write. Naming another character's account with [account()](/reference/sharpmush-help/account-function/#account), as Morgan does in the last line, needs `players.view`, which the role's first permission gives. It also lets Morgan read every account attribute.
 
 A read key works the same way for reading. A `role^` or `perm^` key passes for every character holding that role or permission, through its account too. An evaluation key such as `CHECK/1` never passes on an account, which runs no code.
 
 ### A time zone on an account
 
-A TZ attribute on an account is the time zone of every character on it that has no TZ of its own: [time()](/reference/sharpmush-help/time-function/#time), [timefmt()](/reference/sharpmush-help/timefmt-function/#timefmt), [convsecs()](/reference/sharpmush-help/sharpfunc/#convsecs), [convtime()](/reference/sharpmush-help/convtime-function/#convtime) and [dateparse()](/reference/sharpmush-help/dateparse-function/#dateparse) read it, and [timezone()](/reference/sharpmush-help/sharpfunc/#timezone) names it. See [timezones accounts](/reference/sharpmush-help/timezones/#time-zones-on-accounts).
+A TZ attribute on an account is the time zone of every character on it that has no TZ of its own: [time()](/reference/sharpmush-help/time-function/#time), [timefmt()](/reference/sharpmush-help/timefmt-function/#timefmt), [convsecs()](/reference/sharpmush-help/convsecs-function/#convsecs), [convtime()](/reference/sharpmush-help/convtime-function/#convtime) and [dateparse()](/reference/sharpmush-help/dateparse-function/#dateparse) read it, and [timezone()](/reference/sharpmush-help/timezone-function/#timezone) names it. See [timezones accounts](/reference/sharpmush-help/timezones/#time-zones-on-accounts).
 
 ### Examining and decompiling an account
 
-`examine #acct:<key>` shows the account and then its attributes. The username is shown only to holders of `players.view`, as [account()](/reference/sharpmush-help/sharpfunc/#account) gives it. `examine/mortal` leaves out the username, `examine/brief` the attributes, and `examine #acct:<key>/<pattern>` shows only the matching attributes.
+`examine #acct:<key>` shows the account and then its attributes. The username is shown only to holders of `players.view`, as [account()](/reference/sharpmush-help/account-function/#account) gives it. `examine/mortal` leaves out the username, `examine/brief` the attributes, and `examine #acct:<key>/<pattern>` shows only the matching attributes.
 
 Example:
 ```sharp
@@ -236,12 +236,12 @@ Anyone who may not read the account is refused both: "Permission denied. #acct:3
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [claim](/reference/sharpmush-help/sharpcmd/#claim)
-- [create](/reference/sharpmush-help/sharpcmd/#create-1)
-- [login](/reference/sharpmush-help/sharpcmd/#login)
+- [claim](/reference/sharpmush-help/claim/#claim)
+- [create](/reference/sharpmush-help/create/#create)
+- [login](/reference/sharpmush-help/login/#login)
 - [@account](/reference/sharpmush-help/account-command/#account)
-- [ACCOUNT()](/reference/sharpmush-help/sharpfunc/#account)
-- [ACCOUNTCHARS()](/reference/sharpmush-help/sharpfunc/#accountchars)
+- [ACCOUNT()](/reference/sharpmush-help/account-function/#account)
+- [ACCOUNTCHARS()](/reference/sharpmush-help/accountchars-function/#accountchars)
 - [roles](/reference/sharpmush-help/roles/#roles)
 
 </nav>

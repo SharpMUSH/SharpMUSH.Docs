@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-07T21:22:28.902Z",
+    "generatedAt": "2026-12-08T00:17:55.334Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -382,8 +382,8 @@
       "sharpfunc.md",
       "sharplock.md",
       "sharpmail.md",
+      "sharpmedia.md",
       "sharpmush-features.md",
-      "sharppueb.md",
       "sharptop.md",
       "sharpwiki.md",
       "site-command.md",
@@ -1873,26 +1873,26 @@
     "MAILFSTATS()": "sharpmail",
     "MAILSEND()": "sharpmail",
     "MALIAS()": "sharpmail",
+    "HTML": "sharpmedia",
+    "PUEBLO()": "sharpmedia",
+    "HTML FUNCTIONS": "sharpmedia",
+    "HTML()": "sharpmedia",
+    "TAG()": "sharpmedia",
+    "ENDTAG()": "sharpmedia",
+    "CMDLINK()": "sharpmedia",
+    "CMDMENU()": "sharpmedia",
+    "LCMDMENU()": "sharpmedia",
+    "MEDIA FUNCTIONS": "sharpmedia",
+    "SOUND()": "sharpmedia",
+    "MUSIC()": "sharpmedia",
+    "STOPSOUND()": "sharpmedia",
+    "IMAGE()": "sharpmedia",
+    "PANE()": "sharpmedia",
+    "PREFORMAT()": "sharpmedia",
+    "CLEARSCREEN()": "sharpmedia",
+    "PREFETCH()": "sharpmedia",
+    "EXPIRELINKS()": "sharpmedia",
     "SHARPMUSH FEATURES": "sharpmush-features",
-    "HTML": "sharppueb",
-    "PUEBLO()": "sharppueb",
-    "HTML FUNCTIONS": "sharppueb",
-    "HTML()": "sharppueb",
-    "TAG()": "sharppueb",
-    "ENDTAG()": "sharppueb",
-    "CMDLINK()": "sharppueb",
-    "CMDMENU()": "sharppueb",
-    "LCMDMENU()": "sharppueb",
-    "MEDIA FUNCTIONS": "sharppueb",
-    "SOUND()": "sharppueb",
-    "MUSIC()": "sharppueb",
-    "STOPSOUND()": "sharppueb",
-    "IMAGE()": "sharppueb",
-    "PANE()": "sharppueb",
-    "PREFORMAT()": "sharppueb",
-    "CLEARSCREEN()": "sharppueb",
-    "PREFETCH()": "sharppueb",
-    "EXPIRELINKS()": "sharppueb",
     "HELP": "sharptop",
     "&HELP": "sharptop",
     "+HELP": "sharptop",
@@ -8391,13 +8391,7 @@
         "normalized": "MALIAS()"
       }
     ],
-    "sharpmush-features": [
-      {
-        "original": "SharpMUSH Features",
-        "normalized": "SHARPMUSH FEATURES"
-      }
-    ],
-    "sharppueb": [
+    "sharpmedia": [
       {
         "original": "HTML",
         "normalized": "HTML"
@@ -8473,6 +8467,12 @@
       {
         "original": "expirelinks()",
         "normalized": "EXPIRELINKS()"
+      }
+    ],
+    "sharpmush-features": [
+      {
+        "original": "SharpMUSH Features",
+        "normalized": "SHARPMUSH FEATURES"
       }
     ],
     "sharptop": [

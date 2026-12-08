@@ -24,7 +24,7 @@ Saves registers and puts them back later in the same command. It returns nothing
 - A positive `<number>` of 1 or more saves every register that is set. 0, or a fraction below 1, puts every saved register back, then empties the saved copies, so a second 0 empties those registers. A negative number is read as `<changes>`.
 - `<changes>` is a space-separated list. `+<register>` saves one register and `-<register>` puts it back. A register is named by one letter or digit.
 
-For code that should not change the caller's registers at all, [localize()](/reference/sharpmush-help/sharpfunc/#localize) is simpler. pushregs() comes from RhostMUSH.
+For code that should not change the caller's registers at all, [localize()](/reference/sharpmush-help/localize-function/#localize) is simpler. pushregs() comes from RhostMUSH.
 
 ```sharp
 > think [setq(0,one)][pushregs(1)][setq(0,two)]%q0 [pushregs(0)]%q0
@@ -39,7 +39,7 @@ Output: register 0 back to one; register a back to x.
 <span class="help-see-also-label">See Also</span>
 
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
-- [localize()](/reference/sharpmush-help/sharpfunc/#localize)
+- [localize()](/reference/sharpmush-help/localize-function/#localize)
 - [REGISTERS](/reference/sharpmush-help/registers/#registers)
 
 </nav>

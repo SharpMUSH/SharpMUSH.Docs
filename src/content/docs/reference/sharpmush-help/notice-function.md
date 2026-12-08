@@ -27,7 +27,7 @@ description: "SharpMUSH documentation for notice()"
 
 `notice(<source>, <text>[, <kind>])`
 
-A message from a system, such as `+job` or `+scene`: *&lt;source&gt;* as a badge, then *&lt;text&gt;*. *&lt;kind&gt;* is one of [BADGE()](/reference/sharpmush-help/layout-functions/#badge)'s kinds, and colours the badge. Every kind but `info` (the default) and `muted` also puts a word before the text, so a reader without colour, or a screen reader, still knows what kind of message it is:
+A message from a system, such as `+job` or `+scene`: *&lt;source&gt;* as a badge, then *&lt;text&gt;*. *&lt;kind&gt;* is one of [BADGE()](/reference/sharpmush-help/badge-function/#badge)'s kinds, and colours the badge. Every kind but `info` (the default) and `muted` also puts a word before the text, so a reader without colour, or a screen reader, still knows what kind of message it is:
 
 - `info` - nothing; the message is news
 - `ok` - `Done:`; the thing asked for happened
@@ -41,7 +41,7 @@ A message from a system, such as `+job` or `+scene`: *&lt;source&gt;* as a badge
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [BADGE()](/reference/sharpmush-help/layout-functions/#badge)
+- [BADGE()](/reference/sharpmush-help/badge-function/#badge)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 
@@ -52,7 +52,7 @@ A message from a system, such as `+job` or `+scene`: *&lt;source&gt;* as a badge
 
 A client that says it is a screen reader is sent the badge without its brackets and the word in lower case, `JOBS error: Only a Job Admin can do that.`, and an info notice as `JOBS: Job 12 is due Friday.` The portal keeps the brackets from its screen reader the same way.
 
-The word takes the badge's colour. When the game sets `layout_theme`, the kinds take that theme's colours, as [BADGE()](/reference/sharpmush-help/layout-functions/#badge)'s do. An empty *&lt;source&gt;* leaves the badge out.
+The word takes the badge's colour. When the game sets `layout_theme`, the kinds take that theme's colours, as [BADGE()](/reference/sharpmush-help/badge-function/#badge)'s do. An empty *&lt;source&gt;* leaves the badge out.
 
 ### Examples
 

@@ -33,7 +33,7 @@ const FILE_TITLES = {
   'sharphttp.md': 'HTTP Features',
   'sharplock.md': 'Locks',
   'sharpmail.md': 'Mail System',
-  'sharppueb.md': 'Pueblo Client',
+  'sharpmedia.md': 'HTML and Media',
   'sharpwiki.md': 'Wiki',
   'markdown.md': 'Markdown',
 };
@@ -149,6 +149,113 @@ function headingIds(content) {
     topic = level === 1 ? id : null;
   }
   return headings;
+}
+
+// A help file with no help-article block that holds several topics, such as sharpfunc.md, is a
+// collection: the game shows each of its topics on its own, so the site does too. Each topic becomes a
+// page of its own, named as the engine names a topic file (image() is image-function, @dig is
+// dig-command), and the collection's page becomes an index of its topics. The index keeps every
+// topic's old heading id on its link, so an old link such as sharpfunc/#image lands on the link to
+// image()'s page, and the site's script follows it there.
+export function splitTopics(pages) {
+  const taken = new Set(Object.keys(pages));
+  const split = {};
+  const indexes = {};
+  for (const doc of Object.keys(pages).sort()) {
+    const content = pages[doc];
+    const topics = /^<!-- help-article/.test(content) ? [] : topicGroups(content);
+    if (topics.length < 2) {
+      split[doc] = content;
+      continue;
+    }
+    const ids = headingIds(content).filter((heading) => heading.level === 1 && !heading.alias);
+    indexes[doc] = topics.map((topic, i) => {
+      const page = topicPageName(topic.names[0], taken);
+      taken.add(page);
+      split[page] = topic.content;
+      return { names: topic.names, page, id: ids[i].id };
+    });
+  }
+  return { pages: split, indexes };
+}
+
+// The topics in a file: each starts at a # heading that does not follow another one (a # heading
+// right under a topic's is its alias), and runs to the next. Text before the first heading goes with it.
+function topicGroups(content) {
+  const topics = [];
+  let fenced = false;
+  let previousHeading = false;
+  let group = null;
+  let lines = [];
+  for (const line of content.split('\n')) {
+    if (/^[ \t]*```/.test(line)) fenced = !fenced;
+    const heading = !fenced && line.replace(/\r$/, '').match(/^# (.+)/);
+    if (heading && !previousHeading) {
+      if (group) {
+        topics.push({ ...group, lines });
+        lines = [];
+      }
+      group = { names: [] };
+    }
+    if (heading) group.names.push(heading[1].trim());
+    lines.push(line);
+    previousHeading = Boolean(heading);
+  }
+  if (group) topics.push({ ...group, lines });
+  return topics.map(({ names, lines: topicLines }) => ({ names, content: topicLines.join('\n').replace(/\n*$/, '\n') }));
+}
+
+// Names for punctuation that a slug drops, so @@ and } still get a page name.
+const SPELLED = { '@': 'at', '&': 'ampersand', '}': 'close-brace', '{': 'open-brace', '~': 'tilde', '"': 'quote', '+': 'plus',
+  '#': 'hash', '$': 'dollar', '%': 'percent', '!': 'bang', '^': 'caret', '*': 'star', '=': 'equals', ':': 'colon', ';': 'semicolon',
+  '\\': 'backslash', '|': 'bar', '[': 'open-bracket', ']': 'close-bracket', '<': 'less', '>': 'greater', '?': 'question', '.': 'dot',
+  ',': 'comma', "'": 'apostrophe', '`': 'backtick' };
+
+// A topic's page name as the engine names a topic file: image() is image-function, @dig is dig-command,
+// anything else its slug. A name that is empty, or that another page already has, spells its punctuation
+// out (attrib_set#() is attrib_set-hash-function, +help is plus-help); a clash after that is numbered.
+export function topicPageName(title, taken = new Set()) {
+  const fn = title.match(/^(.+)\(\)$/);
+  const [stem, kind] = fn ? [fn[1], 'function'] : title.startsWith('@') && title.length > 1 ? [title.slice(1), 'command'] : [title, ''];
+  const named = (text) => [slug(text).replace(/^-+|-+$/g, ''), kind].filter(Boolean).join('-');
+  const spelled = (text) => named([...text].map((c) => SPELLED[c] ? ` ${SPELLED[c]} ` : c).join(''));
+  for (const name of [named(stem), spelled(stem)]) {
+    if (name && name !== kind && !taken.has(name)) return name;
+  }
+  const base = spelled(stem) || 'topic';
+  let n = 2;
+  while (taken.has(`${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}
+
+// A collection's page: its topics in the help's order, each linking to its page and carrying its old
+// heading id, with the aliases the game also finds it by.
+export function topicIndexPage(title, entries) {
+  const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const ids = new Set(entries.map((entry) => entry.id).filter(Boolean));
+  const items = entries.map(({ names, page, id }) => {
+    const link = `<a class="help-topic-moved" ${id ? `id="${escape(id)}" ` : ''}href="/reference/sharpmush-help/${page}/">${escape(names[0])}</a>`;
+    // An alias keeps the id its heading would have had, so an old link to it follows its topic too.
+    const aliases = names.slice(1).map((name) => {
+      const aliasId = slug(name);
+      const anchor = aliasId && !ids.has(aliasId) ? (ids.add(aliasId), ` id="${escape(aliasId)}"`) : '';
+      return `<a class="help-topic-moved"${anchor} href="/reference/sharpmush-help/${page}/"><code>${escape(name)}</code></a>`;
+    }).join(', ');
+    return `<li>${link}${aliases ? ` <span class="help-topic-aliases">(also ${aliases})</span>` : ''}</li>`;
+  });
+  return [
+    '---',
+    `title: "${title.replace(/"/g, '\\"')}"`,
+    `description: "SharpMUSH documentation for ${title.replace(/"/g, '\\"')}"`,
+    '---',
+    '',
+    `Each of these ${entries.length} help topics has a page of its own.`,
+    '',
+    '<ul class="help-topic-index">',
+    ...items,
+    '</ul>',
+    '',
+  ].join('\n');
 }
 
 export function useLinkData({ mappings = DOC_MAPPINGS, anchors = TOPIC_ANCHORS, lookups = HELP_LOOKUPS } = {}) {
@@ -381,7 +488,7 @@ function convertTopicToLink(topic, displayText) {
     } else if (topicUpper.includes('HTTP')) {
       targetDoc = 'sharphttp';
     } else if (topicUpper.includes('PUEBLO')) {
-      targetDoc = 'sharppueb';
+      targetDoc = 'sharpmedia';
     } else if (topicUpper.includes('REGEX')) {
       targetDoc = 'sharpconf';
     } else if (topicUpper.includes('VERB')) {
@@ -431,7 +538,7 @@ function convertHeadingLevels(content) {
   return content;
 }
 
-function addFrontmatter(content, filename) {
+function addFrontmatter(content, filename, { hidden = false } = {}) {
   // A topic collection keeps its known title; a single-topic file is named by its first heading
   // (already lowered to ##), so the sidebar reads "Layout Functions" rather than "layout-functions".
   const firstHeading = content.match(/^## (.+)/m)?.[1].replace(/\r$/, '');
@@ -447,10 +554,12 @@ function addFrontmatter(content, filename) {
     .replace(/"/g, '\\"'); // Escape quotes
   
   // Use simple string format for YAML to avoid issues
+  // A topic split out of a collection is reached from the collection's page and from links, so the
+  // sidebar lists the collection rather than each of its hundreds of topics.
   const frontmatter = `---
 title: "${title}"
 description: "SharpMUSH documentation for ${title}"
----
+${hidden ? 'sidebar:\n  hidden: true\n' : ''}---
 
 `;
   
@@ -465,11 +574,10 @@ async function ensureDirectoryExists(dirPath) {
   }
 }
 
-async function convertFile(sourceFile, targetFile) {
+async function convertFile(source, targetFile, { hidden = false } = {}) {
+  const sourceFile = path.basename(targetFile);
   try {
-    console.log(`Converting ${sourceFile} -> ${targetFile}`);
-    
-    let content = await fs.readFile(sourceFile, 'utf-8');
+    let content = source;
     
     // Convert heading levels (H1 -> H2, H2 -> H3) and remove aliases
     content = convertHeadingLevels(content);
@@ -484,7 +592,7 @@ async function convertFile(sourceFile, targetFile) {
     content = convertHelpContainers(content);
     
     // Add Starlight frontmatter
-    content = addFrontmatter(content, path.basename(sourceFile));
+    content = addFrontmatter(content, sourceFile, { hidden });
     
     // Ensure target directory exists
     await ensureDirectoryExists(path.dirname(targetFile));
@@ -492,7 +600,6 @@ async function convertFile(sourceFile, targetFile) {
     // Write converted content
     await fs.writeFile(targetFile, content, 'utf-8');
     
-    console.log(`✓ Converted ${path.basename(sourceFile)}`);
   } catch (error) {
     console.error(`✗ Error converting ${sourceFile}:`, error.message);
     throw error;
@@ -500,17 +607,12 @@ async function convertFile(sourceFile, targetFile) {
 }
 
 // Build alias map from source files
-async function buildAliasMap() {
-  const files = await fs.readdir(SUBMODULE_DOCS_PATH);
-  const markdownFiles = files.filter(file => file.endsWith('.md'));
-  
+function buildAliasMap(pages) {
   const aliasMap = {}; // Maps page -> "alias-slug" -> "main-topic-slug"; an alias is only an alias on its own page
   
-  for (const file of markdownFiles) {
-    const filePath = path.join(SUBMODULE_DOCS_PATH, file);
-    const content = await fs.readFile(filePath, 'utf-8');
+  for (const [page, content] of Object.entries(pages)) {
     const lines = content.split('\n');
-    const aliases = (aliasMap[file.replace(/\.md$/, '')] = {});
+    const aliases = (aliasMap[page] = {});
     
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
@@ -587,34 +689,37 @@ async function convertAllDocs() {
     
     // Get list of markdown files in source directory
     const files = await fs.readdir(SUBMODULE_DOCS_PATH);
-    const markdownFiles = files.filter(file => file.endsWith('.md'));
-    const pages = {};
-    for (const file of markdownFiles) {
-      pages[file.replace(/\.md$/, '')] = await fs.readFile(path.join(SUBMODULE_DOCS_PATH, file), 'utf-8');
-    }
-    TOPIC_ANCHORS = topicAnchors(pages);
-    HELP_LOOKUPS = helpLookups(pages);
-    
+    const markdownFiles = files.filter(file => file.endsWith('.md')).sort();
     if (markdownFiles.length === 0) {
       console.warn('No markdown files found in source directory');
       return;
     }
-    
-    console.log(`Found ${markdownFiles.length} markdown files to convert`);
-    
-    // Convert each file
+    const source = {};
     for (const file of markdownFiles) {
-      const sourceFile = path.join(SUBMODULE_DOCS_PATH, file);
-      const targetFile = path.join(OUTPUT_DOCS_PATH, file);
-      
-      await convertFile(sourceFile, targetFile);
+      source[file.replace(/\.md$/, '')] = await fs.readFile(path.join(SUBMODULE_DOCS_PATH, file), 'utf-8');
     }
-    
+
+    // A collection of topics becomes one page per topic plus an index of them.
+    const { pages, indexes } = splitTopics(source);
+    TOPIC_ANCHORS = topicAnchors(pages);
+    HELP_LOOKUPS = helpLookups(pages);
+    const splitOut = new Set(Object.values(indexes).flat().map((entry) => entry.page));
+
+    console.log(`Found ${markdownFiles.length} help files: ${Object.keys(pages).length} pages, ${splitOut.size} of them topics split out of ${Object.keys(indexes).length} collections`);
+
+    for (const [page, content] of Object.entries(pages)) {
+      await convertFile(content, path.join(OUTPUT_DOCS_PATH, `${page}.md`), { hidden: splitOut.has(page) });
+    }
+    for (const [doc, entries] of Object.entries(indexes)) {
+      const title = FILE_TITLES[`${doc}.md`] ?? entries[0].names[0];
+      await fs.writeFile(path.join(OUTPUT_DOCS_PATH, `${doc}.md`), topicIndexPage(title, entries), 'utf-8');
+    }
+
     console.log(`\n✅ Successfully converted ${markdownFiles.length} files`);
 
-    // Remove pages whose topic file is no longer in the export, so a topic the help drops
-    // leaves the site instead of staying published with its old text.
-    const exported = new Set(markdownFiles);
+    // Remove pages that are no longer in the export, so a topic the help drops leaves the site
+    // instead of staying published with its old text.
+    const exported = new Set([...Object.keys(pages), ...Object.keys(indexes)].map((page) => `${page}.md`));
     for (const file of await fs.readdir(OUTPUT_DOCS_PATH)) {
       if (file.endsWith('.md') && !exported.has(file)) {
         await fs.unlink(path.join(OUTPUT_DOCS_PATH, file));
@@ -624,12 +729,11 @@ async function convertAllDocs() {
     
     // Fix links that point to removed aliases
     console.log('\nFixing links to removed aliases...');
-    const aliasMap = await buildAliasMap();
+    const aliasMap = buildAliasMap(pages);
     console.log(`Found ${Object.values(aliasMap).reduce((n, aliases) => n + Object.keys(aliases).length, 0)} aliases to check`);
     
-    for (const file of markdownFiles) {
-      const targetFile = path.join(OUTPUT_DOCS_PATH, file);
-      await fixAliasLinksInFile(targetFile, aliasMap);
+    for (const page of Object.keys(pages)) {
+      await fixAliasLinksInFile(path.join(OUTPUT_DOCS_PATH, `${page}.md`), aliasMap);
     }
     
     console.log('✅ Links updated');

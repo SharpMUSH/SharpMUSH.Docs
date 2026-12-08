@@ -38,7 +38,7 @@ This function comes from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LOCALIZE()](/reference/sharpmush-help/sharpfunc/#localize)
+- [LOCALIZE()](/reference/sharpmush-help/localize-function/#localize)
 - [@function](/reference/sharpmush-help/function-command/#function)
 
 </nav>

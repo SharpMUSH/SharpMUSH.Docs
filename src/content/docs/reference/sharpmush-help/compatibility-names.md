@@ -120,7 +120,7 @@ PennMUSH has none of these. `pack()` and `unpack()` come from TinyMUX and RhostM
   `register`, `login`, `play`, `claim`: the account layer at the login screen. `create` keeps PennMUSH's name, but makes the character on the account you logged in to.<br>
   `version`: `@version` before you have connected. PennMUSH has no bare `version`; it is accepted here because crawlers and players from MUX-family servers type it, and it publishes nothing `INFO` does not.<br>
   `~<command>`: run one command under strict parsing.<br>
-  `addcom`, `delcom`, `comlist`, `comtitle`, `@clist`, `allcom`, `clearcom`, `@ccreate`, `@cdestroy`, `@cboot`, `@cwho`, `@cchown`, `@cset`, `@coflags`, `@cpflags`: TinyMUX's channel commands, while the `use_muxcomm` option is on (see [muxcomsys](/reference/sharpmush-help/sharpchat/#mux-comsys) and [mux channel admin](/reference/sharpmush-help/sharpchat/#mux-channel-admin)).
+  `addcom`, `delcom`, `comlist`, `comtitle`, `@clist`, `allcom`, `clearcom`, `@ccreate`, `@cdestroy`, `@cboot`, `@cwho`, `@cchown`, `@cset`, `@coflags`, `@cpflags`: TinyMUX's channel commands, while the `use_muxcomm` option is on (see [muxcomsys](/reference/sharpmush-help/mux-comsys/#mux-comsys) and [mux channel admin](/reference/sharpmush-help/mux-channel-admin/#mux-channel-admin)).
 
 ### SharpMUSH-only flags and powers
 

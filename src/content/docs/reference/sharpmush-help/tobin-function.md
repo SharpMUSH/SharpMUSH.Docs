@@ -35,7 +35,7 @@ Write `<number>` in binary, octal, decimal or hexadecimal, as a 32-bit value.
 - `tohex()` writes capital letters.
 - A negative number is written as its 32-bit two's complement, so `todec(-1)` is `4294967295`.
 
-These functions come from RhostMUSH. [baseconv()](/reference/sharpmush-help/sharpfunc/#baseconv) converts between any two bases.
+These functions come from RhostMUSH. [baseconv()](/reference/sharpmush-help/baseconv-function/#baseconv) converts between any two bases.
 
 ```sharp
 > think tobin(5)
@@ -49,7 +49,7 @@ Output: the same kind of number, written in another base.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [baseconv()](/reference/sharpmush-help/sharpfunc/#baseconv)
+- [baseconv()](/reference/sharpmush-help/baseconv-function/#baseconv)
 - [mask()](/reference/sharpmush-help/mask-function/#mask)
 
 </nav>

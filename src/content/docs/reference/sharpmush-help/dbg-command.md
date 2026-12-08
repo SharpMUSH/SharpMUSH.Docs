@@ -42,9 +42,9 @@ You see output only from objects you control, the same objects whose DEBUG outpu
 <span class="help-see-also-label">See Also</span>
 
 - [DEBUG](/reference/sharpmush-help/debug/#debug)
-- [VERBOSE](/reference/sharpmush-help/sharpflag/#verbose)
-- [PUPPET](/reference/sharpmush-help/sharpflag/#puppet)
-- [}](/reference/sharpmush-help/sharpcmd/)
+- [VERBOSE](/reference/sharpmush-help/verbose/#verbose)
+- [PUPPET](/reference/sharpmush-help/puppet/#puppet)
+- [}](/reference/sharpmush-help/close-brace/)
 
 </nav>
 

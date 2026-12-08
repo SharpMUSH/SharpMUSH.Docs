@@ -27,7 +27,7 @@ Whenever some text is entered by an object, the MUSH attempts to match it agains
 
     Socket commands (*): QUIT, SCREENWIDTH, etc<br>
     Single-token commands: ", :, ;, +, \, #<br>
-    MUX-style channel aliases (see [MUXCOMSYS](/reference/sharpmush-help/sharpchat/#mux-comsys))<br>
+    MUX-style channel aliases (see [MUXCOMSYS](/reference/sharpmush-help/mux-comsys/#mux-comsys))<br>
     Exits in the room<br>
     &attribute setting<br>
     Regular game commands: get, inventory, `@emit`, etc<br>
@@ -61,7 +61,7 @@ Because local `$-commands` overrule global `$-commands`, you can easily prevent 
 - [@command](/reference/sharpmush-help/command/#command)
 - [@hook](/reference/sharpmush-help/hook/#hook)
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
-- [HUH_COMMAND](/reference/sharpmush-help/sharpcmd/#huh_command)
+- [HUH_COMMAND](/reference/sharpmush-help/huh_command/#huh_command)
 
 </nav>
 

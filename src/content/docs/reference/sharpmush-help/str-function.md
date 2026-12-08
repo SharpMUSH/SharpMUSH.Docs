@@ -20,7 +20,7 @@ description: "SharpMUSH documentation for str()"
 
 Returns `<string>` from the first place `<match>` starts to the end, the match included. When `<match>` is not in `<string>`, it returns `#-1`. Case matters.
 
-[after()](/reference/sharpmush-help/sharpfunc/#after) is the same without the match itself. str() comes from RhostMUSH.
+[after()](/reference/sharpmush-help/after-function/#after) is the same without the match itself. str() comes from RhostMUSH.
 
 ```sharp
 > think str(The quick fox,qu)
@@ -34,9 +34,9 @@ Output: the rest of the string from `qu`, and `#-1` when case does not match.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [after()](/reference/sharpmush-help/sharpfunc/#after)
-- [before()](/reference/sharpmush-help/sharpfunc/#before)
-- [pos()](/reference/sharpmush-help/sharpfunc/#pos)
+- [after()](/reference/sharpmush-help/after-function/#after)
+- [before()](/reference/sharpmush-help/before-function/#before)
+- [pos()](/reference/sharpmush-help/pos-function/#pos)
 
 </nav>
 

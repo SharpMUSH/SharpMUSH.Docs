@@ -48,12 +48,12 @@ A large structure that is mostly the same each time, such as a portal form, is f
 <span class="help-see-also-label">See Also</span>
 
 - [OOB()](/reference/sharpmush-help/oob-function/#oob)
-- [ISJSON()](/reference/sharpmush-help/sharpfunc/#isjson)
+- [ISJSON()](/reference/sharpmush-help/isjson-function/#isjson)
 - [json_array()](/reference/sharpmush-help/json-array-function/#json_array)
 - [json_fill()](/reference/sharpmush-help/json-fill-function/#json_fill)
 - [json_query()](/reference/sharpmush-help/json-query-function/#json_query)
 - [json_map()](/reference/sharpmush-help/json-map-function/#json_map)
-- [RENDER()](/reference/sharpmush-help/sharpfunc/#render)
+- [RENDER()](/reference/sharpmush-help/render-function/#render)
 
 </nav>
 

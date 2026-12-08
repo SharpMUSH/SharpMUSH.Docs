@@ -72,8 +72,8 @@ Output: `Zone changed.`, and Lamp is in Market as well as its other zones.
 <span class="help-see-also-label">See Also</span>
 
 - [zones](/reference/sharpmush-help/zones/#zones)
-- [@chzoneall](/reference/sharpmush-help/sharpcmd/#chzoneall)
-- [ZONE()](/reference/sharpmush-help/sharpfunc/#zone)
+- [@chzoneall](/reference/sharpmush-help/chzoneall-command/#chzoneall)
+- [ZONE()](/reference/sharpmush-help/zone-function/#zone)
 
 </nav>
 

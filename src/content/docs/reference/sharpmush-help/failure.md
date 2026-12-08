@@ -33,9 +33,9 @@ See [LOCKING](/reference/sharpmush-help/locking/#locking)
 
 - [verbs](/reference/sharpmush-help/verbs/#verbs)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
-- [@afailure](/reference/sharpmush-help/sharpcmd/#afailure)
-- [@aefail](/reference/sharpmush-help/sharpcmd/#aefail)
-- [@lfail](/reference/sharpmush-help/sharpcmd/#lfail)
+- [@afailure](/reference/sharpmush-help/afailure-command/#afailure)
+- [@aefail](/reference/sharpmush-help/aefail-command/#aefail)
+- [@lfail](/reference/sharpmush-help/lfail-command/#lfail)
 
 </nav>
 

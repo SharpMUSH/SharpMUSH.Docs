@@ -49,10 +49,10 @@ setqm() and setrm() come from RhostMUSH and take the same arguments.
 <span class="help-see-also-label">See Also</span>
 
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
-- [LETQ()](/reference/sharpmush-help/sharpfunc/#letq)
-- [R()](/reference/sharpmush-help/sharpfunc/#r)
-- [LISTQ()](/reference/sharpmush-help/sharpfunc/#listq)
-- [UNSETQ()](/reference/sharpmush-help/sharpfunc/#listq)
+- [LETQ()](/reference/sharpmush-help/letq-function/#letq)
+- [R()](/reference/sharpmush-help/r-function/#r)
+- [LISTQ()](/reference/sharpmush-help/listq-function/#listq)
+- [UNSETQ()](/reference/sharpmush-help/listq-function/#listq)
 - [nameq()](/reference/sharpmush-help/nameq-function/#nameq)
 
 </nav>

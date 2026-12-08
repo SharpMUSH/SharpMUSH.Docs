@@ -38,7 +38,7 @@ This function comes from TinyMUX.
 
 - [COLUMNS()](/reference/sharpmush-help/columns-function/#columns)
 - [WRAP()](/reference/sharpmush-help/wrap-function/#wrap)
-- [TABLE()](/reference/sharpmush-help/sharpfunc/#table)
+- [TABLE()](/reference/sharpmush-help/table-function/#table)
 
 </nav>
 

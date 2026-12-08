@@ -51,8 +51,8 @@ description: "SharpMUSH documentation for wshtml()"
 
 - [WEBSOCKETS](/reference/sharpmush-help/websockets/#websockets)
 - [pueblo](/reference/sharpmush-help/pueblo/#pueblo)
-- [HTML FUNCTIONS](/reference/sharpmush-help/sharppueb/#html-functions)
-- [JSON FUNCTIONS](/reference/sharpmush-help/sharpfunc/#json-functions)
+- [HTML FUNCTIONS](/reference/sharpmush-help/html-functions/#html-functions)
+- [JSON FUNCTIONS](/reference/sharpmush-help/json-functions/#json-functions)
 - [WSJSON()](/reference/sharpmush-help/wsjson-function/#wsjson)
 
 </nav>

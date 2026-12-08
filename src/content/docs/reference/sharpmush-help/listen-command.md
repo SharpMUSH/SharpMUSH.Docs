@@ -68,7 +68,7 @@ Recorder records: Whee!
 <span class="help-see-also-label">See Also</span>
 
 - [listening](/reference/sharpmush-help/listening/#listening)
-- `AHEAR`, `AMHEAR`, and `AAHEAR`: [@ahear](/reference/sharpmush-help/sharpcmd/#ahear)
+- `AHEAR`, `AMHEAR`, and `AAHEAR`: [@ahear](/reference/sharpmush-help/ahear-command/#ahear)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 
 </nav>

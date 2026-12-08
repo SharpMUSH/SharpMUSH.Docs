@@ -53,10 +53,10 @@ There's also a DEBUG attribute flag, which only affects a single attribute; see 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [VERBOSE](/reference/sharpmush-help/sharpflag/#verbose)
-- [PUPPET](/reference/sharpmush-help/sharpflag/#puppet)
+- [VERBOSE](/reference/sharpmush-help/verbose/#verbose)
+- [PUPPET](/reference/sharpmush-help/puppet/#puppet)
 - [dbg](/reference/sharpmush-help/dbg-command/#dbg)
-- [}](/reference/sharpmush-help/sharpcmd/)
+- [}](/reference/sharpmush-help/close-brace/)
 
 </nav>
 

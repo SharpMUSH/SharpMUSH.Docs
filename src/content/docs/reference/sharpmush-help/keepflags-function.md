@@ -41,8 +41,8 @@ keepflags() and remflags() come from RhostMUSH.
 <span class="help-see-also-label">See Also</span>
 
 - [keeptype()](/reference/sharpmush-help/keeptype-function/#keeptype-and-remtype)
-- [andflags()](/reference/sharpmush-help/sharpfunc/#andflags)
-- [orflags()](/reference/sharpmush-help/sharpfunc/#orflags)
+- [andflags()](/reference/sharpmush-help/andflags-function/#andflags)
+- [orflags()](/reference/sharpmush-help/orflags-function/#orflags)
 
 </nav>
 

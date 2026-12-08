@@ -32,7 +32,7 @@ Whenever you "pass" the basic lock, you succeed in doing something with the obje
 
 ### Inherited locks, lock types and keys
 
-Just like attributes, locks can be inherited from parents. By default, locks are set no_inherit, but this flag can be cleared using @lset. More details and a list of flags can be found in [@lset](/reference/sharpmush-help/sharpcmd/#lset).
+Just like attributes, locks can be inherited from parents. By default, locks are set no_inherit, but this flag can be cleared using @lset. More details and a list of flags can be found in [@lset](/reference/sharpmush-help/lset-command/#lset).
 
 A listing of lock types, such as pagelocks, look at [locktypes](/reference/sharpmush-help/locktypes/#lock-types). For the available key types, such as how to check an attribute on an object trying to pass a lock, see [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys).
 
@@ -43,19 +43,19 @@ The switch may also name the lock with "lock" on the end, as RhostMUSH spells it
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@LOCK-SIMPLE](/reference/sharpmush-help/sharplock/#lock-simple)
+- [@LOCK-SIMPLE](/reference/sharpmush-help/lock-simple-command/#lock-simple)
 - [locktypes](/reference/sharpmush-help/locktypes/#lock-types)
 - [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys)
 - [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock)
 - [failure](/reference/sharpmush-help/failure/#failure)
-- [SUCCESS](/reference/sharpmush-help/sharptop/#success)
-- [ELOCK()](/reference/sharpmush-help/sharpfunc/#elock)
-- [LOCK()](/reference/sharpmush-help/sharpfunc/#lock)
-- [@lset](/reference/sharpmush-help/sharpcmd/#lset)
-- [TESTLOCK()](/reference/sharpmush-help/sharpfunc/#testlock)
-- [LLOCKS()](/reference/sharpmush-help/sharpfunc/#llocks)
-- [LOCKFLAGS()](/reference/sharpmush-help/sharpfunc/#lockflags)
-- [LOCKOWNER()](/reference/sharpmush-help/sharpfunc/#lockowner)
+- [SUCCESS](/reference/sharpmush-help/success/#success)
+- [ELOCK()](/reference/sharpmush-help/elock-function/#elock)
+- [LOCK()](/reference/sharpmush-help/lock-function/#lock)
+- [@lset](/reference/sharpmush-help/lset-command/#lset)
+- [TESTLOCK()](/reference/sharpmush-help/testlock-function/#testlock)
+- [LLOCKS()](/reference/sharpmush-help/llocks-function/#llocks)
+- [LOCKFLAGS()](/reference/sharpmush-help/lockflags-function/#lockflags)
+- [LOCKOWNER()](/reference/sharpmush-help/lockowner-function/#lockowner)
 - [clock()](/reference/sharpmush-help/channel-functions/#clock)
 
 </nav>

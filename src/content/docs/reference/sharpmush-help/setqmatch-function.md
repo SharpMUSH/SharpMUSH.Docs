@@ -42,7 +42,7 @@ Output: 1 and register 0; both wildcards; only the second.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [strmatch()](/reference/sharpmush-help/sharpfunc/#strmatch)
+- [strmatch()](/reference/sharpmush-help/strmatch-function/#strmatch)
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
 - [match()](/reference/sharpmush-help/element-function/#element)
 

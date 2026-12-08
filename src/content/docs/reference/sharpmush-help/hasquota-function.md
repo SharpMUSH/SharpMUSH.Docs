@@ -34,7 +34,7 @@ This function comes from TinyMUX and RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [QUOTA()](/reference/sharpmush-help/sharpfunc/#quota)
+- [QUOTA()](/reference/sharpmush-help/quota-function/#quota)
 - [@QUOTA](/reference/sharpmush-help/quota-command/#quota)
 
 </nav>

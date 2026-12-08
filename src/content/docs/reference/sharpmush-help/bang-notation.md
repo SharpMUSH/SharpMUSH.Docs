@@ -49,8 +49,8 @@ The idea comes from RhostMUSH. PennMUSH has no bangs: there `!strlen(abc)` is te
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [t()](/reference/sharpmush-help/sharpfunc/#t)
-- [not()](/reference/sharpmush-help/sharpfunc/#not)
+- [t()](/reference/sharpmush-help/t-function/#t)
+- [not()](/reference/sharpmush-help/not-function/#not)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
 - [@function](/reference/sharpmush-help/function-command/#function)
 

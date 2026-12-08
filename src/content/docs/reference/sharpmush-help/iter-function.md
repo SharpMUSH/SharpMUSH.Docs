@@ -44,7 +44,7 @@ parse() is an alias for iter().
 <span class="help-see-also-label">See Also</span>
 
 - [ilev()](/reference/sharpmush-help/ilev-function/#ilev)
-- [IBREAK()](/reference/sharpmush-help/sharpfunc/#ibreak)
+- [IBREAK()](/reference/sharpmush-help/ibreak-function/#ibreak)
 - [MAP()](/reference/sharpmush-help/map-function/#map)
 - [@dolist](/reference/sharpmush-help/dolist-command/#dolist)
 

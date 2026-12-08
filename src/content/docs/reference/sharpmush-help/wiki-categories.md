@@ -74,7 +74,7 @@ WIKI: Pinned to the wiki home: Character, Help, Rules.
 
 - [wiki](/reference/sharpmush-help/wiki/#wiki)
 - [wiki editing](/reference/sharpmush-help/wiki-editing/#wiki-editing)
-- [WIKICATEGORY()](/reference/sharpmush-help/sharpwiki/#wikicategory)
+- [WIKICATEGORY()](/reference/sharpmush-help/wikicategory-function/#wikicategory)
 
 </nav>
 

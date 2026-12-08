@@ -51,12 +51,12 @@ You cannot @pemit to objects set HAVEN, or objects whose @lock/page you do not p
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@emit](/reference/sharpmush-help/sharpcmd/#emit)
-- [@nspemit](/reference/sharpmush-help/sharpcmd/#nspemit)
+- [@emit](/reference/sharpmush-help/emit-command/#emit)
+- [@nspemit](/reference/sharpmush-help/nspemit-command/#nspemit)
 - [@oemit](/reference/sharpmush-help/oemit-command/#oemit)
-- [@remit](/reference/sharpmush-help/sharpcmd/#remit)
-- [NOSPOOF](/reference/sharpmush-help/sharpflag/#nospoof)
-- [SPOOFING](/reference/sharpmush-help/sharptop/#spoofing)
+- [@remit](/reference/sharpmush-help/remit-command/#remit)
+- [NOSPOOF](/reference/sharpmush-help/nospoof/#nospoof)
+- [SPOOFING](/reference/sharpmush-help/spoofing/#spoofing)
 - [page](/reference/sharpmush-help/page/#page)
 
 </nav>

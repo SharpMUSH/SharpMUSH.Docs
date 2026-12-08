@@ -18,7 +18,7 @@ description: "SharpMUSH documentation for securex()"
 
 `securex(<string>[, <keep>])`
 
-Returns `<string>` with each of `% $ ^ \ [ ] ( ) { } , ;` turned into a space, like [secure()](/reference/sharpmush-help/sharpfunc/#secure), except for the characters listed in `<keep>`.
+Returns `<string>` with each of `% $ ^ \ [ ] ( ) { } , ;` turned into a space, like [secure()](/reference/sharpmush-help/secure-function/#secure), except for the characters listed in `<keep>`.
 
 In RhostMUSH the letter `a` in `<keep>` also keeps its colour substitutions. SharpMUSH code has none, so `a` keeps nothing more. securex() comes from RhostMUSH.
 
@@ -34,8 +34,8 @@ Output: the brackets go unless they are kept.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [secure()](/reference/sharpmush-help/sharpfunc/#secure)
-- [escape()](/reference/sharpmush-help/sharpfunc/#escape)
+- [secure()](/reference/sharpmush-help/secure-function/#secure)
+- [escape()](/reference/sharpmush-help/escape-function/#escape)
 - [escapex()](/reference/sharpmush-help/escapex-function/#escapex)
 
 </nav>

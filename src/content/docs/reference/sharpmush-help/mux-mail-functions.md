@@ -94,8 +94,8 @@ How many of the messages you sent are in *\<player\>*'s mailbox, or the text of 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [Mail Functions](/reference/sharpmush-help/sharpmail/#mail-functions)
-- [mail()](/reference/sharpmush-help/sharpmail/#mail-1)
+- [Mail Functions](/reference/sharpmush-help/mail-functions/#mail-functions)
+- [mail()](/reference/sharpmush-help/mail-function/#mail)
 
 </nav>
 

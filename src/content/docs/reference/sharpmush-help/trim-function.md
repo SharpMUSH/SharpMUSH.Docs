@@ -45,8 +45,8 @@ You say, "Trim Test"
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SQUISH()](/reference/sharpmush-help/sharpfunc/#squish)
-- [EDIT()](/reference/sharpmush-help/sharpfunc/#edit)
+- [SQUISH()](/reference/sharpmush-help/squish-function/#squish)
+- [EDIT()](/reference/sharpmush-help/edit-function/#edit)
 
 </nav>
 

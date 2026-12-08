@@ -98,8 +98,8 @@ Incoming|Incoming Work
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [Mail Functions](/reference/sharpmush-help/sharpmail/#mail-functions)
-- [@mail](/reference/sharpmush-help/sharpmail/#mail)
+- [Mail Functions](/reference/sharpmush-help/mail-functions/#mail-functions)
+- [@mail](/reference/sharpmush-help/mail/#mail)
 
 </nav>
 

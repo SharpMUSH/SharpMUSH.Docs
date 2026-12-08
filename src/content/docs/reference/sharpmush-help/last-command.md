@@ -33,8 +33,8 @@ No failed connect since then.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LAST](/reference/sharpmush-help/sharptop/#last)
-- [LASTSITE](/reference/sharpmush-help/sharptop/#lastsite)
+- [LAST](/reference/sharpmush-help/last/#last)
+- [LASTSITE](/reference/sharpmush-help/lastsite/#lastsite)
 - [connlog()](/reference/sharpmush-help/connlog-function/#connlog)
 
 </nav>

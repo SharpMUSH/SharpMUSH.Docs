@@ -31,12 +31,12 @@ With no args, SOCKSET shows the current value of the socket options. With an `<o
 
 ### Display options
 
-- colorstyle: See [COLORSTYLE](/reference/sharpmush-help/sharpcmd/#colorstyle)
-- hyperlinks, commandlinks: See [HYPERLINKS](/reference/sharpmush-help/sharpcmd/#hyperlinks)
+- colorstyle: See [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)
+- hyperlinks, commandlinks: See [HYPERLINKS](/reference/sharpmush-help/hyperlinks/#hyperlinks)
 - graphics: See [GRAPHICS](/reference/sharpmush-help/graphics/#graphics)
 - alttext: on, off or auto. How a picture your client does not draw is written: on writes its description, off its address. Auto writes the description for a screen reader and the address for everyone else
-- animation: See [ANIMATION](/reference/sharpmush-help/sharpcmd/#animation)
-- terminal: See [TERMINAL](/reference/sharpmush-help/sharpcmd/#terminal)
+- animation: See [ANIMATION](/reference/sharpmush-help/animation/#animation)
+- terminal: See [TERMINAL](/reference/sharpmush-help/terminal/#terminal)
 - charset: See [CHARSET](/reference/sharpmush-help/charset/#charset)
 - screenreader: on, off or auto. Same as SCREENREADER; see [screenreader client](/reference/sharpmush-help/screenreader/#in-a-mu-client)
 - width: Set your width(), same as SCREENWIDTH
@@ -61,12 +61,12 @@ Changing pueblo or telnet may stop your client from reading or showing output co
 - [socket commands](/reference/sharpmush-help/socket-commands/#socket-commands)
 - [TERMINFO()](/reference/sharpmush-help/terminfo-function/#terminfo)
 - [pueblo](/reference/sharpmush-help/pueblo/#pueblo)
-- [COLORSTYLE](/reference/sharpmush-help/sharpcmd/#colorstyle)
-- [HYPERLINKS](/reference/sharpmush-help/sharpcmd/#hyperlinks)
+- [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)
+- [HYPERLINKS](/reference/sharpmush-help/hyperlinks/#hyperlinks)
 - [GRAPHICS](/reference/sharpmush-help/graphics/#graphics)
-- [TERMINAL](/reference/sharpmush-help/sharpcmd/#terminal)
+- [TERMINAL](/reference/sharpmush-help/terminal/#terminal)
 - [CHARSET](/reference/sharpmush-help/charset/#charset)
-- [@prompt](/reference/sharpmush-help/sharpcmd/#prompt)
+- [@prompt](/reference/sharpmush-help/prompt-command/#prompt)
 
 </nav>
 

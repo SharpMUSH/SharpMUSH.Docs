@@ -37,7 +37,7 @@ Channel privileges say who a channel admits and how its messages are rendered. T
 - **hide_ok** (`H`): You may hide yourself from the channel's who list
 - **notitles** (`T`): Channel titles are not shown in channel messages
 - **nonames** (`N`): Speakers' names are not shown in channel messages
-- **nocemit** (`C`): [@CEMIT](/reference/sharpmush-help/sharpchat/#cemit) is prohibited on the channel
+- **nocemit** (`C`): [@CEMIT](/reference/sharpmush-help/cemit-command/#cemit) is prohibited on the channel
 - **interact** (`I`): Channel output is filtered through the game's interaction rules
 - **disabled** (`D`): No one can join or speak on the channel
 

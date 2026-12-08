@@ -36,7 +36,7 @@ listcommands() comes from RhostMUSH.
 <span class="help-see-also-label">See Also</span>
 
 - [@command](/reference/sharpmush-help/command/#command)
-- [lcmds()](/reference/sharpmush-help/sharpfunc/#lcmds)
+- [lcmds()](/reference/sharpmush-help/lcmds-function/#lcmds)
 
 </nav>
 

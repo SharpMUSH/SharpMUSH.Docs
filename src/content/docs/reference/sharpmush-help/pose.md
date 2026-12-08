@@ -41,9 +41,9 @@ If you have a SPEECHMOD attribute set, it will be evaluated with `<action>` as %
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- ["](/reference/sharpmush-help/sharpcmd/#-4)
-- [@emit](/reference/sharpmush-help/sharpcmd/#emit)
-- [@SPEECHMOD](/reference/sharpmush-help/sharpcmd/#speechmod)
+- ["](/reference/sharpmush-help/quote/)
+- [@emit](/reference/sharpmush-help/emit-command/#emit)
+- [@SPEECHMOD](/reference/sharpmush-help/speechmod-command/#speechmod)
 
 </nav>
 

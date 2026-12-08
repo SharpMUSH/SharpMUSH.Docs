@@ -80,8 +80,8 @@ Listen patterns are checked after the object's normal `@listen` attribute.
 <span class="help-see-also-label">See Also</span>
 
 - [@listen](/reference/sharpmush-help/listen-command/#listen)
-- [@ahear](/reference/sharpmush-help/sharpcmd/#ahear): `@ahear`, `@amhear`, and `@aahear` provide the three listener reaction attributes.
-- [MONITOR](/reference/sharpmush-help/sharpflag/#monitor)
+- [@ahear](/reference/sharpmush-help/ahear-command/#ahear): `@ahear`, `@amhear`, and `@aahear` provide the three listener reaction attributes.
+- [MONITOR](/reference/sharpmush-help/monitor/#monitor)
 - `[LISTEN_PARENT]`
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
 - [interiors](/reference/sharpmush-help/interiors/#interiors)

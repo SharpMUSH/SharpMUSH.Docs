@@ -60,14 +60,14 @@ With no switch, shows one account's details. `/list` lists every account, or tho
 `@account/link <name>=<player>`<br>
 `@account/unlink <name>=<player>`
 
-`/link` adds a character to the account without its password: one made with [@pcreate](/reference/sharpmush-help/sharpcmd/#pcreate), imported, or whose holder lost its password. A character already on another account is refused until `/unlink` takes it off that one. Only God links God, and only a wizard links a wizard. `/unlink` takes a character off the account; the character itself is kept. God (#1) is never unlinked from its account. Players link their own characters with [claim](/reference/sharpmush-help/sharpcmd/#claim). See [accounts staff](/reference/sharpmush-help/accounts/#linking-a-character-for-someone).
+`/link` adds a character to the account without its password: one made with [@pcreate](/reference/sharpmush-help/pcreate-command/#pcreate), imported, or whose holder lost its password. A character already on another account is refused until `/unlink` takes it off that one. Only God links God, and only a wizard links a wizard. `/unlink` takes a character off the account; the character itself is kept. God (#1) is never unlinked from its account. Players link their own characters with [claim](/reference/sharpmush-help/claim/#claim). See [accounts staff](/reference/sharpmush-help/accounts/#linking-a-character-for-someone).
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@pcreate](/reference/sharpmush-help/sharpcmd/#pcreate)
-- [@newpassword](/reference/sharpmush-help/sharpcmd/#newpassword)
-- [register](/reference/sharpmush-help/sharpcmd/#register)
+- [@pcreate](/reference/sharpmush-help/pcreate-command/#pcreate)
+- [@newpassword](/reference/sharpmush-help/newpassword-command/#newpassword)
+- [register](/reference/sharpmush-help/register/#register)
 - [accounts](/reference/sharpmush-help/accounts/#accounts)
 
 </nav>

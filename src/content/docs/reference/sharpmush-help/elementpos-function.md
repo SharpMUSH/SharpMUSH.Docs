@@ -37,9 +37,9 @@ elementpos() comes from RhostMUSH and takes the same arguments.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ELEMENTS()](/reference/sharpmush-help/sharpfunc/#elements)
-- [MID()](/reference/sharpmush-help/sharpfunc/#mid)
-- [POS()](/reference/sharpmush-help/sharpfunc/#pos)
+- [ELEMENTS()](/reference/sharpmush-help/elements-function/#elements)
+- [MID()](/reference/sharpmush-help/mid-function/#mid)
+- [POS()](/reference/sharpmush-help/pos-function/#pos)
 
 </nav>
 

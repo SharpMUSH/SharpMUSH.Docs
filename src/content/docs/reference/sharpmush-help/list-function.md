@@ -54,10 +54,10 @@ description: "SharpMUSH documentation for list()"
 <span class="help-see-also-label">See Also</span>
 
 - [@list](/reference/sharpmush-help/list-command/#list)
-- [FLAGS()](/reference/sharpmush-help/sharpfunc/#flags)
-- [LFLAGS()](/reference/sharpmush-help/sharpfunc/#lflags)
-- [CONFIG()](/reference/sharpmush-help/sharpfunc/#config)
-- [FUNCTIONS()](/reference/sharpmush-help/sharpfunc/#functions)
+- [FLAGS()](/reference/sharpmush-help/flags-function/#flags)
+- [LFLAGS()](/reference/sharpmush-help/lflags-function/#lflags)
+- [CONFIG()](/reference/sharpmush-help/config-function/#config)
+- [FUNCTIONS()](/reference/sharpmush-help/functions-function/#functions)
 - [@motd](/reference/sharpmush-help/motd-command/#motd)
 
 </nav>

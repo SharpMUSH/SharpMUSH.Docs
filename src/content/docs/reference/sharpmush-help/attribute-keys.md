@@ -44,7 +44,7 @@ A key is checked against the object holding the attribute, as a lock on that obj
 
 Attribute flags still apply on top of a key: `mortal_dark` and `wizard_dark` still hide, and `wizard`, `locked`, `safe` and `internal` still refuse a write.
 
-A write key sets the value only. It never clears the attribute, which would drop its flags, and never changes its flags. Clearing and [@wipe](/reference/sharpmush-help/sharpcmd/#wipe) need control of the object as well as the key.
+A write key sets the value only. It never clears the attribute, which would drop its flags, and never changes its flags. Clearing and [@wipe](/reference/sharpmush-help/wipe-command/#wipe) need control of the object as well as the key.
 
 A key does not let anyone run the attribute. Who may trigger `$`-commands and `^`-listens is unchanged.
 

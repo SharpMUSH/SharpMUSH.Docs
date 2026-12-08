@@ -35,7 +35,7 @@ This function comes from TinyMUX.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [DIE()](/reference/sharpmush-help/sharpfunc/#die)
+- [DIE()](/reference/sharpmush-help/die-function/#die)
 - [ROLL()](/reference/sharpmush-help/roll-function/#roll)
 
 </nav>

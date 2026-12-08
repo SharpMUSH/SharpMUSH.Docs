@@ -54,7 +54,7 @@ Output: `1 2 2`
 - [named arguments](/reference/sharpmush-help/named-arguments/#named-arguments)
 - [hasarg()](/reference/sharpmush-help/hasarg/#hasarg)
 - [u()](/reference/sharpmush-help/u-function/#u)
-- [r()](/reference/sharpmush-help/sharpfunc/#r)
+- [r()](/reference/sharpmush-help/r-function/#r)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
 - [ulocal()](/reference/sharpmush-help/ulocal-function/#ulocal)
 

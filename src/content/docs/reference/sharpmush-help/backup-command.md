@@ -29,7 +29,7 @@ Wizard-only. `@backup` takes a copy of the world, into a timestamped directory u
 
 ### How a copy is taken
 
-Connected wizards and royalty see dump_message as the copy starts and dump_complete when it is written, or "GAME: ERROR! Database save failed!" if it fails; other players see nothing. The dump and backup events are raised (see [event dump](/reference/sharpmush-help/sharpevents/#dump-events) and [event backup](/reference/sharpmush-help/sharpevents/#backup-events)).
+Connected wizards and royalty see dump_message as the copy starts and dump_complete when it is written, or "GAME: ERROR! Database save failed!" if it fails; other players see nothing. The dump and backup events are raised (see [event dump](/reference/sharpmush-help/dump-events/#dump-events) and [event backup](/reference/sharpmush-help/backup-events/#backup-events)).
 
 The game keeps running throughout. The copy holds the world as it was the moment the copy started: everything saved before then is in it, nothing after. It is written aside and moved into place only once complete, so a backup tool reading the directory never sees a half-written one.
 
@@ -40,9 +40,9 @@ Older copies are deleted as new ones arrive, keeping 2 unless the server is set 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@dump](/reference/sharpmush-help/sharpcmd/#dump)
-- [@dbck](/reference/sharpmush-help/sharpcmd/#dbck)
-- [@shutdown](/reference/sharpmush-help/sharpcmd/#shutdown)
+- [@dump](/reference/sharpmush-help/dump-command/#dump)
+- [@dbck](/reference/sharpmush-help/dbck-command/#dbck)
+- [@shutdown](/reference/sharpmush-help/shutdown-command/#shutdown)
 
 </nav>
 

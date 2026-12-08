@@ -33,10 +33,10 @@ The different kinds of markup that can be sent to clients are:
 
 Without using any HTML markup functions, output is rendered as normal plain text (including ANSI and xterm256 color).
 
-See [HTML FUNCTIONS](/reference/sharpmush-help/sharppueb/#html-functions) for functions used to embed HTML markup tags one at a time.<br>
+See [HTML FUNCTIONS](/reference/sharpmush-help/html-functions/#html-functions) for functions used to embed HTML markup tags one at a time.<br>
 See [WSHTML()](/reference/sharpmush-help/wshtml-function/#wshtml) for help embedding large segments of raw HTML markup to be sent to WebSocket clients.
 
-For clickable command links, use [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink), e.g. `cmdlink(Who is online?,+who)`. The web portal follows it, and so do Pueblo and MXP clients, each in its own dialect.
+For clickable command links, use [CMDLINK()](/reference/sharpmush-help/cmdlink-function/#cmdlink), e.g. `cmdlink(Who is online?,+who)`. The web portal follows it, and so do Pueblo and MXP clients, each in its own dialect.
 
 ### JSON and prompts
 
@@ -46,12 +46,12 @@ See [json()](/reference/sharpmush-help/json-function/#json) for information abou
 See [WSJSON()](/reference/sharpmush-help/wsjson-function/#wsjson) for embedding a JSON object in a line of output, with plain text for every other reader.<br>
 See [OOB()](/reference/sharpmush-help/oob-function/#oob) for sending a JSON object to a WebSocket client as a JavaScript object, or to a telnet client over GMCP.
 
-See [@prompt](/reference/sharpmush-help/sharpcmd/#prompt) for information about sending telnet GOAHEAD prompts. The web portal shows a prompt in its own row below the output.
+See [@prompt](/reference/sharpmush-help/prompt-command/#prompt) for information about sending telnet GOAHEAD prompts. The web portal shows a prompt in its own row below the output.
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [HTML FUNCTIONS](/reference/sharpmush-help/sharppueb/#html-functions)
+- [HTML FUNCTIONS](/reference/sharpmush-help/html-functions/#html-functions)
 - [json()](/reference/sharpmush-help/json-function/#json)
 - [pueblo](/reference/sharpmush-help/pueblo/#pueblo)
 - [WSHTML()](/reference/sharpmush-help/wshtml-function/#wshtml)

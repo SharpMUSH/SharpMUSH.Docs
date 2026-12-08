@@ -39,7 +39,7 @@ Will output (in HTML):
 <a href="https://sharpmush.com">SharpMUSH Downloads</a>
 ```
 
-The tag is written as given, so it has to mean something in the reader's client. Most tags are spelled the same in Pueblo and MXP, but command links are not: use [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink) for one.
+The tag is written as given, so it has to mean something in the reader's client. Most tags are spelled the same in Pueblo and MXP, but command links are not: use [CMDLINK()](/reference/sharpmush-help/cmdlink-function/#cmdlink) for one.
 
 ### Allowed tags
 
@@ -48,10 +48,10 @@ Without Send_OOB, *&lt;name&gt;* must be one of PennMUSH's allowed tags (A, B, I
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink)
-- [TAG()](/reference/sharpmush-help/sharppueb/#tag)
-- [ENDTAG()](/reference/sharpmush-help/sharppueb/#endtag)
-- [HTML()](/reference/sharpmush-help/sharppueb/#html-1)
+- [CMDLINK()](/reference/sharpmush-help/cmdlink-function/#cmdlink)
+- [TAG()](/reference/sharpmush-help/tag-function/#tag)
+- [ENDTAG()](/reference/sharpmush-help/endtag-function/#endtag)
+- [HTML()](/reference/sharpmush-help/html-function/#html)
 
 </nav>
 

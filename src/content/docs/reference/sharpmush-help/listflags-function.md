@@ -30,7 +30,7 @@ ABODE(A)
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [lflags()](/reference/sharpmush-help/sharpfunc/#lflags)
+- [lflags()](/reference/sharpmush-help/lflags-function/#lflags)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)
 
 </nav>

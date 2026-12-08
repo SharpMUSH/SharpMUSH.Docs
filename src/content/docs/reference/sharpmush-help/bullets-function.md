@@ -35,7 +35,7 @@ Each item of *&lt;list&gt;* on its own line after a bullet or a number. *&lt;del
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [GRID()](/reference/sharpmush-help/layout-functions/#grid)
+- [GRID()](/reference/sharpmush-help/grid-function/#grid)
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 

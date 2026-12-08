@@ -125,7 +125,7 @@ To take a permission away from one object, use an override (`@permission/deny`).
 | 20 | royalty | `players.view`, `wiki.admin`, `media.admin`, `queue.inspect`, `game.royalty`, `protect.role`, `control.role.royalty` |
 | 15 | builder | `diagnostics.profile`, `game.builder` |
 | 12 | helper | `players.view`, `queue.inspect` |
-| 11 | approved | `wiki.create`, `wiki.edit`, `game.send_image`; [isapproved()](/reference/sharpmush-help/sharpfunc/#isapproved) reads it |
+| 11 | approved | `wiki.create`, `wiki.edit`, `game.send_image`; [isapproved()](/reference/sharpmush-help/isapproved-function/#isapproved) reads it |
 | 10 | player | `media.upload`, `softcode.use`, `snapshots.capture`, `snapshots.restore`, `jobs.manage.own`, `queue.inspect.own`, `queue.control.own` |
 | 0 | guest | `game.guest` |
 | 0 | everyone | `wiki.read` |
@@ -198,7 +198,7 @@ Being a wizard (`game.wizard`) is split into groups, so a custom role can hand o
 | `packages.admin` | @package |
 | `chat.admin` | Wizard channels (and Admin channels), channel privileges, @channel changes and nuking on channels you don't own, @wizwall, @wall, @rwall, the MOTDs and `wizmotd()`, @mail admin and stats, mail alias admin |
 | `feed.admin` | @feed on every kind: defining kinds, their taps, members and limits (a kind's owner runs its own without it); see [@feed](/reference/sharpmush-help/feed-command/#feed) |
-| `softcode.sidefx` | side-effect functions, when the `sidefx_flag` option asks for the SIDEFX flag; see [SIDEFX](/reference/sharpmush-help/sharpflag/#sidefx) |
+| `softcode.sidefx` | side-effect functions, when the `sidefx_flag` option asks for the SIDEFX flag; see [SIDEFX](/reference/sharpmush-help/sidefx/#sidefx) |
 | `oob.engine` | sending the server's own `sharp.` packages with `oob()` or `@oob`, such as `sharp.play`, to correct what the server sent; see [oob engine](/reference/sharpmush-help/oob-function/#the-servers-own-packages) |
 | `wiki.admin` | wiki requirements (setting them, and skipping them), protecting and publishing pages; see [wiki permissions](/reference/sharpmush-help/wiki-administration/#wiki-permissions) |
 | `server.operate` | @shutdown, @dump, @dbck, @purge, @readcache, @backup, @storage, @log, @slave, @kick, @uptime details |
@@ -275,9 +275,9 @@ Uninstalling, or a version that drops an item, removes it unless the game still 
 
 - [@role](/reference/sharpmush-help/role-command/#role)
 - [@permission](/reference/sharpmush-help/permission-command/#permission)
-- [ROLES()](/reference/sharpmush-help/sharpfunc/#roles)
-- [HASROLE()](/reference/sharpmush-help/sharpfunc/#hasrole)
-- [PERMISSION()](/reference/sharpmush-help/sharpfunc/#permission)
+- [ROLES()](/reference/sharpmush-help/roles-function/#roles)
+- [HASROLE()](/reference/sharpmush-help/hasrole-function/#hasrole)
+- [PERMISSION()](/reference/sharpmush-help/permission-function/#permission)
 - [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys)
 
 </nav>

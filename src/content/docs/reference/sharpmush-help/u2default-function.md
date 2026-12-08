@@ -40,8 +40,8 @@ u2default() and u2ldefault() come from RhostMUSH and take the same arguments.
 <span class="help-see-also-label">See Also</span>
 
 - [u2local()](/reference/sharpmush-help/u2local-function/#u2local)
-- [UDEFAULT()](/reference/sharpmush-help/sharpfunc/#udefault)
-- [ULDEFAULT()](/reference/sharpmush-help/sharpfunc/#udefault)
+- [UDEFAULT()](/reference/sharpmush-help/udefault-function/#udefault)
+- [ULDEFAULT()](/reference/sharpmush-help/udefault-function/#udefault)
 
 </nav>
 

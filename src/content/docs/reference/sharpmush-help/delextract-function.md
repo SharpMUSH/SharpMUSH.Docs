@@ -30,9 +30,9 @@ a d e
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [EXTRACT()](/reference/sharpmush-help/sharpfunc/#extract)
-- [LDELETE()](/reference/sharpmush-help/sharpfunc/#ldelete)
-- [REMOVE()](/reference/sharpmush-help/sharpfunc/#remove)
+- [EXTRACT()](/reference/sharpmush-help/extract-function/#extract)
+- [LDELETE()](/reference/sharpmush-help/ldelete-function/#ldelete)
+- [REMOVE()](/reference/sharpmush-help/remove-function/#remove)
 
 </nav>
 

@@ -38,10 +38,10 @@ For each character in `<string>`, the corresponding character of `<template>` is
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [STRIPACCENTS()](/reference/sharpmush-help/sharpfunc/#stripaccents)
+- [STRIPACCENTS()](/reference/sharpmush-help/stripaccents-function/#stripaccents)
 - `[NOACCENTS]`
-- [@nameaccent](/reference/sharpmush-help/sharpcmd/#nameaccent)
-- [ACCNAME()](/reference/sharpmush-help/sharpfunc/#accname)
+- [@nameaccent](/reference/sharpmush-help/nameaccent-command/#nameaccent)
+- [ACCNAME()](/reference/sharpmush-help/accname-function/#accname)
 - [accents](/reference/sharpmush-help/accents/#accents)
 
 </nav>

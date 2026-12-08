@@ -44,18 +44,18 @@ description: "SharpMUSH documentation for switch()"
 
 These functions match `<string>` against the `<expr>`essions, returning the corresponding `<list>`. If nothing is matched, the `<default>` is returned. As in TinyMUX, a `<default>` may come alone: `switch(x,default)` is `default`. switch() and case() return the `<str>` for the first matching `<expr>`, while switchall() and caseall() return the corresponding `<list>` for all `<expr>`s which match.
 
-switch() and switchall() use wildcard and lt/gt `<expr>`s, as described in [SWITCH WILDCARDS](/reference/sharpmush-help/sharpfunc/#switch-wildcards). case() and caseall() do a case-sensitive exact match, like member() or comp(). In this case, $0-$9 will be set to the text that the nth wildcard character met.
+switch() and switchall() use wildcard and lt/gt `<expr>`s, as described in [SWITCH WILDCARDS](/reference/sharpmush-help/switch-wildcards/#switch-wildcards). case() and caseall() do a case-sensitive exact match, like member() or comp(). In this case, $0-$9 will be set to the text that the nth wildcard character met.
 
 - [switch tokens](/reference/sharpmush-help/switch-function/#the--token): what #$ stands for, in nested switches and beside case()
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [RESWITCH()](/reference/sharpmush-help/sharpfunc/#reswitch)
-- [STEXT()](/reference/sharpmush-help/sharpfunc/#stext)
-- [IF()](/reference/sharpmush-help/sharpfunc/#if)
-- [COND()](/reference/sharpmush-help/sharpfunc/#cond)
-- [FIRSTOF()](/reference/sharpmush-help/sharpfunc/#firstof)
+- [RESWITCH()](/reference/sharpmush-help/reswitch-function/#reswitch)
+- [STEXT()](/reference/sharpmush-help/stext-function/#stext)
+- [IF()](/reference/sharpmush-help/if-function/#if)
+- [COND()](/reference/sharpmush-help/cond-function/#cond)
+- [FIRSTOF()](/reference/sharpmush-help/firstof-function/#firstof)
 
 </nav>
 

@@ -72,7 +72,7 @@ Each line you type is added to the message exactly as typed. Nothing in it is ev
 
 ### Sending
 
-`.send` sends the message from you, as `@mail` does. Your [@mailsignature](/reference/sharpmush-help/sharpmail/#mailsignature) is added, each recipient's mail lock decides whether they accept it, and you are told who got it or why they could not. A player named more than once, or named and also in a +alias you name, gets the message once.
+`.send` sends the message from you, as `@mail` does. Your [@mailsignature](/reference/sharpmush-help/mailsignature-command/#mailsignature) is added, each recipient's mail lock decides whether they accept it, and you are told who got it or why they could not. A player named more than once, or named and also in a +alias you name, gets the message once.
 
 ```
 > .send
@@ -98,7 +98,7 @@ While a draft is kept, `+compose <players>` is refused, so a draft is never repl
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@mail](/reference/sharpmush-help/sharpmail/#mail)
+- [@mail](/reference/sharpmush-help/mail/#mail)
 - [@input](/reference/sharpmush-help/input-command/#input)
 - [compatibility mail](/reference/sharpmush-help/compatibility-mail/#compatibility-mail)
 

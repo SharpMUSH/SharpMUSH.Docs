@@ -37,8 +37,8 @@ When the CHARGES attribute is present and AUSE is triggered, the value of the CH
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [use](/reference/sharpmush-help/sharpcmd/#use)
-- [@ause](/reference/sharpmush-help/sharpcmd/#ause)
+- [use](/reference/sharpmush-help/use/#use)
+- [@ause](/reference/sharpmush-help/ause-command/#ause)
 - [action lists](/reference/sharpmush-help/action-lists/#action-lists)
 
 </nav>

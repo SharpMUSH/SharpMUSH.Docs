@@ -35,7 +35,7 @@ To see the room you're in, type `look` (see [look](/reference/sharpmush-help/loo
 
 The first line is the name of the room you're in, followed by the room's description, a list of other people (and objects) in the room, and finally a list of exits to other rooms.
 
-To move through one of the exits, you can simply type its name (Out), or you can use the "goto" command (goto Out). See [go](/reference/sharpmush-help/sharpcmd/#go) and [EXITS](/reference/sharpmush-help/sharptop/#exits).
+To move through one of the exits, you can simply type its name (Out), or you can use the "goto" command (goto Out). See [go](/reference/sharpmush-help/go/#go) and [EXITS](/reference/sharpmush-help/exits/#exits).
 
 ### Home and navigation
 
@@ -49,12 +49,12 @@ It's also sometimes possible to teleport from one room to another, using the '`@
 <span class="help-see-also-label">See Also</span>
 
 - [look](/reference/sharpmush-help/look/#look)
-- [go](/reference/sharpmush-help/sharpcmd/#go)
-- [HOMES](/reference/sharpmush-help/sharptop/#homes)
-- [enter](/reference/sharpmush-help/sharpcmd/#enter)
-- [leave](/reference/sharpmush-help/sharpcmd/#leave-1)
+- [go](/reference/sharpmush-help/go/#go)
+- [HOMES](/reference/sharpmush-help/homes/#homes)
+- [enter](/reference/sharpmush-help/enter/#enter)
+- [leave](/reference/sharpmush-help/leave/#leave)
 - [@teleport](/reference/sharpmush-help/teleport-command/#teleport)
-- [@link](/reference/sharpmush-help/sharpcmd/#link)
+- [@link](/reference/sharpmush-help/link-command/#link)
 
 </nav>
 

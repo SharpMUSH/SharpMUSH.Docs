@@ -46,24 +46,24 @@ You can see the list of flags set on an object in several ways:
 
 ### Object types are not flags
 
-Note: The object type (player, thing, room or exit) is not actually a flag. See [TYPES OF OBJECTS](/reference/sharpmush-help/sharptop/#types-of-objects) for more information.
+Note: The object type (player, thing, room or exit) is not actually a flag. See [TYPES OF OBJECTS](/reference/sharpmush-help/types-of-objects/#types-of-objects) for more information.
 
 
 <nav class="help-see-also" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [examine](/reference/sharpmush-help/sharpcmd/#examine)
-- [FLAGS()](/reference/sharpmush-help/sharpfunc/#flags)
-- [HASFLAG()](/reference/sharpmush-help/sharpfunc/#hasflag)
-- [ORFLAGS()](/reference/sharpmush-help/sharpfunc/#orflags): `orflags()` tests flag letters; `orlflags()` tests full flag names.
-- [ANDFLAGS()](/reference/sharpmush-help/sharpfunc/#andflags): `andflags()` tests flag letters; `andlflags()` tests full flag names.
-- [TYPES OF OBJECTS](/reference/sharpmush-help/sharptop/#types-of-objects)
-- [TYPE()](/reference/sharpmush-help/sharpfunc/#type)
-- [HASTYPE()](/reference/sharpmush-help/sharpfunc/#hastype)
+- [examine](/reference/sharpmush-help/examine/#examine)
+- [FLAGS()](/reference/sharpmush-help/flags-function/#flags)
+- [HASFLAG()](/reference/sharpmush-help/hasflag-function/#hasflag)
+- [ORFLAGS()](/reference/sharpmush-help/orflags-function/#orflags): `orflags()` tests flag letters; `orlflags()` tests full flag names.
+- [ANDFLAGS()](/reference/sharpmush-help/andflags-function/#andflags): `andflags()` tests flag letters; `andlflags()` tests full flag names.
+- [TYPES OF OBJECTS](/reference/sharpmush-help/types-of-objects/#types-of-objects)
+- [TYPE()](/reference/sharpmush-help/type-function/#type)
+- [HASTYPE()](/reference/sharpmush-help/hastype-function/#hastype)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)
 - [FLAG LIST](/reference/sharpmush-help/flag-list/#flag-list)
 - [@set](/reference/sharpmush-help/set-command/#set)
-- [SET()](/reference/sharpmush-help/sharpfunc/#set)
+- [SET()](/reference/sharpmush-help/set-function/#set)
 - [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
 
 </nav>

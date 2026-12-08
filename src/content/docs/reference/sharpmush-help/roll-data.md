@@ -66,7 +66,7 @@ When `<data>` starts with `{`, it is a JSON object. A name is matched exactly fi
 
 - [roll()](/reference/sharpmush-help/roll-function/#roll)
 - [ROLL DICE](/reference/sharpmush-help/roll-dice/#roll-dice)
-- [get()](/reference/sharpmush-help/sharpfunc/#get)
+- [get()](/reference/sharpmush-help/get-function/#get)
 - [json()](/reference/sharpmush-help/json-function/#json)
 
 </nav>

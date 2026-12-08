@@ -138,7 +138,7 @@ Custom permissions have a category list of their own, apart from the role catego
 
 - [@role](/reference/sharpmush-help/role-command/#role)
 - [roles](/reference/sharpmush-help/roles/#roles)
-- [PERMISSION()](/reference/sharpmush-help/sharpfunc/#permission)
+- [PERMISSION()](/reference/sharpmush-help/permission-function/#permission)
 - [@power](/reference/sharpmush-help/power-command/#power)
 - [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys)
 

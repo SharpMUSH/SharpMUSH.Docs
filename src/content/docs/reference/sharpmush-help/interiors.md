@@ -53,11 +53,11 @@ Now, if you want people inside to be able to hear and communicate with the outsi
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [enter](/reference/sharpmush-help/sharpcmd/#enter)
-- [leave](/reference/sharpmush-help/sharpcmd/#leave-1)
-- [@prefix](/reference/sharpmush-help/sharpcmd/#prefix)
+- [enter](/reference/sharpmush-help/enter/#enter)
+- [leave](/reference/sharpmush-help/leave/#leave)
+- [@prefix](/reference/sharpmush-help/prefix-command/#prefix)
 - [@filter](/reference/sharpmush-help/filter-command/#filter)
-- [AUDIBLE](/reference/sharpmush-help/sharpflag/#audible)
+- [AUDIBLE](/reference/sharpmush-help/audible/#audible)
 - [@listen](/reference/sharpmush-help/listen-command/#listen)
 
 </nav>

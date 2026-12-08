@@ -90,7 +90,7 @@ SharpMUSH runs PennMUSH softcode and has everything below, which PennMUSH does n
 
 The game serves a web portal from the same server: a Play page with a terminal, mail, character profiles, a [gallery](/reference/sharpmush-help/gallery/#gallery) of pictures for each character, scenes, the wiki, a world map, a softcode editor and staff pages. A new game is set up there, at `/setup`.
 
-- An [accounts](/reference/sharpmush-help/accounts/#accounts) login holds many characters. At the login screen, [register](/reference/sharpmush-help/sharpcmd/#register) and [login](/reference/sharpmush-help/sharpcmd/#login) reach the account, and [create](/reference/sharpmush-help/sharpcmd/#create-1) and [play](/reference/sharpmush-help/sharpcmd/#play) make and connect its characters. Wizards manage accounts with [@account](/reference/sharpmush-help/account-command/#account).
+- An [accounts](/reference/sharpmush-help/accounts/#accounts) login holds many characters. At the login screen, [register](/reference/sharpmush-help/register/#register) and [login](/reference/sharpmush-help/login/#login) reach the account, and [create](/reference/sharpmush-help/create/#create) and [play](/reference/sharpmush-help/play/#play) make and connect its characters. Wizards manage accounts with [@account](/reference/sharpmush-help/account-command/#account).
 - Players can also sign in through an outside provider, such as Discord, when staff turn it on.
 - [@push](/reference/sharpmush-help/push-command/#push) sends a notification to a player's phone or browser.
 - The [command palette](/reference/sharpmush-help/palette/#palette-entries) (Ctrl+K) runs game commands from [palette entries](/reference/sharpmush-help/palette/#palette-entries), ordered by the player's [@context](/reference/sharpmush-help/context-command/#context).
@@ -100,14 +100,14 @@ The game serves a web portal from the same server: a Play page with a terminal, 
 ### Roles and permissions
 
 - WIZARD and ROYALTY are [roles](/reference/sharpmush-help/roles/#roles), and each power is a `game.` permission, held by characters, objects and accounts. A character also holds its account's roles.
-- [@role](/reference/sharpmush-help/role-command/#role) and [@permission](/reference/sharpmush-help/permission-command/#permission) define the game's own roles and permissions, and give or refuse them to one object or account. [ROLES()](/reference/sharpmush-help/sharpfunc/#roles), [HASROLE()](/reference/sharpmush-help/sharpfunc/#hasrole) and [PERMISSION()](/reference/sharpmush-help/sharpfunc/#permission) read them.
+- [@role](/reference/sharpmush-help/role-command/#role) and [@permission](/reference/sharpmush-help/permission-command/#permission) define the game's own roles and permissions, and give or refuse them to one object or account. [ROLES()](/reference/sharpmush-help/roles-function/#roles), [HASROLE()](/reference/sharpmush-help/hasrole-function/#hasrole) and [PERMISSION()](/reference/sharpmush-help/permission-function/#permission) read them.
 - A permission is decided as on Discord: an object's own override first, then its account's, then its roles, where one role that allows it wins over any that refuse it.
 - [administrative capabilities](/reference/sharpmush-help/capabilities/#administrative-capabilities) lists the permissions that guard snapshots, jobs, queues, profiling and reality layers. [security](/reference/sharpmush-help/security/#security) gives an overview.
-- The `approved` role and [ISAPPROVED()](/reference/sharpmush-help/sharpfunc/#isapproved) mark characters that have met the game's own bar.
+- The `approved` role and [ISAPPROVED()](/reference/sharpmush-help/isapproved-function/#isapproved) mark characters that have met the game's own bar.
 
 ### Wiki, feeds, pages and dice
 
-- The game keeps a [wiki](/reference/sharpmush-help/wiki/#wiki), with revision history, categories and facts, that the portal shows and [@wiki](/reference/sharpmush-help/wiki/#wiki) edits. [Wiki functions](/reference/sharpmush-help/sharpfunc/#wiki-functions) read it.
+- The game keeps a [wiki](/reference/sharpmush-help/wiki/#wiki), with revision history, categories and facts, that the portal shows and [@wiki](/reference/sharpmush-help/wiki/#wiki) edits. [Wiki functions](/reference/sharpmush-help/wiki-functions/#wiki-functions) read it.
 - A [@feed](/reference/sharpmush-help/feed-command/#feed) is a stream of messages, such as a radio channel or a staff log, that a softcode system builds on. [Feed functions](/reference/sharpmush-help/feed-functions/#feed-functions) read feeds.
 - When the game keeps a page log, `page/recall` and `page/conversations` read a player's own pages. See [page recall](/reference/sharpmush-help/page/#page-recall) and [page functions](/reference/sharpmush-help/page-functions/#page-functions).
 - [@roll](/reference/sharpmush-help/roll-command/#roll) and [roll()](/reference/sharpmush-help/roll-function/#roll) roll [dice](/reference/sharpmush-help/roll-function/#roll) and keep each roll under a number that [rollinfo()](/reference/sharpmush-help/rollinfo-function/#rollinfo) checks later.
@@ -127,7 +127,7 @@ The game serves a web portal from the same server: a Play page with a terminal, 
 
 A package is a set of softcode objects that installs, upgrades, rolls back and uninstalls as one, from the portal's Packages page. SharpMUSH ships with bundled packages, such as jobs, bulletin boards, character applications, +finger, +who and the scene commands. More come from package sources, which are Git repositories.
 
-- [@package](/reference/sharpmush-help/sharpcmd/#package) turns objects on the game into a package.
+- [@package](/reference/sharpmush-help/package-command/#package) turns objects on the game into a package.
 - [@attribute packages](/reference/sharpmush-help/attribute-command/#attribute-entries-from-packages) shows which package declared each standard attribute.
 - Every new game has handler objects for [EVENTS](/reference/sharpmush-help/events/#events) and [http](/reference/sharpmush-help/http/#http) requests, so packages can answer them with no setup.
 
@@ -136,30 +136,30 @@ A package is a set of softcode objects that installs, upgrades, rolls back and u
 - Every command has an output, which the next command in the same action list reads as `%>`. See [command output](/reference/sharpmush-help/command-output/#command-output).
 - [named arguments](/reference/sharpmush-help/named-arguments/#named-arguments) pass arguments by name, read as `%<name>`, and [hasarg()](/reference/sharpmush-help/hasarg/#hasarg) tests for one.
 - `%*` marks a [list separators](/reference/sharpmush-help/list-separators/#list-separators) delimiter, so an item that contains the delimiter stays whole.
-- [@input](/reference/sharpmush-help/input-command/#input) passes each line a player types to an attribute, and [@map](/reference/sharpmush-help/sharpcmd/#map) runs an attribute for each element of a list.
+- [@input](/reference/sharpmush-help/input-command/#input) passes each line a player types to an attribute, and [@map](/reference/sharpmush-help/map-command/#map) runs an attribute for each element of a list.
 - [cache()](/reference/sharpmush-help/cache-function/#cache) and [memo()](/reference/sharpmush-help/memo-function/#memo) keep the answers of slow code. [@attribute index](/reference/sharpmush-help/attribute-command/#attribute-indexes) and [indexed()](/reference/sharpmush-help/indexed-function/#indexed) find objects by an attribute's value without a search.
 - [@attribute watch](/reference/sharpmush-help/attribute-command/#watched-attributes) runs event handler code whenever any copy of an attribute changes.
 - [restrictedexpr()](/reference/sharpmush-help/restrictedexpr/#restrictedexpr) evaluates code limited to the functions you allow, with its inputs as literal text.
 - Each command runs under an [execution budget](/reference/sharpmush-help/execution-budget/#execution-budget), and [queue budgets](/reference/sharpmush-help/queue-budgets/#queue-budgets) limit the work waiting in the queue.
-- [~](/reference/sharpmush-help/sharpcmd/#-3) runs a command with strict argument parsing.
+- [~](/reference/sharpmush-help/tilde/) runs a command with strict argument parsing.
 
 ### Functions
 
 - [Layout functions](/reference/sharpmush-help/layout/#layout-functions) draw boxes, tables, trees, gauges and panels, which each client gets at its own width, and the portal as layout. [layout themes](/reference/sharpmush-help/layout-themes/#layout-themes) colour them.
-- [MEDIA FUNCTIONS](/reference/sharpmush-help/sharppueb/#media-functions) write a sound, picture or pane once for every client.
-- [JSON FUNCTIONS](/reference/sharpmush-help/sharpfunc/#json-functions) add `json_array()`, `json_fill()` and `json_group_by()`.
+- [MEDIA FUNCTIONS](/reference/sharpmush-help/media-functions/#media-functions) write a sound, picture or pane once for every client.
+- [JSON FUNCTIONS](/reference/sharpmush-help/json-functions/#json-functions) add `json_array()`, `json_fill()` and `json_group_by()`.
 - [rendermarkdown()](/reference/sharpmush-help/render-markdown/#rendermarkdown) turns Markdown into game text.
 - [schema functions](/reference/sharpmush-help/schema-functions/#schemarender) check and draw JSON against a schema.
 - [gradient()](/reference/sharpmush-help/gradient-function/#gradient), [notice()](/reference/sharpmush-help/notice-function/#notice), [chain()](/reference/sharpmush-help/chain-function/#chain), [dateparse()](/reference/sharpmush-help/dateparse-function/#dateparse), [formq()](/reference/sharpmush-help/formq-function/#formq), [standin()](/reference/sharpmush-help/standin-function/#standin), [exitmap()](/reference/sharpmush-help/exitmap-function/#exitmap) and [activity()](/reference/sharpmush-help/activity-function/#activity) have no PennMUSH equivalent.
-- [syntaxdiagnostics()](/reference/sharpmush-help/sharpfunc/#syntaxdiagnostics) reports the parse errors in a piece of code.
-- [account()](/reference/sharpmush-help/sharpfunc/#account) returns a character's account, and [context()](/reference/sharpmush-help/context-function/#context) the commands its context stack puts first.
+- [syntaxdiagnostics()](/reference/sharpmush-help/syntaxdiagnostics-function/#syntaxdiagnostics) reports the parse errors in a piece of code.
+- [account()](/reference/sharpmush-help/account-function/#account) returns a character's account, and [context()](/reference/sharpmush-help/context-function/#context) the commands its context stack puts first.
 
 ### Commands and switches
 
 New commands, beyond those under the other headings:
 
-- [walk](/reference/sharpmush-help/sharpcmd/#walk) goes through a list of exits. [@gender](/reference/sharpmush-help/sharpcmd/#gender) sets the gender attribute.
-- [@locale](/reference/sharpmush-help/sharpcmd/#locale) sets the language the game addresses you in. [@ascii](/reference/sharpmush-help/ascii-command/#ascii) sets what a character becomes for a client without UTF-8.
+- [walk](/reference/sharpmush-help/walk/#walk) goes through a list of exits. [@gender](/reference/sharpmush-help/gender-command/#gender) sets the gender attribute.
+- [@locale](/reference/sharpmush-help/locale-command/#locale) sets the language the game addresses you in. [@ascii](/reference/sharpmush-help/ascii-command/#ascii) sets what a character becomes for a client without UTF-8.
 - [@queue](/reference/sharpmush-help/queuecontrol/#queue) lists, pauses and resumes queued work.
 
 New switches on commands PennMUSH has:
@@ -170,7 +170,7 @@ New switches on commands PennMUSH has:
 
 ### Clients, pictures and sound
 
-- [MEDIA FUNCTIONS](/reference/sharpmush-help/sharppueb/#media-functions) and [CMDLINK()](/reference/sharpmush-help/sharppueb/#cmdlink) reach MXP, Pueblo, the portal and plain text, each in its own form.
+- [MEDIA FUNCTIONS](/reference/sharpmush-help/media-functions/#media-functions) and [CMDLINK()](/reference/sharpmush-help/cmdlink-function/#cmdlink) reach MXP, Pueblo, the portal and plain text, each in its own form.
 - [IMAGE ATTRIBUTES](/reference/sharpmush-help/image-attributes/#image) name the pictures the portal shows for characters, rooms, exits and things.
 - [gmcpsupports()](/reference/sharpmush-help/gmcpsupports-function/#gmcpsupports) tells which [GMCP](/reference/sharpmush-help/oob-function/#oob) modules a client asked for.
 - A [screen reader](/reference/sharpmush-help/screenreader/#screen-readers) gets text that reads well aloud.
@@ -190,15 +190,15 @@ New switches on commands PennMUSH has:
 - [object snapshots](/reference/sharpmush-help/snapshots/#object-snapshots) undo a mistake on one room, exit or code object.
 - [@reality](/reference/sharpmush-help/reality/#reality) sets reality layers, off until staff turn them on, so objects in one room can be present to some viewers and not to others. RhostMUSH and TinyMUX reality levels import into them.
 - [@secret](/reference/sharpmush-help/secret-command/#secret) keeps passwords and tokens encrypted, out of reach of softcode.
-- [@profile](/reference/sharpmush-help/profile-command/#profile) records which functions and commands run, and [@ps/history](/reference/sharpmush-help/sharpcmd/#pshistory) lists recent queue outcomes.
-- An internal error is reported as an [exception](/reference/sharpmush-help/sharpcode/#exception) with an id the server log can be searched for.
+- [@profile](/reference/sharpmush-help/profile-command/#profile) records which functions and commands run, and [@ps/history](/reference/sharpmush-help/pshistory-command/#pshistory) lists recent queue outcomes.
+- An internal error is reported as an [exception](/reference/sharpmush-help/exception/#exception) with an id the server log can be searched for.
 - The server reports Prometheus metrics at `/metrics`. With the update agent, the portal updates the game's containers.
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [pennmush compatibility](/reference/sharpmush-help/pennmush-compatibility/#pennmush-compatibility)
-- [Getting Started](/reference/sharpmush-help/sharptop/#getting-started)
+- [Getting Started](/reference/sharpmush-help/getting-started/#getting-started)
 - [topics](/reference/sharpmush-help/topics/#topics)
 
 </nav>

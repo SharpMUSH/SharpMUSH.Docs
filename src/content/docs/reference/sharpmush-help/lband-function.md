@@ -36,9 +36,9 @@ These functions come from TinyMUX.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [BAND()](/reference/sharpmush-help/sharpfunc/#band)
-- [BOR()](/reference/sharpmush-help/sharpfunc/#bor)
-- [BXOR()](/reference/sharpmush-help/sharpfunc/#bxor)
+- [BAND()](/reference/sharpmush-help/band-function/#band)
+- [BOR()](/reference/sharpmush-help/bor-function/#bor)
+- [BXOR()](/reference/sharpmush-help/bxor-function/#bxor)
 - [LAND()](/reference/sharpmush-help/land-function/#land)
 
 </nav>

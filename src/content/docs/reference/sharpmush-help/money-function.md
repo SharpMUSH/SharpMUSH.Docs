@@ -1,0 +1,27 @@
+---
+title: "money()"
+description: "SharpMUSH documentation for money()"
+sidebar:
+  hidden: true
+---
+
+## money()
+`money(<integer>)`<br>
+`money(<object>)`
+
+  SharpMUSH does not track money, so money() always returns `#-1 NOT SUPPORTED` and tells you so. In PennMUSH it returns the name of an amount of money, or the pennies `<object>` holds. See [compatibility economy](/reference/sharpmush-help/compatibility-economy/#compatibility-economy).
+
+  Example:
+```sharp
+> think money(me)
+#-1 NOT SUPPORTED
+```
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [score](/reference/sharpmush-help/score/#score)
+
+</nav>
+

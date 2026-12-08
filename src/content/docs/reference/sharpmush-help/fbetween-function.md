@@ -30,8 +30,8 @@ fbetween() comes from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [gt()](/reference/sharpmush-help/sharpfunc/#gt)
-- [bound()](/reference/sharpmush-help/sharpfunc/#bound)
+- [gt()](/reference/sharpmush-help/gt-function/#gt)
+- [bound()](/reference/sharpmush-help/bound-function/#bound)
 
 </nav>
 

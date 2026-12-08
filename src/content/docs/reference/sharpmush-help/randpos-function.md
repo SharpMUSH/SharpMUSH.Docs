@@ -36,7 +36,7 @@ Output: the three places `i` is, in any order; then nothing.
 
 - [totpos()](/reference/sharpmush-help/totpos-function/#totpos)
 - [numpos()](/reference/sharpmush-help/numpos-function/#numpos)
-- [shuffle()](/reference/sharpmush-help/sharpfunc/#shuffle)
+- [shuffle()](/reference/sharpmush-help/shuffle-function/#shuffle)
 
 </nav>
 

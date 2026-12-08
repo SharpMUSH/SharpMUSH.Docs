@@ -50,7 +50,7 @@ A Wizard can use `@quota/set` to set a player's total quota to an integer amount
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [QUOTAS](/reference/sharpmush-help/sharptop/#quotas)
+- [QUOTAS](/reference/sharpmush-help/quotas/#quotas)
 - [@power](/reference/sharpmush-help/power-command/#power)
 
 </nav>
