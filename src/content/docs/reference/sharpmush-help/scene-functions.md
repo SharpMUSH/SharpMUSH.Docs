@@ -49,7 +49,7 @@ One field of a scene; `status` when no field is given.
 - `hidden`: 1 for a private scene that is invite-only, finished or cancelled
 - `scheduledfor`, `startedat`, `lastactivityat`: UTC milliseconds; `scheduledfor` is empty when the scene has no time
 - `owner`, `starter`: dbrefs; `ownername`, `startername`: names
-- `room`: the room's objid, to compare with [objid()](/reference/sharpmush-help/sharpfunc/#objid) of [loc()](/reference/sharpmush-help/sharpfunc/#loc); `roomname`: its name
+- `room`: the room's objid, to compare with [objid()](/reference/sharpmush-help/objid-function/#objid) of [loc()](/reference/sharpmush-help/loc-function/#loc); `roomname`: its name
 - `joinpolicy`: `open` unless set; `playercap`: 0 (no cap) unless set
 - `invited`: the dbrefs of the players invited who have not joined, lowest first
 - `details`: the keys of the details the scene has a value for, the game's in their order and then any others, leaving out hidden ones

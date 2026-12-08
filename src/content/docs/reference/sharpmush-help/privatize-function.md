@@ -45,7 +45,7 @@ privatize() comes from RhostMUSH and takes the same arguments.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LOCALIZE()](/reference/sharpmush-help/sharpfunc/#localize)
+- [LOCALIZE()](/reference/sharpmush-help/localize-function/#localize)
 - [ULOCAL()](/reference/sharpmush-help/ulocal-function/#ulocal)
 - [u2local()](/reference/sharpmush-help/u2local-function/#u2local)
 - [setq()](/reference/sharpmush-help/setq-function/#setq)

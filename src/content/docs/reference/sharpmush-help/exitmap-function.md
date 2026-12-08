@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for exitmap()"
 
 Returns a JSON object of the exits in `<room>`, each exit's name to the number of the room it leads to. It is what a client's mapper wants, and what the `exits` of the GMCP package Room.Info holds, so a package can send it through [oob()](/reference/sharpmush-help/oob-function/#oob) without working out exits itself.
 
-You may map a room you can examine or are standing in, as with [lexits()](/reference/sharpmush-help/sharpfunc/#lexits). Mapping it as another viewer needs that too, or control of the viewer.
+You may map a room you can examine or are standing in, as with [lexits()](/reference/sharpmush-help/lexits-function/#lexits). Mapping it as another viewer needs that too, or control of the viewer.
 
 - [exitmap() exits](/reference/sharpmush-help/exitmap-function/#which-exits-are-listed): which exits a viewer sees, and how they are named and numbered
 - [exitmap() examples](/reference/sharpmush-help/exitmap-function/#examples): a map of a new room
@@ -49,7 +49,7 @@ Output: an object with one entry, the exit back to the room you came from, numbe
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [lexits()](/reference/sharpmush-help/sharpfunc/#lexits)
+- [lexits()](/reference/sharpmush-help/lexits-function/#lexits)
 - [oob()](/reference/sharpmush-help/oob-function/#oob)
 - [look](/reference/sharpmush-help/look/#look)
 

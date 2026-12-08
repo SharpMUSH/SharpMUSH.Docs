@@ -20,7 +20,7 @@ Returns the parent of `<object>`, then that parent's parent, and so on, without 
 
 The chain stops at an object you cannot examine, unless you control `<object>`, when you see all of it. It returns `#-1` when `<object>` is not found or has no parent.
 
-[lparent()](/reference/sharpmush-help/sharpfunc/#lparent) includes the object itself. parents() comes from RhostMUSH.
+[lparent()](/reference/sharpmush-help/lparent-function/#lparent) includes the object itself. parents() comes from RhostMUSH.
 
 ```sharp
 > think parents(#20)
@@ -34,8 +34,8 @@ Output: `#20`'s parent is `#21`, whose parent is `#22`.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [lparent()](/reference/sharpmush-help/sharpfunc/#lparent)
-- [parent()](/reference/sharpmush-help/sharpfunc/#parent)
+- [lparent()](/reference/sharpmush-help/lparent-function/#lparent)
+- [parent()](/reference/sharpmush-help/parent-function/#parent)
 
 </nav>
 

@@ -1,0 +1,21 @@
+---
+title: "@config db"
+description: "SharpMUSH documentation for @config db"
+sidebar:
+  hidden: true
+---
+
+## @config db
+These are database options.
+
+- `player_start=<dbref>`: What room newly created players are in.
+- `master_room=<dbref>`: The location of the master room.
+- `ancestor_room=<dbref>`: If set to a good object, this is considered a global parent for all rooms. If -1 or a nonexistant object, then disabled.
+- `ancestor_exit=<dbref>`: As ancestor_room for exits.
+- `ancestor_thing=<dbref>`: As ancestor_room for things.
+- `ancestor_player=<dbref>`: As ancestor_room for players.
+- `base_room=<dbref>`: The starting room used to determine if other rooms are disconnected.
+- `default_home=<dbref>`: The room to send things to when they're homeless.
+- `exits_connect_rooms=<boolean>`: Is a room with any exit of its own counted as connected, so `@dbck` and the scheduled purge don't warn its owner about it? See [FLOATING](/reference/sharpmush-help/floating/#floating).
+- `zone_control_zmp_only=<boolean>`: Do we only perform control checks on ZMPs, or do we check ZMOs and ZMRs too?
+- `allow_browser_code=<boolean>`: May plugins ship compiled components that run in visitors' browsers as part of the web portal? Off by default. Turn it on only for plugins you trust.

@@ -122,7 +122,7 @@ An object holds the roles assigned to it. A character linked to an account also 
 
 `@set <object>=WIZARD` and `@set <object>=ROYALTY` assign the `wizard` and `royalty` roles, and `@power <object>=Builder` and `=Guest` the `builder` and `guest` roles, under the same rules.
 
-`approved` is assigned only with `@role`; [isapproved()](/reference/sharpmush-help/sharpfunc/#isapproved) reads it.
+`approved` is assigned only with `@role`; [isapproved()](/reference/sharpmush-help/isapproved-function/#isapproved) reads it.
 
 Three roles are never assigned: every object holds `everyone`, every player that is not a guest holds `player`, and player #1 holds `god`.
 
@@ -177,9 +177,9 @@ Player #1 is exempt from all of these. Role priority decides only who may manage
 
 - [roles](/reference/sharpmush-help/roles/#roles)
 - [@permission](/reference/sharpmush-help/permission-command/#permission)
-- [ROLES()](/reference/sharpmush-help/sharpfunc/#roles)
-- [HASROLE()](/reference/sharpmush-help/sharpfunc/#hasrole)
-- [PERMISSION()](/reference/sharpmush-help/sharpfunc/#permission)
+- [ROLES()](/reference/sharpmush-help/roles-function/#roles)
+- [HASROLE()](/reference/sharpmush-help/hasrole-function/#hasrole)
+- [PERMISSION()](/reference/sharpmush-help/permission-function/#permission)
 - [@power](/reference/sharpmush-help/power-command/#power)
 - [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys)
 

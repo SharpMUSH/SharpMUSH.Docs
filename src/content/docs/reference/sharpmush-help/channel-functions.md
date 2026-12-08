@@ -127,7 +127,7 @@ description: "SharpMUSH documentation for Channel Functions"
 -->
 ## Channel Functions
 
-Functions inspect membership, privileges, history, and channel metadata. For channel emission, see [@CEMIT](/reference/sharpmush-help/sharpchat/#cemit).
+Functions inspect membership, privileges, history, and channel metadata. For channel emission, see [@CEMIT](/reference/sharpmush-help/cemit-command/#cemit).
 
 ### channels()
 
@@ -197,7 +197,7 @@ With the `mux_arguments` @config option on, as after a TinyMUX import, channels(
 
 `crecall(<channel>[,<lines>[,<start>[,<osep>[,<timestamps?>]]]])`
 
-- **crecall()**: The last *\<lines\>* lines of *\<channel\>*'s recall buffer, oldest first, joined by *\<osep\>* (a space by default). *\<lines\>* defaults to 10, and 0 means the whole buffer; *\<start\>* begins the replay at that line of the buffer. A true fifth argument prefixes each line with the time it was said. As with [@CHANNEL OTHER](/reference/sharpmush-help/sharpchat/#channel-other), being able to join the channel is enough; membership is not required.
+- **crecall()**: The last *\<lines\>* lines of *\<channel\>*'s recall buffer, oldest first, joined by *\<osep\>* (a space by default). *\<lines\>* defaults to 10, and 0 means the whole buffer; *\<start\>* begins the replay at that line of the buffer. A true fifth argument prefixes each line with the time it was said. As with [@CHANNEL OTHER](/reference/sharpmush-help/channel-other-command/#channel-other), being able to join the channel is enough; membership is not required.
 
 ### cbufferadd()
 
@@ -217,7 +217,7 @@ With the `mux_arguments` @config option on, as after a TinyMUX import, channels(
 `comtitle(<object>,<channel>)`<br>
 `chanobj(<channel>)`
 
-TinyMUX's comsys functions (see [muxcomsys](/reference/sharpmush-help/sharpchat/#mux-comsys)).
+TinyMUX's comsys functions (see [muxcomsys](/reference/sharpmush-help/mux-comsys/#mux-comsys)).
 
 - **comalias()**: the first `addcom` alias *\<object\>* holds for *\<channel\>*, in lower case, or nothing when it has none.
 - **comtitle()**: *\<object\>*'s title on *\<channel\>*, as ctitle() gives it.
@@ -301,9 +301,9 @@ pub
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@channel](/reference/sharpmush-help/sharpchat/#channel)
-- [@chat](/reference/sharpmush-help/sharpchat/#chat-1)
-- [@CEMIT](/reference/sharpmush-help/sharpchat/#cemit)
+- [@channel](/reference/sharpmush-help/channel-command/#channel)
+- [@chat](/reference/sharpmush-help/chat-command/#chat)
+- [@CEMIT](/reference/sharpmush-help/cemit-command/#cemit)
 - [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock)
 
 </nav>

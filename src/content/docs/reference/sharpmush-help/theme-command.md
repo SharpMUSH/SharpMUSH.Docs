@@ -86,7 +86,7 @@ description: "SharpMUSH documentation for @theme"
 - `@theme <object>=`
 - `@theme/refresh [<player>]`
 
-Sets the theme every layout is drawn in for a player: boxes, tables, gauges and the rest, from any function in [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions). *&lt;theme&gt;* is anything the `"theme"` option takes (see [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)): a name from [THEMES()](/reference/sharpmush-help/layout-functions/#themes), or a theme written out as JSON inside a second pair of braces, as for a layout function's options: `@theme me={{"seed":"#7aa2f7","harmony":"triadic"}}`. With nothing after the `=`, the theme is cleared.
+Sets the theme every layout is drawn in for a player: boxes, tables, gauges and the rest, from any function in [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions). *&lt;theme&gt;* is anything the `"theme"` option takes (see [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)): a name from [THEMES()](/reference/sharpmush-help/themes-function/#themes), or a theme written out as JSON inside a second pair of braces, as for a layout function's options: `@theme me={{"seed":"#7aa2f7","harmony":"triadic"}}`. With nothing after the `=`, the theme is cleared.
 
 `@theme` outputs nothing.
 
@@ -107,9 +107,9 @@ Sets the theme every layout is drawn in for a player: boxes, tables, gauges and 
 
 - [@THEME/LIST](/reference/sharpmush-help/theme-command/#the-games-themes)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
-- [THEMES()](/reference/sharpmush-help/layout-functions/#themes)
+- [THEMES()](/reference/sharpmush-help/themes-function/#themes)
 - [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch)
-- [ANCESTORS](/reference/sharpmush-help/sharptop/#ancestors)
+- [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors)
 
 </nav>
 
@@ -120,7 +120,7 @@ Sets the theme every layout is drawn in for a player: boxes, tables, gauges and 
 
 ### Parents and the player ancestor
 
-The theme is kept in the `THEME` attribute, and a player without one of their own takes the one their parent has, or their parent's parent, then the player ancestor's (see [ANCESTORS](/reference/sharpmush-help/sharptop/#ancestors)). Set it on the object a group of players is parented to, a faction for example, and each of them gets it. *&lt;object&gt;* can be any object you control. `@theme <player>=` removes the player's own, so the inherited one shows again.
+The theme is kept in the `THEME` attribute, and a player without one of their own takes the one their parent has, or their parent's parent, then the player ancestor's (see [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors)). Set it on the object a group of players is parented to, a faction for example, and each of them gets it. *&lt;object&gt;* can be any object you control. `@theme <player>=` removes the player's own, so the inherited one shows again.
 
 ### Code in a theme
 
@@ -208,7 +208,7 @@ Try a theme on one layout with its `"theme"` option, and check its colours with 
 - `@theme/disable <name>`
 - `@theme/enable <name>`
 
-The themes a game offers: the built-in ones, less those staff disabled, and those staff added. Every place a theme is named reads this list: [@THEME](/reference/sharpmush-help/theme-command/#theme), the `"theme"` layout option, [THEME()](/reference/sharpmush-help/layout-functions/#theme), [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch), [THEMES()](/reference/sharpmush-help/layout-functions/#themes) and the `layout_theme` game option.
+The themes a game offers: the built-in ones, less those staff disabled, and those staff added. Every place a theme is named reads this list: [@THEME](/reference/sharpmush-help/theme-command/#theme), the `"theme"` layout option, [THEME()](/reference/sharpmush-help/theme-function/#theme), [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch), [THEMES()](/reference/sharpmush-help/themes-function/#themes) and the `layout_theme` game option.
 
 `/list` shows every theme, built-in and added, and whether it is offered. Anyone may use it.
 
@@ -246,7 +246,7 @@ Theme set.
 
 - [@THEME](/reference/sharpmush-help/theme-command/#theme)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
-- [THEMES()](/reference/sharpmush-help/layout-functions/#themes)
+- [THEMES()](/reference/sharpmush-help/themes-function/#themes)
 
 </nav>
 

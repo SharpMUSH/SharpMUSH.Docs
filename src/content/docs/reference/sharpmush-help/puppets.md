@@ -85,11 +85,11 @@ Punch> Tom says, "Hello."
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [PUPPET](/reference/sharpmush-help/sharpflag/#puppet)
+- [PUPPET](/reference/sharpmush-help/puppet/#puppet)
 - [@force](/reference/sharpmush-help/force-command/#force)
-- [@forwardlist](/reference/sharpmush-help/sharpcmd/#forwardlist)
-- [@prefix](/reference/sharpmush-help/sharpcmd/#prefix)
-- [AUDIBLE](/reference/sharpmush-help/sharpflag/#audible)
+- [@forwardlist](/reference/sharpmush-help/forwardlist-command/#forwardlist)
+- [@prefix](/reference/sharpmush-help/prefix-command/#prefix)
+- [AUDIBLE](/reference/sharpmush-help/audible/#audible)
 - [database](/reference/sharpmush-help/database/#database)
 
 </nav>

@@ -37,7 +37,7 @@ description: "SharpMUSH documentation for flex()"
 
 `flex(<options>, <item1>[, ... , <itemN>])`
 
-Puts the items side by side, sharing the width. When they do not fit, because an item would fall under its least width, they stack one under the other instead; in the web portal they wrap onto rows of their own. An item is any text or layout, or an [ITEM()](/reference/sharpmush-help/layout-functions/#item) that says how wide it wants to be. Items that do not say share what the others leave.
+Puts the items side by side, sharing the width. When they do not fit, because an item would fall under its least width, they stack one under the other instead; in the web portal they wrap onto rows of their own. An item is any text or layout, or an [ITEM()](/reference/sharpmush-help/item-function/#item) that says how wide it wants to be. Items that do not say share what the others leave.
 
 - [flex() options](/reference/sharpmush-help/flex-function/#options): borders, theme, width, gap, separator and alignment
 - [flex() examples](/reference/sharpmush-help/flex-function/#examples): separated columns, spread items and centred items
@@ -47,8 +47,8 @@ Puts the items side by side, sharing the width. When they do not fit, because an
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ITEM()](/reference/sharpmush-help/layout-functions/#item)
-- [LFLEX()](/reference/sharpmush-help/layout-functions/#lflex)
+- [ITEM()](/reference/sharpmush-help/item-function/#item)
+- [LFLEX()](/reference/sharpmush-help/lflex-function/#lflex)
 - [BOX()](/reference/sharpmush-help/box-function/#box)
 - [ALIGN()](/reference/sharpmush-help/align/#align)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
@@ -109,7 +109,7 @@ See [flex() pane rules](/reference/sharpmush-help/flex-function/#how-panes-are-d
 ### How panes are drawn
 
 How [flex() panes](/reference/sharpmush-help/flex-function/#panes) are drawn:
-- An [ITEM()](/reference/sharpmush-help/layout-functions/#item) keeps its width. The last pane takes the width left over, so the row always reaches the right side. `"justify"` has no effect on panes.
+- An [ITEM()](/reference/sharpmush-help/item-function/#item) keeps its width. The last pane takes the width left over, so the row always reaches the right side. `"justify"` has no effect on panes.
 - `"align"` places a shorter pane at the top, middle or bottom.
 - A title in an edge is never cut by a line; the line meets the edge without a junction there.
 - A rule() first in the box draws a divider right under the top edge, and last, right over the bottom edge.

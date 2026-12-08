@@ -91,7 +91,7 @@ For a wizard, `count` is the number of objects listed under the value. For anyon
 
 - [@attribute](/reference/sharpmush-help/attribute-command/#attribute)
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
-- [get()](/reference/sharpmush-help/sharpfunc/#get)
+- [get()](/reference/sharpmush-help/get-function/#get)
 
 </nav>
 

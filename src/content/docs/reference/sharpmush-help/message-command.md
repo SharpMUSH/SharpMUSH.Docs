@@ -53,11 +53,11 @@ If one of the arguments matches "##", it will be replaced with the dbref of the 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [MESSAGE()](/reference/sharpmush-help/sharpfunc/#message)
+- [MESSAGE()](/reference/sharpmush-help/message-function/#message)
 - [@chatformat](/reference/sharpmush-help/chatformat-command/#chatformat)
 - [@pageformat](/reference/sharpmush-help/pageformat-command/#pageformat)
 - [@oemit](/reference/sharpmush-help/oemit-command/#oemit)
-- [@remit](/reference/sharpmush-help/sharpcmd/#remit)
+- [@remit](/reference/sharpmush-help/remit-command/#remit)
 - [speak()](/reference/sharpmush-help/speak/#speak)
 
 </nav>

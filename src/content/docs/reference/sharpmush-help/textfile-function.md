@@ -54,7 +54,7 @@ cwho() lwho() mwho() nmwho() xwho() zwho()
 <span class="help-see-also-label">See Also</span>
 
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
-- [help](/reference/sharpmush-help/sharptop/#help)
+- [help](/reference/sharpmush-help/help/#help)
 
 </nav>
 

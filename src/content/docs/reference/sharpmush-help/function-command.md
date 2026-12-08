@@ -183,7 +183,7 @@ This creates a new version of ansi() that doesn't do any colorization, and that 
 - [restrict](/reference/sharpmush-help/restrict/#restrict)
 - [named arguments](/reference/sharpmush-help/named-arguments/#named-arguments)
 - [functions](/reference/sharpmush-help/functions/#functions)
-- [@startup](/reference/sharpmush-help/sharpcmd/#startup)
+- [@startup](/reference/sharpmush-help/startup-command/#startup)
 - [fn()](/reference/sharpmush-help/fn-function/#fn)
 - [valid()](/reference/sharpmush-help/valid-function/#valid)
 

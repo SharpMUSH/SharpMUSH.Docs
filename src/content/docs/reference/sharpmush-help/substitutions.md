@@ -91,7 +91,7 @@ right pronoun for him/her:<br>
      %p = possessive pronoun: his, her, their. Same as poss(%#).<br>
      %a = absolute possessive: his, hers, theirs. Same as aposs(%#).
 
-    Only the first letter of the gender counts. See [GENDER](/reference/sharpmush-help/sharptop/#gender).
+    Only the first letter of the gender counts. See [GENDER](/reference/sharpmush-help/gender/#gender).
 
     Case makes a difference: %S will return He, She, They.
 
@@ -136,11 +136,11 @@ Register, argument and list substitutions:<br>
 <span class="help-see-also-label">See Also</span>
 
 - [evaluation order](/reference/sharpmush-help/evaluation-order/#evaluation-order)
-- [%#](/reference/sharpmush-help/sharptop/#enactor)
-- [%!](/reference/sharpmush-help/sharptop/#executor)
+- [%#](/reference/sharpmush-help/enactor/#enactor)
+- [%!](/reference/sharpmush-help/executor/#executor)
 - [database](/reference/sharpmush-help/database/#database)
 - [registers](/reference/sharpmush-help/registers/#registers)
-- [V()](/reference/sharpmush-help/sharpfunc/#v)
+- [V()](/reference/sharpmush-help/v-function/#v)
 
 </nav>
 

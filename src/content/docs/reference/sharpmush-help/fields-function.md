@@ -43,7 +43,7 @@ When the value column would be narrower than ten cells, each label goes on a lin
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LFIELDS()](/reference/sharpmush-help/layout-functions/#lfields)
+- [LFIELDS()](/reference/sharpmush-help/lfields-function/#lfields)
 - [BOX()](/reference/sharpmush-help/box-function/#box)
 - [FLEX()](/reference/sharpmush-help/flex-function/#flex)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)

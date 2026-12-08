@@ -68,7 +68,7 @@ ab  cd|e
 <span class="help-see-also-label">See Also</span>
 
 - [ALIGN()](/reference/sharpmush-help/align/#align)
-- [TABLE()](/reference/sharpmush-help/sharpfunc/#table)
+- [TABLE()](/reference/sharpmush-help/table-function/#table)
 - [WRAP()](/reference/sharpmush-help/wrap-function/#wrap)
 
 </nav>

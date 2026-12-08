@@ -29,8 +29,8 @@ A table of *&lt;theme&gt;*'s colours: each colour's name, a sample drawn in it, 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [THEMES()](/reference/sharpmush-help/layout-functions/#themes)
-- [THEME()](/reference/sharpmush-help/layout-functions/#theme)
+- [THEMES()](/reference/sharpmush-help/themes-function/#themes)
+- [THEME()](/reference/sharpmush-help/theme-function/#theme)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 
 </nav>

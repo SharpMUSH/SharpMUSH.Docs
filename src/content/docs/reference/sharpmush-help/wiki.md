@@ -78,9 +78,9 @@ Not every page is listed for everybody. Drafts are left out for anyone who may n
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [WIKILIST()](/reference/sharpmush-help/sharpwiki/#wikilist)
-- [WIKISEARCH()](/reference/sharpmush-help/sharpwiki/#wikisearch)
-- [WIKIRECENT()](/reference/sharpmush-help/sharpwiki/#wikirecent)
+- [WIKILIST()](/reference/sharpmush-help/wikilist-function/#wikilist)
+- [WIKISEARCH()](/reference/sharpmush-help/wikisearch-function/#wikisearch)
+- [WIKIRECENT()](/reference/sharpmush-help/wikirecent-function/#wikirecent)
 
 </nav>
 
@@ -117,7 +117,7 @@ On the web portal, drafts are hidden from anonymous visitors and from the sitema
 - `@wiki/history/source <page>` - the source locale's revision stream
 - `@wiki/translate <page>/<lang>=<markdown>` - write the `<lang>` translation (see [wiki editing](/reference/sharpmush-help/wiki-editing/#wiki-editing))
 
-@wiki reads pages in your locale, the one you set with `@locale` (see [@locale](/reference/sharpmush-help/sharpcmd/#locale)). When a page has no translation in your locale you get the fallback version, and its locale appears in brackets next to the revision number on the header line.
+@wiki reads pages in your locale, the one you set with `@locale` (see [@locale](/reference/sharpmush-help/locale-command/#locale)). When a page has no translation in your locale you get the fallback version, and its locale appears in brackets next to the revision number on the header line.
 
 Your `LOCALE` decides what you *read*. It never decides what you *write*: `@wiki/translate` takes the language in the command and refuses to run without it. Getting a read wrong shows you the wrong translation, which you can see and undo; getting a write wrong files your English under French, which you cannot.
 

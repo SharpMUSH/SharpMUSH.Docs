@@ -108,7 +108,7 @@ A theme is one of these:
 
 | Kind | Written |
 |---|---|
-| a name from [THEMES()](/reference/sharpmush-help/layout-functions/#themes) | `"theme":"nord"` |
+| a name from [THEMES()](/reference/sharpmush-help/themes-function/#themes) | `"theme":"nord"` |
 | a portal theme, [layout theme portal](/reference/sharpmush-help/layout-themes/#the-portals-themes) | `"theme":"cyberpunk"` |
 | a genre, [layout theme genres](/reference/sharpmush-help/layout-themes/#genres) | `"theme":"fantasy"` |
 | one colour, [layout theme one colour](/reference/sharpmush-help/layout-themes/#themes-from-one-colour) | `"theme":{"seed":"#7aa2f7","harmony":"triadic"}` |
@@ -119,7 +119,7 @@ A theme is one of these:
 
 ### The portal's themes
 
-`sharpmush` is the game's own look: borders and headings in the portal's dim teal, titles, labels and bullets in its bright teal, on black. The web portal's themes have the same names here, with their colours: `phosphor`, `daylight`, `cyberpunk`, `idol`, `starship-console` and the rest [THEMES()](/reference/sharpmush-help/layout-functions/#themes) lists. So does each colour blindness theme, such as `deutan-dark`, whose warning, error and success colours stay apart for that reader. A theme the portal draws on a light page, such as `daylight` or `shonen`, is made for a client with a light background.
+`sharpmush` is the game's own look: borders and headings in the portal's dim teal, titles, labels and bullets in its bright teal, on black. The web portal's themes have the same names here, with their colours: `phosphor`, `daylight`, `cyberpunk`, `idol`, `starship-console` and the rest [THEMES()](/reference/sharpmush-help/themes-function/#themes) lists. So does each colour blindness theme, such as `deutan-dark`, whose warning, error and success colours stay apart for that reader. A theme the portal draws on a light page, such as `daylight` or `shonen`, is made for a client with a light background.
 
 `directive`, light grey on dark grey with cyan blue, and `directive-light`, dark grey on light grey with cyan blue, and the themes styled on games, `heart-realm`, `crystal-epic`, `crystal-epic-16bit`, `calling-card`, `jrpg`, `adventurers-handbook`, `trailblazer`, `gothic-punk`, `dragonrider`, `fleet-command`, `gaslight`, `desert-planet`, `arcane-academy`, `steampunk`, `frontier`, `wasteland`, `archivist`, `arena`, `ashen`, `relic-slate`, `precinct`, `wild-tamer`, `data-partner`, `vermilion-court`, `three-realms`, `torii`, `inkwash`, `modern-japan`, `modern-japan-night`, `lumen-grid` and `jovian`, change the shapes as well as the colours, as the genres below do: each has its own border, corners, title ornaments, bullet and gauge, and its border is used in place of `layout_border`.
 
@@ -157,7 +157,7 @@ The colours, which `"colors"` sets by name:
 - `secondary` - titles and field labels
 - `tertiary` - list bullets
 - `muted` - tree guides, separators, the line under table headings, a gauge's empty part
-- `success`, `warning`, `error`, `info` - [BADGE()](/reference/sharpmush-help/layout-functions/#badge) and [NOTICE()](/reference/sharpmush-help/notice-function/#notice) use these
+- `success`, `warning`, `error`, `info` - [BADGE()](/reference/sharpmush-help/badge-function/#badge) and [NOTICE()](/reference/sharpmush-help/notice-function/#notice) use these
 - `subtle` - text quieter than `muted`, such as timestamps
 - `link` - links
 - `highlight` - the background behind marked text
@@ -198,7 +198,7 @@ Each colour carries the standard colour a client with only the sixteen is sent i
 
 ### Making a theme
 
-[THEME()](/reference/sharpmush-help/layout-functions/#theme) shows what a theme comes to, and [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch) shows whether each colour stands out enough. Each of these starts from something small and lets the generator do the rest.
+[THEME()](/reference/sharpmush-help/theme-function/#theme) shows what a theme comes to, and [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch) shows whether each colour stands out enough. Each of these starts from something small and lets the generator do the rest.
 
 From one colour, here a blue with triadic harmony. The seed becomes the primary colour and the others are spaced round it:
 
@@ -283,9 +283,9 @@ HP <===============......> 70%
 
 ### Using themes
 
-Written straight into options, a theme object goes inside them as it is: `box(Hi,,30,{{"theme":{"seed":"#d08770"}}})`. Each player can also pick a theme of their own for every layout they read with [@THEME](/reference/sharpmush-help/theme-command/#theme). [THEME()](/reference/sharpmush-help/layout-functions/#theme) writes any theme out in full, to keep in an attribute, and [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch) shows one's colours and how well each stands out.
+Written straight into options, a theme object goes inside them as it is: `box(Hi,,30,{{"theme":{"seed":"#d08770"}}})`. Each player can also pick a theme of their own for every layout they read with [@THEME](/reference/sharpmush-help/theme-command/#theme). [THEME()](/reference/sharpmush-help/theme-function/#theme) writes any theme out in full, to keep in an attribute, and [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch) shows one's colours and how well each stands out.
 
-A theme made once can be used again without making it each time. [THEME()](/reference/sharpmush-help/layout-functions/#theme) writes it out, and [JSON()](/reference/sharpmush-help/json-function/#json) puts it into the options. To keep it, store it in an attribute as [THEME()](/reference/sharpmush-help/layout-functions/#theme) shows:
+A theme made once can be used again without making it each time. [THEME()](/reference/sharpmush-help/theme-function/#theme) writes it out, and [JSON()](/reference/sharpmush-help/json-function/#json) puts it into the options. To keep it, store it in an attribute as [THEME()](/reference/sharpmush-help/theme-function/#theme) shows:
 
 ```sharp
 > think [setq(0,theme({{"seed":"#d08770","harmony":"split"}}))][box(Hello,,20,json(object,theme,%q0))]
@@ -297,8 +297,8 @@ A theme made once can be used again without making it each time. [THEME()](/refe
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [THEMES()](/reference/sharpmush-help/layout-functions/#themes)
-- [THEME()](/reference/sharpmush-help/layout-functions/#theme)
+- [THEMES()](/reference/sharpmush-help/themes-function/#themes)
+- [THEME()](/reference/sharpmush-help/theme-function/#theme)
 - [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)

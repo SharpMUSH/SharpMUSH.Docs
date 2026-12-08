@@ -39,12 +39,12 @@ Sounds are only forwarded if the speaker also passes `<object>`'s @lock/filter, 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [AUDIBLE](/reference/sharpmush-help/sharpflag/#audible)
-- [@infilter](/reference/sharpmush-help/sharpcmd/#infilter)
+- [AUDIBLE](/reference/sharpmush-help/audible/#audible)
+- [@infilter](/reference/sharpmush-help/infilter-command/#infilter)
 - [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
 - [listening](/reference/sharpmush-help/listening/#listening)
-- [@forwardlist](/reference/sharpmush-help/sharpcmd/#forwardlist)
-- [@prefix](/reference/sharpmush-help/sharpcmd/#prefix)
+- [@forwardlist](/reference/sharpmush-help/forwardlist-command/#forwardlist)
+- [@prefix](/reference/sharpmush-help/prefix-command/#prefix)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 
 </nav>

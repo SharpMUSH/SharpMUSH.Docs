@@ -62,15 +62,15 @@ It does not undo what happened around the destruction: what it owned stays with 
 
 ### Keeping and purging entries
 
-Entries expire after recover_keep_players for characters (forever by default) and recover_keep_objects for everything else (30 days by default); see [@config dump](/reference/sharpmush-help/sharpconf/#config-dump).
+Entries expire after recover_keep_players for characters (forever by default) and recover_keep_objects for everything else (30 days by default); see [@config dump](/reference/sharpmush-help/config-dump-command/#config-dump).
 
 `@recover/keep #<number>=<reason>` marks an entry kept: it never expires and a bulk `@purge` leaves it alone. `/unkeep` clears the mark. An object a package installed is kept the same way while the package is installed, so a rollback finds it.
 
-`@purge #<number>` removes one entry for good and frees its number; a kept one needs `@purge/confirm #<number>`. See [@purge](/reference/sharpmush-help/sharpcmd/#purge) for removing many at once.
+`@purge #<number>` removes one entry for good and frees its number; a kept one needs `@purge/confirm #<number>`. See [@purge](/reference/sharpmush-help/purge-command/#purge) for removing many at once.
 
 ### Free numbers and stale references
 
-Once an entry expires or is purged, its number is free (see [garbage](/reference/sharpmush-help/sharptop/#garbage)). A new object takes the free number that has waited longest, and only once the entry would have expired, so purging early does not bring a number back sooner unless someone asks for it by number.
+Once an entry expires or is purged, its number is free (see [garbage](/reference/sharpmush-help/garbage/#garbage)). A new object takes the free number that has waited longest, and only once the entry would have expired, so purging early does not bring a number back sooner unless someone asks for it by number.
 
 These need the See_All power. `@recover/free` lists the free numbers and when each will be reused. `@recover/refs` lists every attribute that names a number on the recover list, or a free number not reused yet, as a bare `#<number>`: code that would point at the next object to take that number. Given a number, it looks for that one alone. An objid (`#<number>:<time>`) is not listed, since it stops matching once its object is gone.
 
@@ -82,10 +82,10 @@ Example:
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [garbage](/reference/sharpmush-help/sharptop/#garbage)
+- [garbage](/reference/sharpmush-help/garbage/#garbage)
 - [@destroy](/reference/sharpmush-help/destroy-command/#destroy)
-- [@undestroy](/reference/sharpmush-help/sharpcmd/#undestroy)
-- [@purge](/reference/sharpmush-help/sharpcmd/#purge)
+- [@undestroy](/reference/sharpmush-help/undestroy-command/#undestroy)
+- [@purge](/reference/sharpmush-help/purge-command/#purge)
 - [object snapshots](/reference/sharpmush-help/snapshots/#object-snapshots)
 
 </nav>

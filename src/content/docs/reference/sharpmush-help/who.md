@@ -54,9 +54,9 @@ Note: The WHO command available at the login screen is totally separate from the
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@doing](/reference/sharpmush-help/sharpcmd/#doing)
-- [@poll](/reference/sharpmush-help/sharpcmd/#poll)
-- [SESSION](/reference/sharpmush-help/sharpcmd/#session)
+- [@doing](/reference/sharpmush-help/doing-command/#doing)
+- [@poll](/reference/sharpmush-help/poll-command/#poll)
+- [SESSION](/reference/sharpmush-help/session/#session)
 
 </nav>
 

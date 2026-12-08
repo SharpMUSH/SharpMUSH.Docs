@@ -42,7 +42,7 @@ ilev() returns the current nesting depth, or -1 when used outside an iter() or @
 <span class="help-see-also-label">See Also</span>
 
 - [iter()](/reference/sharpmush-help/iter-function/#iter)
-- [IBREAK()](/reference/sharpmush-help/sharpfunc/#ibreak)
+- [IBREAK()](/reference/sharpmush-help/ibreak-function/#ibreak)
 - [@dolist](/reference/sharpmush-help/dolist-command/#dolist)
 
 </nav>

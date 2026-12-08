@@ -56,8 +56,8 @@ The @sitelock command adds rules controlling a host's level of access to the MUS
 <span class="help-see-also-label">See Also</span>
 
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
-- [IPADDR()](/reference/sharpmush-help/sharpfunc/#ipaddr)
-- [HOST()](/reference/sharpmush-help/sharpfunc/#host)
+- [IPADDR()](/reference/sharpmush-help/ipaddr-function/#ipaddr)
+- [HOST()](/reference/sharpmush-help/host-function/#host)
 
 </nav>
 

@@ -95,7 +95,7 @@ The colours blend in a space built to look even to the eye, not in plain RGB, wh
 
 A blend needs a client with 256 colours or more, which gets each shade's nearest. A client with only the sixteen standard colours gets bands of the colours you named instead, each character in the one it lies nearest: `r|b` shows as a red half and a blue half, and `hc|hm` as a cyan half and a magenta half: a box shaded `diagonal` from `hc` to `hm` is cyan at its upper left and magenta at its lower right. A client without colour sees the text alone. The portal shows the full blend.
 
-The game guesses a client's colours from its telnet negotiation; [terminfo()](/reference/sharpmush-help/terminfo-function/#terminfo) shows what it chose. A client that shows more than it reports can say so with `SOCKSET colorstyle=xterm256` or `truecolor` (see [COLORSTYLE](/reference/sharpmush-help/sharpcmd/#colorstyle)).
+The game guesses a client's colours from its telnet negotiation; [terminfo()](/reference/sharpmush-help/terminfo-function/#terminfo) shows what it chose. A client that shows more than it reports can say so with `SOCKSET colorstyle=xterm256` or `truecolor` (see [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)).
 
 ### Examples
 

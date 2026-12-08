@@ -56,8 +56,8 @@ While Pueblo brings a number of new features and markups to MUSHes, in many ways
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [PUEBLO()](/reference/sharpmush-help/sharppueb/#pueblo)
-- [HTML FUNCTIONS](/reference/sharpmush-help/sharppueb/#html-functions)
+- [PUEBLO()](/reference/sharpmush-help/pueblo-function/#pueblo)
+- [HTML FUNCTIONS](/reference/sharpmush-help/html-functions/#html-functions)
 
 </nav>
 

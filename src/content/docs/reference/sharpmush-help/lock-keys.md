@@ -35,16 +35,16 @@ There are many key types, and it is also possible to form more complex locks by 
 
 The types of keys are outlined below. Detailed help for each is available by typing `[@lock-<key>]`, replacing *&lt;key&gt;* with the word on the left.
 
-- [@lock-simple](/reference/sharpmush-help/sharplock/#lock-simple) - Always true, always false, or locking to a specific object.
-- [@lock-name](/reference/sharpmush-help/sharplock/#lock-name) - Check the name of the object attempting to pass the lock.
-- [@lock-owner](/reference/sharpmush-help/sharplock/#lock-owner) - Lock to objects owned by the owner of an object.
-- [@lock-carry](/reference/sharpmush-help/sharplock/#lock-owner) - Lock to someone carrying an object, such as a key.
-- [@lock-indirect](/reference/sharpmush-help/sharplock/#lock-indirect) - Use the result of another @lock.
-- [@lock-attribute](/reference/sharpmush-help/sharplock/#lock-attribute) - Check an attribute on the object trying to pass the lock.
+- [@lock-simple](/reference/sharpmush-help/lock-simple-command/#lock-simple) - Always true, always false, or locking to a specific object.
+- [@lock-name](/reference/sharpmush-help/lock-name-command/#lock-name) - Check the name of the object attempting to pass the lock.
+- [@lock-owner](/reference/sharpmush-help/lock-owner-command/#lock-owner) - Lock to objects owned by the owner of an object.
+- [@lock-carry](/reference/sharpmush-help/lock-owner-command/#lock-owner) - Lock to someone carrying an object, such as a key.
+- [@lock-indirect](/reference/sharpmush-help/lock-indirect-command/#lock-indirect) - Use the result of another @lock.
+- [@lock-attribute](/reference/sharpmush-help/lock-attribute-command/#lock-attribute) - Check an attribute on the object trying to pass the lock.
 - [@lock-evaluation](/reference/sharpmush-help/lock-evaluation-command/#lock-evaluation) - Evaluate an attribute on the object the lock is on.
 - [@lock-bit](/reference/sharpmush-help/bit-locks/#bit-locks) - Check for a flag, type, power, role, permission, or channel membership.
-- [@lock-dbreflist](/reference/sharpmush-help/sharplock/#lock-dbreflist) - Check if the dbref of the object trying to pass the lock is in a list set in an attribute.
-- [@lock-host](/reference/sharpmush-help/sharplock/#lock-host) - Check for players connecting from a particular host/ip.
+- [@lock-dbreflist](/reference/sharpmush-help/lock-dbreflist-command/#lock-dbreflist) - Check if the dbref of the object trying to pass the lock is in a list set in an attribute.
+- [@lock-host](/reference/sharpmush-help/lock-host-command/#lock-host) - Check for players connecting from a particular host/ip.
 
 You can negate lock keys, and combine multiple keys, as explained in [lock keys combining lock keys](/reference/sharpmush-help/lock-keys/#combining-lock-keys).
 
@@ -90,7 +90,7 @@ allows non-players to pass, or players who do not have the "unregistered" flag s
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
 - [locktypes](/reference/sharpmush-help/locktypes/#lock-types)
 - [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock)
-- [OBJID()](/reference/sharpmush-help/sharpfunc/#objid)
+- [OBJID()](/reference/sharpmush-help/objid-function/#objid)
 
 </nav>
 

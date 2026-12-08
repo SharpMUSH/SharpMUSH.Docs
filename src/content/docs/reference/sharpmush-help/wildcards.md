@@ -56,7 +56,7 @@ Regular expressions match strings with more control than wildcards, and more to 
 
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
 - [regexp](/reference/sharpmush-help/regexp/#regular-expressions)
-- [STACK](/reference/sharpmush-help/sharptop/#stack)
+- [STACK](/reference/sharpmush-help/stack/#stack)
 - [registers](/reference/sharpmush-help/registers/#registers)
 
 </nav>

@@ -1,0 +1,26 @@
+---
+title: "revwords()"
+description: "SharpMUSH documentation for revwords()"
+sidebar:
+  hidden: true
+---
+
+## revwords()
+`revwords(<list>[, <delimiter>[, <output separator>]])`
+
+  This function reverses the order of words in a list. List elements are separated by `<delimiter>`, which defaults to a space. Elements in the reversed list are separated by `<ouput separator>`, which defaults to the delimiter.
+
+  Example:
+```sharp
+say revwords(foo bar baz eep)
+You say, "eep baz bar foo"
+```
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [FLIP()](/reference/sharpmush-help/flip-function/#flip)
+
+</nav>
+

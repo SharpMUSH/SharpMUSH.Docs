@@ -32,7 +32,7 @@ Alice waves.
 
 - [SPEAK()](/reference/sharpmush-help/speak/#speak)
 - [POSE](/reference/sharpmush-help/pose/)
-- [SAY](/reference/sharpmush-help/sharpcmd/#-4)
+- [SAY](/reference/sharpmush-help/quote/)
 
 </nav>
 

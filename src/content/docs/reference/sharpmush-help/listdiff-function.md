@@ -43,9 +43,9 @@ listdiff(), listinter() and listunion() come from RhostMUSH and take the same ar
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SETDIFF()](/reference/sharpmush-help/sharpfunc/#setdiff)
-- [SETINTER()](/reference/sharpmush-help/sharpfunc/#setinter)
-- [SETUNION()](/reference/sharpmush-help/sharpfunc/#setunion)
+- [SETDIFF()](/reference/sharpmush-help/setdiff-function/#setdiff)
+- [SETINTER()](/reference/sharpmush-help/setinter-function/#setinter)
+- [SETUNION()](/reference/sharpmush-help/setunion-function/#setunion)
 
 </nav>
 

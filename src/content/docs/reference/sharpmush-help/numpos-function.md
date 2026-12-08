@@ -38,7 +38,7 @@ Output: three t's; three overlapping aa's; six characters that are s or t.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [pos()](/reference/sharpmush-help/sharpfunc/#pos)
+- [pos()](/reference/sharpmush-help/pos-function/#pos)
 - [matchall()](/reference/sharpmush-help/element-function/#element)
 - [creplace()](/reference/sharpmush-help/creplace-function/#creplace)
 

@@ -57,7 +57,7 @@ A request to `http://<mush>/http/<path>` runs the handler's attribute for the re
 
 - [http sitelock examples](/reference/sharpmush-help/http/#access-rule-examples)
 - [@respond](/reference/sharpmush-help/respond/#respond)
-- [EVENT HTTP](/reference/sharpmush-help/sharpevents/#http-events)
+- [EVENT HTTP](/reference/sharpmush-help/http-events/#http-events)
 
 </nav>
 
@@ -132,7 +132,7 @@ The ``HTTP`COMMAND`` completion event is queued once the response is assembled, 
 - [http examples](/reference/sharpmush-help/http-examples/#http-examples)
 - [http headers and limits](/reference/sharpmush-help/http/#request-headers-and-limits)
 - [http sitelock](/reference/sharpmush-help/http/#access-rules)
-- [EVENT HTTP](/reference/sharpmush-help/sharpevents/#http-events)
+- [EVENT HTTP](/reference/sharpmush-help/http-events/#http-events)
 
 </nav>
 
@@ -167,8 +167,8 @@ Exceeding the limit discards the partial body, status, content type, and custom 
 - [@respond](/reference/sharpmush-help/respond/#respond)
 - [FORMDECODE()](/reference/sharpmush-help/formdecode-function/#formdecode)
 - [json_query()](/reference/sharpmush-help/json-query-function/#json_query)
-- [URLENCODE()](/reference/sharpmush-help/sharpfunc/#urlencode)
-- [URLDECODE()](/reference/sharpmush-help/sharpfunc/#urldecode)
+- [URLENCODE()](/reference/sharpmush-help/urlencode-function/#urlencode)
+- [URLDECODE()](/reference/sharpmush-help/urldecode-function/#urldecode)
 
 </nav>
 

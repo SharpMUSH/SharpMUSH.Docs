@@ -41,9 +41,9 @@ To get the matching elements, instead of the indexes of where they appear in the
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [GRAB()](/reference/sharpmush-help/sharpfunc/#grab)
-- [STRMATCH()](/reference/sharpmush-help/sharpfunc/#strmatch)
-- [MEMBER()](/reference/sharpmush-help/sharpfunc/#member)
+- [GRAB()](/reference/sharpmush-help/grab-function/#grab)
+- [STRMATCH()](/reference/sharpmush-help/strmatch-function/#strmatch)
+- [MEMBER()](/reference/sharpmush-help/member-function/#member)
 - [reglmatch()](/reference/sharpmush-help/reglmatch-function/#reglmatch)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 

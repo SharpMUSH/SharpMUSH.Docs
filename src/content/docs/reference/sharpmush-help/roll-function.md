@@ -103,8 +103,8 @@ roll() returns an error starting with #-1 when the formula cannot be read (namin
 - [ROLL DATA](/reference/sharpmush-help/roll-data/#roll-data)
 - [ROLL OPTIONS](/reference/sharpmush-help/roll-options/#roll-options)
 - [ROLL RECORDS](/reference/sharpmush-help/roll-records/#roll-records)
-- [die()](/reference/sharpmush-help/sharpfunc/#die)
-- [rand()](/reference/sharpmush-help/sharpfunc/#rand)
+- [die()](/reference/sharpmush-help/die-function/#die)
+- [rand()](/reference/sharpmush-help/rand-function/#rand)
 - [valid()](/reference/sharpmush-help/valid-function/#valid)
 
 </nav>

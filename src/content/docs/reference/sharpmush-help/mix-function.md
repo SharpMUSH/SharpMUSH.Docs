@@ -58,7 +58,7 @@ You say, "12:15:18"
 
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
 - [MAP()](/reference/sharpmush-help/map-function/#map)
-- [STEP()](/reference/sharpmush-help/sharpfunc/#step)
+- [STEP()](/reference/sharpmush-help/step-function/#step)
 
 </nav>
 

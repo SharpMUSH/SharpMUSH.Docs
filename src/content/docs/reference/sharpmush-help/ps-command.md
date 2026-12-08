@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for @ps"
 -->
 ## @ps
 
-See [@ps/history](/reference/sharpmush-help/sharpcmd/#pshistory) for recent outcomes and [@profile](/reference/sharpmush-help/profile-command/#profile) for temporary invocation timing.<br>
+See [@ps/history](/reference/sharpmush-help/pshistory-command/#pshistory) for recent outcomes and [@profile](/reference/sharpmush-help/profile-command/#profile) for temporary invocation timing.<br>
 `@ps[/<switch>] [<object>]`<br>
 `@ps/debug <pid>`
 
@@ -42,7 +42,7 @@ See [@ps/history](/reference/sharpmush-help/sharpcmd/#pshistory) for recent outc
 - [@wait](/reference/sharpmush-help/wait-command/#wait)
 - [@halt](/reference/sharpmush-help/halt-command/#halt)
 - [@notify](/reference/sharpmush-help/notify-command/#notify)
-- [@drain](/reference/sharpmush-help/sharpcmd/#drain)
+- [@drain](/reference/sharpmush-help/drain-command/#drain)
 - [semaphores](/reference/sharpmush-help/semaphores/#semaphores)
 
 </nav>

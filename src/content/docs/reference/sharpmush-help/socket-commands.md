@@ -19,20 +19,20 @@ description: "SharpMUSH documentation for Socket Commands"
 
 These commands can only be entered through a client, on the connection they are typed into. They act on that connection rather than on a game object, so they work whether or not you have connected to a character, and would be meaningless if run by an object or from a queued action.
 
-- [IDLE](/reference/sharpmush-help/sharpcmd/#idle-1)
-- [INFO](/reference/sharpmush-help/sharpcmd/#info)
-- [LOGOUT](/reference/sharpmush-help/sharpcmd/#logout)
-- [OUTPUTPREFIX](/reference/sharpmush-help/sharpcmd/#outputprefix)
-- [OUTPUTSUFFIX](/reference/sharpmush-help/sharpcmd/#outputprefix)
-- [PROMPT_NEWLINES](/reference/sharpmush-help/sharpcmd/#prompt_newlines)
+- [IDLE](/reference/sharpmush-help/idle/#idle)
+- [INFO](/reference/sharpmush-help/info/#info)
+- [LOGOUT](/reference/sharpmush-help/logout/#logout)
+- [OUTPUTPREFIX](/reference/sharpmush-help/outputprefix/#outputprefix)
+- [OUTPUTSUFFIX](/reference/sharpmush-help/outputprefix/#outputprefix)
+- [PROMPT_NEWLINES](/reference/sharpmush-help/prompt_newlines/#prompt_newlines)
 - [PUEBLOCLIENT](/reference/sharpmush-help/puebloclient/#puebloclient)
-- [QUIT](/reference/sharpmush-help/sharpcmd/#quit)
+- [QUIT](/reference/sharpmush-help/quit/#quit)
 - [SCREENREADER](/reference/sharpmush-help/screenreader/#screen-readers)
-- [SCREENWIDTH](/reference/sharpmush-help/sharpfunc/#width)
-- [SCREENHEIGHT](/reference/sharpmush-help/sharpfunc/#width)
+- [SCREENWIDTH](/reference/sharpmush-help/width-function/#width)
+- [SCREENHEIGHT](/reference/sharpmush-help/width-function/#width)
 - [SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
-- [MSSP-REQUEST](/reference/sharpmush-help/sharpcmd/#mssp-request)
-- [VERSION](/reference/sharpmush-help/sharpcmd/#version-1)
+- [MSSP-REQUEST](/reference/sharpmush-help/mssp-request/#mssp-request)
+- [VERSION](/reference/sharpmush-help/version/#version)
 
 ### How socket commands behave
 
@@ -46,14 +46,14 @@ LOGOUT leaves your character but keeps the connection: you return to the screen 
 
 In addition, the following commands can only be used at the login screen:
 
-- [cd](/reference/sharpmush-help/sharpcmd/#cd)
-- [ch](/reference/sharpmush-help/sharpcmd/#cd)
-- [cv](/reference/sharpmush-help/sharpcmd/#cd)
-- [claim](/reference/sharpmush-help/sharpcmd/#claim)
-- [connect](/reference/sharpmush-help/sharpcmd/#connect)
-- [create](/reference/sharpmush-help/sharpcmd/#create-1)
-- [login](/reference/sharpmush-help/sharpcmd/#login)
-- [play](/reference/sharpmush-help/sharpcmd/#play)
-- [register](/reference/sharpmush-help/sharpcmd/#register)
+- [cd](/reference/sharpmush-help/cd/#cd)
+- [ch](/reference/sharpmush-help/cd/#cd)
+- [cv](/reference/sharpmush-help/cd/#cd)
+- [claim](/reference/sharpmush-help/claim/#claim)
+- [connect](/reference/sharpmush-help/connect/#connect)
+- [create](/reference/sharpmush-help/create/#create)
+- [login](/reference/sharpmush-help/login/#login)
+- [play](/reference/sharpmush-help/play/#play)
+- [register](/reference/sharpmush-help/register/#register)
 
-The [WHO](/reference/sharpmush-help/who/#who) command can also be used at the login screen. Please note that this is different to the in-game WHO command. [DOING](/reference/sharpmush-help/who/#who) and [SESSION](/reference/sharpmush-help/sharpcmd/#session) show that same login-screen listing when you are not connected, and their own in-game output once you are.
+The [WHO](/reference/sharpmush-help/who/#who) command can also be used at the login screen. Please note that this is different to the in-game WHO command. [DOING](/reference/sharpmush-help/who/#who) and [SESSION](/reference/sharpmush-help/session/#session) show that same login-screen listing when you are not connected, and their own in-game output once you are.

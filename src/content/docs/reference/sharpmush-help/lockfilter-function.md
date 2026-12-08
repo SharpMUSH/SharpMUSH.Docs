@@ -61,11 +61,11 @@ Mike Walker Qon
 <span class="help-see-also-label">See Also</span>
 
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
-- [LOCK()](/reference/sharpmush-help/sharpfunc/#lock)
-- [ELOCK()](/reference/sharpmush-help/sharpfunc/#elock)
+- [LOCK()](/reference/sharpmush-help/lock-function/#lock)
+- [ELOCK()](/reference/sharpmush-help/elock-function/#elock)
 - [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys)
-- [FILTER()](/reference/sharpmush-help/sharpfunc/#filter)
-- [TESTLOCK()](/reference/sharpmush-help/sharpfunc/#testlock)
+- [FILTER()](/reference/sharpmush-help/filter-function/#filter)
+- [TESTLOCK()](/reference/sharpmush-help/testlock-function/#testlock)
 
 </nav>
 

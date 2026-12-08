@@ -44,9 +44,9 @@ By default, information is shown in upper-case. Add the `/lowercase` switch to s
 
 - [LIST()](/reference/sharpmush-help/list-function/#list)
 - [@config](/reference/sharpmush-help/config-command/#config)
-- [CONFIG()](/reference/sharpmush-help/sharpfunc/#config)
-- [FUNCTIONS()](/reference/sharpmush-help/sharpfunc/#functions)
-- [@stats](/reference/sharpmush-help/sharpcmd/#stats)
+- [CONFIG()](/reference/sharpmush-help/config-function/#config)
+- [FUNCTIONS()](/reference/sharpmush-help/functions-function/#functions)
+- [@stats](/reference/sharpmush-help/stats-command/#stats)
 - [@command](/reference/sharpmush-help/command/#command)
 - [@function](/reference/sharpmush-help/function-command/#function)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)

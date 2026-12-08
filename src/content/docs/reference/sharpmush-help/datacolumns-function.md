@@ -32,13 +32,13 @@ The same table as [DATATABLE()](/reference/sharpmush-help/datatable-function/#da
 It takes [datatable() options](/reference/sharpmush-help/datatable-function/#options), splits as [datatable() delimiters](/reference/sharpmush-help/datatable-function/#delimiters) describes, and gives way on a narrow screen as [datatable() narrow screens](/reference/sharpmush-help/datatable-function/#narrow-screens) describes.
 
 - [datacolumns() examples](/reference/sharpmush-help/datacolumns-function/#examples): a who list, and a room's contents and exits in a box
-- [datacolumns() lists](/reference/sharpmush-help/datacolumns-function/#lists-from-other-functions): columns made by [ITER()](/reference/sharpmush-help/iter-function/#iter), [LWHO()](/reference/sharpmush-help/sharpfunc/#lwho) and other functions
+- [datacolumns() lists](/reference/sharpmush-help/datacolumns-function/#lists-from-other-functions): columns made by [ITER()](/reference/sharpmush-help/iter-function/#iter), [LWHO()](/reference/sharpmush-help/lwho-function/#lwho) and other functions
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable)
-- [LDATATABLE()](/reference/sharpmush-help/layout-functions/#ldatatable)
+- [LDATATABLE()](/reference/sharpmush-help/ldatatable-function/#ldatatable)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 
 </nav>
@@ -67,7 +67,7 @@ A room's contents and exits side by side in a box, each column growing to share 
 
 ### Lists from other functions
 
-A list another function made is a column once its heading is put in front, joined with the delimiter. Functions such as [LWHO()](/reference/sharpmush-help/sharpfunc/#lwho) and [ITER()](/reference/sharpmush-help/iter-function/#iter) use a space, so set `delim` to one:
+A list another function made is a column once its heading is put in front, joined with the delimiter. Functions such as [LWHO()](/reference/sharpmush-help/lwho-function/#lwho) and [ITER()](/reference/sharpmush-help/iter-function/#iter) use a space, so set `delim` to one:
 
 ```sharp
 > think datacolumns({{"delim":" "}},Name Mannaz Raya,>Score 10 7)

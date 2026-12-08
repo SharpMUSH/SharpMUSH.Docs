@@ -46,7 +46,7 @@ Output: when Walker says Hello. on Public, you see `<Public> Walker: Hello.`
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@chat](/reference/sharpmush-help/sharpchat/#chat-1)
+- [@chat](/reference/sharpmush-help/chat-command/#chat)
 - [@pageformat](/reference/sharpmush-help/pageformat-command/#pageformat)
 - [@message](/reference/sharpmush-help/message-command/#message)
 - [speak()](/reference/sharpmush-help/speak/#speak)

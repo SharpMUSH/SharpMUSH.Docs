@@ -32,7 +32,7 @@ Evaluates each `<value>` in turn and returns the ones `<type>` picks.
 | 7 | nothing, when a value is empty | `<default>` |
 | 8 | every empty value | `<separator>` |
 
-The odd types stop at the first value that counts, and return `<default>` when none does. The even types join what they keep with the first character of `<separator>`. A false value is empty, blank, `0`, or starts with `#-`, so `0.0` is true. Types 1, 2, 5 and 6 work as [firstof()](/reference/sharpmush-help/sharpfunc/#firstof), [allof()](/reference/sharpmush-help/sharpfunc/#allof), [strfirstof()](/reference/sharpmush-help/sharpfunc/#strfirstof) and [strallof()](/reference/sharpmush-help/sharpfunc/#strfirstof). ofparse() comes from RhostMUSH.
+The odd types stop at the first value that counts, and return `<default>` when none does. The even types join what they keep with the first character of `<separator>`. A false value is empty, blank, `0`, or starts with `#-`, so `0.0` is true. Types 1, 2, 5 and 6 work as [firstof()](/reference/sharpmush-help/firstof-function/#firstof), [allof()](/reference/sharpmush-help/allof-function/#allof), [strfirstof()](/reference/sharpmush-help/strfirstof-function/#strfirstof) and [strallof()](/reference/sharpmush-help/strfirstof-function/#strfirstof). ofparse() comes from RhostMUSH.
 
 ```sharp
 > think ofparse(1,0,#-1,first,second,none)
@@ -44,8 +44,8 @@ Output: the first true value.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [firstof()](/reference/sharpmush-help/sharpfunc/#firstof)
-- [allof()](/reference/sharpmush-help/sharpfunc/#allof)
+- [firstof()](/reference/sharpmush-help/firstof-function/#firstof)
+- [allof()](/reference/sharpmush-help/allof-function/#allof)
 
 </nav>
 

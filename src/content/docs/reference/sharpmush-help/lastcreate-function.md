@@ -34,9 +34,9 @@ Created: Object #52.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [CREATE()](/reference/sharpmush-help/sharpfunc/#create)
-- [DIG()](/reference/sharpmush-help/sharpfunc/#dig)
-- [NEXTDBREF()](/reference/sharpmush-help/sharpfunc/#nextdbref)
+- [CREATE()](/reference/sharpmush-help/create-function/#create)
+- [DIG()](/reference/sharpmush-help/dig-function/#dig)
+- [NEXTDBREF()](/reference/sharpmush-help/nextdbref-function/#nextdbref)
 
 </nav>
 

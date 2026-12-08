@@ -1,0 +1,23 @@
+---
+title: "randword()"
+description: "SharpMUSH documentation for randword()"
+sidebar:
+  hidden: true
+---
+
+## randword()
+`randword(<list>[, <delimiter>])`
+
+  Returns a randomly selected element from `<list>`. Elements of the list are separated by `<delimiter>`, which defaults to a space.
+
+  pickrand() is an alias for randword().
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [RAND()](/reference/sharpmush-help/rand-function/#rand)
+- [RANDEXTRACT()](/reference/sharpmush-help/randextract-function/#randextract)
+
+</nav>
+

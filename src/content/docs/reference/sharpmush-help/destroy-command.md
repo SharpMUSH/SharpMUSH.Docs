@@ -43,13 +43,13 @@ To destroy objects set SAFE, you must use `@destroy/override` or @nuke. If the r
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@undestroy](/reference/sharpmush-help/sharpcmd/#undestroy)
+- [@undestroy](/reference/sharpmush-help/undestroy-command/#undestroy)
 - [@recover](/reference/sharpmush-help/recover-command/#recover)
-- [@create](/reference/sharpmush-help/sharpcmd/#create)
+- [@create](/reference/sharpmush-help/create-command/#create)
 - [@dig](/reference/sharpmush-help/dig-command/#dig)
-- [@open](/reference/sharpmush-help/sharpcmd/#open)
-- [DESTROY_OK](/reference/sharpmush-help/sharpflag/#destroy_ok)
-- [SAFE](/reference/sharpmush-help/sharpflag/#safe)
+- [@open](/reference/sharpmush-help/open-command/#open)
+- [DESTROY_OK](/reference/sharpmush-help/destroy_ok/#destroy_ok)
+- [SAFE](/reference/sharpmush-help/safe/#safe)
 
 </nav>
 
@@ -68,7 +68,7 @@ Players can only be @destroyed when they are not connected, and even then can on
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SAFE](/reference/sharpmush-help/sharpflag/#safe)
+- [SAFE](/reference/sharpmush-help/safe/#safe)
 - [EVENTS](/reference/sharpmush-help/events/#events)
 
 </nav>

@@ -52,8 +52,8 @@ You say, "*HELLO*!"
 - [fold()](/reference/sharpmush-help/fold-function/#fold)
 - [MAP()](/reference/sharpmush-help/map-function/#map)
 - [iter()](/reference/sharpmush-help/iter-function/#iter)
-- [IBREAK()](/reference/sharpmush-help/sharpfunc/#ibreak)
-- [JITER()](/reference/sharpmush-help/sharpfunc/#jiter)
+- [IBREAK()](/reference/sharpmush-help/ibreak-function/#ibreak)
+- [JITER()](/reference/sharpmush-help/jiter-function/#jiter)
 - [u()](/reference/sharpmush-help/u-function/#u)
 - [@include attribute pipelines](/reference/sharpmush-help/include-command/#attribute-pipelines)
 

@@ -41,7 +41,7 @@ Networking and connection-related options.
 - `player_creation=<boolean>`: Can `register` and `create` be used from the login screen?
 - `guests=<boolean>`: Are guest logins allowed?
 - `pueblo=<boolean>`: Does a new telnet connection get the Pueblo hello, so a Pueblo client turns on its links and pictures? A client without Pueblo shows the hello as one line of text at the top of the login screen.
-- `media_base_url=<string>`: The web address a GMCP client such as Mudlet fetches the game's sounds and music from, when [sound()](/reference/sharpmush-help/sharppueb/#sound) or [music()](/reference/sharpmush-help/sharppueb/#music) names a file rather than a full address. It is sent as GMCP Client.Media.Default when a client agrees to GMCP, and to every such client when it changes; a `/` is added if it does not end in one. Empty sends nothing, and such a client then needs full addresses.
+- `media_base_url=<string>`: The web address a GMCP client such as Mudlet fetches the game's sounds and music from, when [sound()](/reference/sharpmush-help/sound-function/#sound) or [music()](/reference/sharpmush-help/music-function/#music) names a file rather than a full address. It is sent as GMCP Client.Media.Default when a client agrees to GMCP, and to every such client when it changes; a `/` is added if it does not end in one. Empty sends nothing, and such a client then needs full addresses.
 
 ### SQL and SSL
 

@@ -39,7 +39,7 @@ With more than 4 arguments, sql() uses a prepared statement: the 5th argument on
 > think sql(lit(SELECT name FROM users WHERE id = ?),%r,%b,,123)
 ```
 
-See [SQL Examples](/reference/sharpmush-help/sharpfunc/#sql-examples) for more examples.
+See [SQL Examples](/reference/sharpmush-help/sql-examples/#sql-examples) for more examples.
 
 ### Connections and values
 
@@ -59,11 +59,11 @@ The command that runs a query waits for its answer, and so does the rest of the 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SQLESCAPE()](/reference/sharpmush-help/sharpfunc/#sqlescape)
+- [SQLESCAPE()](/reference/sharpmush-help/sqlescape-function/#sqlescape)
 - [MAPSQL()](/reference/sharpmush-help/mapsql-function/#mapsql)
 - [@sql](/reference/sharpmush-help/sql-command/#sql)
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
-- [R()](/reference/sharpmush-help/sharpfunc/#r)
+- [R()](/reference/sharpmush-help/r-function/#r)
 - [@mapsql](/reference/sharpmush-help/mapsql-command/#mapsql)
 - [cache()](/reference/sharpmush-help/cache-function/#cache)
 

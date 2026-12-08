@@ -76,9 +76,9 @@ A wide character takes two columns: `printf(lit(%4s|%-4s),chr(30028),chr(128512)
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [DISPLAYWIDTH()](/reference/sharpmush-help/sharpfunc/#displaywidth)
+- [DISPLAYWIDTH()](/reference/sharpmush-help/displaywidth-function/#displaywidth)
 - [align()](/reference/sharpmush-help/align/#align)
-- [TABLE()](/reference/sharpmush-help/sharpfunc/#table)
+- [TABLE()](/reference/sharpmush-help/table-function/#table)
 - [WRAP()](/reference/sharpmush-help/wrap-function/#wrap)
 
 </nav>

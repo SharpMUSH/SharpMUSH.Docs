@@ -1,0 +1,22 @@
+---
+title: "power()"
+description: "SharpMUSH documentation for power()"
+sidebar:
+  hidden: true
+---
+
+## power()
+`power(<number>, <exponent>)`
+
+  Returns `<number>` to the power of `<exponent>`.
+
+  (For the functional version of @power, see [POWERS()](/reference/sharpmush-help/powers-function/#powers).)
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [ROOT()](/reference/sharpmush-help/root-function/#root)
+
+</nav>
+

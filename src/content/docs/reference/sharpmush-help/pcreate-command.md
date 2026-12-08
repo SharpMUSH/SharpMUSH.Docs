@@ -1,0 +1,22 @@
+---
+title: "@pcreate"
+description: "SharpMUSH documentation for @pcreate"
+sidebar:
+  hidden: true
+---
+
+## @pcreate
+`@pcreate <name>=<password>[, <dbref>]`
+
+This wizard-only command creates a player with the given name and password. If specified, `<dbref>` is the dbref of a garbage object to be used for the new player.
+
+`@pcreate` outputs the new player's dbref, as `pcreate()` returns it.
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [PCREATE()](/reference/sharpmush-help/pcreate-function/#pcreate)
+
+</nav>
+

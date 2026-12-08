@@ -34,7 +34,7 @@ while() comes from RhostMUSH, which has it from TinyMUSH 3, and takes the same a
 <span class="help-see-also-label">See Also</span>
 
 - [MAP()](/reference/sharpmush-help/map-function/#map)
-- [STEP()](/reference/sharpmush-help/sharpfunc/#step)
+- [STEP()](/reference/sharpmush-help/step-function/#step)
 - [FOREACH()](/reference/sharpmush-help/foreach-function/#foreach)
 - [inf()](/reference/sharpmush-help/inf-function/#inf)
 

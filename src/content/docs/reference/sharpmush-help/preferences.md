@@ -45,7 +45,7 @@ Uninstalling a package leaves its players' values in place, and installing it ag
 
 ### Preferences in softcode
 
-A preference is an attribute, so [get()](/reference/sharpmush-help/sharpfunc/#get) reads it and [default()](/reference/sharpmush-help/sharpfunc/#default) reads it with a fallback while the player has set none. An account group's values are on `account(<player>)`; a character group's are on the character.
+A preference is an attribute, so [get()](/reference/sharpmush-help/get-function/#get) reads it and [default()](/reference/sharpmush-help/default-function/#default) reads it with a fallback while the player has set none. An account group's values are on `account(<player>)`; a character group's are on the character.
 
 Example:
 ```sharp
@@ -112,7 +112,7 @@ Output: "0" once the player has turned off New mail pop-ups close by themselves.
 
 - [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)
 - [accounts attribute permissions](/reference/sharpmush-help/accounts/#who-reads-and-writes-account-attributes)
-- [default()](/reference/sharpmush-help/sharpfunc/#default)
+- [default()](/reference/sharpmush-help/default-function/#default)
 
 </nav>
 

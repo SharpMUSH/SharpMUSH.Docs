@@ -54,14 +54,14 @@ If a room is set DARK, when you look you will not see any of the exits or conten
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [OPAQUE](/reference/sharpmush-help/sharpflag/#opaque)
+- [OPAQUE](/reference/sharpmush-help/opaque/#opaque)
 - [flags](/reference/sharpmush-help/flags/#flags)
-- [@describe](/reference/sharpmush-help/sharpcmd/#describe)
-- [@adescribe](/reference/sharpmush-help/sharpcmd/#adescribe)
-- [DARK](/reference/sharpmush-help/sharpflag/#dark)
-- [LIGHT](/reference/sharpmush-help/sharpflag/#light)
-- [TRANSPARENT](/reference/sharpmush-help/sharpflag/#transparent)
-- [CLOUDY](/reference/sharpmush-help/sharpflag/#cloudy)
+- [@describe](/reference/sharpmush-help/describe-command/#describe)
+- [@adescribe](/reference/sharpmush-help/adescribe-command/#adescribe)
+- [DARK](/reference/sharpmush-help/dark/#dark)
+- [LIGHT](/reference/sharpmush-help/light/#light)
+- [TRANSPARENT](/reference/sharpmush-help/transparent/#transparent)
+- [CLOUDY](/reference/sharpmush-help/cloudy/#cloudy)
 
 </nav>
 

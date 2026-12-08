@@ -54,11 +54,11 @@ See [literal command examples](/reference/sharpmush-help/literal-command/#litera
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LIT()](/reference/sharpmush-help/sharpfunc/#lit)
-- [DECOMPOSE()](/reference/sharpmush-help/sharpfunc/#decompose)
-- [ESCAPE()](/reference/sharpmush-help/sharpfunc/#escape)
+- [LIT()](/reference/sharpmush-help/lit-function/#lit)
+- [DECOMPOSE()](/reference/sharpmush-help/decompose-function/#decompose)
+- [ESCAPE()](/reference/sharpmush-help/escape-function/#escape)
 - [@command](/reference/sharpmush-help/command/#command)
-- [}](/reference/sharpmush-help/sharpcmd/)
+- [}](/reference/sharpmush-help/close-brace/)
 
 </nav>
 

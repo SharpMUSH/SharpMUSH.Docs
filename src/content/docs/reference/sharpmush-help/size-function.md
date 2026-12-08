@@ -18,11 +18,11 @@ description: "SharpMUSH documentation for size()"
 
 `size(<player>[, <type>])`
 
-size() is RhostMUSH's measure of the bytes a player and what they own hold, counted as [objmem()](/reference/sharpmush-help/sharpfunc/#objmem) counts. It returns `#-1` when `<player>` matches nothing or you do not control it.
+size() is RhostMUSH's measure of the bytes a player and what they own hold, counted as [objmem()](/reference/sharpmush-help/objmem-function/#objmem) counts. It returns `#-1` when `<player>` matches nothing or you do not control it.
 
-- Type 0, the default: everything the player owns, as [playermem()](/reference/sharpmush-help/sharpfunc/#playermem) gives.
+- Type 0, the default: everything the player owns, as [playermem()](/reference/sharpmush-help/playermem-function/#playermem) gives.
 - Type 1: the names of everything the player owns, without attributes or locks.
-- Type 2: the player alone, as [objmem()](/reference/sharpmush-help/sharpfunc/#objmem) gives.
+- Type 2: the player alone, as [objmem()](/reference/sharpmush-help/objmem-function/#objmem) gives.
 - Type 3: like type 2, for any object.
 
 Only wizards may use size().
@@ -35,8 +35,8 @@ Only wizards may use size().
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [objmem()](/reference/sharpmush-help/sharpfunc/#objmem)
-- [playermem()](/reference/sharpmush-help/sharpfunc/#playermem)
+- [objmem()](/reference/sharpmush-help/objmem-function/#objmem)
+- [playermem()](/reference/sharpmush-help/playermem-function/#playermem)
 
 </nav>
 

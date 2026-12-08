@@ -38,7 +38,7 @@ These functions come from RhostMUSH.
 
 - [LSEARCH()](/reference/sharpmush-help/lsearch-function/#lsearch)
 - [ZSEARCH()](/reference/sharpmush-help/zsearch-function/#zsearch)
-- [OBJID()](/reference/sharpmush-help/sharpfunc/#objid)
+- [OBJID()](/reference/sharpmush-help/objid-function/#objid)
 
 </nav>
 

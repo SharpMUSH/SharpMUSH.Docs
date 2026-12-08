@@ -29,7 +29,7 @@ This command creates a new room named `<room name>`. Creating a room consumes on
 
 `@dig` outputs the new room's dbref, as `dig()` returns it.
 
-If `<exit to>` is given, the MUSH will automatically open an exit from your current location to the new room named `<exit to>`, if you have permission. You can also specify `<exit from>`, to create an exit from the new room back to your current location. Opening each exit consumes another quota slot when quotas are enabled; `exit_cost` does not charge pennies. A quota refusal partway through leaves the room and any exits already created in place. The exit names may contain multiple aliases, separated with semicolons, as per [@name](/reference/sharpmush-help/sharpcmd/#name).
+If `<exit to>` is given, the MUSH will automatically open an exit from your current location to the new room named `<exit to>`, if you have permission. You can also specify `<exit from>`, to create an exit from the new room back to your current location. Opening each exit consumes another quota slot when quotas are enabled; `exit_cost` does not charge pennies. A quota refusal partway through leaves the room and any exits already created in place. The exit names may contain multiple aliases, separated with semicolons, as per [@name](/reference/sharpmush-help/name-command/#name).
 
 Wizards and objects with the PICK_DBREFS power can also specify unused dbrefs to use when creating the room and the to and from exits.
 
@@ -52,12 +52,12 @@ This will do just the same as the above, except it will also create an exit name
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@open](/reference/sharpmush-help/sharpcmd/#open)
-- [@link](/reference/sharpmush-help/sharpcmd/#link)
-- [EXITS](/reference/sharpmush-help/sharptop/#exits)
-- [@create](/reference/sharpmush-help/sharpcmd/#create)
+- [@open](/reference/sharpmush-help/open-command/#open)
+- [@link](/reference/sharpmush-help/link-command/#link)
+- [EXITS](/reference/sharpmush-help/exits/#exits)
+- [@create](/reference/sharpmush-help/create-command/#create)
 - [database](/reference/sharpmush-help/database/#database)
-- [DIG()](/reference/sharpmush-help/sharpfunc/#dig)
+- [DIG()](/reference/sharpmush-help/dig-function/#dig)
 
 </nav>
 

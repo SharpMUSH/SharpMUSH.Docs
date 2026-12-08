@@ -66,7 +66,7 @@ Most of it comes from saying what a thing is, rather than drawing it:
 
 [BOX()](/reference/sharpmush-help/box-function/#box), [FIELDS()](/reference/sharpmush-help/fields-function/#fields), [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable), [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets), [TREE()](/reference/sharpmush-help/tree-function/#tree), [RULE()](/reference/sharpmush-help/rule-function/#rule) and the other [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions) describe a layout once, and each client is sent it in its own form. A MU\* client that says it is a screen reader gets the content alone, in reading order: no borders, fields as `Label: value` lines, tree levels as indentation. The web portal sends its screen reader a real table, list or heading, and its Screen reader mode reads each field and list item as a phrase of its own.
 
-The same layout built from [ALIGN()](/reference/sharpmush-help/align/#align), [LJUST()](/reference/sharpmush-help/sharpfunc/#ljust) and [REPEAT()](/reference/sharpmush-help/sharpfunc/#repeat) is only spaces and characters. Nothing can tell a reader which part is a label and which a border.
+The same layout built from [ALIGN()](/reference/sharpmush-help/align/#align), [LJUST()](/reference/sharpmush-help/ljust-function/#ljust) and [REPEAT()](/reference/sharpmush-help/repeat-function/#repeat) is only spaces and characters. Nothing can tell a reader which part is a label and which a border.
 
 ### Fields instead of padding
 

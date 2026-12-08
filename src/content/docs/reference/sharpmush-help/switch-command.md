@@ -87,11 +87,11 @@ When using `@switch/inline`, an @break in an `<action>` will stop the calling ac
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [SWITCH WILDCARDS](/reference/sharpmush-help/sharpfunc/#switch-wildcards)
+- [SWITCH WILDCARDS](/reference/sharpmush-help/switch-wildcards/#switch-wildcards)
 - [switch()](/reference/sharpmush-help/switch-function/#switch)
 - [@if](/reference/sharpmush-help/if-command/#if)
 - [@break](/reference/sharpmush-help/break-command/#break)
-- [STEXT()](/reference/sharpmush-help/sharpfunc/#stext)
+- [STEXT()](/reference/sharpmush-help/stext-function/#stext)
 
 </nav>
 

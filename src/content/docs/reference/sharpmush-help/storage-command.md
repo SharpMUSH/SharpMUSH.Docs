@@ -95,7 +95,7 @@ Feed lines, attribute values and mail are stored compressed with zstd dictionari
 <span class="help-see-also-label">See Also</span>
 
 - [@backup](/reference/sharpmush-help/backup-command/#backup)
-- [@stats](/reference/sharpmush-help/sharpcmd/#stats)
+- [@stats](/reference/sharpmush-help/stats-command/#stats)
 
 </nav>
 

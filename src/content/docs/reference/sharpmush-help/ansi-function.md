@@ -49,10 +49,10 @@ The second form is TinyMUX's: each `<string>` is marked up with the `<codes>` be
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ANSI](/reference/sharpmush-help/sharpflag/#ansi)
-- [COLOR](/reference/sharpmush-help/sharpflag/#color)
+- [ANSI](/reference/sharpmush-help/ansi/#ansi)
+- [COLOR](/reference/sharpmush-help/color/#color)
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
-- [COLORSTYLE](/reference/sharpmush-help/sharpcmd/#colorstyle)
+- [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)
 - [colors()](/reference/sharpmush-help/colors-function/#colors)
 
 </nav>

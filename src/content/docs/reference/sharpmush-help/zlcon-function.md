@@ -30,7 +30,7 @@ zlcon() comes from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [LCON()](/reference/sharpmush-help/sharpfunc/#lcon)
+- [LCON()](/reference/sharpmush-help/lcon-function/#lcon)
 - [LZONE()](/reference/sharpmush-help/lzone-function/#lzone)
 - [zones](/reference/sharpmush-help/zones/#zones)
 

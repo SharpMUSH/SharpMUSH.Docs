@@ -104,7 +104,7 @@ If multiple `<class>` and `<restrictions>` are given, objects must meet all crit
 <span class="help-see-also-label">See Also</span>
 
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
-- [@find](/reference/sharpmush-help/sharpcmd/#find)
+- [@find](/reference/sharpmush-help/find-command/#find)
 
 </nav>
 

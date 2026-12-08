@@ -55,9 +55,9 @@ In this second example, in SUB-FUNCTION, %q0 was set to "apples bananas oranges 
 
 - [u()](/reference/sharpmush-help/u-function/#u)
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
-- [LETQ()](/reference/sharpmush-help/sharpfunc/#letq)
-- [R()](/reference/sharpmush-help/sharpfunc/#r)
-- [LOCALIZE()](/reference/sharpmush-help/sharpfunc/#localize)
+- [LETQ()](/reference/sharpmush-help/letq-function/#letq)
+- [R()](/reference/sharpmush-help/r-function/#r)
+- [LOCALIZE()](/reference/sharpmush-help/localize-function/#localize)
 
 </nav>
 

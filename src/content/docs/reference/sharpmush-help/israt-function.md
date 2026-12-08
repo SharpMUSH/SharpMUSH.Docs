@@ -18,7 +18,7 @@ description: "SharpMUSH documentation for israt()"
 
 `israt(<string>)`
 
-Returns 1 if *&lt;string&gt;* is a decimal number, and 0 otherwise. The number may have a leading `+` or `-` and spaces around it, and needs at least one digit, before or after an optional decimal point. Unlike [isnum()](/reference/sharpmush-help/sharpfunc/#isnum), an exponent such as `1E20` and the words `NaN`, `Inf` and `Ind` are not decimal numbers.
+Returns 1 if *&lt;string&gt;* is a decimal number, and 0 otherwise. The number may have a leading `+` or `-` and spaces around it, and needs at least one digit, before or after an optional decimal point. Unlike [isnum()](/reference/sharpmush-help/isnum-function/#isnum), an exponent such as `1E20` and the words `NaN`, `Inf` and `Ind` are not decimal numbers.
 
 This function comes from TinyMUX.
 
@@ -30,8 +30,8 @@ This function comes from TinyMUX.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ISINT()](/reference/sharpmush-help/sharpfunc/#isint)
-- [ISNUM()](/reference/sharpmush-help/sharpfunc/#isnum)
+- [ISINT()](/reference/sharpmush-help/isint-function/#isint)
+- [ISNUM()](/reference/sharpmush-help/isnum-function/#isnum)
 
 </nav>
 

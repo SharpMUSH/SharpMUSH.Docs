@@ -18,7 +18,7 @@ description: "SharpMUSH documentation for parenmatch()"
 
 `parenmatch([<object>/]<attribute>[, <type>[, <key>[, <spacing>]]])`
 
-Returns an attribute's text with its brackets, parentheses and braces coloured as [parenstr()](/reference/sharpmush-help/parenstr-function/#parenstr) colours them, the first mismatch in bold red. `<object>` is `me` when left out, and the attribute is read as [get()](/reference/sharpmush-help/sharpfunc/#get) reads it.
+Returns an attribute's text with its brackets, parentheses and braces coloured as [parenstr()](/reference/sharpmush-help/parenstr-function/#parenstr) colours them, the first mismatch in bold red. `<object>` is `me` when left out, and the attribute is read as [get()](/reference/sharpmush-help/get-function/#get) reads it.
 
 - A `<type>` of 1 colours only the mismatch.
 - `<key>` is accepted for RhostMUSH code and changes nothing.
@@ -38,7 +38,7 @@ Output: the code spaced out; the second `)` is red.
 <span class="help-see-also-label">See Also</span>
 
 - [parenstr()](/reference/sharpmush-help/parenstr-function/#parenstr)
-- [syntaxdiagnostics()](/reference/sharpmush-help/sharpfunc/#syntaxdiagnostics)
+- [syntaxdiagnostics()](/reference/sharpmush-help/syntaxdiagnostics-function/#syntaxdiagnostics)
 
 </nav>
 

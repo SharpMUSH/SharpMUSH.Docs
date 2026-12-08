@@ -43,7 +43,7 @@ For example, the syntax of the help command is:
 
 What this means is that to get help, you would type first the word "help" and then you could optionally type the name of a more specific topic in order to get help on that topic. Just typing "help" will work too (that's why the `<topic>` part is optional).
 
-Some common commands that you should look at help for are [look](/reference/sharpmush-help/look/#look), [say](/reference/sharpmush-help/sharpcmd/#-4), [go](/reference/sharpmush-help/sharpcmd/#go), [page](/reference/sharpmush-help/page/#page), [pose](/reference/sharpmush-help/pose/), [get](/reference/sharpmush-help/sharpcmd/#get), [give](/reference/sharpmush-help/sharpcmd/#give-1) and [home](/reference/sharpmush-help/sharptop/#homes).
+Some common commands that you should look at help for are [look](/reference/sharpmush-help/look/#look), [say](/reference/sharpmush-help/quote/), [go](/reference/sharpmush-help/go/#go), [page](/reference/sharpmush-help/page/#page), [pose](/reference/sharpmush-help/pose/), [get](/reference/sharpmush-help/get/#get), [give](/reference/sharpmush-help/give/#give) and [home](/reference/sharpmush-help/homes/#homes).
 
 Just type help `<command>` for help. Example: help page
 
@@ -58,7 +58,7 @@ Please note that just because there is help available on a command does not nece
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [Getting Started](/reference/sharpmush-help/sharptop/#getting-started)
+- [Getting Started](/reference/sharpmush-help/getting-started/#getting-started)
 - [help search](/reference/sharpmush-help/help-search/#help-search)
 - [COMMANDS](/reference/sharpmush-help/commands-index/#commands)
 - [topics](/reference/sharpmush-help/topics/#topics)

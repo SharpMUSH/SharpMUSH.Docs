@@ -294,7 +294,7 @@ Where SharpMUSH gives a function an optional argument PennMUSH does not have (se
 **PennMUSH** has no equivalent.<br>
 **SharpMUSH** answers `#-1 EXCEPTION: <json>` when an internal error escapes a command, and notifies the player with the same text.<br>
 **Why.** Producing no output at all is indistinguishable from a command that did nothing on purpose.<br>
-**Workaround.** See [exception](/reference/sharpmush-help/sharpcode/#exception) for the payload and what a mortal versus a wizard is shown.<br>
+**Workaround.** See [exception](/reference/sharpmush-help/exception/#exception) for the payload and what a mortal versus a wizard is shown.<br>
 **No example.** A command that crashes is a defect, and none is kept around to show this with. Once one is found it is fixed, so there is no command whose output could stand as the example.
 
 ### A failing function says why
@@ -347,7 +347,7 @@ b
 **Affects** `mailstats() maildstats() mailfstats()` with no `<player>`.<br>
 **PennMUSH** turns a Wizard's empty `<player>` into "all mail" (`extmail.c:2238-2242`), then rejects that as no player before its all-mail branch is reached. The Wizard is told ": No such player." and gets nothing back.<br>
 **SharpMUSH** gives a Wizard their own statistics, as it gives everyone else.<br>
-**Why.** [mailstats()](/reference/sharpmush-help/sharpmail/#mailstats) documents `mailstats([<player>])` as your own statistics, and PennMUSH's answer is an error nobody could have relied on.<br>
+**Why.** [mailstats()](/reference/sharpmush-help/mailstats-function/#mailstats) documents `mailstats([<player>])` as your own statistics, and PennMUSH's answer is an error nobody could have relied on.<br>
 **Workaround.** None needed: `mailstats(me)` means the same on both servers.
 
 ```sharp

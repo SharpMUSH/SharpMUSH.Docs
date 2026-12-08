@@ -35,26 +35,26 @@ These are the events a SharpMUSH game raises. To see the help for a type, type `
 
 ### Server events
 
-- [event dump](/reference/sharpmush-help/sharpevents/#dump-events) - dump\`5min, dump\`1min, dump\`complete, dump\`error
-- [event db](/reference/sharpmush-help/sharpevents/#database-events) - db\`dbck, db\`purge, db\`wcheck
-- [event log](/reference/sharpmush-help/sharpevents/#log-events) - log\`err, log\`cmd, log\`wiz, log\`conn, log\`trace, log\`check, log\`huh
-- [event object](/reference/sharpmush-help/sharpevents/#object-events) - object\`create, object\`destroy, object\`move, object\`rename, object\`flag
-- [event sql](/reference/sharpmush-help/sharpevents/#sql-events) - sql\`connect, sql\`connectfail, sql\`disconnect
-- [event signal](/reference/sharpmush-help/sharpevents/#signal-events) - signal\`usr1, signal\`usr2
-- [event backup](/reference/sharpmush-help/sharpevents/#backup-events) - backup\`complete, backup\`error
+- [event dump](/reference/sharpmush-help/dump-events/#dump-events) - dump\`5min, dump\`1min, dump\`complete, dump\`error
+- [event db](/reference/sharpmush-help/database-events/#database-events) - db\`dbck, db\`purge, db\`wcheck
+- [event log](/reference/sharpmush-help/log-events/#log-events) - log\`err, log\`cmd, log\`wiz, log\`conn, log\`trace, log\`check, log\`huh
+- [event object](/reference/sharpmush-help/object-events/#object-events) - object\`create, object\`destroy, object\`move, object\`rename, object\`flag
+- [event sql](/reference/sharpmush-help/sql-events/#sql-events) - sql\`connect, sql\`connectfail, sql\`disconnect
+- [event signal](/reference/sharpmush-help/signal-events/#signal-events) - signal\`usr1, signal\`usr2
+- [event backup](/reference/sharpmush-help/backup-events/#backup-events) - backup\`complete, backup\`error
 
 ### Player and communication events
 
 - [event player](/reference/sharpmush-help/player-events/#player-events) - player\`create, player\`connect, player\`disconnect, player\`inactivity, player\`channels, player\`context, player\`warn, player\`link, player\`unlink, role\`assign, role\`unassign
 - [event socket](/reference/sharpmush-help/socket-events/#socket-events) - socket\`connect, socket\`disconnect, socket\`loginfail, socket\`createfail, socket\`gmcp, socket\`timezone, socket\`editor
-- [event http](/reference/sharpmush-help/sharpevents/#http-events) - http\`blocked, http\`fail, http\`command
-- [event room](/reference/sharpmush-help/sharpevents/#room-events) - room\`contents
-- [event channel](/reference/sharpmush-help/sharpevents/#channel-events) - channel\`message, channel\`who
-- [event page](/reference/sharpmush-help/sharpevents/#page-events) - page\`message
-- [event mail](/reference/sharpmush-help/sharpevents/#mail-events) - mail\`received
-- [event scene](/reference/sharpmush-help/sharpevents/#scene-events) - scene\`status
-- [event gallery](/reference/sharpmush-help/sharpevents/#gallery-events) - gallery\`add, gallery\`report
-- [event portrait](/reference/sharpmush-help/sharpevents/#portrait-events) - gallery\`submit, gallery\`portrait
+- [event http](/reference/sharpmush-help/http-events/#http-events) - http\`blocked, http\`fail, http\`command
+- [event room](/reference/sharpmush-help/room-events/#room-events) - room\`contents
+- [event channel](/reference/sharpmush-help/channel-events/#channel-events) - channel\`message, channel\`who
+- [event page](/reference/sharpmush-help/page-events/#page-events) - page\`message
+- [event mail](/reference/sharpmush-help/mail-events/#mail-events) - mail\`received
+- [event scene](/reference/sharpmush-help/scene-events/#scene-events) - scene\`status
+- [event gallery](/reference/sharpmush-help/gallery-events/#gallery-events) - gallery\`add, gallery\`report
+- [event portrait](/reference/sharpmush-help/portrait-events/#portrait-events) - gallery\`submit, gallery\`portrait
 
 ### Arguments
 

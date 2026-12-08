@@ -63,9 +63,9 @@ If a command would match, but the enactor can't pass the lock, the object may de
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [GLOBALS](/reference/sharpmush-help/sharptop/#globals)
+- [GLOBALS](/reference/sharpmush-help/globals/#globals)
 - [evaluation order](/reference/sharpmush-help/evaluation-order/#evaluation-order)
-- [STACK](/reference/sharpmush-help/sharptop/#stack)
+- [STACK](/reference/sharpmush-help/stack/#stack)
 - [%](/reference/sharpmush-help/substitutions/#substitutions)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)

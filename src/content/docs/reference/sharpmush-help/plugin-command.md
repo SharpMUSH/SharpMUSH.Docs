@@ -48,8 +48,8 @@ Uninstalled scene. Scene System is off. Scene System stops when the server resta
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@shutdown](/reference/sharpmush-help/sharpcmd/#shutdown)
-- [@package](/reference/sharpmush-help/sharpcmd/#package)
+- [@shutdown](/reference/sharpmush-help/shutdown-command/#shutdown)
+- [@package](/reference/sharpmush-help/package-command/#package)
 - [plugin help](/reference/sharpmush-help/plugin-help/#plugin-help)
 
 </nav>

@@ -41,7 +41,7 @@ Output: `test` three times; `*e*` and `*ed` both match `fred`.
 <span class="help-see-also-label">See Also</span>
 
 - [totmember()](/reference/sharpmush-help/totmember-function/#totmember)
-- [member()](/reference/sharpmush-help/sharpfunc/#member)
+- [member()](/reference/sharpmush-help/member-function/#member)
 - [matchall()](/reference/sharpmush-help/element-function/#element)
 
 </nav>

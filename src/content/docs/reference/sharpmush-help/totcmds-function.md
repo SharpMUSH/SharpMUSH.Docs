@@ -32,7 +32,7 @@ totcmds() comes from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [cmds()](/reference/sharpmush-help/sharpfunc/#cmds)
+- [cmds()](/reference/sharpmush-help/cmds-function/#cmds)
 
 </nav>
 

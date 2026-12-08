@@ -48,7 +48,7 @@ Objects may have "parent" objects, from which they can inherit attributes. Once 
 
 Objects may have multiple levels of parents - thus, if #100 is the parent of #101, which is the parent of #102, object #102 checks itself, #101, and #100 for attributes. Attributes are checked on the object itself first, followed by its parent, followed by that parent's parent, and so on. There is a (configurable) maximum length of the parent chain for an object; the default is 10.
 
-After the parent chain is exhausted, the type-specific ancestor is also checked in similar fashion. See [ANCESTORS](/reference/sharpmush-help/sharptop/#ancestors) for more about ancestors.
+After the parent chain is exhausted, the type-specific ancestor is also checked in similar fashion. See [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors) for more about ancestors.
 
 ### Inherited properties
 
@@ -103,11 +103,11 @@ Locks can also be inherited, but are flagged no-inherit by default. Use `@lset` 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@parent](/reference/sharpmush-help/sharpcmd/#parent)
+- [@parent](/reference/sharpmush-help/parent-command/#parent)
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
-- [ANCESTORS](/reference/sharpmush-help/sharptop/#ancestors)
-- [ORPHAN](/reference/sharpmush-help/sharpflag/#orphan)
+- [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors)
+- [ORPHAN](/reference/sharpmush-help/orphan/#orphan)
 - [pfun()](/reference/sharpmush-help/pfun-function/#pfun)
 
 </nav>

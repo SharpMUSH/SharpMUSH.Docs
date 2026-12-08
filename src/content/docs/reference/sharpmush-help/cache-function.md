@@ -46,7 +46,7 @@ You must control `<object>`, or cache() returns #-1 NO PERMISSION TO SET ATTRIBU
 <span class="help-see-also-label">See Also</span>
 
 - [memo()](/reference/sharpmush-help/memo-function/#memo)
-- [mtime()](/reference/sharpmush-help/sharpfunc/#mtime)
+- [mtime()](/reference/sharpmush-help/mtime-function/#mtime)
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
 - [sql()](/reference/sharpmush-help/sql-function/#sql)
 

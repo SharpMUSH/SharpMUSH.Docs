@@ -113,7 +113,7 @@ See the help on `@wait`, `@notify` and `@drain` for details, but, briefly, you c
 <span class="help-see-also-label">See Also</span>
 
 - [@wait](/reference/sharpmush-help/wait-command/#wait)
-- [@drain](/reference/sharpmush-help/sharpcmd/#drain)
+- [@drain](/reference/sharpmush-help/drain-command/#drain)
 - [@notify](/reference/sharpmush-help/notify-command/#notify)
 
 </nav>

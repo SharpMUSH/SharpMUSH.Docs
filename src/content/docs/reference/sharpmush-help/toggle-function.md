@@ -32,7 +32,7 @@ toggle() comes from RhostMUSH.
 <span class="help-see-also-label">See Also</span>
 
 - [@toggle](/reference/sharpmush-help/toggle-command/#toggle)
-- [set()](/reference/sharpmush-help/sharpfunc/#set)
+- [set()](/reference/sharpmush-help/set-function/#set)
 
 </nav>
 

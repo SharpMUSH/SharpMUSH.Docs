@@ -54,7 +54,7 @@ A cancelled entry that was waiting on a delay keeps its place in the queue count
 - [@wait](/reference/sharpmush-help/wait-command/#wait)
 - [@ps](/reference/sharpmush-help/ps-command/#ps)
 - [semaphores](/reference/sharpmush-help/semaphores/#semaphores)
-- [@drain](/reference/sharpmush-help/sharpcmd/#drain)
+- [@drain](/reference/sharpmush-help/drain-command/#drain)
 - [@notify](/reference/sharpmush-help/notify-command/#notify)
 
 </nav>

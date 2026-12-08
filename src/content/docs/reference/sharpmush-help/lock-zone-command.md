@@ -32,9 +32,9 @@ Objects which pass a SHARED player's @lock/zone control all the objects the shar
 <span class="help-see-also-label">See Also</span>
 
 - [@chzone](/reference/sharpmush-help/chzone-command/#chzone)
-- [SHARED](/reference/sharpmush-help/sharpflag/#shared)
+- [SHARED](/reference/sharpmush-help/shared/#shared)
 - [zones](/reference/sharpmush-help/zones/#zones)
-- [ZONE MASTER ROOMS](/reference/sharpmush-help/sharptop/#zone-master-rooms)
+- [ZONE MASTER ROOMS](/reference/sharpmush-help/zone-master-rooms/#zone-master-rooms)
 
 </nav>
 
@@ -59,8 +59,8 @@ If set, controls who can change the owner of this CHOWN_OK object via @chown.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [CHOWN_OK](/reference/sharpmush-help/sharpflag/#chown_ok)
-- [@chown](/reference/sharpmush-help/sharpcmd/#chown)
+- [CHOWN_OK](/reference/sharpmush-help/chown_ok/#chown_ok)
+- [@chown](/reference/sharpmush-help/chown-command/#chown)
 
 </nav>
 
@@ -72,8 +72,8 @@ Controls who can @parent something to this LINK_OK object.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@parent](/reference/sharpmush-help/sharpcmd/#parent)
-- [LINK_OK](/reference/sharpmush-help/sharpflag/#link_ok)
+- [@parent](/reference/sharpmush-help/parent-command/#parent)
+- [LINK_OK](/reference/sharpmush-help/link_ok/#link_ok)
 
 </nav>
 
@@ -85,8 +85,8 @@ Controls who can @link this unlinked exit, or who can @link an exit to this LINK
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@link](/reference/sharpmush-help/sharpcmd/#link)
-- [LINK_OK](/reference/sharpmush-help/sharpflag/#link_ok)
+- [@link](/reference/sharpmush-help/link-command/#link)
+- [LINK_OK](/reference/sharpmush-help/link_ok/#link_ok)
 - [@power](/reference/sharpmush-help/power-command/#power)
 
 </nav>
@@ -99,9 +99,9 @@ Controls who can @open an exit from this OPEN_OK room.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@open](/reference/sharpmush-help/sharpcmd/#open)
+- [@open](/reference/sharpmush-help/open-command/#open)
 - [@dig](/reference/sharpmush-help/dig-command/#dig)
-- [OPEN_OK](/reference/sharpmush-help/sharpflag/#open_ok)
+- [OPEN_OK](/reference/sharpmush-help/open_ok/#open_ok)
 - [@power](/reference/sharpmush-help/power-command/#power)
 
 </nav>

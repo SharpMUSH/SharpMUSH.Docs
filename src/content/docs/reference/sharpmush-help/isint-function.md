@@ -1,0 +1,20 @@
+---
+title: "isint()"
+description: "SharpMUSH documentation for isint()"
+sidebar:
+  hidden: true
+---
+
+## isint()
+`isint(<string>)`
+
+  Returns 1 if its argument is an integer, and 0 otherwise. Integers can begin with a '+' or '-' sign, but the rest of the string must be digits.
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [ISNUM()](/reference/sharpmush-help/isnum-function/#isnum)
+
+</nav>
+

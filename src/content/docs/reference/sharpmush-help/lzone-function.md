@@ -37,7 +37,7 @@ lzone() comes from RhostMUSH.
 
 - [@chzone several zones](/reference/sharpmush-help/chzone-command/#several-zones)
 - [ZCHILDREN()](/reference/sharpmush-help/zchildren-function/#zchildren)
-- [ZONE()](/reference/sharpmush-help/sharpfunc/#zone)
+- [ZONE()](/reference/sharpmush-help/zone-function/#zone)
 - [zones](/reference/sharpmush-help/zones/#zones)
 
 </nav>

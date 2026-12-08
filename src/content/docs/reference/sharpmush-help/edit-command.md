@@ -74,8 +74,8 @@ Replace a literal '^' with 'v'
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [EDIT()](/reference/sharpmush-help/sharpfunc/#edit)
-- [REGEDIT()](/reference/sharpmush-help/sharpfunc/#regedit)
+- [EDIT()](/reference/sharpmush-help/edit-function/#edit)
+- [REGEDIT()](/reference/sharpmush-help/regedit-function/#regedit)
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 

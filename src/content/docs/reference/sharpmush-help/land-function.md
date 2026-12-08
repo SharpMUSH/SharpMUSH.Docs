@@ -47,11 +47,11 @@ land(), lor(), lxor(), lnor() and lxnor() come from RhostMUSH and take the same 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [AND()](/reference/sharpmush-help/sharpfunc/#and)
-- [OR()](/reference/sharpmush-help/sharpfunc/#or)
-- [XOR()](/reference/sharpmush-help/sharpfunc/#xor)
-- [NOR()](/reference/sharpmush-help/sharpfunc/#nor)
-- [LMATH()](/reference/sharpmush-help/sharpfunc/#lmath)
+- [AND()](/reference/sharpmush-help/and-function/#and)
+- [OR()](/reference/sharpmush-help/or-function/#or)
+- [XOR()](/reference/sharpmush-help/xor-function/#xor)
+- [NOR()](/reference/sharpmush-help/nor-function/#nor)
+- [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
 - [ladd()](/reference/sharpmush-help/ladd-function/#ladd)
 
 </nav>

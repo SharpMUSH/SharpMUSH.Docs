@@ -58,7 +58,7 @@ In order to use this command, at least one of the following criterion must apply
 <span class="help-see-also-label">See Also</span>
 
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
-- [STACK](/reference/sharpmush-help/sharptop/#stack)
+- [STACK](/reference/sharpmush-help/stack/#stack)
 - [verbs](/reference/sharpmush-help/verbs/#verbs)
 - [@trigger](/reference/sharpmush-help/trigger-command/#trigger)
 

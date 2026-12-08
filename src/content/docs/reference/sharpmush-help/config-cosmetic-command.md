@@ -58,7 +58,7 @@ More cosmetic options.
 
 ### Pictures
 
-- `image_hosts=<string>`: Which pictures [image()](/reference/sharpmush-help/sharppueb/#image) and [figure()](/reference/sharpmush-help/figure-function/#figure) may show: `any` (every host), `allow` (only the hosts on image_host_list), `block` (every host but those) or `off` (none). The game's own pictures, given as a relative address, are shown unless it is `off`. A refused picture shows its text art or description.
+- `image_hosts=<string>`: Which pictures [image()](/reference/sharpmush-help/image-function/#image) and [figure()](/reference/sharpmush-help/figure-function/#figure) may show: `any` (every host), `allow` (only the hosts on image_host_list), `block` (every host but those) or `off` (none). The game's own pictures, given as a relative address, are shown unless it is `off`. A refused picture shows its text art or description.
 - `image_host_list=<string>`: The hosts image_hosts allows or blocks, separated by spaces, such as `i.imgur.com *.example.com`. A `*.` entry covers every subdomain.
 
 ### The web portal

@@ -54,7 +54,7 @@ Output: one "Attribute &lt;name&gt; copied to 1 destination." line for each attr
 <span class="help-see-also-label">See Also</span>
 
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
-- [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/sharptop/#non-standard-attributes)
+- [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/non-standard-attributes/#non-standard-attributes)
 - [@set](/reference/sharpmush-help/set-command/#set)
 
 </nav>

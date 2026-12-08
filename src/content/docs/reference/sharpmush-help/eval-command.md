@@ -29,7 +29,7 @@ Hello
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [think](/reference/sharpmush-help/sharpcmd/#think)
+- [think](/reference/sharpmush-help/think/#think)
 
 </nav>
 

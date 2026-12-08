@@ -97,7 +97,7 @@ Removing a property, or changing it, leaves the facts pages already state. A pag
 
 ### Queries
 
-`@wiki/query` lists the pages whose facts meet every condition, and `wikiquery()` returns them from softcode (see [WIKIQUERY()](/reference/sharpmush-help/sharpwiki/#wikiquery)). A query takes up to four conditions (see [wiki fact conditions](/reference/sharpmush-help/wiki-facts/#conditions)), and these settings:
+`@wiki/query` lists the pages whose facts meet every condition, and `wikiquery()` returns them from softcode (see [WIKIQUERY()](/reference/sharpmush-help/wikiquery-function/#wikiquery)). A query takes up to four conditions (see [wiki fact conditions](/reference/sharpmush-help/wiki-facts/#conditions)), and these settings:
 
 - `category=<name>`, `namespace=<name>`: where the pages come from
 - `sort=<property>`: order by any property but a page; a page that states none is left out
@@ -160,8 +160,8 @@ WIKI: The fact index is ready: 4711 pages.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [WIKIFACT()](/reference/sharpmush-help/sharpwiki/#wikifact)
-- [WIKIQUERY()](/reference/sharpmush-help/sharpwiki/#wikiquery)
+- [WIKIFACT()](/reference/sharpmush-help/wikifact-function/#wikifact)
+- [WIKIQUERY()](/reference/sharpmush-help/wikiquery-function/#wikiquery)
 - [wiki categories](/reference/sharpmush-help/wiki-categories/#wiki-categories)
 
 </nav>

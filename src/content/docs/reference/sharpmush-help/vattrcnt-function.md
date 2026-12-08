@@ -33,8 +33,8 @@ vattrcnt() comes from RhostMUSH, which keeps the count on the object and rebuild
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [nattr()](/reference/sharpmush-help/sharpfunc/#nattr)
-- [attrcnt()](/reference/sharpmush-help/sharpfunc/#nattr)
+- [nattr()](/reference/sharpmush-help/nattr-function/#nattr)
+- [attrcnt()](/reference/sharpmush-help/nattr-function/#nattr)
 
 </nav>
 

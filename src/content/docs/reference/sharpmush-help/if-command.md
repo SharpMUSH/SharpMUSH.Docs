@@ -42,7 +42,7 @@ For RhostMUSH compatability, @skip runs the action list `<false>` when `<boolean
 
 - [@break](/reference/sharpmush-help/break-command/#break)
 - [@switch](/reference/sharpmush-help/switch-command/#switch)
-- [IF()](/reference/sharpmush-help/sharpfunc/#if)
+- [IF()](/reference/sharpmush-help/if-function/#if)
 - [boolean values](/reference/sharpmush-help/boolean-values/#boolean-values)
 
 </nav>

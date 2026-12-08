@@ -33,7 +33,7 @@ hastoggle() comes from RhostMUSH.
 <span class="help-see-also-label">See Also</span>
 
 - [ltoggles()](/reference/sharpmush-help/ltoggles-function/#ltoggles)
-- [hasflag()](/reference/sharpmush-help/sharpfunc/#hasflag)
+- [hasflag()](/reference/sharpmush-help/hasflag-function/#hasflag)
 
 </nav>
 

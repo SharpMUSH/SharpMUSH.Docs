@@ -65,7 +65,7 @@ Hello, Walker!
 <span class="help-see-also-label">See Also</span>
 
 - [semaphores](/reference/sharpmush-help/semaphores/#semaphores)
-- [@drain](/reference/sharpmush-help/sharpcmd/#drain)
+- [@drain](/reference/sharpmush-help/drain-command/#drain)
 - [@wait](/reference/sharpmush-help/wait-command/#wait)
 - [@halt](/reference/sharpmush-help/halt-command/#halt)
 

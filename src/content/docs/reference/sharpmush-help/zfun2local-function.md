@@ -52,7 +52,7 @@ Hello, Ann from Wizard. / Hello, Ann from Zone B.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ZFUN()](/reference/sharpmush-help/sharpfunc/#zfun)
+- [ZFUN()](/reference/sharpmush-help/zfun-function/#zfun)
 - [u()](/reference/sharpmush-help/u-function/#u)
 - [U2()](/reference/sharpmush-help/u2local-function/#u2local)
 - [zones](/reference/sharpmush-help/zones/#zones)

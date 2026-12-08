@@ -58,8 +58,8 @@ Output: each line shows one type, and the last the list form.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [replace()](/reference/sharpmush-help/sharpfunc/#lreplace)
-- [mid()](/reference/sharpmush-help/sharpfunc/#mid)
+- [replace()](/reference/sharpmush-help/lreplace-function/#lreplace)
+- [mid()](/reference/sharpmush-help/mid-function/#mid)
 - [numpos()](/reference/sharpmush-help/numpos-function/#numpos)
 
 </nav>

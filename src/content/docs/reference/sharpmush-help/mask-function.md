@@ -42,9 +42,9 @@ Output: 12 is 1100 and 10 is 1010 in binary.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [band()](/reference/sharpmush-help/sharpfunc/#band)
-- [bor()](/reference/sharpmush-help/sharpfunc/#bor)
-- [bxor()](/reference/sharpmush-help/sharpfunc/#bxor)
+- [band()](/reference/sharpmush-help/band-function/#band)
+- [bor()](/reference/sharpmush-help/bor-function/#bor)
+- [bxor()](/reference/sharpmush-help/bxor-function/#bxor)
 - [tobin()](/reference/sharpmush-help/tobin-function/#tobin)
 
 </nav>

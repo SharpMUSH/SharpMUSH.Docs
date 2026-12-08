@@ -29,7 +29,7 @@ SharpMUSH has a built-in channel system, which allows you to talk with players w
 
 Most games have a number of different channels, either for discussing different subjects, or for different groups/factions of players to chat on.
 
-To see a list of channels, type '`@channel`/list'. This shows the names of all the channels, whether or not you're on the channel, and some other information (the rest is explained in [@CHANNEL LIST](/reference/sharpmush-help/sharpchat/#channel-list)).
+To see a list of channels, type '`@channel`/list'. This shows the names of all the channels, whether or not you're on the channel, and some other information (the rest is explained in [@CHANNEL LIST](/reference/sharpmush-help/channel-list-command/#channel-list)).
 
 To join a channel, type '`@channel`/on `<channel>`'. To leave it again, use '`@channel`/leave `<channel>`'. If you want to stop hearing a channel for a while without leaving it totally, use '`@channel`/gag `<channel>`'.
 
@@ -50,14 +50,14 @@ If the `<message>` starts with a ':' or ';' it will be posed or semiposed, respe
 
 Some games customize the appearance of channels a little (for instance, adding color or using '[]' square brackets instead of angle brackets), so it may look a little different.
 
-There's much more you can do with the channel system - see [@channel](/reference/sharpmush-help/sharpchat/#channel) for the other commands, and [@channel joining](/reference/sharpmush-help/channel-joining-command/#channel-joining) for joining and leaving.
+There's much more you can do with the channel system - see [@channel](/reference/sharpmush-help/channel-command/#channel) for the other commands, and [@channel joining](/reference/sharpmush-help/channel-joining-command/#channel-joining) for joining and leaving.
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [gs talking](/reference/sharpmush-help/gs-talking/#getting-started-talking)
-- [@channel](/reference/sharpmush-help/sharpchat/#channel)
-- [@chat](/reference/sharpmush-help/sharpchat/#chat-1)
+- [@channel](/reference/sharpmush-help/channel-command/#channel)
+- [@chat](/reference/sharpmush-help/chat-command/#chat)
 
 </nav>
 

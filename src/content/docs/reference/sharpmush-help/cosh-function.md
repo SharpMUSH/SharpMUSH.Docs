@@ -24,7 +24,7 @@ description: "SharpMUSH documentation for cosh(), sinh() and tanh()"
 `sinh(<number>[, <angle type>])`<br>
 `tanh(<number>[, <angle type>])`
 
-These return the hyperbolic cosine, sine and tangent of `<number>`, read in the given angle type, or radians by default. See [angles](/reference/sharpmush-help/sharpfunc/#angles) for the angle types.
+These return the hyperbolic cosine, sine and tangent of `<number>`, read in the given angle type, or radians by default. See [angles](/reference/sharpmush-help/angles/#angles) for the angle types.
 
 These functions come from RhostMUSH.
 
@@ -38,9 +38,9 @@ These functions come from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [cos()](/reference/sharpmush-help/sharpfunc/#cos)
-- [sin()](/reference/sharpmush-help/sharpfunc/#sin)
-- [tan()](/reference/sharpmush-help/sharpfunc/#tan)
+- [cos()](/reference/sharpmush-help/cos-function/#cos)
+- [sin()](/reference/sharpmush-help/sin-function/#sin)
+- [tan()](/reference/sharpmush-help/tan-function/#tan)
 
 </nav>
 

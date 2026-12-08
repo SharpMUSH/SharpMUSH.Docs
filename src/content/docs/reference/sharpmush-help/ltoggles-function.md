@@ -34,7 +34,7 @@ MONITOR
 
 - [hastoggle()](/reference/sharpmush-help/hastoggle-function/#hastoggle)
 - [listtoggles()](/reference/sharpmush-help/listtoggles-function/#listtoggles)
-- [lflags()](/reference/sharpmush-help/sharpfunc/#lflags)
+- [lflags()](/reference/sharpmush-help/lflags-function/#lflags)
 
 </nav>
 

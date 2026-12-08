@@ -125,7 +125,7 @@ Output: a note typed as `[add(1,2)] for %n` is saved as `3 for` and the player's
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@prompt](/reference/sharpmush-help/sharpcmd/#prompt)
+- [@prompt](/reference/sharpmush-help/prompt-command/#prompt)
 - [@trigger](/reference/sharpmush-help/trigger-command/#trigger)
 - [@include](/reference/sharpmush-help/include-command/#include)
 

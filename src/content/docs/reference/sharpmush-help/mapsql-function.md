@@ -40,13 +40,13 @@ With more than 4 arguments, mapsql() uses a prepared statement: the 5th argument
 > think mapsql(me/DisplayRow,lit(SELECT name\, email FROM users WHERE status = ?),%r,0,active)
 ```
 
-See [SQL Examples](/reference/sharpmush-help/sharpfunc/#sql-examples) for examples.
+See [SQL Examples](/reference/sharpmush-help/sql-examples/#sql-examples) for examples.
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
-- [SQLESCAPE()](/reference/sharpmush-help/sharpfunc/#sqlescape)
+- [SQLESCAPE()](/reference/sharpmush-help/sqlescape-function/#sqlescape)
 - [SQL()](/reference/sharpmush-help/sql-function/#sql)
 - [@sql](/reference/sharpmush-help/sql-command/#sql)
 - [@mapsql](/reference/sharpmush-help/mapsql-command/#mapsql)

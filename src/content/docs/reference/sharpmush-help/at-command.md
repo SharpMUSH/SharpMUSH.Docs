@@ -1,0 +1,27 @@
+---
+title: "@@"
+description: "SharpMUSH documentation for @@"
+sidebar:
+  hidden: true
+---
+
+## @@
+`@@ [<text>]`
+
+The "@@" command does nothing; it does not evaluate its input or show any messages to the executor. It can be used for commenting code.
+
+`@@` leaves the previous command's output unchanged.
+
+### Example
+```sharp
+> @va me=$testing: @emit Test ; @@ Just a test ; @vb me=Testing
+```
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [@@()](/reference/sharpmush-help/at--at-function/)
+
+</nav>
+

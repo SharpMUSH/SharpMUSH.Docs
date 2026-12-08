@@ -28,9 +28,9 @@ There's no place like home...
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [goto](/reference/sharpmush-help/sharpcmd/#go)
-- [home](/reference/sharpmush-help/sharptop/#homes)
-- [tel()](/reference/sharpmush-help/sharpfunc/#tel)
+- [goto](/reference/sharpmush-help/go/#go)
+- [home](/reference/sharpmush-help/homes/#homes)
+- [tel()](/reference/sharpmush-help/tel-function/#tel)
 
 </nav>
 

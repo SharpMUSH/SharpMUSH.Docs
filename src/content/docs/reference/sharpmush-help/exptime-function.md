@@ -49,8 +49,8 @@ These functions come from TinyMUX.
 <span class="help-see-also-label">See Also</span>
 
 - [ETIMEFMT()](/reference/sharpmush-help/etimefmt-function/#etimefmt)
-- [TIMESTRING()](/reference/sharpmush-help/sharpfunc/#timestring)
-- [CONVSECS()](/reference/sharpmush-help/sharpfunc/#convsecs)
+- [TIMESTRING()](/reference/sharpmush-help/timestring-function/#timestring)
+- [CONVSECS()](/reference/sharpmush-help/convsecs-function/#convsecs)
 
 </nav>
 

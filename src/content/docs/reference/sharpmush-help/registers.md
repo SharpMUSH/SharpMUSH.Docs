@@ -56,12 +56,12 @@ Please see [setq()](/reference/sharpmush-help/setq-function/#setq) for more info
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
-- [V()](/reference/sharpmush-help/sharpfunc/#v)
-- [R()](/reference/sharpmush-help/sharpfunc/#r)
-- [REGISTERS()](/reference/sharpmush-help/sharpfunc/#registers)
-- [LISTQ()](/reference/sharpmush-help/sharpfunc/#listq)
-- [LETQ()](/reference/sharpmush-help/sharpfunc/#letq)
-- [STRMATCH()](/reference/sharpmush-help/sharpfunc/#strmatch)
+- [V()](/reference/sharpmush-help/v-function/#v)
+- [R()](/reference/sharpmush-help/r-function/#r)
+- [REGISTERS()](/reference/sharpmush-help/registers-function/#registers)
+- [LISTQ()](/reference/sharpmush-help/listq-function/#listq)
+- [LETQ()](/reference/sharpmush-help/letq-function/#letq)
+- [STRMATCH()](/reference/sharpmush-help/strmatch-function/#strmatch)
 
 </nav>
 

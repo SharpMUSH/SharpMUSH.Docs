@@ -42,8 +42,8 @@ You say, "12345hello154321"
 <span class="help-see-also-label">See Also</span>
 
 - [align()](/reference/sharpmush-help/align/#align)
-- [LJUST()](/reference/sharpmush-help/sharpfunc/#ljust)
-- [RJUST()](/reference/sharpmush-help/sharpfunc/#rjust)
+- [LJUST()](/reference/sharpmush-help/ljust-function/#ljust)
+- [RJUST()](/reference/sharpmush-help/rjust-function/#rjust)
 
 </nav>
 

@@ -21,7 +21,7 @@ description: "SharpMUSH documentation for reglattri()"
 `reglattri(<object>, <regexp>)`<br>
 `regnattri(<object>, <regexp>)`
 
-reglattri() lists the attributes on *&lt;object&gt;* whose names match the regular expression *&lt;regexp&gt;*, ignoring case; regnattri() counts them. They take TinyMUX's two arguments where [reglattr()](/reference/sharpmush-help/lattr-function/#lattr) and [regnattr()](/reference/sharpmush-help/sharpfunc/#nattr) take one `<object>/<regexp>`. You see only the attributes you could read with [lattr()](/reference/sharpmush-help/lattr-function/#lattr).
+reglattri() lists the attributes on *&lt;object&gt;* whose names match the regular expression *&lt;regexp&gt;*, ignoring case; regnattri() counts them. They take TinyMUX's two arguments where [reglattr()](/reference/sharpmush-help/lattr-function/#lattr) and [regnattr()](/reference/sharpmush-help/nattr-function/#nattr) take one `<object>/<regexp>`. You see only the attributes you could read with [lattr()](/reference/sharpmush-help/lattr-function/#lattr).
 
 These functions come from TinyMUX.
 
@@ -34,7 +34,7 @@ CMD_GO CMD_LOOK
 <span class="help-see-also-label">See Also</span>
 
 - [REGLATTR()](/reference/sharpmush-help/lattr-function/#lattr)
-- [REGNATTR()](/reference/sharpmush-help/sharpfunc/#nattr)
+- [REGNATTR()](/reference/sharpmush-help/nattr-function/#nattr)
 - [LATTR()](/reference/sharpmush-help/lattr-function/#lattr)
 - [regexp](/reference/sharpmush-help/regexp/#regular-expressions)
 

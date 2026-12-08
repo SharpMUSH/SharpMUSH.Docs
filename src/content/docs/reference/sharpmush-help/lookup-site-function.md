@@ -34,9 +34,9 @@ localhost
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [HOST()](/reference/sharpmush-help/sharpfunc/#host)
-- [IPADDR()](/reference/sharpmush-help/sharpfunc/#ipaddr)
-- [PORTS()](/reference/sharpmush-help/sharpfunc/#lports)
+- [HOST()](/reference/sharpmush-help/host-function/#host)
+- [IPADDR()](/reference/sharpmush-help/ipaddr-function/#ipaddr)
+- [PORTS()](/reference/sharpmush-help/lports-function/#lports)
 
 </nav>
 

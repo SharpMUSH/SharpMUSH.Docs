@@ -89,9 +89,9 @@ You say, "Done?"
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [PUPPET](/reference/sharpmush-help/sharpflag/#puppet)
+- [PUPPET](/reference/sharpmush-help/puppet/#puppet)
 - [database](/reference/sharpmush-help/database/#database)
-- [OBJEVAL()](/reference/sharpmush-help/sharpfunc/#objeval)
+- [OBJEVAL()](/reference/sharpmush-help/objeval-function/#objeval)
 
 </nav>
 

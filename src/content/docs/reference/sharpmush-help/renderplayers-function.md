@@ -22,7 +22,7 @@ description: "SharpMUSH documentation for renderplayers()"
 
 `renderplayers([<object>/]<attribute>, <text>[, <count>[, <players>[, <prefix>[, <options>]]]])`
 
-  Finds the player names in `<text>` and replaces each one with what `<object>`/`<attribute>` returns for it. Use it to turn names in a pose into links, such as a [cmdlink()](/reference/sharpmush-help/sharppueb/#cmdlink) to `+finger`. The rest of the text, and its colour and other markup, is returned as it was.
+  Finds the player names in `<text>` and replaces each one with what `<object>`/`<attribute>` returns for it. Use it to turn names in a pose into links, such as a [cmdlink()](/reference/sharpmush-help/cmdlink-function/#cmdlink) to `+finger`. The rest of the text, and its colour and other markup, is returned as it was.
 
   The attribute is called with `%0`, the player's dbref; `%1`, the name as it was written in `<text>`; and `%2`, the whole match, with `<prefix>` in front when one is given.
 
@@ -78,10 +78,10 @@ Output: `@jim, can you help?` with `@jim` in bold, if Jim Bob is a player.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [cmdlink()](/reference/sharpmush-help/sharppueb/#cmdlink)
+- [cmdlink()](/reference/sharpmush-help/cmdlink-function/#cmdlink)
 - [speak()](/reference/sharpmush-help/speak/#speak)
 - [foreach()](/reference/sharpmush-help/foreach-function/#foreach)
-- [STRING FUNCTIONS](/reference/sharpmush-help/sharpfunc/#string-functions)
+- [STRING FUNCTIONS](/reference/sharpmush-help/string-functions/#string-functions)
 
 </nav>
 

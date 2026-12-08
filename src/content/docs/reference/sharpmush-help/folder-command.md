@@ -43,8 +43,8 @@ description: "SharpMUSH documentation for @folder"
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [@mail](/reference/sharpmush-help/sharpmail/#mail)
-- [mail-folders](/reference/sharpmush-help/sharpmail/#mail-folders)
+- [@mail](/reference/sharpmush-help/mail/#mail)
+- [mail-folders](/reference/sharpmush-help/mail-folders/#mail-folders)
 
 </nav>
 

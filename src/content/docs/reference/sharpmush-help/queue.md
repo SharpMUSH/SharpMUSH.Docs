@@ -48,7 +48,7 @@ Normally each object has its own queue count, but if the 'owner_queues' option i
 <span class="help-see-also-label">See Also</span>
 
 - [@ps](/reference/sharpmush-help/ps-command/#ps)
-- [LOOPING](/reference/sharpmush-help/sharptop/#looping)
+- [LOOPING](/reference/sharpmush-help/looping/#looping)
 - [action lists](/reference/sharpmush-help/action-lists/#action-lists)
 
 </nav>

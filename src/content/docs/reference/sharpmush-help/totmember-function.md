@@ -34,7 +34,7 @@ Output: `red` is the first and third element; `Red` matches nothing.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [member()](/reference/sharpmush-help/sharpfunc/#member)
+- [member()](/reference/sharpmush-help/member-function/#member)
 - [matchall()](/reference/sharpmush-help/element-function/#element)
 - [totpos()](/reference/sharpmush-help/totpos-function/#totpos)
 

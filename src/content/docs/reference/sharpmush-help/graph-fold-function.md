@@ -58,14 +58,14 @@ The CROWN has 1 member, the GUARD 2, the NIGHTWATCH below the GUARD 3, and the C
 - [graph_fold() examples](/reference/sharpmush-help/graph-fold-function/#examples)
 - [graph_fold() a value beside the result](/reference/sharpmush-help/graph-fold-function/#a-value-beside-the-result)
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
-- [LNODE()](/reference/sharpmush-help/layout-functions/#lnode)
+- [LNODE()](/reference/sharpmush-help/lnode-function/#lnode)
 
 </nav>
 
 
 ### Examples
 
-A tree drawing: [LNODE()](/reference/sharpmush-help/layout-functions/#lnode) gives each node its line, with its children's lines below it, and [TREE()](/reference/sharpmush-help/tree-function/#tree) draws the guide lines.
+A tree drawing: [LNODE()](/reference/sharpmush-help/lnode-function/#lnode) gives each node its line, with its children's lines below it, and [TREE()](/reference/sharpmush-help/tree-function/#tree) draws the guide lines.
 
 ```sharp
 > &FUN`BRANCH me=lnode(%0,%1,|)

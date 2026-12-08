@@ -34,7 +34,7 @@ Output: the brackets coloured; the second `)` is red.
 <span class="help-see-also-label">See Also</span>
 
 - [parenmatch()](/reference/sharpmush-help/parenmatch-function/#parenmatch)
-- [syntaxdiagnostics()](/reference/sharpmush-help/sharpfunc/#syntaxdiagnostics)
+- [syntaxdiagnostics()](/reference/sharpmush-help/syntaxdiagnostics-function/#syntaxdiagnostics)
 
 </nav>
 

@@ -46,7 +46,7 @@ SharpMUSH also registers regmatchalli() for reglmatchalli(). Despite the name it
 <span class="help-see-also-label">See Also</span>
 
 - [regmatch()](/reference/sharpmush-help/regmatch-function/#regmatch)
-- [GRAB()](/reference/sharpmush-help/sharpfunc/#grab)
+- [GRAB()](/reference/sharpmush-help/grab-function/#grab)
 - [element()](/reference/sharpmush-help/element-function/#element)
 - [regexp syntax](/reference/sharpmush-help/regexp-syntax/#regular-expression-syntax)
 

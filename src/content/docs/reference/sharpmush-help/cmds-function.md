@@ -1,0 +1,22 @@
+---
+title: "cmds()"
+description: "SharpMUSH documentation for cmds()"
+sidebar:
+  hidden: true
+---
+
+## cmds()
+`cmds(<player|descriptor>)`
+
+  Returns the number of commands issued by a player during this connection as indicated by WHO.
+
+  You must be a Wizard, Royalty or See_All to use this function on anyone but yourself.
+
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [Connection functions](/reference/sharpmush-help/connection-functions/#connection-functions)
+
+</nav>
+

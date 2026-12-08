@@ -75,9 +75,9 @@ Output: Test Object/LIST - Set. The value is "red,green,blue".
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ATTRIB_SET](/reference/sharpmush-help/sharpcmd/#attrib_set)
-- [ATTRIB_SET()](/reference/sharpmush-help/sharpfunc/#attrib_set)
-- [SET()](/reference/sharpmush-help/sharpfunc/#set)
+- [ATTRIB_SET](/reference/sharpmush-help/attrib_set/#attrib_set)
+- [ATTRIB_SET()](/reference/sharpmush-help/attrib_set-function/#attrib_set)
+- [SET()](/reference/sharpmush-help/set-function/#set)
 
 </nav>
 

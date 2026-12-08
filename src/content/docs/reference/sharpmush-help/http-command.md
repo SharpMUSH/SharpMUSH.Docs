@@ -155,9 +155,9 @@ Output: `200 {"authenticated":true}`
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [URLENCODE()](/reference/sharpmush-help/sharpfunc/#urlencode)
-- [URLDECODE()](/reference/sharpmush-help/sharpfunc/#urldecode)
-- [ENCODE64()](/reference/sharpmush-help/sharpfunc/#encode64)
+- [URLENCODE()](/reference/sharpmush-help/urlencode-function/#urlencode)
+- [URLDECODE()](/reference/sharpmush-help/urldecode-function/#urldecode)
+- [ENCODE64()](/reference/sharpmush-help/encode64-function/#encode64)
 - [JSON()](/reference/sharpmush-help/json-function/#json)
 - [JSON_QUERY()](/reference/sharpmush-help/json-query-function/#json_query)
 - [@secret](/reference/sharpmush-help/secret-command/#secret)

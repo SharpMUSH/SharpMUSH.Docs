@@ -3,64 +3,11 @@ title: "Coding and Programming"
 description: "SharpMUSH documentation for Coding and Programming"
 ---
 
-## Contact
-SharpMUSH is developed by a team of developers whose names are listed in [credits](/reference/sharpmush-help/sharptop/#credits). Suggestions, comments, and bug reports are welcome.
+Each of these 4 help topics has a page of its own.
 
-The main SharpMUSH web page is at http://sharpmush.com
-
-Report bugs and make suggestions at https://github.com/SharpMUSH/SharpMUSH/issues
-
-The SharpMUSH Discord is at https://discord.com/invite/jYErRbqaC9
-
-For information about downloading SharpMUSH, see [download](/reference/sharpmush-help/sharpcode/#download).<br>
-For what SharpMUSH adds to PennMUSH, see [sharpmush features](/reference/sharpmush-help/sharpmush-features/#sharpmush-features).
-
-## Download
-The latest version of this MUSH code is available from https://github.com/SharpMUSH/SharpMUSH/releases. 
-
-## Exception
-When an internal error escapes a command, SharpMUSH does **not** stay silent. The
-command returns, and you are notified with:
-
-```sharp
-  #-1 EXCEPTION: {"id":"7ac09f1a5b6f","command":"@switch","type":"KeyNotFoundException"}
-```
-
-The payload is a single-line JSON object. Everyone sees three fields:
-
-* `id`: a correlation id. The full error, including its stack trace, is in the
-  server log under this same id. Quote it when you report the bug; a wizard can
-  find the entry from it without you having to reproduce anything.
-* `command`: the command word that failed.
-* `type`: the class of error.
-
-A wizard or royalty additionally sees `message` (the error text) and `inner` (the
-chain of underlying errors). Those are withheld from everyone else because an
-error message can quote a file path or a database connection string. Stack traces
-are never sent to anyone in-game; they stay in the log, reachable by `id`.
-
-This is a real error return, so softcode can test for it: `#-1 EXCEPTION:` is
-always the prefix, and the rest is always valid JSON.
-
-<nav class="help-see-also help-see-also-names" aria-label="See also">
-<span class="help-see-also-label">See Also</span>
-
-- [pennmush compatibility](/reference/sharpmush-help/pennmush-compatibility/#pennmush-compatibility)
-
-</nav>
-
-
-## Internationalization
-SharpMUSH supports Unicode: server strings use UTF-16 internally, and network
-text supports UTF-8. The `accent()` and `stripaccents()` functions and the
-NOACCENTS flag provide compatibility with older clients. See [unicode](/reference/sharpmush-help/sharptop/#unicode).
-
-Server messages use the existing locale-based resource system. The portal has
-its own translated resources and language picker. Help translations use
-locale-specific corpus directories, falling back to the neutral help source
-when a translated lookup is unavailable. Command and function aliases can
-provide translated names without duplicating their implementation.
-
-Date/time formatting and string collation use the applicable locale facilities.
-Choose a locale through the existing player and portal preferences; do not assume
-that setting a process environment variable translates every presentation.
+<ul class="help-topic-index">
+<li><a class="help-topic-moved" id="contact" href="/reference/sharpmush-help/contact/">Contact</a> <span class="help-topic-aliases">(also <a class="help-topic-moved" id="code" href="/reference/sharpmush-help/contact/"><code>Code</code></a>)</span></li>
+<li><a class="help-topic-moved" id="download" href="/reference/sharpmush-help/download/">Download</a></li>
+<li><a class="help-topic-moved" id="exception" href="/reference/sharpmush-help/exception/">Exception</a> <span class="help-topic-aliases">(also <a class="help-topic-moved" id="-1-exception" href="/reference/sharpmush-help/exception/"><code>#-1 exception</code></a>)</span></li>
+<li><a class="help-topic-moved" id="internationalization" href="/reference/sharpmush-help/internationalization/">Internationalization</a> <span class="help-topic-aliases">(also <a class="help-topic-moved" id="i18n" href="/reference/sharpmush-help/internationalization/"><code>I18n</code></a>, <a class="help-topic-moved" id="locale" href="/reference/sharpmush-help/internationalization/"><code>Locale</code></a>, <a class="help-topic-moved" id="translation" href="/reference/sharpmush-help/internationalization/"><code>Translation</code></a>)</span></li>
+</ul>

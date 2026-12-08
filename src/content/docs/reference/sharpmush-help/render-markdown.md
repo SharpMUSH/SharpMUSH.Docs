@@ -118,7 +118,7 @@ Renders CommonMark/Markdown text into SharpMUSH MarkupString with ANSI formattin
 
 - **Text Formatting**: `**bold**`, `*italic*`, `` `code` ``
 - **Links**: `[text](url)` or `<url>` (rendered as ANSI OSC 8 hyperlinks, clickable in compatible terminals such as iTerm2 and Windows Terminal)
-- **Images**: `![alt](url)` reads `[image: alt]` (or `[image]`). When the caller may use [image()](/reference/sharpmush-help/sharppueb/#image), a client that draws pictures (the web terminal, MXP, Pueblo) is shown the picture instead, held to `image_hosts` the same way. An image alone in its paragraph is laid out as a [figure()](/reference/sharpmush-help/figure-function/#figure); one inside a sentence stays in the line. A pixel size in `{width=200 height=100}` after the image is kept; a percentage is not.
+- **Images**: `![alt](url)` reads `[image: alt]` (or `[image]`). When the caller may use [image()](/reference/sharpmush-help/image-function/#image), a client that draws pictures (the web terminal, MXP, Pueblo) is shown the picture instead, held to `image_hosts` the same way. An image alone in its paragraph is laid out as a [figure()](/reference/sharpmush-help/figure-function/#figure); one inside a sentence stays in the line. A pixel size in `{width=200 height=100}` after the image is kept; a percentage is not.
 - **HTML Entities**: `&amp;`, `&lt;`, etc.
 
 ### Blocks
@@ -156,7 +156,7 @@ get(#1/ATTR)          -- object reference
 
 A line after a `> ` prompt, or one that starts with `&` or `@`, is a command: its first word is coloured as a command and its arguments as softcode. An attribute's `$`-pattern and each command of its action list are coloured too.
 
-Each matched pair of `( )`, `[ ]` or `{ }` is coloured by how deeply it is nested, cycling through three colours as [examine](/reference/sharpmush-help/sharpcmd/#examine) does, so a function's closing `)` has the colour of its `(`.
+Each matched pair of `( )`, `[ ]` or `{ }` is coloured by how deeply it is nested, cycling through three colours as [examine](/reference/sharpmush-help/examine/#examine) does, so a function's closing `)` has the colour of its `(`.
 
 ```sharp
 > think add(1, 2)
@@ -364,7 +364,7 @@ Output:
 
 - [rendermarkdowncustom()](/reference/sharpmush-help/render-markdown-custom/#rendermarkdowncustom)
 - `[MARKUP]`
-- [ANSI](/reference/sharpmush-help/sharpflag/#ansi)
+- [ANSI](/reference/sharpmush-help/ansi/#ansi)
 
 </nav>
 

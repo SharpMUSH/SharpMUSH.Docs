@@ -58,8 +58,8 @@ These functions come from RhostMUSH.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [isnum()](/reference/sharpmush-help/sharpfunc/#isnum)
-- [isword()](/reference/sharpmush-help/sharpfunc/#isword)
+- [isnum()](/reference/sharpmush-help/isnum-function/#isnum)
+- [isword()](/reference/sharpmush-help/isword-function/#isword)
 
 </nav>
 

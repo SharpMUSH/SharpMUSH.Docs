@@ -203,9 +203,9 @@ A hook can't refuse its command, so when a command named with `...` is given an 
 ### Arguments formats and queries name
 
 - @pageformat and @outpageformat: `%<message>`, `%<type>`, `%<alias>`, `%<recipients>`, `%<default>` (see [@pageformat](/reference/sharpmush-help/pageformat-command/#pageformat)).
-- @speechmod: `%<message>`, `%<type>` (see [@speechmod](/reference/sharpmush-help/sharpcmd/#speechmod)).
-- @mailfilter: `%<sender>`, `%<subject>`, `%<body>`, `%<flags>` (see [@mailfilter](/reference/sharpmush-help/sharpmail/#mailfilter)).
-- Look formats: @nameformat's `%<object>` and `%<name>`, @descformat's and @idescformat's `%<description>`, @conformat's `%<contents>` and `%<names>`, @exitformat's `%<exits>` (see [@nameformat](/reference/sharpmush-help/sharpcmd/#nameformat)).
+- @speechmod: `%<message>`, `%<type>` (see [@speechmod](/reference/sharpmush-help/speechmod-command/#speechmod)).
+- @mailfilter: `%<sender>`, `%<subject>`, `%<body>`, `%<flags>` (see [@mailfilter](/reference/sharpmush-help/mailfilter-command/#mailfilter)).
+- Look formats: @nameformat's `%<object>` and `%<name>`, @descformat's and @idescformat's `%<description>`, @conformat's `%<contents>` and `%<names>`, @exitformat's `%<exits>` (see [@nameformat](/reference/sharpmush-help/nameformat-command/#nameformat)).
 - rendermarkdowncustom() templates: `%<text>`, `%<url>` and the other names in their list (see [rendermarkdowncustom()](/reference/sharpmush-help/render-markdown-custom/#rendermarkdowncustom)).
 - Regexp $-commands: each named capture.
 - mapsql(): each column, by its name.
@@ -214,12 +214,12 @@ A hook can't refuse its command, so when a command named with `...` is given an 
 <span class="help-see-also-label">See Also</span>
 
 - [uargs()](/reference/sharpmush-help/uargs-function/#uargs)
-- [stepargs()](/reference/sharpmush-help/sharpfunc/#stepargs)
+- [stepargs()](/reference/sharpmush-help/stepargs-function/#stepargs)
 - [@function](/reference/sharpmush-help/function-command/#function)
 - [@command](/reference/sharpmush-help/command/#command)
 - [@trigger](/reference/sharpmush-help/trigger-command/#trigger)
 - [@include](/reference/sharpmush-help/include-command/#include)
-- [r()](/reference/sharpmush-help/sharpfunc/#r)
+- [r()](/reference/sharpmush-help/r-function/#r)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
 
 </nav>

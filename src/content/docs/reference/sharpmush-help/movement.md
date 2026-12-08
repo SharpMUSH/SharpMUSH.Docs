@@ -44,11 +44,11 @@ After every move, the object looks at where it arrived. This look always happens
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [go](/reference/sharpmush-help/sharpcmd/#go)
+- [go](/reference/sharpmush-help/go/#go)
 - [@teleport](/reference/sharpmush-help/teleport-command/#teleport)
-- [enter](/reference/sharpmush-help/sharpcmd/#enter)
-- [leave](/reference/sharpmush-help/sharpcmd/#leave-1)
-- [HOMES](/reference/sharpmush-help/sharptop/#homes)
+- [enter](/reference/sharpmush-help/enter/#enter)
+- [leave](/reference/sharpmush-help/leave/#leave)
+- [HOMES](/reference/sharpmush-help/homes/#homes)
 - [@listen](/reference/sharpmush-help/listen-command/#listen)
 
 </nav>

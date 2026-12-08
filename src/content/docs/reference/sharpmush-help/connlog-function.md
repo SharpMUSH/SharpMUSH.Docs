@@ -63,8 +63,8 @@ Others:
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [ADDRLOG()](/reference/sharpmush-help/sharpfunc/#addrlog)
-- [CONNRECORD()](/reference/sharpmush-help/sharpfunc/#connrecord)
+- [ADDRLOG()](/reference/sharpmush-help/addrlog-function/#addrlog)
+- [CONNRECORD()](/reference/sharpmush-help/connrecord-function/#connrecord)
 
 </nav>
 

@@ -1,0 +1,35 @@
+---
+title: "wikilist()"
+description: "SharpMUSH documentation for wikilist()"
+sidebar:
+  hidden: true
+---
+
+## wikilist()
+
+- `wikilist()`
+- `wikilist(<namespace>)`
+
+Returns a space-separated list of wiki page references, optionally restricted
+to one namespace. Main-namespace pages appear as their slug; other pages as
+`namespace:slug`; both forms are valid inputs to [WIKI()](/reference/sharpmush-help/wiki-function/#wiki) and `@wiki`.
+
+A page reference is its canonical slug, which does not change between locales,
+so this list is the same whatever your `LOCALE` is. Pass a reference from it to
+[WIKI()](/reference/sharpmush-help/wiki-function/#wiki) with a locale to read that page's translation.
+
+### Example
+
+```sharp
+> think wikilist(help)
+help:markdown_guide
+```
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [WIKI()](/reference/sharpmush-help/wiki-function/#wiki)
+- [WIKISEARCH()](/reference/sharpmush-help/wikisearch-function/#wikisearch)
+
+</nav>
+

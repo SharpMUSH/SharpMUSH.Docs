@@ -41,7 +41,7 @@ Monday, the 17th day of July.
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
-- [CONVSECS()](/reference/sharpmush-help/sharpfunc/#convsecs)
+- [CONVSECS()](/reference/sharpmush-help/convsecs-function/#convsecs)
 - [etimefmt()](/reference/sharpmush-help/etimefmt-function/#etimefmt)
 - [timezones](/reference/sharpmush-help/timezones/#timezones)
 

@@ -101,7 +101,7 @@ Two columns in a box, with [FLEX()](/reference/sharpmush-help/flex-function/#fle
 
 ### Layouts inside a box
 
-The body can be a layout, or several on lines of their own. To centre the body, wrap it in [ITEM()](/reference/sharpmush-help/layout-functions/#item) with `-` as its width; each line is centred, at any width:
+The body can be a layout, or several on lines of their own. To centre the body, wrap it in [ITEM()](/reference/sharpmush-help/item-function/#item) with `-` as its width; each line is centred, at any width:
 
 ```sharp
 > think box(item(Hello there.%rWelcome to the garden.,-),,30)

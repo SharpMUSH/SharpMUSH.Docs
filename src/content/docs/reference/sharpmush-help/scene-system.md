@@ -24,4 +24,4 @@ Players use the scene package's `+scene` commands. Those commands do their work 
 - [scene type functions](/reference/sharpmush-help/scene-type-functions/#scene-type-and-detail-functions): read the game's pose types and scene details
 - [scene write functions](/reference/sharpmush-help/scene-write-functions/#scene-write-functions): change scenes, poses, members and plots
 
-Scene and pose ids are numbers. A plot id is 32 hexadecimal characters, not a number. Times are UTC milliseconds since 1970: [secs()](/reference/sharpmush-help/sharpfunc/#secs) times 1000. When a scene is made or changed, the plugin raises the [scene events](/reference/sharpmush-help/sharpevents/#scene-events).
+Scene and pose ids are numbers. A plot id is 32 hexadecimal characters, not a number. Times are UTC milliseconds since 1970: [secs()](/reference/sharpmush-help/secs-function/#secs) times 1000. When a scene is made or changed, the plugin raises the [scene events](/reference/sharpmush-help/scene-events/#scene-events).
