@@ -10,7 +10,7 @@
     "check-content": "node scripts/check-content.js",
     "preview": "astro preview",
     "astro": "astro",
-    "convert-docs": "node scripts/convert-docs.js",
+    "convert-docs": "node scripts/convert-docs.js && node scripts/convert-changelog.js",
     "index-headers": "node scripts/index-headers.js",
     "update-submodule": "git submodule update --remote",
     "prebuild": "npm run update-submodule && npm run index-headers && npm run convert-docs",

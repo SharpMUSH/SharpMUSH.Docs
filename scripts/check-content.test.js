@@ -164,3 +164,33 @@ test('accepts root-relative links to pages Astro renders from src/pages', () => 
   fs.writeFileSync(path.join(root, 'src/pages/about/games.astro'), '---\n---');
   assert.deepEqual(validateContent({ root, requiredRoutes: ['guides/test'] }), []);
 });
+
+test('ignores images and links written in code spans', () => {
+  const root = fixture('A page names a picture as `![..](path)` or ``[..](./path)``.');
+  assert.deepEqual(validateContent({ root, requiredRoutes: ['guides/test'] }), []);
+});
+
+test('lets the changelog page link into the SharpMUSH repository, and no other page', () => {
+  const link = '[setup](https://github.com/SharpMUSH/SharpMUSH/blob/main/docs/DOCKERHUB_SETUP.md)';
+  const root = fixture(link);
+  fs.mkdirSync(path.join(root, 'src/content/docs/reference'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'src/content/docs/reference/changelog.md'), link);
+  assert.deepEqual(validateContent({ root, requiredRoutes: ['guides/test'] }).map((failure) => failure.split(' ')[0]), ['src/content/docs/guides/test.mdx']);
+});
+
+test('ignores a link in a code span that runs over two lines', () => {
+  const root = fixture('A picture is named as `[..](./missing\n)` in a page.');
+  assert.deepEqual(validateContent({ root, requiredRoutes: ['guides/test'] }), []);
+});
+
+test('does not open a code span at an escaped backtick', () => {
+  const root = fixture('A \\` then [broken](./missing) then `code`.');
+  assert.deepEqual(validateContent({ root, requiredRoutes: ['guides/test'] }), ['src/content/docs/guides/test.mdx has missing link: ./missing']);
+});
+
+test('still catches a diagram sharing its paragraph with a code span', () => {
+  const root = fixture('`caption` ![Flow](/assets/guide/flow.svg)');
+  fs.mkdirSync(path.join(root, 'public/assets/guide'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'public/assets/guide/flow.svg'), '<svg/>');
+  assert.match(validateContent({ root, requiredRoutes: ['guides/test'] }).join('\n'), /puts flow\.svg inside other text/);
+});

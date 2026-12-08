@@ -15,6 +15,14 @@ Converts the help files in `SharpMUSH-help/help` into Starlight-compatible docum
 - **One page per topic**: a help file with no `help-article` block that holds several topics (`sharpfunc.md`, `sharpcmd.md`, `sharpmedia.md` and the rest) is a collection. Each of its topics gets a page of its own, named as the engine names a topic file: `image()` is `image-function`, `@dig` is `dig-command`, anything else its slug, with punctuation spelled out when the name would be empty or is taken (`@@` is `at-command`, `+help` is `plus-help`). These pages are left out of the sidebar. The collection's own page lists its topics; each link carries the id the topic's heading had when the whole collection was one page, and a script in the site's head follows it, so an old link such as `sharpfunc/#mid` reaches `mid-function`.
 - **Links by lookup**: A link goes to the page and heading whose `help-article` block names the topic as its lookup, an alias or a redirect, as the game finds it. Every page's `#` headings are lookups too, after the blocks; only a topic none of them names falls back to `doc-mappings.json`
 
+### `convert-changelog.js`
+
+Writes `src/content/docs/reference/changelog.md` from the `CHANGELOG.md` that SharpMUSH's `help-export` branch carries
+(the `SharpMUSH-help` submodule). It swaps the file's own heading for the page title, points links into the
+SharpMUSH repository at GitHub, and escapes argument tags outside code. `npm run convert-docs` runs it after
+`convert-docs.js`, and the Sync help workflow commits the page with the help. Without a changelog in the submodule it
+leaves the page as it is; `node scripts/convert-changelog.js <path>` converts another copy.
+
 ### `index-headers.js`
 
 Analyzes all documentation files to generate comprehensive header mappings:

@@ -1,8 +1,8 @@
 name: Sync help
 
 # Brings the site's help up to date with SharpMUSH's help-export branch: moves the SharpMUSH-help submodule to
-# the branch's tip, regenerates the pages under reference/sharpmush-help, and commits them to main when
-# anything changed. The pages are committed, not only built, because other readers (Sharpie's docs index,
+# the branch's tip, regenerates the pages under reference/sharpmush-help and the changelog page, and commits them
+# to main when anything changed. The pages are committed, not only built, because other readers (Sharpie's docs index,
 # anyone browsing the repository) read them from the repository.
 
 on:
@@ -46,7 +46,7 @@ jobs:
 
       - name: Commit what changed
         run: |
-          git add SharpMUSH-help scripts/doc-mappings.json src/content/docs/reference/sharpmush-help
+          git add SharpMUSH-help scripts/doc-mappings.json src/content/docs/reference/sharpmush-help src/content/docs/reference/changelog.md
           if git diff --cached --quiet; then
             echo "The help is already up to date."
             exit 0

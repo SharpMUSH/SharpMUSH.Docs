@@ -32,7 +32,11 @@ export function validateContent({ root = process.cwd(), requiredRoutes = ['guide
   }
 
   for (const file of markdownFiles(docsRoot)) {
-    const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
+    // Code is shown, not followed: an image or link written in a code block or code span is an example. A code
+    // span may run over lines within its paragraph, a backslash-escaped backtick opens none, and each span
+    // leaves a word behind, so a paragraph that had one is still more than its picture.
+    const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '')
+      .replace(/(?<![`\\])(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g, 'code');
     for (const paragraph of text.split(/\n[ \t]*\n/)) {
       for (const match of paragraph.matchAll(/!\[[^\]]*\]\(([^)]*assets\/guide\/([^/)]+\.svg))\)/g)) {
         if (!KEEP_AS_IMAGE.has(match[2]) && paragraph.trim() !== match[0]) {
@@ -59,7 +63,9 @@ export function validateContent({ root = process.cwd(), requiredRoutes = ['guide
         failures.push(`${path.relative(root, file)} has missing link: ${target}`);
       }
     }
-    for (const match of text.matchAll(/https?:\/\/github\.com\/SharpMUSH\/SharpMUSH\/(?:blob|tree)\/[^\s)"'>]*/gi)) {
+    // The changelog page is SharpMUSH's CHANGELOG.md as it is, so its links into the repository stay.
+    const mirrorsRepository = path.relative(docsRoot, file) === path.join('reference', 'changelog.md');
+    for (const match of mirrorsRepository ? [] : text.matchAll(/https?:\/\/github\.com\/SharpMUSH\/SharpMUSH\/(?:blob|tree)\/[^\s)"'>]*/gi)) {
       failures.push(`${path.relative(root, file)} sends readers to GitHub for documentation: ${match[0]} (bring the content onto this site)`);
     }
     for (const match of text.matchAll(/\bhref=["']([^"']+)["']/g)) {
