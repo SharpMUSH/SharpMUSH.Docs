@@ -37,6 +37,7 @@ think decompose(box(Hello,Greeting,30,{{"border":"ascii"}}))
 - [@decompile output switches](/reference/sharpmush-help/decompile-command/#output-switches)
 - [ESCAPE()](/reference/sharpmush-help/escape-function/#escape)
 - [SECURE()](/reference/sharpmush-help/secure-function/#secure)
+- [DECOMPOSEWEB()](/reference/sharpmush-help/decomposeweb-function/#decomposeweb)
 
 </nav>
 

@@ -18,6 +18,7 @@ sidebar:
 
 - [locate()](/reference/sharpmush-help/locate-function/#locate)
 - [LOC()](/reference/sharpmush-help/loc-function/#loc)
+- [NEARBY()](/reference/sharpmush-help/nearby-function/#nearby)
 
 </nav>
 

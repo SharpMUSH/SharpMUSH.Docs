@@ -24,6 +24,7 @@ Note that @startups are NEVER inherited from parent objects.
 - [@function](/reference/sharpmush-help/function-command/#function)
 - [@command](/reference/sharpmush-help/command/#command)
 - [@hook](/reference/sharpmush-help/hook/#hook)
+- [@unrecycle](/reference/sharpmush-help/undestroy-command/#undestroy)
 
 </nav>
 

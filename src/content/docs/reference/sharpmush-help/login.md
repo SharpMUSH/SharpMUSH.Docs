@@ -20,6 +20,8 @@ This is a SharpMUSH command; PennMUSH has no account layer.
 - [play](/reference/sharpmush-help/play/#play)
 - [create](/reference/sharpmush-help/create/#create)
 - [connect](/reference/sharpmush-help/connect/#connect)
+- [accounts](/reference/sharpmush-help/accounts/#accounts)
+- [claim](/reference/sharpmush-help/claim/#claim)
 
 </nav>
 

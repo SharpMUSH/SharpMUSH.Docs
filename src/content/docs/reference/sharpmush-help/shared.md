@@ -18,6 +18,7 @@ A player set SHARED is a shared player (also called a Zone Master): anyone who p
 - [zone masters](/reference/sharpmush-help/zone-masters/#zone-masters)
 - [@chown](/reference/sharpmush-help/chown-command/#chown)
 - [@lock](/reference/sharpmush-help/locking/#locking)
+- [@lock/zone](/reference/sharpmush-help/lock-zone-command/#lockzone)
 
 </nav>
 

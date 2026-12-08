@@ -20,6 +20,8 @@ sidebar:
 - [@break](/reference/sharpmush-help/break-command/#break)
 - [OR()](/reference/sharpmush-help/or-function/#or)
 - [AND()](/reference/sharpmush-help/and-function/#and)
+- [Bang Notation](/reference/sharpmush-help/bang-notation/#bang-notation)
+- [boolean values](/reference/sharpmush-help/boolean-values/#boolean-values)
 
 </nav>
 

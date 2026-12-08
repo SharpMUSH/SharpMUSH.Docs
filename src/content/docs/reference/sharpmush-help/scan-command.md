@@ -26,6 +26,8 @@ If no switch is given, all locations are checked. `<command>` must be entered ex
 
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
 - [evaluation order](/reference/sharpmush-help/evaluation-order/#evaluation-order)
+- [@sweep](/reference/sharpmush-help/sweep-command/#sweep)
+- [SCAN()](/reference/sharpmush-help/scan-function/#scan)
 
 </nav>
 

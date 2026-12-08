@@ -31,6 +31,7 @@ Q-registers (set via setq() and similar functions) are inherited from the @namef
 - [@conformat](/reference/sharpmush-help/conformat-command/#conformat)
 - [@descformat](/reference/sharpmush-help/descformat-command/#descformat)
 - [@invformat](/reference/sharpmush-help/invformat-command/#invformat)
+- [@aidescribe](/reference/sharpmush-help/idescribe-command/#idescribe)
 
 </nav>
 

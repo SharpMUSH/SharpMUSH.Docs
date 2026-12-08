@@ -20,6 +20,8 @@ sidebar:
 - [EQ()](/reference/sharpmush-help/eq-function/#eq)
 - [NEQ()](/reference/sharpmush-help/neq-function/#neq)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [BETWEEN()](/reference/sharpmush-help/between-function/#between)
+- [FBETWEEN()](/reference/sharpmush-help/fbetween-function/#fbetween)
 
 </nav>
 

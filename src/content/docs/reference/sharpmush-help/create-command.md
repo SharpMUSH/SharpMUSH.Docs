@@ -28,6 +28,8 @@ Wizards and objects with the PICK_DBREFS power can also specify the `<dbref>` of
 - [@dig](/reference/sharpmush-help/dig-command/#dig)
 - [@open](/reference/sharpmush-help/open-command/#open)
 - [@pcreate](/reference/sharpmush-help/pcreate-command/#pcreate)
+- [@aclone](/reference/sharpmush-help/aclone-command/#aclone)
+- [@destroy](/reference/sharpmush-help/destroy-command/#destroy)
 
 </nav>
 

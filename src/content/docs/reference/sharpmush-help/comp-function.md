@@ -28,6 +28,7 @@ sidebar:
 
 - [STRMATCH()](/reference/sharpmush-help/strmatch-function/#strmatch)
 - [EQ()](/reference/sharpmush-help/eq-function/#eq)
+- [MEMBER()](/reference/sharpmush-help/member-function/#member)
 
 </nav>
 

@@ -31,6 +31,8 @@ You say, "foo b"
 
 - [AFTER()](/reference/sharpmush-help/after-function/#after)
 - [FIRST()](/reference/sharpmush-help/first-function/#first)
+- [LAST()](/reference/sharpmush-help/last-function/#last)
+- [STR()](/reference/sharpmush-help/str-function/#str)
 
 </nav>
 

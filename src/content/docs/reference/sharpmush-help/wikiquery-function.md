@@ -39,6 +39,7 @@ main:fireball main:magic_missile main:shield
 
 - [WIKIFACT()](/reference/sharpmush-help/wikifact-function/#wikifact)
 - [wiki fact queries](/reference/sharpmush-help/wiki-facts/#queries)
+- [wiki facts](/reference/sharpmush-help/wiki-facts/#wiki-facts)
 
 </nav>
 

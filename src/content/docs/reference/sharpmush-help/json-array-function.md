@@ -37,6 +37,7 @@ Unlike json(array, ...), which takes each element as a separate argument, json_a
 - [json()](/reference/sharpmush-help/json-function/#json)
 - [json_map()](/reference/sharpmush-help/json-map-function/#json_map)
 - [OOB()](/reference/sharpmush-help/oob-function/#oob)
+- [JSON_GROUP_BY()](/reference/sharpmush-help/json_group_by-function/#json_group_by)
 
 </nav>
 

@@ -27,6 +27,7 @@ The `/noeval` switch causes `<message>` to not be evaluated.
 - [SPOOFING](/reference/sharpmush-help/spoofing/#spoofing)
 - [NOSPOOF](/reference/sharpmush-help/nospoof/#nospoof)
 - [CONTROL](/reference/sharpmush-help/control/#control)
+- [NSREMIT()](/reference/sharpmush-help/remit-function/#remit)
 
 </nav>
 

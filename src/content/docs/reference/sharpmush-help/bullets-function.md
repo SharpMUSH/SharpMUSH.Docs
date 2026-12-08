@@ -38,6 +38,7 @@ Each item of *&lt;list&gt;* on its own line after a bullet or a number. *&lt;del
 - [GRID()](/reference/sharpmush-help/grid-function/#grid)
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [STEPS()](/reference/sharpmush-help/steps-function/#steps)
 
 </nav>
 

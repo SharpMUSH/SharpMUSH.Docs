@@ -23,6 +23,8 @@ You say, "bar gleep"
 - [SETDIFF()](/reference/sharpmush-help/setdiff-function/#setdiff)
 - [SETSYMDIFF()](/reference/sharpmush-help/setsymdiff-function/#setsymdiff)
 - [SETUNION()](/reference/sharpmush-help/setunion-function/#setunion)
+- [LISTDIFF()](/reference/sharpmush-help/listdiff-function/#listdiff)
+- [SORTING](/reference/sharpmush-help/sorting/#sorting)
 
 </nav>
 

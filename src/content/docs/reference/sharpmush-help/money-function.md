@@ -22,6 +22,9 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [score](/reference/sharpmush-help/score/#score)
+- [@cost](/reference/sharpmush-help/cost-command/#cost)
+- [COSTS](/reference/sharpmush-help/costs/#costs)
+- [MONEY](/reference/sharpmush-help/money/#money)
 
 </nav>
 

@@ -25,6 +25,7 @@ sidebar:
 - [@link](/reference/sharpmush-help/link-command/#link)
 - [@destination](/reference/sharpmush-help/destination-command/#destination)
 - [AUDIBLE](/reference/sharpmush-help/audible/#audible)
+- [Variable Exits](/reference/sharpmush-help/destination-command/#destination)
 
 </nav>
 

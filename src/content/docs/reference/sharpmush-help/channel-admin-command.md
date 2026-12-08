@@ -66,6 +66,7 @@ Channel locks are managed by the separate `@clock` command, not by a `@channel` 
 - [@channel joining](/reference/sharpmush-help/channel-joining-command/#channel-joining)
 - [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin)
 - [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock)
+- [@channel/buffer](/reference/sharpmush-help/channel-other-command/#channel-other)
 
 </nav>
 

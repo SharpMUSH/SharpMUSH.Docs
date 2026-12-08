@@ -27,6 +27,8 @@ think secs(utc, 3)
 
 - [CONVSECS()](/reference/sharpmush-help/convsecs-function/#convsecs)
 - [time()](/reference/sharpmush-help/time-function/#time)
+- [CSECS()](/reference/sharpmush-help/ctime-function/#ctime)
+- [MSECS()](/reference/sharpmush-help/mtime-function/#mtime)
 
 </nav>
 

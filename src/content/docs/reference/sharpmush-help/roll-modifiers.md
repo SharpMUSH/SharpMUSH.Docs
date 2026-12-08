@@ -128,6 +128,7 @@ Output: the two 1s counted as 2.
 - [roll()](/reference/sharpmush-help/roll-function/#roll)
 - [ROLL DICE](/reference/sharpmush-help/roll-dice/#roll-dice)
 - [ROLL POOLS](/reference/sharpmush-help/roll-pools/#roll-pools)
+- [ROLL OPTIONS](/reference/sharpmush-help/roll-options/#roll-options)
 
 </nav>
 

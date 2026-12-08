@@ -31,6 +31,8 @@ You say, "You have lost 6 marbles."
 - [DEFAULT()](/reference/sharpmush-help/default-function/#default)
 - [UDEFAULT()](/reference/sharpmush-help/udefault-function/#udefault)
 - [HASATTR()](/reference/sharpmush-help/hasattr-function/#hasattr)
+- [GET_EVAL()](/reference/sharpmush-help/eval-function/#eval)
+- [ULDEFAULT()](/reference/sharpmush-help/udefault-function/#udefault)
 
 </nav>
 

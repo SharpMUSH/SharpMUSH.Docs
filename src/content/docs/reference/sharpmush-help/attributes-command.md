@@ -34,6 +34,7 @@ These '@' command set other standard attributes on objects that don't follow the
 
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/non-standard-attributes/#non-standard-attributes)
+- [action lists](/reference/sharpmush-help/action-lists/#action-lists)
 
 </nav>
 

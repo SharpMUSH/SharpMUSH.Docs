@@ -44,6 +44,7 @@ The default HTTP verb handlers (see [http examples](/reference/sharpmush-help/ht
 
 - [FORMDECODE()](/reference/sharpmush-help/formdecode-function/#formdecode)
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
+- [http routing](/reference/sharpmush-help/http-routing/#http-routing)
 
 </nav>
 

@@ -138,6 +138,8 @@ The configuration and each object's settings are kept in the world database and 
 
 - [administrative capabilities](/reference/sharpmush-help/capabilities/#administrative-capabilities)
 - [look](/reference/sharpmush-help/look/#look)
+- [RXDESC()](/reference/sharpmush-help/rxdesc-function/#rxdesc)
+- [rxlevel()](/reference/sharpmush-help/rxlevel-function/#rxlevel)
 
 </nav>
 

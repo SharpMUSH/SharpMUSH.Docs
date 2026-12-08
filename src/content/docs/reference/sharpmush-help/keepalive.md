@@ -21,6 +21,7 @@ KEEPALIVE does not stop the game disconnecting an idle player. That depends on t
 
 - [@power](/reference/sharpmush-help/power-command/#power)
 - [@config limits](/reference/sharpmush-help/config-limits-command/#config-limits)
+- [IDLE](/reference/sharpmush-help/idle/#idle)
 
 </nav>
 

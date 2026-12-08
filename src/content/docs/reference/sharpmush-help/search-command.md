@@ -105,6 +105,7 @@ If multiple `<class>` and `<restrictions>` are given, objects must meet all crit
 
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
 - [@find](/reference/sharpmush-help/find-command/#find)
+- [@entrances](/reference/sharpmush-help/entrances-command/#entrances)
 
 </nav>
 

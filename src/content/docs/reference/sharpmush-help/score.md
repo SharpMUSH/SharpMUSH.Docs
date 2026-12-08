@@ -19,6 +19,8 @@ The score command is not supported: SharpMUSH does not track money, so it only s
 - [queue](/reference/sharpmush-help/queue/#queue)
 - [MONEY](/reference/sharpmush-help/money/#money)
 - [TRACK_MONEY](/reference/sharpmush-help/track_money/#track_money)
+- [i](/reference/sharpmush-help/inventory/#inventory)
+- [MONEY()](/reference/sharpmush-help/money-function/#money)
 
 </nav>
 

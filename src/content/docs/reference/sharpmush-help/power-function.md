@@ -17,6 +17,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [ROOT()](/reference/sharpmush-help/root-function/#root)
+- [EXP()](/reference/sharpmush-help/exp-function/#exp)
 
 </nav>
 

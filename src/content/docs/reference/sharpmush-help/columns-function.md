@@ -70,6 +70,7 @@ ab  cd|e
 - [ALIGN()](/reference/sharpmush-help/align/#align)
 - [TABLE()](/reference/sharpmush-help/table-function/#table)
 - [WRAP()](/reference/sharpmush-help/wrap-function/#wrap)
+- [WRAPCOLUMNS()](/reference/sharpmush-help/wrapcolumns-function/#wrapcolumns)
 
 </nav>
 

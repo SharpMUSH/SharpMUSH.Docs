@@ -16,6 +16,8 @@ sidebar:
 
 - [URLENCODE()](/reference/sharpmush-help/urlencode-function/#urlencode)
 - [@HTTP](/reference/sharpmush-help/http-command/#http)
+- [http](/reference/sharpmush-help/http/#http)
+- [URL_UNESCAPE()](/reference/sharpmush-help/url-unescape-function/#url_unescape)
 
 </nav>
 

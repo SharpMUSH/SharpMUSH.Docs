@@ -130,6 +130,7 @@ What sits between `{ ... }` braces is prose to the formatter: a `,` or `;` there
 - [attribute trees](/reference/sharpmush-help/attribute-trees/#attribute-trees)
 - [examine](/reference/sharpmush-help/examine/#examine)
 - [@grep](/reference/sharpmush-help/grep-command/#grep)
+- [flags](/reference/sharpmush-help/flags/#flags)
 
 </nav>
 

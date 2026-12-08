@@ -106,6 +106,7 @@ roll() returns an error starting with #-1 when the formula cannot be read (namin
 - [die()](/reference/sharpmush-help/die-function/#die)
 - [rand()](/reference/sharpmush-help/rand-function/#rand)
 - [valid()](/reference/sharpmush-help/valid-function/#valid)
+- [@roll](/reference/sharpmush-help/roll-command/#roll)
 
 </nav>
 

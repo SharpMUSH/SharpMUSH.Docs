@@ -49,6 +49,7 @@ You must control `<object>`, or cache() returns #-1 NO PERMISSION TO SET ATTRIBU
 - [mtime()](/reference/sharpmush-help/mtime-function/#mtime)
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
 - [sql()](/reference/sharpmush-help/sql-function/#sql)
+- [MSECS()](/reference/sharpmush-help/mtime-function/#mtime)
 
 </nav>
 

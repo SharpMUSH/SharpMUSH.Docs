@@ -38,6 +38,8 @@ You say, "Turn south at the junction"
 - [SETDIFF()](/reference/sharpmush-help/setdiff-function/#setdiff)
 - [SPLICE()](/reference/sharpmush-help/splice-function/#splice)
 - [STRREPLACE()](/reference/sharpmush-help/strreplace-function/#strreplace)
+- [AINDEX()](/reference/sharpmush-help/aindex-function/#aindex)
+- [creplace()](/reference/sharpmush-help/creplace-function/#creplace)
 
 </nav>
 

@@ -48,6 +48,9 @@ More forms that support semaphores on arbitrary attributes are described in [@wa
 - [semaphores](/reference/sharpmush-help/semaphores/#semaphores)
 - [@drain](/reference/sharpmush-help/drain-command/#drain)
 - [@notify](/reference/sharpmush-help/notify-command/#notify)
+- [@halt](/reference/sharpmush-help/halt-command/#halt)
+- [@ps](/reference/sharpmush-help/ps-command/#ps)
+- [GETPIDS()](/reference/sharpmush-help/getpids-function/#getpids)
 
 </nav>
 

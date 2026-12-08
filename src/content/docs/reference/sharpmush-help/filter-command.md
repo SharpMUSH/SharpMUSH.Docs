@@ -46,6 +46,9 @@ Sounds are only forwarded if the speaker also passes `<object>`'s @lock/filter, 
 - [@forwardlist](/reference/sharpmush-help/forwardlist-command/#forwardlist)
 - [@prefix](/reference/sharpmush-help/prefix-command/#prefix)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
+- [@lock/infilter](/reference/sharpmush-help/lockfilter-command/#lockfilter)
+- [FORWARDLIST](/reference/sharpmush-help/forwardlist-command/#forwardlist)
+- [interiors](/reference/sharpmush-help/interiors/#interiors)
 
 </nav>
 

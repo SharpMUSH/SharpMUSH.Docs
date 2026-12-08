@@ -25,6 +25,7 @@ For other types of object, @alias has no special meaning.
 
 - [@name](/reference/sharpmush-help/name-command/#name)
 - [ALIAS()](/reference/sharpmush-help/alias-function/#alias)
+- [page](/reference/sharpmush-help/page/#page)
 
 </nav>
 

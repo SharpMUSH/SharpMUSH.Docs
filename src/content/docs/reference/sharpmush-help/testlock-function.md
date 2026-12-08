@@ -33,6 +33,7 @@ think testlock(\\+FOO:BAR,*Walker)
 - [ELOCK()](/reference/sharpmush-help/elock-function/#elock)
 - [LOCKFILTER()](/reference/sharpmush-help/lockfilter-function/#lockfilter)
 - [locktypes](/reference/sharpmush-help/locktypes/#lock-types)
+- [LOCKENCODE()](/reference/sharpmush-help/lockencode-function/#lockencode)
 
 </nav>
 

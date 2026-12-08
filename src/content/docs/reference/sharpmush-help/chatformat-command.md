@@ -51,6 +51,9 @@ Output: when Walker says Hello. on Public, you see `<Public> Walker: Hello.`
 - [@message](/reference/sharpmush-help/message-command/#message)
 - [speak()](/reference/sharpmush-help/speak/#speak)
 - [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin)
+- [@SPEECHMOD](/reference/sharpmush-help/speechmod-command/#speechmod)
+- [Channels](/reference/sharpmush-help/chat/#chat)
+- [mogrifier](/reference/sharpmush-help/mogrifier/#mogrifier)
 
 </nav>
 

@@ -47,6 +47,7 @@ If you want restricted global commands defined over only a small area, you can d
 
 - [@chzone](/reference/sharpmush-help/chzone-command/#chzone)
 - [zone masters](/reference/sharpmush-help/zone-masters/#zone-masters)
+- [ZONE()](/reference/sharpmush-help/zone-function/#zone)
 
 </nav>
 

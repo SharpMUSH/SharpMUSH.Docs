@@ -21,6 +21,7 @@ The `/silent` switch suppresses the confirmation message, and `/noisy` causes it
 - [ZONE()](/reference/sharpmush-help/zone-function/#zone)
 - [ZWHO()](/reference/sharpmush-help/zwho-function/#zwho)
 - [zones](/reference/sharpmush-help/zones/#zones)
+- [NSZEMIT()](/reference/sharpmush-help/zemit-function/#zemit)
 
 </nav>
 

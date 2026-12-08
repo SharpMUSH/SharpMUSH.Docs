@@ -20,6 +20,8 @@ sidebar:
 - [GRAB()](/reference/sharpmush-help/grab-function/#grab)
 - [COMP()](/reference/sharpmush-help/comp-function/#comp)
 - [STRMATCH()](/reference/sharpmush-help/strmatch-function/#strmatch)
+- [NUMMEMBER()](/reference/sharpmush-help/nummember-function/#nummember)
+- [totmember()](/reference/sharpmush-help/totmember-function/#totmember)
 
 </nav>
 

@@ -24,6 +24,7 @@ You say, "hello"
 
 - [MERGE()](/reference/sharpmush-help/merge-function/#merge)
 - [SPLICE()](/reference/sharpmush-help/splice-function/#splice)
+- [STRIP()](/reference/sharpmush-help/strip-function/#strip)
 
 </nav>
 

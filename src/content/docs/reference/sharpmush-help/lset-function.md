@@ -20,6 +20,9 @@ sidebar:
 - [LLOCKFLAGS()](/reference/sharpmush-help/llockflags-function/#llockflags)
 - [LOCK()](/reference/sharpmush-help/lock-function/#lock)
 - [LOCKOWNER()](/reference/sharpmush-help/lockowner-function/#lockowner)
+- [@lset](/reference/sharpmush-help/lset-command/#lset)
+- [LISTSET()](/reference/sharpmush-help/listset-function/#listset)
+- [LOCKS()](/reference/sharpmush-help/llocks-function/#llocks)
 
 </nav>
 

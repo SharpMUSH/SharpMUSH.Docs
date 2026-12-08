@@ -17,6 +17,8 @@ Tells the player the name of the MUSH, which version of the code is currently ru
 <span class="help-see-also-label">See Also</span>
 
 - [VERSION()](/reference/sharpmush-help/version-function/#version)
+- [NUMVERSION()](/reference/sharpmush-help/version-function/#version)
+- [version](/reference/sharpmush-help/version/#version)
 
 </nav>
 

@@ -20,6 +20,9 @@ The `/spoof` switch causes nospoof notifications to show the enactor's dbref ins
 
 - [@remit](/reference/sharpmush-help/remit-command/#remit)
 - [@nspemit](/reference/sharpmush-help/nspemit-command/#nspemit)
+- [@nsprompt](/reference/sharpmush-help/nspemit-command/#nspemit)
+- [\](/reference/sharpmush-help/emit-command/#emit)
+- [LEMIT()](/reference/sharpmush-help/nslemit-function/#nslemit)
 
 </nav>
 

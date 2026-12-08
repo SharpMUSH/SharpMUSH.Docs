@@ -20,6 +20,7 @@ sidebar:
 - [STRLEN()](/reference/sharpmush-help/strlen-function/#strlen)
 - [GRAPHEMECOUNT()](/reference/sharpmush-help/graphemecount-function/#graphemecount)
 - [GRAPHEMES()](/reference/sharpmush-help/graphemes-function/#graphemes)
+- [PRINTF()](/reference/sharpmush-help/printf-function/#printf)
 
 </nav>
 

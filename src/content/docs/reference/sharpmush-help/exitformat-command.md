@@ -30,6 +30,8 @@ The same, reading the exits by name:
 - [@conformat](/reference/sharpmush-help/conformat-command/#conformat)
 - [@nameformat](/reference/sharpmush-help/nameformat-command/#nameformat)
 - [@descformat](/reference/sharpmush-help/descformat-command/#descformat)
+- [@idescformat](/reference/sharpmush-help/idescformat-command/#idescformat)
+- [@invformat](/reference/sharpmush-help/invformat-command/#invformat)
 
 </nav>
 

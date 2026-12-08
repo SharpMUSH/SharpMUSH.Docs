@@ -33,6 +33,7 @@ To open an exit in a room, you must control the room, have the Open_Anywhere @po
 - [@link](/reference/sharpmush-help/link-command/#link)
 - [@dig](/reference/sharpmush-help/dig-command/#dig)
 - [OPEN()](/reference/sharpmush-help/open-function/#open)
+- [OPEN_OK](/reference/sharpmush-help/open_ok/#open_ok)
 
 </nav>
 

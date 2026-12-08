@@ -23,6 +23,7 @@ sidebar:
 - [@ps](/reference/sharpmush-help/ps-command/#ps)
 - [GETPIDS()](/reference/sharpmush-help/getpids-function/#getpids)
 - [PIDINFO()](/reference/sharpmush-help/pidinfo-function/#pidinfo)
+- [PID()](/reference/sharpmush-help/pid-function/#pid)
 
 </nav>
 

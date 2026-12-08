@@ -58,6 +58,9 @@ This will do just the same as the above, except it will also create an exit name
 - [@create](/reference/sharpmush-help/create-command/#create)
 - [database](/reference/sharpmush-help/database/#database)
 - [DIG()](/reference/sharpmush-help/dig-function/#dig)
+- [@destroy](/reference/sharpmush-help/destroy-command/#destroy)
+- [@lock/zone](/reference/sharpmush-help/lock-zone-command/#lockzone)
+- [Rooms](/reference/sharpmush-help/rooms/#rooms)
 
 </nav>
 

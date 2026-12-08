@@ -17,6 +17,7 @@ A HAVEN player cannot be paged or sent `@pemit` messages, except by wizards and 
 
 - [page](/reference/sharpmush-help/page/#page)
 - [@pemit](/reference/sharpmush-help/pemit-command/#pemit)
+- [@haven](/reference/sharpmush-help/haven-command/#haven)
 
 </nav>
 

@@ -34,6 +34,7 @@ hastoggle() comes from RhostMUSH.
 
 - [ltoggles()](/reference/sharpmush-help/ltoggles-function/#ltoggles)
 - [hasflag()](/reference/sharpmush-help/hasflag-function/#hasflag)
+- [toggles](/reference/sharpmush-help/toggles/#toggles)
 
 </nav>
 

@@ -34,6 +34,9 @@ You say, "bar baz foo gleep moof"
 - [SETDIFF()](/reference/sharpmush-help/setdiff-function/#setdiff)
 - [SETINTER()](/reference/sharpmush-help/setinter-function/#setinter)
 - [SETSYMDIFF()](/reference/sharpmush-help/setsymdiff-function/#setsymdiff)
+- [LISTDIFF()](/reference/sharpmush-help/listdiff-function/#listdiff)
+- [SORTING](/reference/sharpmush-help/sorting/#sorting)
+- [UNIQUE()](/reference/sharpmush-help/unique-function/#unique)
 
 </nav>
 

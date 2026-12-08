@@ -39,6 +39,9 @@ lzone() comes from RhostMUSH.
 - [ZCHILDREN()](/reference/sharpmush-help/zchildren-function/#zchildren)
 - [ZONE()](/reference/sharpmush-help/zone-function/#zone)
 - [zones](/reference/sharpmush-help/zones/#zones)
+- [ZLCON()](/reference/sharpmush-help/zlcon-function/#zlcon)
+- [ZONECMD()](/reference/sharpmush-help/zonecmd-function/#zonecmd)
+- [ZSEARCH()](/reference/sharpmush-help/zsearch-function/#zsearch)
 
 </nav>
 

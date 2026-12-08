@@ -33,6 +33,7 @@ toggle() comes from RhostMUSH.
 
 - [@toggle](/reference/sharpmush-help/toggle-command/#toggle)
 - [set()](/reference/sharpmush-help/set-function/#set)
+- [toggles](/reference/sharpmush-help/toggles/#toggles)
 
 </nav>
 

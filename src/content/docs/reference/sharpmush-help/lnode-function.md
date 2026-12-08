@@ -26,6 +26,7 @@ Mail
 - [NODE()](/reference/sharpmush-help/node-function/#node)
 - [LTREE()](/reference/sharpmush-help/ltree-function/#ltree)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [GRAPH_FOLD()](/reference/sharpmush-help/graph-fold-function/#graph_fold)
 
 </nav>
 

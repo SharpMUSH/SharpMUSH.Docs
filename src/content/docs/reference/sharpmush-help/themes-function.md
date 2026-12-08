@@ -26,6 +26,7 @@ sharpmush
 - [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 - [@THEME/LIST](/reference/sharpmush-help/theme-command/#the-games-themes)
+- [@THEME](/reference/sharpmush-help/theme-command/#theme)
 
 </nav>
 

@@ -32,6 +32,7 @@ ABODE(A)
 
 - [lflags()](/reference/sharpmush-help/lflags-function/#lflags)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)
+- [listtoggles()](/reference/sharpmush-help/listtoggles-function/#listtoggles)
 
 </nav>
 

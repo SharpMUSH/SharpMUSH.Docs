@@ -85,6 +85,9 @@ Listen patterns are checked after the object's normal `@listen` attribute.
 - `[LISTEN_PARENT]`
 - [$-commands](/reference/sharpmush-help/commands/#-commands)
 - [interiors](/reference/sharpmush-help/interiors/#interiors)
+- [@aahear](/reference/sharpmush-help/ahear-command/#ahear)
+- [@filter](/reference/sharpmush-help/filter-command/#filter)
+- [@infilter](/reference/sharpmush-help/infilter-command/#infilter)
 
 </nav>
 

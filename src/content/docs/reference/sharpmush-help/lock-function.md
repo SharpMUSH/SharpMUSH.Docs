@@ -25,6 +25,7 @@ sidebar:
 - [LLOCKS()](/reference/sharpmush-help/llocks-function/#llocks)
 - [LOCKOWNER()](/reference/sharpmush-help/lockowner-function/#lockowner)
 - [LOCKFILTER()](/reference/sharpmush-help/lockfilter-function/#lockfilter)
+- [LOCKENCODE()](/reference/sharpmush-help/lockencode-function/#lockencode)
 
 </nav>
 

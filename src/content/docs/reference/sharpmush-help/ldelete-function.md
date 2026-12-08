@@ -31,6 +31,7 @@ You say, "foo ~ bar ~ boing"
 - [STRDELETE()](/reference/sharpmush-help/strdelete-function/#strdelete)
 - [REMOVE()](/reference/sharpmush-help/remove-function/#remove)
 - [INSERT()](/reference/sharpmush-help/insert-function/#insert)
+- [DELETE()](/reference/sharpmush-help/strdelete-function/#strdelete)
 
 </nav>
 

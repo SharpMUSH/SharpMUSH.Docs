@@ -28,6 +28,7 @@ think isapproved(me)
 - [HASROLE()](/reference/sharpmush-help/hasrole-function/#hasrole)
 - [@role assigning](/reference/sharpmush-help/role-command/#assigning-roles)
 - [roles](/reference/sharpmush-help/roles/#roles)
+- [ACTIVITY()](/reference/sharpmush-help/activity-function/#activity)
 
 </nav>
 

@@ -26,6 +26,9 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [RANDWORD()](/reference/sharpmush-help/randword-function/#randword)
+- [LRAND()](/reference/sharpmush-help/lrand-function/#lrand)
+- [PICKRAND()](/reference/sharpmush-help/randword-function/#randword)
+- [RANDEXTRACT()](/reference/sharpmush-help/randextract-function/#randextract)
 
 </nav>
 

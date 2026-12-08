@@ -52,6 +52,7 @@ Puts the items side by side, sharing the width. When they do not fit, because an
 - [BOX()](/reference/sharpmush-help/box-function/#box)
 - [ALIGN()](/reference/sharpmush-help/align/#align)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [FIELDS()](/reference/sharpmush-help/fields-function/#fields)
 
 </nav>
 

@@ -27,6 +27,7 @@ a-c
 - [INSERT()](/reference/sharpmush-help/insert-function/#insert)
 - [LDELETE()](/reference/sharpmush-help/ldelete-function/#ldelete)
 - [SETDIFF()](/reference/sharpmush-help/setdiff-function/#setdiff)
+- [DELEXTRACT()](/reference/sharpmush-help/delextract-function/#delextract)
 
 </nav>
 

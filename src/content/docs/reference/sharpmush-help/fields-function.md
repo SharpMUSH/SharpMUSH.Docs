@@ -47,6 +47,8 @@ When the value column would be narrower than ten cells, each label goes on a lin
 - [BOX()](/reference/sharpmush-help/box-function/#box)
 - [FLEX()](/reference/sharpmush-help/flex-function/#flex)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable)
+- [SCHEMARENDER()](/reference/sharpmush-help/schema-functions/#schemarender)
 
 </nav>
 

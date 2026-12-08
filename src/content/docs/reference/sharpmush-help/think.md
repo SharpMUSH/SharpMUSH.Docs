@@ -20,6 +20,7 @@ One possible use: `@adesc me=think %n just looked at you.`
 
 - [@pemit](/reference/sharpmush-help/pemit-command/#pemit)
 - [@@](/reference/sharpmush-help/at-command/)
+- [@eval](/reference/sharpmush-help/eval-command/#eval)
 
 </nav>
 

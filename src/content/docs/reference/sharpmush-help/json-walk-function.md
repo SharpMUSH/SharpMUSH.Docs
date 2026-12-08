@@ -55,6 +55,7 @@ Swords
 - [JSON_MAP()](/reference/sharpmush-help/json-map-function/#json_map)
 - [JSON_QUERY()](/reference/sharpmush-help/json-query-function/#json_query)
 - [GRAPH FUNCTIONS](/reference/sharpmush-help/graph-functions/#graph-functions)
+- [JSON_TREE_GRAPH()](/reference/sharpmush-help/json-tree-graph-function/#json_tree_graph)
 
 </nav>
 

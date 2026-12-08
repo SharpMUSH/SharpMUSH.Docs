@@ -38,6 +38,7 @@ Wizard output includes the process ID, current and peak working-set memory, and 
 
 - [@stats](/reference/sharpmush-help/stats-command/#stats)
 - [@list](/reference/sharpmush-help/list-command/#list)
+- [UPTIME()](/reference/sharpmush-help/uptime-function/#uptime)
 
 </nav>
 

@@ -19,6 +19,8 @@ sidebar:
 - [LAST()](/reference/sharpmush-help/last-function/#last)
 - [FIRSTOF()](/reference/sharpmush-help/firstof-function/#firstof)
 - [STRFIRSTOF()](/reference/sharpmush-help/strfirstof-function/#strfirstof)
+- [BUTLAST()](/reference/sharpmush-help/butlast-function/#butlast)
+- [STRALLOF()](/reference/sharpmush-help/strfirstof-function/#strfirstof)
 
 </nav>
 

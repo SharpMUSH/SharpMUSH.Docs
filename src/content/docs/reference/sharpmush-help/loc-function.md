@@ -27,6 +27,7 @@ sidebar:
 - [@link](/reference/sharpmush-help/link-command/#link)
 - [UNFINDABLE](/reference/sharpmush-help/unfindable/#unfindable)
 - [@whereis](/reference/sharpmush-help/whereis-command/#whereis)
+- [FINDABLE()](/reference/sharpmush-help/findable-function/#findable)
 
 </nav>
 

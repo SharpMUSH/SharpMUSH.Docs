@@ -34,6 +34,7 @@ help
 - [WIKI()](/reference/sharpmush-help/wiki-function/#wiki)
 - [WIKILIST()](/reference/sharpmush-help/wikilist-function/#wikilist)
 - [wiki](/reference/sharpmush-help/wiki/#wiki)
+- [wiki categories](/reference/sharpmush-help/wiki-categories/#wiki-categories)
 
 </nav>
 

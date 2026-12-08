@@ -26,6 +26,7 @@ This command gives an `<object>` from your inventory to `<recipient>`. The recip
 - [@give](/reference/sharpmush-help/give-command/#give)
 - [buy](/reference/sharpmush-help/buy/#buy)
 - [@asuccess](/reference/sharpmush-help/asuccess-command/#asuccess)
+- [@agive](/reference/sharpmush-help/give-command/#give)
 
 </nav>
 

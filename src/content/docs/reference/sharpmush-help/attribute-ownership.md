@@ -19,6 +19,7 @@ sidebar:
 - [@atrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
 - [OWNER()](/reference/sharpmush-help/owner-function/#owner)
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
+- [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/non-standard-attributes/#non-standard-attributes)
 
 </nav>
 

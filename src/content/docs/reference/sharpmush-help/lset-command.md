@@ -25,6 +25,8 @@ Valid flags include:
 - [LOCKFLAGS()](/reference/sharpmush-help/lockflags-function/#lockflags)
 - [LLOCKFLAGS()](/reference/sharpmush-help/llockflags-function/#llockflags)
 - [LSET()](/reference/sharpmush-help/lset-function/#lset)
+- [ELOCK()](/reference/sharpmush-help/elock-function/#elock)
+- [Lock Types](/reference/sharpmush-help/locktypes/#lock-types)
 
 </nav>
 

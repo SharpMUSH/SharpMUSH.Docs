@@ -36,6 +36,7 @@ Output:
 - [@link](/reference/sharpmush-help/link-command/#link)
 - [@search](/reference/sharpmush-help/search-command/#search)
 - [ENTRANCES()](/reference/sharpmush-help/entrances-function/#entrances)
+- [@find](/reference/sharpmush-help/find-command/#find)
 
 </nav>
 

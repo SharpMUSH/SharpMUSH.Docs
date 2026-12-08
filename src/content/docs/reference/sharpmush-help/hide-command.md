@@ -24,6 +24,9 @@ The `/on` and `/yes` switches hide connections, while `/off` and `/no` unhide co
 - [LWHO()](/reference/sharpmush-help/lwho-function/#lwho)
 - [LPORTS()](/reference/sharpmush-help/lports-function/#lports)
 - [PORTS()](/reference/sharpmush-help/lports-function/#lports)
+- [CLOAK()](/reference/sharpmush-help/cloak-function/#cloak)
+- [cv](/reference/sharpmush-help/cd/#cd)
+- [DARK](/reference/sharpmush-help/dark/#dark)
 
 </nav>
 

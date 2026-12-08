@@ -17,6 +17,7 @@ When a room is in a zone, and the room or its zone object is set Z_TEL, nothing 
 
 - [zones](/reference/sharpmush-help/zones/#zones)
 - [NO_TEL](/reference/sharpmush-help/no_tel/#no_tel)
+- [@teleport](/reference/sharpmush-help/teleport-command/#teleport)
 
 </nav>
 

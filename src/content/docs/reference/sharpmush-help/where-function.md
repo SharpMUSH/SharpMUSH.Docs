@@ -23,6 +23,7 @@ sidebar:
 - [locate()](/reference/sharpmush-help/locate-function/#locate)
 - [HOME()](/reference/sharpmush-help/home-function/#home)
 - [@whereis](/reference/sharpmush-help/whereis-command/#whereis)
+- [RLOC()](/reference/sharpmush-help/rloc-function/#rloc)
 
 </nav>
 

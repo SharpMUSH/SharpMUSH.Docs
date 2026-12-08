@@ -22,6 +22,8 @@ sidebar:
 - [NUM()](/reference/sharpmush-help/num-function/#num)
 - [RLOC()](/reference/sharpmush-help/rloc-function/#rloc)
 - [ROOM()](/reference/sharpmush-help/room-function/#room)
+- [LOC()](/reference/sharpmush-help/loc-function/#loc)
+- [WHERE()](/reference/sharpmush-help/where-function/#where)
 
 </nav>
 

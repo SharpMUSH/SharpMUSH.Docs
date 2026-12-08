@@ -22,6 +22,8 @@ sidebar:
 - [CTU()](/reference/sharpmush-help/ctu-function/#ctu)
 - [SIN()](/reference/sharpmush-help/sin-function/#sin)
 - [TAN()](/reference/sharpmush-help/tan-function/#tan)
+- [Angles](/reference/sharpmush-help/angles/#angles)
+- [ATAN2()](/reference/sharpmush-help/atan-function/#atan)
 
 </nav>
 

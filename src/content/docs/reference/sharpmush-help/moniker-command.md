@@ -32,6 +32,8 @@ Show the first letter in orange, and the rest with no color
 - [ansi()](/reference/sharpmush-help/ansi-function/#ansi)
 - [@nameformat](/reference/sharpmush-help/nameformat-command/#nameformat)
 - [@nameaccent](/reference/sharpmush-help/nameaccent-command/#nameaccent)
+- [CNAME()](/reference/sharpmush-help/moniker-function/#moniker)
+- [MONIKER](/reference/sharpmush-help/moniker/#moniker)
 
 </nav>
 

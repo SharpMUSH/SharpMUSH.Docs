@@ -15,6 +15,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [ISNUM()](/reference/sharpmush-help/isnum-function/#isnum)
+- [ISRAT()](/reference/sharpmush-help/israt-function/#israt)
 
 </nav>
 

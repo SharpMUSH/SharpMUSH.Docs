@@ -54,6 +54,7 @@ A game can choose its own stand-ins, which come before the ones above; see [@ASC
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [STRIPACCENTS()](/reference/sharpmush-help/stripaccents-function/#stripaccents)
 - [@ASCII](/reference/sharpmush-help/ascii-command/#ascii)
+- [STANDIN()](/reference/sharpmush-help/standin-function/#standin)
 
 </nav>
 

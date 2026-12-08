@@ -30,6 +30,8 @@ think hasflag(me, wizard)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)
 - [HASPOWER()](/reference/sharpmush-help/haspower-function/#haspower)
 - [HASTYPE()](/reference/sharpmush-help/hastype-function/#hastype)
+- [ATTRLOCK()](/reference/sharpmush-help/atrlock-function/#atrlock)
+- [flags](/reference/sharpmush-help/flags/#flags)
 
 </nav>
 

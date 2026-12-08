@@ -18,6 +18,7 @@ If a room is set JUMP_OK, anyone who passes its `@lock/teleport` can `@teleport`
 - [@teleport](/reference/sharpmush-help/teleport-command/#teleport)
 - [LINK_OK](/reference/sharpmush-help/link_ok/#link_ok)
 - [ABODE](/reference/sharpmush-help/abode/#abode)
+- [@lock/teleport](/reference/sharpmush-help/lockbasic-command/#lockbasic)
 
 </nav>
 

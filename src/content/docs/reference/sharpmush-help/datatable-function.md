@@ -52,6 +52,8 @@ Rows under headings. The headings and each row's cells are split by `|`, or by t
 - [GRID()](/reference/sharpmush-help/grid-function/#grid)
 - [FIELDS()](/reference/sharpmush-help/fields-function/#fields)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge)
+- [SCHEMARENDER()](/reference/sharpmush-help/schema-functions/#schemarender)
 
 </nav>
 

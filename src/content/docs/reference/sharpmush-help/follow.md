@@ -20,6 +20,8 @@ You begin following `<object>`, a player or thing, if you pass its follow lock (
 - [FOLLOWERS()](/reference/sharpmush-help/followers-function/#followers)
 - [FOLLOWING()](/reference/sharpmush-help/following-function/#following)
 - [@follow](/reference/sharpmush-help/follow-command/#follow)
+- [@afollow](/reference/sharpmush-help/follow-command/#follow)
+- [@aunfollow](/reference/sharpmush-help/unfollow-command/#unfollow)
 
 </nav>
 

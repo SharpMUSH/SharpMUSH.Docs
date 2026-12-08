@@ -35,6 +35,7 @@ Every example uses this handler:
 - [http simple](/reference/sharpmush-help/http-examples/#simple-handlers)
 - [http get](/reference/sharpmush-help/http-examples/#get-handlers)
 - [http post](/reference/sharpmush-help/http-examples/#post-handlers)
+- [http](/reference/sharpmush-help/http/#http)
 
 </nav>
 

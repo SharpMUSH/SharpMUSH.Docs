@@ -23,6 +23,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [connlog()](/reference/sharpmush-help/connlog-function/#connlog)
+- [ADDRLOG()](/reference/sharpmush-help/addrlog-function/#addrlog)
 
 </nav>
 

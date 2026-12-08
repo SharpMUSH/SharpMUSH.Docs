@@ -16,6 +16,7 @@ sidebar:
 
 - [@stats](/reference/sharpmush-help/stats-command/#stats)
 - [LSTATS()](/reference/sharpmush-help/lstats-function/#lstats)
+- [LASTCREATE()](/reference/sharpmush-help/lastcreate-function/#lastcreate)
 
 </nav>
 

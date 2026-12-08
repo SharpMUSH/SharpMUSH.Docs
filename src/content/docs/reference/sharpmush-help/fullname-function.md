@@ -24,6 +24,8 @@ You say, "South;sout;sou;so;s"
 - [ACCNAME()](/reference/sharpmush-help/accname-function/#accname)
 - [INAME()](/reference/sharpmush-help/iname-function/#iname)
 - [ALIAS()](/reference/sharpmush-help/alias-function/#alias)
+- [@name](/reference/sharpmush-help/name-command/#name)
+- [FULLALIAS()](/reference/sharpmush-help/alias-function/#alias)
 
 </nav>
 

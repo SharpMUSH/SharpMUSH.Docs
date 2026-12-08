@@ -34,6 +34,7 @@ Output: the Quay, then the Lighthouse.
 - [go](/reference/sharpmush-help/go/#go)
 - [EXITS](/reference/sharpmush-help/exits/#exits)
 - [movement](/reference/sharpmush-help/movement/#movement)
+- [move](/reference/sharpmush-help/go/#go)
 
 </nav>
 

@@ -26,6 +26,8 @@ You say, "90 degrees is 1.570796 radians"
 - [COS()](/reference/sharpmush-help/cos-function/#cos)
 - [SIN()](/reference/sharpmush-help/sin-function/#sin)
 - [TAN()](/reference/sharpmush-help/tan-function/#tan)
+- [Angles](/reference/sharpmush-help/angles/#angles)
+- [ATAN2()](/reference/sharpmush-help/atan-function/#atan)
 
 </nav>
 

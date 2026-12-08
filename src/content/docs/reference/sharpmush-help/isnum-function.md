@@ -15,6 +15,8 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [ISINT()](/reference/sharpmush-help/isint-function/#isint)
+- [ISALPHA()](/reference/sharpmush-help/isalpha-function/#character-tests)
+- [ISRAT()](/reference/sharpmush-help/israt-function/#israt)
 
 </nav>
 

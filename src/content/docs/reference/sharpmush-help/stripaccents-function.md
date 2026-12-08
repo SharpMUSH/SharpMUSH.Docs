@@ -21,6 +21,8 @@ sidebar:
 - [ACCNAME()](/reference/sharpmush-help/accname-function/#accname)
 - [STRIPANSI()](/reference/sharpmush-help/stripansi-function/#stripansi)
 - [RENDER()](/reference/sharpmush-help/render-function/#render)
+- [CHARSET](/reference/sharpmush-help/charset/#charset)
+- [STANDIN()](/reference/sharpmush-help/standin-function/#standin)
 
 </nav>
 

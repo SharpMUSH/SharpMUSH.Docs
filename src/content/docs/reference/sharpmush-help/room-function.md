@@ -18,6 +18,7 @@ sidebar:
 - [RLOC()](/reference/sharpmush-help/rloc-function/#rloc)
 - [RNUM()](/reference/sharpmush-help/rnum-function/#rnum)
 - [WHERE()](/reference/sharpmush-help/where-function/#where)
+- [locate()](/reference/sharpmush-help/locate-function/#locate)
 
 </nav>
 

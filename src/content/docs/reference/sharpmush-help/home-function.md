@@ -15,6 +15,9 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [@link](/reference/sharpmush-help/link-command/#link)
+- [home](/reference/sharpmush-help/homes/#homes)
+- [LOC()](/reference/sharpmush-help/loc-function/#loc)
+- [WHERE()](/reference/sharpmush-help/where-function/#where)
 
 </nav>
 

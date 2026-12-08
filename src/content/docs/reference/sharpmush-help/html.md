@@ -22,6 +22,7 @@ Pueblo and MXP are different dialects, not one extending the other. Most formatt
 - [HTML FUNCTIONS](/reference/sharpmush-help/html-functions/#html-functions)
 - [pueblo](/reference/sharpmush-help/pueblo/#pueblo)
 - [HTML()](/reference/sharpmush-help/html-function/#html)
+- [PUEBLO()](/reference/sharpmush-help/pueblo-function/#pueblo)
 
 </nav>
 

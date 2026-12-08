@@ -16,6 +16,9 @@ sidebar:
 
 - [Math functions](/reference/sharpmush-help/math-functions/#math-functions)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [INC()](/reference/sharpmush-help/inc-function/#inc)
+- [ladd()](/reference/sharpmush-help/ladd-function/#ladd)
+- [SUB()](/reference/sharpmush-help/sub-function/#sub)
 
 </nav>
 

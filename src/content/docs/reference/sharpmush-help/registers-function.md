@@ -31,6 +31,7 @@ sidebar:
 - [V()](/reference/sharpmush-help/v-function/#v)
 - [STEXT()](/reference/sharpmush-help/stext-function/#stext)
 - [ilev()](/reference/sharpmush-help/ilev-function/#ilev)
+- [registers](/reference/sharpmush-help/registers/#registers)
 
 </nav>
 

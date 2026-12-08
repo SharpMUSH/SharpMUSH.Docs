@@ -22,6 +22,7 @@ A TRANSPARENT room lists its exits one per line, each with its destination.
 - [CLOUDY](/reference/sharpmush-help/cloudy/#cloudy)
 - [OPAQUE](/reference/sharpmush-help/opaque/#opaque)
 - [look](/reference/sharpmush-help/look/#look)
+- [@exitformat](/reference/sharpmush-help/exitformat-command/#exitformat)
 
 </nav>
 

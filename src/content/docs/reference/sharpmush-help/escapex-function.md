@@ -46,6 +46,7 @@ escapex() comes from RhostMUSH.
 
 - [escape()](/reference/sharpmush-help/escape-function/#escape)
 - [secure()](/reference/sharpmush-help/secure-function/#secure)
+- [SECUREX()](/reference/sharpmush-help/securex-function/#securex)
 
 </nav>
 

@@ -26,6 +26,7 @@ Anyone may @boot their own connections. Only holders of `players.moderate` and t
 
 - [QUIT](/reference/sharpmush-help/quit/#quit)
 - [LOGOUT](/reference/sharpmush-help/logout/#logout)
+- [Port](/reference/sharpmush-help/descriptor/#descriptor)
 
 </nav>
 

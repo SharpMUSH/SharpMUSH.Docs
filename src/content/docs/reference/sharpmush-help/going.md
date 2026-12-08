@@ -16,6 +16,8 @@ The GOING flag is used internally by the MUSH to mark objects which are schedule
 <span class="help-see-also-label">See Also</span>
 
 - [@destroy](/reference/sharpmush-help/destroy-command/#destroy)
+- [@unrecycle](/reference/sharpmush-help/undestroy-command/#undestroy)
+- [GOING_TWICE](/reference/sharpmush-help/going_twice/#going_twice)
 
 </nav>
 

@@ -19,6 +19,8 @@ To make a room your home, type `@link me=here` while standing in the room.
 
 - [@link](/reference/sharpmush-help/link-command/#link)
 - [LINK_OK](/reference/sharpmush-help/link_ok/#link_ok)
+- [JUMP_OK](/reference/sharpmush-help/jump_ok/#jump_ok)
+- [Linking](/reference/sharpmush-help/linking/#linking)
 
 </nav>
 

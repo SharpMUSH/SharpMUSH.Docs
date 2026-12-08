@@ -26,6 +26,9 @@ think hasrole(*Ariel, royalty, 1)
 - [ROLES()](/reference/sharpmush-help/roles-function/#roles)
 - [PERMISSION()](/reference/sharpmush-help/permission-function/#permission)
 - [@role](/reference/sharpmush-help/role-command/#role)
+- [BITTYPE()](/reference/sharpmush-help/bittype-function/#bittype)
+- [isapproved()](/reference/sharpmush-help/isapproved-function/#isapproved)
+- [roles](/reference/sharpmush-help/roles/#roles)
 
 </nav>
 

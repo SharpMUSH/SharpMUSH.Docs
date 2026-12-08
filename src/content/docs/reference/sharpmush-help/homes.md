@@ -34,6 +34,7 @@ sidebar:
 - [EXITS](/reference/sharpmush-help/exits/#exits)
 - [HOME()](/reference/sharpmush-help/home-function/#home)
 - [LOC()](/reference/sharpmush-help/loc-function/#loc)
+- [MOVE()](/reference/sharpmush-help/move-function/#move)
 
 </nav>
 

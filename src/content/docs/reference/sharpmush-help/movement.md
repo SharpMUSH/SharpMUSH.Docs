@@ -50,6 +50,8 @@ After every move, the object looks at where it arrived. This look always happens
 - [leave](/reference/sharpmush-help/leave/#leave)
 - [HOMES](/reference/sharpmush-help/homes/#homes)
 - [@listen](/reference/sharpmush-help/listen-command/#listen)
+- [move](/reference/sharpmush-help/go/#go)
+- [walk](/reference/sharpmush-help/walk/#walk)
 
 </nav>
 

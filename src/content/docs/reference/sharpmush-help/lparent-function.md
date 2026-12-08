@@ -18,6 +18,8 @@ sidebar:
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
 - [parent](/reference/sharpmush-help/parent/#parents)
 - [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors)
+- [@parent](/reference/sharpmush-help/parent-command/#parent)
+- [PARENTS()](/reference/sharpmush-help/parents-function/#parents)
 
 </nav>
 

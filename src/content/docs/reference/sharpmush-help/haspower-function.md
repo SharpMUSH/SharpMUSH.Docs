@@ -18,6 +18,7 @@ sidebar:
 
 - [@power](/reference/sharpmush-help/power-command/#power)
 - [HASFLAG()](/reference/sharpmush-help/hasflag-function/#hasflag)
+- [HASDEPOWER()](/reference/sharpmush-help/hasdepower-function/#hasdepower)
 
 </nav>
 

@@ -69,6 +69,9 @@ You say, "36"
 <span class="help-see-also-label">See Also</span>
 
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
+- [CHAIN()](/reference/sharpmush-help/chain-function/#chain)
+- [JITER()](/reference/sharpmush-help/jiter-function/#jiter)
+- [STEP()](/reference/sharpmush-help/step-function/#step)
 
 </nav>
 

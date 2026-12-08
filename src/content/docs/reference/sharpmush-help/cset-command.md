@@ -37,6 +37,7 @@ Output: `Player Object Quiet`
 - [MUX Channel Admin](/reference/sharpmush-help/mux-channel-admin/#mux-channel-admin)
 - [@channel/buffer](/reference/sharpmush-help/channel-other-command/#channel-other)
 - [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock)
+- [@cpflags](/reference/sharpmush-help/mux-channel-admin/#mux-channel-admin)
 
 </nav>
 

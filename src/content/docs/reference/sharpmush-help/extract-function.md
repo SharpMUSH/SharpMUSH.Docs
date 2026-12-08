@@ -35,6 +35,9 @@ b-c
 - [INDEX()](/reference/sharpmush-help/index-function/#index)
 - [ELEMENTS()](/reference/sharpmush-help/elements-function/#elements)
 - [GRAB()](/reference/sharpmush-help/grab-function/#grab)
+- [BUTLAST()](/reference/sharpmush-help/butlast-function/#butlast)
+- [DELEXTRACT()](/reference/sharpmush-help/delextract-function/#delextract)
+- [REGRABI()](/reference/sharpmush-help/grab-function/#grab)
 
 </nav>
 

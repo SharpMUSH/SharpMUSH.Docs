@@ -29,6 +29,7 @@ You say, "#1 #7 #56 #-1"
 - [locate()](/reference/sharpmush-help/locate-function/#locate)
 - [NUM()](/reference/sharpmush-help/num-function/#num)
 - [PMATCH()](/reference/sharpmush-help/pmatch-function/#pmatch)
+- [NAMEGRABALL()](/reference/sharpmush-help/namegrab-function/#namegrab)
 
 </nav>
 

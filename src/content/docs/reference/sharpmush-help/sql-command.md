@@ -61,6 +61,8 @@ Prepared statements:
 - [SQLESCAPE()](/reference/sharpmush-help/sqlescape-function/#sqlescape)
 - [MAPSQL()](/reference/sharpmush-help/mapsql-function/#mapsql)
 - [@mapsql](/reference/sharpmush-help/mapsql-command/#mapsql)
+- [@query](/reference/sharpmush-help/query-command/#query)
+- [@secret](/reference/sharpmush-help/secret-command/#secret)
 
 </nav>
 

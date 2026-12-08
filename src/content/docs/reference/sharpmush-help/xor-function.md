@@ -22,6 +22,9 @@ sidebar:
 - [NOT()](/reference/sharpmush-help/not-function/#not)
 - [NOR()](/reference/sharpmush-help/nor-function/#nor)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [CAND()](/reference/sharpmush-help/and-function/#and)
+- [land()](/reference/sharpmush-help/land-function/#land)
+- [NCOR()](/reference/sharpmush-help/nor-function/#nor)
 
 </nav>
 

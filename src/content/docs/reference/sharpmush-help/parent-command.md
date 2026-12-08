@@ -18,6 +18,9 @@ This command sets the parent of `<object>` to `<parent>`. If no `<parent>` is gi
 - [PARENT()](/reference/sharpmush-help/parent-function/#parent)
 - [LPARENT()](/reference/sharpmush-help/lparent-function/#lparent)
 - [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors)
+- [@lock/zone](/reference/sharpmush-help/lock-zone-command/#lockzone)
+- [LINK_OK](/reference/sharpmush-help/link_ok/#link_ok)
+- [Parents](/reference/sharpmush-help/parent/#parents)
 
 </nav>
 

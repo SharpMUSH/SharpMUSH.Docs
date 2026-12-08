@@ -24,7 +24,7 @@ think elock(Dancing Slippers/drop, Princess)
     0
 
 
-<nav class="help-see-also help-see-also-names" aria-label="See also">
+<nav class="help-see-also" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
@@ -32,6 +32,8 @@ think elock(Dancing Slippers/drop, Princess)
 - [TESTLOCK()](/reference/sharpmush-help/testlock-function/#testlock)
 - [LOCKFILTER()](/reference/sharpmush-help/lockfilter-function/#lockfilter)
 - [@lset](/reference/sharpmush-help/lset-command/#lset)
+- [@lock/user:&lt;name&gt;]
+- [LOCK()](/reference/sharpmush-help/lock-function/#lock)
 
 </nav>
 

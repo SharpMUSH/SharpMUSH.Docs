@@ -200,6 +200,7 @@ New switches on commands PennMUSH has:
 - [pennmush compatibility](/reference/sharpmush-help/pennmush-compatibility/#pennmush-compatibility)
 - [Getting Started](/reference/sharpmush-help/getting-started/#getting-started)
 - [topics](/reference/sharpmush-help/topics/#topics)
+- [newbie](/reference/sharpmush-help/newbie/#newbie)
 
 </nav>
 

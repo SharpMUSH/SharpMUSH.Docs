@@ -28,6 +28,7 @@ Example:
 - [@recover](/reference/sharpmush-help/recover-command/#recover)
 - [@destroy](/reference/sharpmush-help/destroy-command/#destroy)
 - [@dbck](/reference/sharpmush-help/dbck-command/#dbck)
+- [UPTIME()](/reference/sharpmush-help/uptime-function/#uptime)
 
 </nav>
 

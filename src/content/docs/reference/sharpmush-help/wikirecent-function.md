@@ -19,6 +19,7 @@ an error.
 
 - [WIKI()](/reference/sharpmush-help/wiki-function/#wiki)
 - [WIKILIST()](/reference/sharpmush-help/wikilist-function/#wikilist)
+- [wiki](/reference/sharpmush-help/wiki/#wiki)
 
 </nav>
 

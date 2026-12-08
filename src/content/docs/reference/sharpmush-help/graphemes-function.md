@@ -20,6 +20,8 @@ sidebar:
 - [DISPLAYWIDTH()](/reference/sharpmush-help/displaywidth-function/#displaywidth)
 - [GRAPHEMECOUNT()](/reference/sharpmush-help/graphemecount-function/#graphemecount)
 - [FLIP()](/reference/sharpmush-help/flip-function/#flip)
+- [LCAT()](/reference/sharpmush-help/lcat-function/#lcat)
+- [STRDISTANCE()](/reference/sharpmush-help/strdistance-function/#strdistance)
 
 </nav>
 

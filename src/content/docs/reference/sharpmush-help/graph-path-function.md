@@ -52,6 +52,7 @@ The roads are set up in [graph_path() costs](/reference/sharpmush-help/graph-pat
 - [graph_path() costs](/reference/sharpmush-help/graph-path-function/#costs)
 - [graph_path() examples](/reference/sharpmush-help/graph-path-function/#examples)
 - [GRAPH_REACH()](/reference/sharpmush-help/graph-reach-function/#graph_reach)
+- [JSON_GRAPH_PATH()](/reference/sharpmush-help/json-graph-path-function/#json_graph_path)
 
 </nav>
 

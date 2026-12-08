@@ -27,6 +27,7 @@ sidebar:
 - [%#](/reference/sharpmush-help/enactor/#enactor)
 - [%@](/reference/sharpmush-help/caller/#caller)
 - [%](/reference/sharpmush-help/substitutions/#substitutions)
+- [%:](/reference/sharpmush-help/enactor/#enactor)
 
 </nav>
 

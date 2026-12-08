@@ -22,6 +22,7 @@ A HALT player can still type commands; only their queued work is stopped.
 - [@halt](/reference/sharpmush-help/halt-command/#halt)
 - [@restart](/reference/sharpmush-help/restart-command/#restart)
 - [@chown](/reference/sharpmush-help/chown-command/#chown)
+- [LOOPING](/reference/sharpmush-help/looping/#looping)
 
 </nav>
 

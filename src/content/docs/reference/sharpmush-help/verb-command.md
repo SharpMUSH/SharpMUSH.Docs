@@ -61,6 +61,7 @@ In order to use this command, at least one of the following criterion must apply
 - [STACK](/reference/sharpmush-help/stack/#stack)
 - [verbs](/reference/sharpmush-help/verbs/#verbs)
 - [@trigger](/reference/sharpmush-help/trigger-command/#trigger)
+- [VERB()](/reference/sharpmush-help/verb-function/#verb)
 
 </nav>
 

@@ -17,6 +17,7 @@ sidebar:
 - [@poll](/reference/sharpmush-help/poll-command/#poll)
 - [DOING()](/reference/sharpmush-help/doing-function/#doing)
 - [@doing](/reference/sharpmush-help/doing-command/#doing)
+- [FULLMOTD()](/reference/sharpmush-help/motd-function/#motd)
 
 </nav>
 

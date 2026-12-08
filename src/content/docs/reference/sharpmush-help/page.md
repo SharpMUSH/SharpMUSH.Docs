@@ -165,6 +165,7 @@ PAGE: End of list
 - [flags](/reference/sharpmush-help/flags/#flags)
 - [pagerecall()](/reference/sharpmush-help/page-functions/#pagerecall)
 - [pageconversations()](/reference/sharpmush-help/page-functions/#pageconversations)
+- [lpage](/reference/sharpmush-help/lpage-command/#lpage)
 
 </nav>
 

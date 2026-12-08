@@ -25,6 +25,7 @@ VERBOSE can generate a lot of output, so set it only when needed, and clear it a
 
 - [debug](/reference/sharpmush-help/debug/#debug)
 - [PUPPET](/reference/sharpmush-help/puppet/#puppet)
+- [dbg](/reference/sharpmush-help/dbg-command/#dbg)
 
 </nav>
 

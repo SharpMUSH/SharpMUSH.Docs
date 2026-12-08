@@ -27,6 +27,8 @@ maillist() returns a list of all *&lt;player&gt;*'s @mail messages which match t
 
 - [MAIL](/reference/sharpmush-help/mail/#mail)
 - [mailfrom()](/reference/sharpmush-help/mailfrom-function/#mailfrom)
+- [mail()](/reference/sharpmush-help/mail-function/#mail)
+- [MAILSUBJECT()](/reference/sharpmush-help/mailfrom-function/#mailfrom)
 
 </nav>
 

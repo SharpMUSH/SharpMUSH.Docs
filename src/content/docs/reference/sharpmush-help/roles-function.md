@@ -27,6 +27,8 @@ moderator
 - [HASROLE()](/reference/sharpmush-help/hasrole-function/#hasrole)
 - [PERMISSION()](/reference/sharpmush-help/permission-function/#permission)
 - [@role](/reference/sharpmush-help/role-command/#role)
+- [BITTYPE()](/reference/sharpmush-help/bittype-function/#bittype)
+- [roles](/reference/sharpmush-help/roles/#roles)
 
 </nav>
 

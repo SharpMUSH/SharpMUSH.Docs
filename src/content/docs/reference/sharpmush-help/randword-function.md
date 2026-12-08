@@ -18,6 +18,7 @@ sidebar:
 
 - [RAND()](/reference/sharpmush-help/rand-function/#rand)
 - [RANDEXTRACT()](/reference/sharpmush-help/randextract-function/#randextract)
+- [CHOOSE()](/reference/sharpmush-help/choose-function/#choose)
 
 </nav>
 

@@ -9,7 +9,13 @@ description: "SharpMUSH documentation for pager()"
   "id": "pager-function",
   "lookup": "pager()",
   "aliases": [],
-  "sections": []
+  "sections": [
+    {
+      "id": "examples",
+      "heading": "Examples",
+      "lookup": "pager() examples"
+    }
+  ]
 }
 -->
 ## pager()
@@ -22,17 +28,7 @@ Given *&lt;output delimiter&gt;*, even an empty one, it returns the three parts 
 
 A screen reader hears the count first, then each of the others on its own line. The web portal draws them as buttons either side of the count.
 
-### Examples
-```sharp
-> think pager(3,7,< +bb/page 2,+bb/page 4 >)
-< +bb/page 2  Page 3 of 7  +bb/page 4 >
-> think pager(1,7,,cmdlink(Next,+bb/page 2))
-Page 1 of 7  Next
-> think pager(3,7,Prev,Next,|)
-Prev|Page 3 of 7|Next
-> think pager(8,7)
-#-1 ARGUMENT OUT OF RANGE
-```
+- [pager() examples](/reference/sharpmush-help/pager-function/#examples): with commands, with a link, as a list, out of range
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
@@ -43,3 +39,16 @@ Prev|Page 3 of 7|Next
 
 </nav>
 
+
+### Examples
+
+```sharp
+> think pager(3,7,< +bb/page 2,+bb/page 4 >)
+< +bb/page 2  Page 3 of 7  +bb/page 4 >
+> think pager(1,7,,cmdlink(Next,+bb/page 2))
+Page 1 of 7  Next
+> think pager(3,7,Prev,Next,|)
+Prev|Page 3 of 7|Next
+> think pager(8,7)
+#-1 ARGUMENT OUT OF RANGE
+```

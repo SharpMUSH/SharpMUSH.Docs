@@ -49,6 +49,9 @@ Some suggested uses of shared players:
 - [SHARED](/reference/sharpmush-help/shared/#shared)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
 - [zone masters](/reference/sharpmush-help/zone-masters/#zone-masters)
+- [@chown](/reference/sharpmush-help/chown-command/#chown)
+- [CONTROL](/reference/sharpmush-help/control/#control)
+- [zones](/reference/sharpmush-help/zones/#zones)
 
 </nav>
 

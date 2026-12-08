@@ -23,6 +23,9 @@ think die(3, 6, 1)
 
 - [RAND()](/reference/sharpmush-help/rand-function/#rand)
 - [ROLL()](/reference/sharpmush-help/roll-function/#roll)
+- [DISTRIBUTE()](/reference/sharpmush-help/distribute-function/#distribute)
+- [LRAND()](/reference/sharpmush-help/lrand-function/#lrand)
+- [SUCCESSES()](/reference/sharpmush-help/successes-function/#successes)
 
 </nav>
 

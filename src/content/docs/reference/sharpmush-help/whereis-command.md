@@ -25,6 +25,7 @@ To avoid being found this way, just do: `@set me=UNFINDABLE`
 
 - [UNFINDABLE](/reference/sharpmush-help/unfindable/#unfindable)
 - [LOC()](/reference/sharpmush-help/loc-function/#loc)
+- [WHERE()](/reference/sharpmush-help/where-function/#where)
 
 </nav>
 

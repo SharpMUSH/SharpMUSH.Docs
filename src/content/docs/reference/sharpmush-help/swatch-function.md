@@ -32,6 +32,7 @@ A table of *&lt;theme&gt;*'s colours: each colour's name, a sample drawn in it, 
 - [THEMES()](/reference/sharpmush-help/themes-function/#themes)
 - [THEME()](/reference/sharpmush-help/theme-function/#theme)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
+- [@THEME](/reference/sharpmush-help/theme-command/#theme)
 
 </nav>
 

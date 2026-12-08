@@ -50,6 +50,7 @@ The default flags apply when an attribute is created. An `IMAGE` a game set befo
 <span class="help-see-also-label">See Also</span>
 
 - [attribute flags access and matching](/reference/sharpmush-help/attribute-flags/#access-and-matching)
+- [Gallery](/reference/sharpmush-help/gallery/#gallery)
 
 </nav>
 

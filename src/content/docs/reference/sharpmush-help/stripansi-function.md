@@ -18,6 +18,9 @@ sidebar:
 - [ansi()](/reference/sharpmush-help/ansi-function/#ansi)
 - [TAG()](/reference/sharpmush-help/tag-function/#tag)
 - [RENDER()](/reference/sharpmush-help/render-function/#render)
+- [piping](/reference/sharpmush-help/piping/#piping)
+- [STRIP()](/reference/sharpmush-help/strip-function/#strip)
+- [TRANSLATE()](/reference/sharpmush-help/translate-function/#translate)
 
 </nav>
 

@@ -44,6 +44,7 @@ description: "SharpMUSH documentation for tone()"
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 - [BADGE()](/reference/sharpmush-help/badge-function/#badge)
 - [ANSI()](/reference/sharpmush-help/ansi-function/#ansi)
+- [GRADIENT()](/reference/sharpmush-help/gradient-function/#gradient)
 
 </nav>
 

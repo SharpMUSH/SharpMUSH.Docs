@@ -18,6 +18,7 @@ This command halts `<object>` (as described in @halt), and then triggers the STA
 - [@halt](/reference/sharpmush-help/halt-command/#halt)
 - [@startup](/reference/sharpmush-help/startup-command/#startup)
 - [@shutdown](/reference/sharpmush-help/shutdown-command/#shutdown)
+- [HALTED](/reference/sharpmush-help/halt/#halt)
 
 </nav>
 

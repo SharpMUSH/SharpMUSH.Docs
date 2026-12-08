@@ -34,6 +34,7 @@ On a game imported from RhostMUSH the list holds every toggle.
 
 - [ltoggles()](/reference/sharpmush-help/ltoggles-function/#ltoggles)
 - [listflags()](/reference/sharpmush-help/listflags-function/#listflags)
+- [toggles](/reference/sharpmush-help/toggles/#toggles)
 
 </nav>
 

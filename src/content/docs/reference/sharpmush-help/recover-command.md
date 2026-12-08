@@ -87,6 +87,7 @@ Example:
 - [@undestroy](/reference/sharpmush-help/undestroy-command/#undestroy)
 - [@purge](/reference/sharpmush-help/purge-command/#purge)
 - [object snapshots](/reference/sharpmush-help/snapshots/#object-snapshots)
+- [@unrecycle](/reference/sharpmush-help/undestroy-command/#undestroy)
 
 </nav>
 

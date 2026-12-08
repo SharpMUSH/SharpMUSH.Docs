@@ -17,6 +17,8 @@ sidebar:
 - [EQ()](/reference/sharpmush-help/eq-function/#eq)
 - [NOT()](/reference/sharpmush-help/not-function/#not)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [GT()](/reference/sharpmush-help/gt-function/#gt)
+- [GTE()](/reference/sharpmush-help/gte-function/#gte)
 
 </nav>
 

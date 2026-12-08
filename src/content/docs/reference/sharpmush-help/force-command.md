@@ -92,6 +92,7 @@ You say, "Done?"
 - [PUPPET](/reference/sharpmush-help/puppet/#puppet)
 - [database](/reference/sharpmush-help/database/#database)
 - [OBJEVAL()](/reference/sharpmush-help/objeval-function/#objeval)
+- [Puppets](/reference/sharpmush-help/puppets/#puppets)
 
 </nav>
 

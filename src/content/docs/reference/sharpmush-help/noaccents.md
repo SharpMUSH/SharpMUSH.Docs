@@ -16,6 +16,7 @@ A NOACCENTS player is sent plain ASCII on every telnet connection, with each acc
 <span class="help-see-also-label">See Also</span>
 
 - [@sockset](/reference/sharpmush-help/sockset-command/#sockset)
+- [accent()](/reference/sharpmush-help/accent-function/#accent)
 
 </nav>
 

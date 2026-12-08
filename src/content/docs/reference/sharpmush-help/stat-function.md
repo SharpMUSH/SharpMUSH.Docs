@@ -9,7 +9,13 @@ description: "SharpMUSH documentation for stat()"
   "id": "stat-function",
   "lookup": "stat()",
   "aliases": [],
-  "sections": []
+  "sections": [
+    {
+      "id": "examples",
+      "heading": "Examples",
+      "lookup": "stat() examples"
+    }
+  ]
 }
 -->
 ## stat()
@@ -20,7 +26,20 @@ One figure worth showing on its own: *&lt;value&gt;* in bold, *&lt;label&gt;* un
 
 A row of figures is a [FLEX()](/reference/sharpmush-help/flex-function/#flex) of them.
 
+- [stat() examples](/reference/sharpmush-help/stat-function/#examples): a figure with a note, a row of them, an unknown tone
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [CARD()](/reference/sharpmush-help/card-function/#card)
+- [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge)
+- [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+
+</nav>
+
+
 ### Examples
+
 ```sharp
 > think stat(42,Players online,up 3,success)
                                       42
@@ -32,13 +51,3 @@ A row of figures is a [FLEX()](/reference/sharpmush-help/flex-function/#flex) of
 > think stat(42,Players online,up 3,sparkly)
 #-1 UNKNOWN TONE
 ```
-
-<nav class="help-see-also help-see-also-names" aria-label="See also">
-<span class="help-see-also-label">See Also</span>
-
-- [CARD()](/reference/sharpmush-help/card-function/#card)
-- [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge)
-- [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
-
-</nav>
-

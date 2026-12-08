@@ -33,6 +33,7 @@ totcmds() comes from RhostMUSH.
 <span class="help-see-also-label">See Also</span>
 
 - [cmds()](/reference/sharpmush-help/cmds-function/#cmds)
+- [CONNTOTAL()](/reference/sharpmush-help/connstats-function/#conntotal)
 
 </nav>
 

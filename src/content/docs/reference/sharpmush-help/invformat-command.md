@@ -27,6 +27,7 @@ You're holding: Red Ball, Pickle, and Piano
 - [@nameformat](/reference/sharpmush-help/nameformat-command/#nameformat)
 - [@descformat](/reference/sharpmush-help/descformat-command/#descformat)
 - [@idescformat](/reference/sharpmush-help/idescformat-command/#idescformat)
+- [i](/reference/sharpmush-help/inventory/#inventory)
 
 </nav>
 

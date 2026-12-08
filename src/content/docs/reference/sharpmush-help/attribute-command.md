@@ -271,6 +271,7 @@ Output: once the package is installed, ``@attribute HP`` shows ``Watch: WATCH`HP
 - [@atrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
 - [@atrlock](/reference/sharpmush-help/atrlock-command/#atrlock)
 - [@list](/reference/sharpmush-help/list-command/#list)
+- [Attribute Keys](/reference/sharpmush-help/attribute-keys/#attribute-keys)
 
 </nav>
 

@@ -68,6 +68,7 @@ Fri Mar 02 03:19:54.125 2012
 - [CONVTIME()](/reference/sharpmush-help/convtime-function/#convtime)
 - [timezone()](/reference/sharpmush-help/timezone-function/#timezone)
 - [timezones](/reference/sharpmush-help/timezones/#timezones)
+- [UPTIME()](/reference/sharpmush-help/uptime-function/#uptime)
 
 </nav>
 

@@ -42,6 +42,8 @@ Each `@retry` invocation has an independent hard cap of 1,000 retry iterations. 
 - [boolean values](/reference/sharpmush-help/boolean-values/#boolean-values)
 - [@break](/reference/sharpmush-help/break-command/#break)
 - [@include](/reference/sharpmush-help/include-command/#include)
+- [@rollback](/reference/sharpmush-help/rollback-command/#rollback)
+- [LOOPING](/reference/sharpmush-help/looping/#looping)
 
 </nav>
 

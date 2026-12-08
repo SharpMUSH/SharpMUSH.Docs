@@ -28,6 +28,8 @@ You say, "Test 1! Test 2! Test 3!"
 
 - [iter()](/reference/sharpmush-help/iter-function/#iter)
 - [ilev()](/reference/sharpmush-help/ilev-function/#ilev)
+- [CHAIN()](/reference/sharpmush-help/chain-function/#chain)
+- [inf()](/reference/sharpmush-help/inf-function/#inf)
 
 </nav>
 

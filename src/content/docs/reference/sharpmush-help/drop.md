@@ -22,6 +22,7 @@ In order to drop an object, you must pass it's Drop lock and your location's Dro
 - [get](/reference/sharpmush-help/get/#get)
 - [STICKY](/reference/sharpmush-help/sticky/#sticky)
 - [DROP-TOS](/reference/sharpmush-help/drop-tos/#drop-tos)
+- [@drop](/reference/sharpmush-help/adrop-command/#adrop)
 
 </nav>
 

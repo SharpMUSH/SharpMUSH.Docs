@@ -24,6 +24,7 @@ Used on its own, item() draws its content as a single column.
 
 - [FLEX()](/reference/sharpmush-help/flex-function/#flex)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [LFLEX()](/reference/sharpmush-help/lflex-function/#lflex)
 
 </nav>
 

@@ -18,6 +18,7 @@ sidebar:
 - [DEC()](/reference/sharpmush-help/dec-function/#dec)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
 - [VSUB()](/reference/sharpmush-help/vsub-function/#vsub)
+- [INC()](/reference/sharpmush-help/inc-function/#inc)
 
 </nav>
 

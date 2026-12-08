@@ -17,6 +17,7 @@ sidebar:
 
 - [DISPLAYWIDTH()](/reference/sharpmush-help/displaywidth-function/#displaywidth)
 - [GRAPHEMES()](/reference/sharpmush-help/graphemes-function/#graphemes)
+- [STRDISTANCE()](/reference/sharpmush-help/strdistance-function/#strdistance)
 
 </nav>
 

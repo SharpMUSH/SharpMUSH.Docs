@@ -22,6 +22,7 @@ You say, "2"
 
 - [MEMBER()](/reference/sharpmush-help/member-function/#member)
 - [POS()](/reference/sharpmush-help/pos-function/#pos)
+- [LPOS()](/reference/sharpmush-help/lpos-function/#lpos)
 
 </nav>
 

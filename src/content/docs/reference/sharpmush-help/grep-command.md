@@ -24,6 +24,8 @@ For backwards compatability, the `/list` switch provides the default behaviour o
 
 - [GREP()](/reference/sharpmush-help/grep-function/#grep)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
+- [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
+- [PGREP()](/reference/sharpmush-help/grep-function/#grep)
 
 </nav>
 

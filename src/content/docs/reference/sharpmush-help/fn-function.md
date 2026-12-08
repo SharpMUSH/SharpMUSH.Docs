@@ -71,6 +71,8 @@ Example:
 - [@function](/reference/sharpmush-help/function-command/#function)
 - [restrict](/reference/sharpmush-help/restrict/#restrict)
 - [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
+- [BYPASS()](/reference/sharpmush-help/bypass-function/#bypass)
+- [STRFUNC()](/reference/sharpmush-help/strfunc-function/#strfunc)
 
 </nav>
 

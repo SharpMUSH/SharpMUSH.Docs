@@ -20,6 +20,9 @@ sidebar:
 - [COS()](/reference/sharpmush-help/cos-function/#cos)
 - [CTU()](/reference/sharpmush-help/ctu-function/#ctu)
 - [SIN()](/reference/sharpmush-help/sin-function/#sin)
+- [Angles](/reference/sharpmush-help/angles/#angles)
+- [ATAN2()](/reference/sharpmush-help/atan-function/#atan)
+- [COSH()](/reference/sharpmush-help/cosh-function/#cosh-sinh-and-tanh)
 
 </nav>
 

@@ -34,6 +34,8 @@ d - e -
 - [fold()](/reference/sharpmush-help/fold-function/#fold)
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
 - [REGISTERS()](/reference/sharpmush-help/registers-function/#registers)
+- [MIX()](/reference/sharpmush-help/mix-function/#mix)
+- [while()](/reference/sharpmush-help/while-function/#while)
 
 </nav>
 

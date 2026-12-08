@@ -29,6 +29,7 @@ sidebar:
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
 - [SORTING](/reference/sharpmush-help/sorting/#sorting)
 - [SORTBY()](/reference/sharpmush-help/sortby-function/#sortby)
+- [SORT()](/reference/sharpmush-help/sort-function/#sort)
 
 </nav>
 

@@ -73,6 +73,7 @@ The skills are set up in [graph functions keeping a graph](/reference/sharpmush-
 - [GRAPH_PATH()](/reference/sharpmush-help/graph-path-function/#graph_path)
 - [GRAPH_FOLD()](/reference/sharpmush-help/graph-fold-function/#graph_fold)
 - [GRAPH_COMPONENTS()](/reference/sharpmush-help/graph-components-function/#graph_components)
+- [JSON_GRAPH_REACH()](/reference/sharpmush-help/json-graph-reach-function/#json_graph_reach)
 
 </nav>
 

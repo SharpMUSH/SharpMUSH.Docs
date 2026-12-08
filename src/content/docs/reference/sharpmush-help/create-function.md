@@ -20,6 +20,7 @@ sidebar:
 - [PCREATE()](/reference/sharpmush-help/pcreate-function/#pcreate)
 - [DIG()](/reference/sharpmush-help/dig-function/#dig)
 - [OPEN()](/reference/sharpmush-help/open-function/#open)
+- [LASTCREATE()](/reference/sharpmush-help/lastcreate-function/#lastcreate)
 
 </nav>
 

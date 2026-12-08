@@ -138,6 +138,7 @@ Snapshots do not replace [@backup](/reference/sharpmush-help/backup-command/#bac
 
 - [administrative capabilities](/reference/sharpmush-help/capabilities/#administrative-capabilities)
 - [@backup](/reference/sharpmush-help/backup-command/#backup)
+- [@recover](/reference/sharpmush-help/recover-command/#recover)
 
 </nav>
 

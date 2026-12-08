@@ -24,6 +24,8 @@ You say, "foo moof baz"
 <span class="help-see-also-label">See Also</span>
 
 - [MERGE()](/reference/sharpmush-help/merge-function/#merge)
+- [replace()](/reference/sharpmush-help/lreplace-function/#lreplace)
+- [TR()](/reference/sharpmush-help/tr-function/#tr)
 
 </nav>
 

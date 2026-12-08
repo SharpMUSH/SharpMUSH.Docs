@@ -52,6 +52,9 @@ A Wizard can use `@quota/set` to set a player's total quota to an integer amount
 
 - [QUOTAS](/reference/sharpmush-help/quotas/#quotas)
 - [@power](/reference/sharpmush-help/power-command/#power)
+- [HASQUOTA()](/reference/sharpmush-help/hasquota-function/#hasquota)
+- [QUOTA()](/reference/sharpmush-help/quota-function/#quota)
+- [RQUOTA](/reference/sharpmush-help/rquota/#rquota)
 
 </nav>
 

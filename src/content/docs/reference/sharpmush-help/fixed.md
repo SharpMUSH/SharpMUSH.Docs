@@ -19,6 +19,7 @@ Only wizards can set or clear FIXED.
 
 - [@teleport](/reference/sharpmush-help/teleport-command/#teleport)
 - [STICKY](/reference/sharpmush-help/sticky/#sticky)
+- [home](/reference/sharpmush-help/homes/#homes)
 
 </nav>
 

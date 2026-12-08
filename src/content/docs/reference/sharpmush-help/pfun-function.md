@@ -70,6 +70,7 @@ This function is particularly useful when you want to inherit an attribute tree 
 - [PARENT()](/reference/sharpmush-help/parent-function/#parent)
 - [ZFUN()](/reference/sharpmush-help/zfun-function/#zfun)
 - [parent](/reference/sharpmush-help/parent/#parents)
+- [Parents](/reference/sharpmush-help/parent/#parents)
 
 </nav>
 

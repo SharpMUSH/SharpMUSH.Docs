@@ -25,6 +25,7 @@ When someone tries to page `<player>` and cannot, either because `<player>` is s
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
 - [@away](/reference/sharpmush-help/away-command/#away)
 - [@idle](/reference/sharpmush-help/idle-command/#idle)
+- [@lock/interact](/reference/sharpmush-help/lockpage-command/#lockpage)
 
 </nav>
 

@@ -32,6 +32,7 @@ SharpMUSH will automatically detect a Pueblo client (rather, the client will ann
 <span class="help-see-also-label">See Also</span>
 
 - [pueblo client enhancements](/reference/sharpmush-help/pueblo/#client-enhancements)
+- [PUEBLOCLIENT](/reference/sharpmush-help/puebloclient/#puebloclient)
 
 </nav>
 

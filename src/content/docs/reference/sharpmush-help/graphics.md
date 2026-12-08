@@ -67,6 +67,7 @@ Use [graphics methods](/reference/sharpmush-help/graphics/#drawing-methods) to s
 - [TERMINFO()](/reference/sharpmush-help/terminfo-function/#terminfo)
 - [FIGURE()](/reference/sharpmush-help/figure-function/#figure)
 - [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture)
+- [commandlinks](/reference/sharpmush-help/hyperlinks/#hyperlinks)
 
 </nav>
 

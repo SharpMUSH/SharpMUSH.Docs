@@ -19,6 +19,7 @@ sidebar:
 - [NAME()](/reference/sharpmush-help/name-function/#name)
 - [FULLNAME()](/reference/sharpmush-help/fullname-function/#fullname)
 - [ACCNAME()](/reference/sharpmush-help/accname-function/#accname)
+- [CNAME()](/reference/sharpmush-help/moniker-function/#moniker)
 
 </nav>
 

@@ -66,6 +66,7 @@ Mike Walker Qon
 - [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys)
 - [FILTER()](/reference/sharpmush-help/filter-function/#filter)
 - [TESTLOCK()](/reference/sharpmush-help/testlock-function/#testlock)
+- [FILTERBOOL()](/reference/sharpmush-help/filter-function/#filter)
 
 </nav>
 

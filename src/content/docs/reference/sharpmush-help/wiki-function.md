@@ -71,6 +71,8 @@ en
 - [WIKIRECENT()](/reference/sharpmush-help/wikirecent-function/#wikirecent)
 - [WIKIACCESS()](/reference/sharpmush-help/wikiaccess-function/#wikiaccess)
 - [WIKIMEMBERS()](/reference/sharpmush-help/wikimembers-function/#wikimembers)
+- [wiki](/reference/sharpmush-help/wiki/#wiki)
+- [WIKIFACT()](/reference/sharpmush-help/wikifact-function/#wikifact)
 
 </nav>
 

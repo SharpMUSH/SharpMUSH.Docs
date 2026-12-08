@@ -21,6 +21,8 @@ sidebar:
 - [DECOMPOSE()](/reference/sharpmush-help/decompose-function/#decompose)
 - [ESCAPE()](/reference/sharpmush-help/escape-function/#escape)
 - [UNMARK()](/reference/sharpmush-help/unmark-function/#unmark)
+- [escapex()](/reference/sharpmush-help/escapex-function/#escapex)
+- [SECUREX()](/reference/sharpmush-help/securex-function/#securex)
 
 </nav>
 

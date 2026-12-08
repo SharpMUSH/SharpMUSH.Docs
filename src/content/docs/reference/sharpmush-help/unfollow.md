@@ -20,6 +20,9 @@ This command stops you from following an object that you were formerly following
 - [desert](/reference/sharpmush-help/desert/#desert)
 - [FOLLOWERS()](/reference/sharpmush-help/followers-function/#followers)
 - [@follow](/reference/sharpmush-help/follow-command/#follow)
+- [@afollow](/reference/sharpmush-help/follow-command/#follow)
+- [@aunfollow](/reference/sharpmush-help/unfollow-command/#unfollow)
+- [FOLLOWING()](/reference/sharpmush-help/following-function/#following)
 
 </nav>
 

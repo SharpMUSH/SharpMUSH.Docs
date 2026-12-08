@@ -23,6 +23,7 @@ Mannaz [Online] Raya [Away]
 - [ANSI()](/reference/sharpmush-help/ansi-function/#ansi)
 - [NOTICE()](/reference/sharpmush-help/notice-function/#notice)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [TONE()](/reference/sharpmush-help/tone-function/#tone)
 
 </nav>
 

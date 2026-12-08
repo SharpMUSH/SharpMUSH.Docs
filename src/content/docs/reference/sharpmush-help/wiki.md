@@ -49,6 +49,10 @@ Page content is Markdown; see [rendermarkdown supported markdown features](/refe
 <span class="help-see-also-label">See Also</span>
 
 - [WIKI()](/reference/sharpmush-help/wiki-function/#wiki)
+- [@config wiki](/reference/sharpmush-help/config-wiki-command/#config-wiki)
+- [wiki administration](/reference/sharpmush-help/wiki-administration/#wiki-administration)
+- [wiki categories](/reference/sharpmush-help/wiki-categories/#wiki-categories)
+- [wiki editing](/reference/sharpmush-help/wiki-editing/#wiki-editing)
 
 </nav>
 

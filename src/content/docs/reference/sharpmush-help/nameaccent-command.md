@@ -23,6 +23,7 @@ If a container has both a @nameaccent and a @nameformat, the @nameformat is used
 - [ACCNAME()](/reference/sharpmush-help/accname-function/#accname)
 - [STRIPACCENTS()](/reference/sharpmush-help/stripaccents-function/#stripaccents)
 - [INAME()](/reference/sharpmush-help/iname-function/#iname)
+- [@moniker](/reference/sharpmush-help/moniker-command/#moniker)
 
 </nav>
 

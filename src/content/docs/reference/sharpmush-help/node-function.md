@@ -24,6 +24,7 @@ Mail
 
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [LNODE()](/reference/sharpmush-help/lnode-function/#lnode)
 
 </nav>
 

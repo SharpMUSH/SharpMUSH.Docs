@@ -26,6 +26,7 @@ lZj9lZYz8qZKfX6YWWZ3SqbzNLyALlszAXcuyO1u7Vo=
 <span class="help-see-also-label">See Also</span>
 
 - [DIGEST()](/reference/sharpmush-help/digest-function/#digest)
+- [Hash](/reference/sharpmush-help/digest-function/#digest)
 
 </nav>
 

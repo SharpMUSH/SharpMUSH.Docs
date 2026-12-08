@@ -58,6 +58,7 @@ Regular expressions match strings with more control than wildcards, and more to 
 - [regexp](/reference/sharpmush-help/regexp/#regular-expressions)
 - [STACK](/reference/sharpmush-help/stack/#stack)
 - [registers](/reference/sharpmush-help/registers/#registers)
+- [SWITCH WILDCARDS](/reference/sharpmush-help/switch-wildcards/#switch-wildcards)
 
 </nav>
 

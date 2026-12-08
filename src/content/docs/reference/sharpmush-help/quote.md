@@ -24,6 +24,8 @@ If `<message>` begins with a double-quote and the chat_strip_quote @config optio
 - [@SPEECHMOD](/reference/sharpmush-help/speechmod-command/#speechmod)
 - [@emit](/reference/sharpmush-help/emit-command/#emit)
 - [page](/reference/sharpmush-help/page/#page)
+- [gs talking](/reference/sharpmush-help/gs-talking/#getting-started-talking)
+- [POSE()](/reference/sharpmush-help/pose-function/#pose)
 
 </nav>
 

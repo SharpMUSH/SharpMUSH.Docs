@@ -18,6 +18,7 @@ Setting or clearing MISTRUST needs the same privilege as TRUST.
 <span class="help-see-also-label">See Also</span>
 
 - [TRUST](/reference/sharpmush-help/trust/#trust)
+- [INHERIT](/reference/sharpmush-help/trust/#trust)
 
 </nav>
 

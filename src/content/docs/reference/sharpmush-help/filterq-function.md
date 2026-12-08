@@ -26,6 +26,8 @@ Kept: 12 7 / Dropped: apples pears
 - [FILTER()](/reference/sharpmush-help/filter-function/#filter)
 - [E()](/reference/sharpmush-help/e-function/#e)
 - [setq()](/reference/sharpmush-help/setq-function/#setq)
+- [FILTERBOOL()](/reference/sharpmush-help/filter-function/#filter)
+- [SOME()](/reference/sharpmush-help/e-function/#e)
 
 </nav>
 

@@ -18,6 +18,8 @@ DESTROY_OK takes precedence over SAFE.
 <span class="help-see-also-label">See Also</span>
 
 - [@destroy](/reference/sharpmush-help/destroy-command/#destroy)
+- [@lock/examine](/reference/sharpmush-help/lockcontrol-command/#lockcontrol)
+- [SAFE](/reference/sharpmush-help/safe/#safe)
 
 </nav>
 

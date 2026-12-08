@@ -40,6 +40,8 @@ Output: where `t` is, and every `s` or `t` in order.
 - [pos()](/reference/sharpmush-help/pos-function/#pos)
 - [numpos()](/reference/sharpmush-help/numpos-function/#numpos)
 - [creplace()](/reference/sharpmush-help/creplace-function/#creplace)
+- [RANDPOS()](/reference/sharpmush-help/randpos-function/#randpos)
+- [totmember()](/reference/sharpmush-help/totmember-function/#totmember)
 
 </nav>
 

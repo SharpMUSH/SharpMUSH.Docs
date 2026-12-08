@@ -120,6 +120,8 @@ If somebody else saves the same translation between your reading it and your sen
 - [wiki](/reference/sharpmush-help/wiki/#wiki)
 - [wiki administration](/reference/sharpmush-help/wiki-administration/#wiki-administration)
 - [wiki locale selection](/reference/sharpmush-help/wiki/#translations-and-locales)
+- [Markdown](/reference/sharpmush-help/markdown/#markdown)
+- [wiki categories](/reference/sharpmush-help/wiki-categories/#wiki-categories)
 
 </nav>
 

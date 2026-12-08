@@ -23,6 +23,7 @@ Help for `@channel` is split into a number of topics. For help on a specific swi
 - [@chat](/reference/sharpmush-help/chat-command/#chat)
 - [@CEMIT](/reference/sharpmush-help/cemit-command/#cemit)
 - [channel functions](/reference/sharpmush-help/channel-functions/#channel-functions)
+- [Channels](/reference/sharpmush-help/chat/#chat)
 
 </nav>
 

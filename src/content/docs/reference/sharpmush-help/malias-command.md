@@ -54,6 +54,8 @@ The @malias command is used to create, view, and manipulate @mail aliases, or li
 <span class="help-see-also-label">See Also</span>
 
 - [@malias creating and naming aliases](/reference/sharpmush-help/malias-command/#creating-and-naming-aliases)
+- [@mail](/reference/sharpmush-help/mail/#mail)
+- [MAILALIAS()](/reference/sharpmush-help/mailalias-function/#mailalias)
 
 </nav>
 

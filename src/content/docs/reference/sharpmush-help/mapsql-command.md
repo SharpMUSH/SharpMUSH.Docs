@@ -95,6 +95,7 @@ A prepared statement:
 - [SQL()](/reference/sharpmush-help/sql-function/#sql)
 - [SQLESCAPE()](/reference/sharpmush-help/sqlescape-function/#sqlescape)
 - [MAPSQL()](/reference/sharpmush-help/mapsql-function/#mapsql)
+- [@query](/reference/sharpmush-help/query-command/#query)
 
 </nav>
 

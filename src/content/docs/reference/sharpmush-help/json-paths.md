@@ -18,6 +18,7 @@ sidebar:
 
 - [json_mod()](/reference/sharpmush-help/json-mod-function/#json_mod)
 - [json_query()](/reference/sharpmush-help/json-query-function/#json_query)
+- [JSON FUNCTIONS](/reference/sharpmush-help/json-functions/#json-functions)
 
 </nav>
 

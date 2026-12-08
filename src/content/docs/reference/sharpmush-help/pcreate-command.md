@@ -17,6 +17,9 @@ This wizard-only command creates a player with the given name and password. If s
 <span class="help-see-also-label">See Also</span>
 
 - [PCREATE()](/reference/sharpmush-help/pcreate-function/#pcreate)
+- [@account](/reference/sharpmush-help/account-command/#account)
+- [@create](/reference/sharpmush-help/create-command/#create)
+- [Players](/reference/sharpmush-help/players/#players)
 
 </nav>
 

@@ -57,6 +57,8 @@ Note: The WHO command available at the login screen is totally separate from the
 - [@doing](/reference/sharpmush-help/doing-command/#doing)
 - [@poll](/reference/sharpmush-help/poll-command/#poll)
 - [SESSION](/reference/sharpmush-help/session/#session)
+- [@hide](/reference/sharpmush-help/hide-command/#hide)
+- [connect](/reference/sharpmush-help/connect/#connect)
 
 </nav>
 
