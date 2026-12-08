@@ -56,7 +56,7 @@ The switch may also name the lock with "lock" on the end, as RhostMUSH spells it
 - [LLOCKS()](/reference/sharpmush-help/llocks-function/#llocks)
 - [LOCKFLAGS()](/reference/sharpmush-help/lockflags-function/#lockflags)
 - [LOCKOWNER()](/reference/sharpmush-help/lockowner-function/#lockowner)
-- [clock()](/reference/sharpmush-help/clock-function/#clock)
+- [clock()](/reference/sharpmush-help/channel-functions/#clock)
 
 </nav>
 

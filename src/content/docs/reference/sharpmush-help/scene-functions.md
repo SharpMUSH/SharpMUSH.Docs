@@ -27,16 +27,68 @@ description: "SharpMUSH documentation for Scene Functions"
 
 These functions read the Scene System's records and change nothing. A scene can be read by anyone holding the `scene.view` permission, which the scene package gives to everyone, unless it is hidden: private and invite-only, or private and finished or cancelled. Every scene can be read by its owner, members, invited players and wizards; for anyone else a function about it returns `#-1 PERMISSION`. The reader is the enactor (`%#`), not the object running the code, so a scene package command shows each player what they may see. A missing scene, pose or member is `#-1 NOT FOUND`.
 
-- [scene()](/reference/sharpmush-help/scene-function/#scene): one field of a scene
-- [scenelist()](/reference/sharpmush-help/scenelist-function/#scenelist): scene ids by status, schedule or member
-- [scenewhere()](/reference/sharpmush-help/scenewhere-function/#scenewhere): the active scene in a room
-- [sceneposes()](/reference/sharpmush-help/sceneposes-function/#sceneposes): a scene's pose ids
-- [scenepose()](/reference/sharpmush-help/scenepose-function/#scenepose): one field of a pose
-- [scenemembers()](/reference/sharpmush-help/scenemembers-function/#scenemembers): a scene's members
-- [scenemember()](/reference/sharpmush-help/scenemember-function/#scenemember): one field of a member
-- [scenefocus()](/reference/sharpmush-help/scenefocus-function/#scenefocus): a player's current scene
+- [scene()](/reference/sharpmush-help/scene-functions/#scene): one field of a scene
+- [scenelist()](/reference/sharpmush-help/scene-functions/#scenelist): scene ids by status, schedule or member
+- [scenewhere()](/reference/sharpmush-help/scene-functions/#scenewhere): the active scene in a room
+- [sceneposes()](/reference/sharpmush-help/scene-functions/#sceneposes): a scene's pose ids
+- [scenepose()](/reference/sharpmush-help/scene-functions/#scenepose): one field of a pose
+- [scenemembers()](/reference/sharpmush-help/scene-functions/#scenemembers): a scene's members
+- [scenemember()](/reference/sharpmush-help/scene-functions/#scenemember): one field of a member
+- [scenefocus()](/reference/sharpmush-help/scene-functions/#scenefocus): a player's current scene
 
 The [scene type functions](/reference/sharpmush-help/scene-type-functions/#scene-type-and-detail-functions) read the pose types and scene details. The [scene write functions](/reference/sharpmush-help/scene-write-functions/#scene-write-functions) change scenes.
+
+### scene()
+
+`scene(<id>[, <field>])`
+
+One field of a scene; `status` when no field is given.
+
+- `status`, `id`, `posecount`
+- `public`, `istemp`: 1 or 0
+- `hidden`: 1 for a private scene that is invite-only, finished or cancelled
+- `scheduledfor`, `startedat`, `lastactivityat`: UTC milliseconds; `scheduledfor` is empty when the scene has no time
+- `owner`, `starter`: dbrefs; `ownername`, `startername`: names
+- `room`: the room's objid, to compare with [objid()](/reference/sharpmush-help/objid-function/#objid) of [loc()](/reference/sharpmush-help/loc-function/#loc); `roomname`: its name
+- `joinpolicy`: `open` unless set; `playercap`: 0 (no cap) unless set
+- `invited`: the dbrefs of the players invited who have not joined, lowest first
+- `details`: the keys of the details the scene has a value for, the game's in their order and then any others, leaving out hidden ones
+- `tags`: every tag the scene's poses carry, once each, deleted poses left out
+- `cast`: every name the scene's poses are shown under, once each: a pose's persona, or its author's name when it has none; deleted poses left out
+
+Any other key the scene holds, such as `title` or `summary` (the pitch), reads as its text. A detail the game defines reads empty while it is unset. Anything else, an unset `title` included, is `#-1 UNKNOWN SCENE FIELD`.
+
+```sharp
+> think scene(12, title)
+```
+
+Output: Harbour Night
+
+### scenelist()
+
+`scenelist([<filter>][, <from>, <to>])`
+`scenelist(room[, <room>])`
+`scenelist(mine[, <player>])`
+`scenelist(shared, <player>[, <player>])`
+
+The ids of the scenes you may see among the first 50 the filter finds, separated by spaces. `<filter>` is one of:
+
+- `recent` (the default, and any word not listed here): every scene but the cancelled ones, latest activity first
+- `active`, `finished`: the scenes with that status, latest activity first
+- `scheduled`: the scenes waiting to run, soonest first: those with a time that are not active or finished, and every paused one, the paused ones with no time last
+- `upcoming`: `scheduled` without the scenes more than an hour past their time that never started
+- `room`: every active scene in the room named after it (`here` when there is none), latest activity first
+- `mine`, `shared`: the scenes a player is a member of; see [scenelist members](/reference/sharpmush-help/scene-functions/#scenes-by-member)
+
+`<from>` and `<to>` are UTC milliseconds. They limit `active`, `finished`, `scheduled` and `upcoming` to the scenes whose time falls between them, leaving out scenes with no time.
+
+A bound that is not a number is `#-1 BAD ARGUMENT FORMAT TO SCENELIST`.
+
+```sharp
+> think scenelist(scheduled, soon)
+```
+
+Output: #-1 BAD ARGUMENT FORMAT TO SCENELIST
 
 ### Scenes by Member
 
@@ -54,13 +106,58 @@ A player that is not found is `#-1 NO SUCH PLAYER`.
 
 Output: 40 31 12
 
-<div hidden>
-<a class="help-topic-moved" id="scene" href="/reference/sharpmush-help/scene-function/" tabindex="-1">scene()</a>
-<a class="help-topic-moved" id="scenelist" href="/reference/sharpmush-help/scenelist-function/" tabindex="-1">scenelist()</a>
-<a class="help-topic-moved" id="scenewhere" href="/reference/sharpmush-help/scenewhere-function/" tabindex="-1">scenewhere()</a>
-<a class="help-topic-moved" id="sceneposes" href="/reference/sharpmush-help/sceneposes-function/" tabindex="-1">sceneposes()</a>
-<a class="help-topic-moved" id="scenepose" href="/reference/sharpmush-help/scenepose-function/" tabindex="-1">scenepose()</a>
-<a class="help-topic-moved" id="scenemembers" href="/reference/sharpmush-help/scenemembers-function/" tabindex="-1">scenemembers()</a>
-<a class="help-topic-moved" id="scenemember" href="/reference/sharpmush-help/scenemember-function/" tabindex="-1">scenemember()</a>
-<a class="help-topic-moved" id="scenefocus" href="/reference/sharpmush-help/scenefocus-function/" tabindex="-1">scenefocus()</a>
-</div>
+### scenewhere()
+
+`scenewhere(<room>[, <player>])`
+
+The id of the active scene in `<room>`, or `#-1 NOT FOUND` when there is none. `here` names the room you are in. A room running several scenes answers the one with the latest activity; with `<player>`, the one there that player is focused on comes first. [scenelist()](/reference/sharpmush-help/scene-functions/#scenelist) with `room` lists them all.
+
+### sceneposes()
+
+`sceneposes(<scene>[, <author>][, <count>])`
+
+The ids of a scene's poses in their order, separated by spaces, deleted poses included. `<author>` keeps only that player's poses, and `<count>` only the last that many. A count that is not a whole number above 0 is `#-1 BAD ARGUMENT FORMAT TO SCENEPOSES`.
+
+### scenepose()
+
+`scenepose(<scene>, <pose id>[, <field>])`
+
+One field of a pose; `content` when no field is given. Leave `<scene>` empty to find the pose by its id alone. A pose that is in another scene is `#-1 NOT FOUND`.
+
+- `content`: the pose as it was written, colours and layout kept; `markup`: the same pose, serialised
+- `id`, `scene`, `type`, `source`, `tags` (separated by spaces)
+- `author`, `origin`, `lasteditor`: dbrefs
+- `authorname`, `originname`, `lasteditorname`, `showas`: names
+- `createdat`, `lasteditedat`: UTC milliseconds
+- `deleted`: 1 or 0; `editcount`: how many versions it has, 1 when never edited
+- `edits`: the ids of its versions, oldest first, separated by spaces: every version the game's retention has kept
+- any other key set with [scenesetpose()](/reference/sharpmush-help/scene-write-functions/#scenesetpose)
+
+Anything else is `#-1 UNKNOWN POSE FIELD`.
+
+### scenemembers()
+
+`scenemembers(<scene>[, <role>])`
+
+The dbrefs of a scene's members, separated by spaces, or only those with `<role>`. A member whose object is gone is listed by name.
+
+### scenemember()
+
+`scenemember(<scene>, <player>[, <field>])`
+
+One field of a player's membership; `role` when no field is given. The others are `showas` (their name in the scene, empty for their own), `current` (1 when the scene is their focus), `grantedat` (when they joined, in UTC milliseconds) and `name`. Anything else is `#-1 UNKNOWN MEMBER FIELD`, and a player who is not a member is `#-1 NOT FOUND`.
+
+### scenefocus()
+
+`scenefocus(<player>)`
+
+The id of the player's current scene, or `#-1 NOT FOUND` when they have none.
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [scene system](/reference/sharpmush-help/scene-system/#scene-system)
+- [@scene](/reference/sharpmush-help/scene-command/#scene)
+
+</nav>
+

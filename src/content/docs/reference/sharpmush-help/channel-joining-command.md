@@ -92,10 +92,10 @@ These are all your OWN settings on a channel. There is no command for muting or 
 <span class="help-see-also-label">See Also</span>
 
 - [@channel joining](/reference/sharpmush-help/channel-joining-command/#channel-joining)
-- [cstatus()](/reference/sharpmush-help/cstatus-function/#cstatus)
-- [cowner()](/reference/sharpmush-help/cowner-function/#cowner)
-- [cflags()](/reference/sharpmush-help/cflags-function/#cflags)
-- [channels()](/reference/sharpmush-help/channels-function/#channels)
+- [cstatus()](/reference/sharpmush-help/channel-functions/#cstatus)
+- [cowner()](/reference/sharpmush-help/channel-functions/#cowner)
+- [cflags()](/reference/sharpmush-help/channel-functions/#cflags)
+- [channels()](/reference/sharpmush-help/channel-functions/#channels)
 - [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin)
 
 </nav>

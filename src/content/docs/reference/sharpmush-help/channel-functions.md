@@ -129,6 +129,153 @@ description: "SharpMUSH documentation for Channel Functions"
 
 Functions inspect membership, privileges, history, and channel metadata. For channel emission, see [@CEMIT](/reference/sharpmush-help/cemit-command/#cemit).
 
+### channels()
+
+`channels([<player>][,<type>])`
+
+- **channels()**: Lists channels visible to *\<player\>* (or me). If *\<type\>* is given, only shows channels of that type:
+  - **all**: All visible channels (default)
+  - **on**: Channels *\<player\>* is on
+  - **off**: Channels *\<player\>* is not on
+  - **quiet**: Just channel names, no extra info
+
+With the `mux_arguments` @config option on, as after a TinyMUX import, channels() is TinyMUX's: `channels([<player>[, <delimiter>[, <offset>[, <limit>]]]])`. It lists the channels you can see; with a `<player>` other than `all`, only those whose owner `<player>` controls. It skips the first `<offset>` and lists at most `<limit>` when that is above 0.
+
+### cowner()
+
+`cowner(<channel>)`
+
+- **cowner()**: Returns the dbref of *\<channel\>*'s owner
+
+### cflags()
+
+`cflags(<channel>[,<object>])`<br>
+`clflags(<channel>[,<object>])`
+
+- **cflags()** and **clflags()**: With one argument, *\<channel\>*'s privileges; with two, *\<object\>*'s own flags on that channel. `cflags()` abbreviates each to its single letter and `clflags()` spells it out; that is the only difference between them. See [@CHANNEL PRIVS](/reference/sharpmush-help/channel-privs-command/#channel-privs) for the privilege letters; a member's own flags are `Q`uiet, `H`ide, `G`ag and `C`ombine. Reading another object's flags requires that you be able to examine it, and answers `#-1 NOT ON CHANNEL` when it is not a member.
+
+### cstatus()
+
+`cstatus(<object>, <channel>)`
+
+- **cstatus()**: *\<object\>*'s standing on *\<channel\>*, as a space-separated list drawn from `OFF`, `ON`, `GAG`, `HIDE`, `MUTE` and `COMBINE`; an object that is not a member answers `OFF`. Both arguments are required, and SharpMUSH takes them object-first where PennMUSH takes them channel-first.
+
+### ctitle()
+
+`ctitle(<object>, <channel>)`
+
+- **ctitle()**: *\<object\>*'s @channel/title on *\<channel\>*, or nothing when it has none. Argument order matches cstatus(), object first.
+
+### cbuffer()
+
+`cbuffer(<channel>)`<br>
+`cdesc(<channel>)`<br>
+`cmsgs(<channel>)`<br>
+`cusers(<channel>)`
+
+- **cbuffer()**, **cdesc()**, **cmsgs()**, **cusers()**: the recall buffer's size, the @channel/describe text, the number of messages held in the buffer, and the number of members, respectively. These are the same figures [@channel joining](/reference/sharpmush-help/channel-joining-command/#channel-joining) prints.
+
+### cmogrifier()
+
+`cmogrifier(<channel>)`
+
+- **cmogrifier()**: the dbref of *\<channel\>*'s mogrifier, or nothing when none is set. See [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin).
+
+### cinfo()
+
+`cinfo(<channel>[,<field>])`
+
+- **cinfo()**: one field of *\<channel\>*, named by *\<field\>*: `name` (the default), `owner`, `members` or `buffer`. Any other field answers `#-1 INVALID INFO TYPE`. It is a SharpMUSH function; PennMUSH has no cinfo().
+
+### cwho()
+
+`cwho(<channel>[,<on|off|all>[,<skip gagged?>]])`
+
+- **cwho()**: The dbrefs of *\<channel\>*'s members, space separated. The second argument selects which: **on** (default) lists connected members, **off** lists the rest, and **all** lists everyone. Members hiding on the channel are treated as off unless you are a wizard or royalty or have the See_All power; things are always listed. A true third argument omits members who are gagging the channel.
+
+### crecall()
+
+`crecall(<channel>[,<lines>[,<start>[,<osep>[,<timestamps?>]]]])`
+
+- **crecall()**: The last *\<lines\>* lines of *\<channel\>*'s recall buffer, oldest first, joined by *\<osep\>* (a space by default). *\<lines\>* defaults to 10, and 0 means the whole buffer; *\<start\>* begins the replay at that line of the buffer. A true fifth argument prefixes each line with the time it was said. As with [@CHANNEL OTHER](/reference/sharpmush-help/channel-other-command/#channel-other), being able to join the channel is enough; membership is not required.
+
+### cbufferadd()
+
+`cbufferadd(<channel>,<message>[,<spoof?>])`
+
+- **cbufferadd()**: Appends *\<message\>* to *\<channel\>*'s recall buffer WITHOUT broadcasting it, for softcode that reconstructs history. You must be able to modify the channel. A true third argument attributes the line to the enactor instead of you.
+
+### clock()
+
+`clock(<channel>[/<locktype>][, <new lock>])`
+
+- **clock()**: The key of one of *\<channel\>*'s locks. The lock type is a suffix on the channel argument, one of `JOIN` (the default), `SPEAK`, `MOD`, `SEE` or `HIDE`; anything else answers `#-1 NO SUCH LOCK TYPE`. You must be able to decompile the channel. See [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock).
+
+### comalias()
+
+`comalias(<object>,<channel>)`<br>
+`comtitle(<object>,<channel>)`<br>
+`chanobj(<channel>)`
+
+TinyMUX's comsys functions (see [muxcomsys](/reference/sharpmush-help/mux-comsys/#mux-comsys)).
+
+- **comalias()**: the first `addcom` alias *\<object\>* holds for *\<channel\>*, in lower case, or nothing when it has none.
+- **comtitle()**: *\<object\>*'s title on *\<channel\>*, as ctitle() gives it.
+- **chanobj()**: *\<channel\>*'s mogrifier, which stands in for TinyMUX's channel object, or `#-1` when it has none (see [mogrifier members](/reference/sharpmush-help/mogrifier/#members-joining-and-leaving)).
+
+comalias() and comtitle() answer only for objects you control; for anything else they answer `#-1 PERMISSION DENIED`.
+
+### chanfind()
+
+`chanfind(<text>)`
+
+TinyMUX's. The name of the channel called *\<text\>*, or whose header or @channel/describe text is *\<text\>*, ignoring case. A channel's header is its name in angle brackets, as its messages begin. A channel that is not there, or that you cannot see, answers `#-1 CHANNEL NOT FOUND`.
+
+```sharp
+> think chanfind(<public>)
+Public
+```
+
+### chaninfo()
+
+`chaninfo(<channel>, <field>)`
+
+TinyMUX's. One fact about *\<channel\>*:
+
+- `name`, `header`, `owner`, `desc`, `buffer`, `users` (members) and `msgs` (lines in the buffer).
+- `type`: TinyMUX's number for the channel: 7 when players may join, 112 when objects may, 256 when it is not Quiet, 512 when it has no see lock, added together. `flags`: `P` for no see lock, `L` for not Quiet.
+- `canjoin`, `cantransmit`, `canreceive`: 1 when you may join, speak, or see it.
+- `charge`: always 0; speaking costs nothing. `object`: the mogrifier, for wizards only.
+
+Another field answers `#-1 INVALID FIELD`, and a channel you cannot see `#-1 CHANNEL NOT FOUND`.
+
+```sharp
+> think [chaninfo(Public,type)] [chaninfo(Public,flags)]
+775 PL
+```
+
+### chanuser()
+
+`chanuser(<channel>, <object>, <field>)`<br>
+`chanusers(<channel>[, <delimiter>[, <field>[, <offset>[, <limit>]]]])`
+
+TinyMUX's. **chanuser()** gives one of *\<object\>*'s settings on *\<channel\>*; **chanusers()** lists the members' dbrefs, or one setting of each, and may skip the first *\<offset\>* and stop after *\<limit\>*. The settings:
+
+- `title`, and `alias`: the `addcom` alias.
+- `status`: `Off` when the member is gagging the channel, else `On`.
+- `gagjoin`: 1 when the member is muted (does not hear joins and leaves).
+- `flags`: `O` for gagging, `G` for muted. `comtitles`: always 1.
+- `name`: chanusers() only.
+
+chanuser() answers about you, or anyone if you are on the channel or a wizard, and an alias only for objects you control. chanusers() gives aliases to wizards only.
+
+```sharp
+> think chanusers(Public,|,status)
+On|Off
+> think chanuser(Public,me,title)
+Herald
+```
+
 ### Examples
 
 ```sharp
@@ -161,22 +308,3 @@ pub
 
 </nav>
 
-
-<div hidden>
-<a class="help-topic-moved" id="channels" href="/reference/sharpmush-help/channels-function/" tabindex="-1">channels()</a>
-<a class="help-topic-moved" id="cowner" href="/reference/sharpmush-help/cowner-function/" tabindex="-1">cowner()</a>
-<a class="help-topic-moved" id="cflags" href="/reference/sharpmush-help/cflags-function/" tabindex="-1">cflags()</a>
-<a class="help-topic-moved" id="cstatus" href="/reference/sharpmush-help/cstatus-function/" tabindex="-1">cstatus()</a>
-<a class="help-topic-moved" id="ctitle" href="/reference/sharpmush-help/ctitle-function/" tabindex="-1">ctitle()</a>
-<a class="help-topic-moved" id="cbuffer" href="/reference/sharpmush-help/cbuffer-function/" tabindex="-1">cbuffer()</a>
-<a class="help-topic-moved" id="cmogrifier" href="/reference/sharpmush-help/cmogrifier-function/" tabindex="-1">cmogrifier()</a>
-<a class="help-topic-moved" id="cinfo" href="/reference/sharpmush-help/cinfo-function/" tabindex="-1">cinfo()</a>
-<a class="help-topic-moved" id="cwho" href="/reference/sharpmush-help/cwho-function/" tabindex="-1">cwho()</a>
-<a class="help-topic-moved" id="crecall" href="/reference/sharpmush-help/crecall-function/" tabindex="-1">crecall()</a>
-<a class="help-topic-moved" id="cbufferadd" href="/reference/sharpmush-help/cbufferadd-function/" tabindex="-1">cbufferadd()</a>
-<a class="help-topic-moved" id="clock" href="/reference/sharpmush-help/clock-function/" tabindex="-1">clock()</a>
-<a class="help-topic-moved" id="comalias" href="/reference/sharpmush-help/comalias-function/" tabindex="-1">comalias()</a>
-<a class="help-topic-moved" id="chanfind" href="/reference/sharpmush-help/chanfind-function/" tabindex="-1">chanfind()</a>
-<a class="help-topic-moved" id="chaninfo" href="/reference/sharpmush-help/chaninfo-function/" tabindex="-1">chaninfo()</a>
-<a class="help-topic-moved" id="chanuser" href="/reference/sharpmush-help/chanuser-function/" tabindex="-1">chanuser()</a>
-</div>

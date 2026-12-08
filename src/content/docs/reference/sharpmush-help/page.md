@@ -105,7 +105,7 @@ The `/recall`, `/conversations` and `/timestamps` switches read your page log; s
 
 PennMUSH keeps no record of pages. SharpMUSH keeps one while the `page_log` @config option is on, which it is by default: it is a SharpMUSH extension, and a game that wants no page log turns it off (`@config/set page_log=no`).
 
-While it is on, each page that is delivered is kept for the player who sent it and for each player it reached, as their own copy. A page refused by someone (HAVEN, a page lock, or not being connected) is not kept for them. A page to more than 32 other people is not kept at all. The web portal uses the copies to show a player their page conversations after a reload or on another device, and in game `page/recall`, `page/conversations`, [pagerecall()](/reference/sharpmush-help/pagerecall-function/#pagerecall) and [pageconversations()](/reference/sharpmush-help/pageconversations-function/#pageconversations) read them (see [page recall](/reference/sharpmush-help/page/#page-recall)).
+While it is on, each page that is delivered is kept for the player who sent it and for each player it reached, as their own copy. A page refused by someone (HAVEN, a page lock, or not being connected) is not kept for them. A page to more than 32 other people is not kept at all. The web portal uses the copies to show a player their page conversations after a reload or on another device, and in game `page/recall`, `page/conversations`, [pagerecall()](/reference/sharpmush-help/page-functions/#pagerecall) and [pageconversations()](/reference/sharpmush-help/page-functions/#pageconversations) read them (see [page recall](/reference/sharpmush-help/page/#page-recall)).
 
 - A player's copy can be read only by that player, in game or through the web portal. Wizards and other staff cannot read another player's pages; they control only the two options.
 - `page_log_retention_days` is how many days a page is kept, counted from when it was sent. -1, the default, never deletes. Older pages are deleted every hour.
@@ -125,7 +125,7 @@ These read your own page log, and are SharpMUSH extensions: PennMUSH keeps no pa
 
 Your conversations outlast the names in them, so a name that finds no player, or finds a player you have no logged conversation with, is also looked for among the people in your own conversations:
 
-- a full objid (`#<dbref>:<ctime>`, as [pageconversations()](/reference/sharpmush-help/pageconversations-function/#pageconversations) returns) finds that person exactly, even if they were destroyed, or were an object that paged you;
+- a full objid (`#<dbref>:<ctime>`, as [pageconversations()](/reference/sharpmush-help/page-functions/#pageconversations) returns) finds that person exactly, even if they were destroyed, or were an object that paged you;
 - a whole name finds the person your log knows by that name, so someone renamed is found by the name they had, as well as by their new one.
 
 A bare `#<dbref>` is only ever the object that holds that dbref now: if it was recycled to someone new, the old holder's pages are reached by their objid or their old name, never by the dbref. Only your own conversations are searched.
@@ -163,8 +163,8 @@ PAGE: End of list
 - [HAVEN](/reference/sharpmush-help/haven/#haven)
 - [NOSPOOF](/reference/sharpmush-help/nospoof/#nospoof)
 - [flags](/reference/sharpmush-help/flags/#flags)
-- [pagerecall()](/reference/sharpmush-help/pagerecall-function/#pagerecall)
-- [pageconversations()](/reference/sharpmush-help/pageconversations-function/#pageconversations)
+- [pagerecall()](/reference/sharpmush-help/page-functions/#pagerecall)
+- [pageconversations()](/reference/sharpmush-help/page-functions/#pageconversations)
 
 </nav>
 

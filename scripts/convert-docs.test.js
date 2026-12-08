@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { convertHelpContainers, convertInternalLinks, escapeArgumentTags, helpLookups, movedSectionAnchors, splitTopics, topicAnchors, topicIndexPage, topicPageName, useLinkData } from './convert-docs.js';
+import { convertHelpContainers, convertInternalLinks, escapeArgumentTags, helpLookups, splitTopics, topicAnchors, topicIndexPage, topicPageName, useLinkData } from './convert-docs.js';
 
 test('links a help topic in plain text', () => {
   assert.equal(convertInternalLinks('See [@lock].'), 'See [@lock](/reference/sharpmush-help/sharpcmd/#lock).');
@@ -229,22 +229,4 @@ test('a # line in code before the first topic is not a topic', () => {
   const { pages, indexes } = splitTopics({ sharpcode: '```\n# a comment\n```\n\n# A\n\nText.\n\n# B\n' });
   assert.deepEqual(indexes.sharpcode.map((entry) => [entry.names, entry.page, entry.id]), [[['A'], 'a', 'a'], [['B'], 'b', 'b']]);
   assert.equal(pages.a, '```\n# a comment\n```\n\n# A\n\nText.\n');
-});
-
-test('an article gathering functions gives each function section a page, and keeps the rest', () => {
-  const block = (article) => `<!-- help-article\n${JSON.stringify(article)}\n-->\n`;
-  const article = block({ lookup: 'channel functions', sections: [
-    { heading: 'cwho()', lookup: 'cwho()', aliases: ['cwhoall()'] },
-    { heading: 'cowner()', lookup: 'cowner()' },
-    { heading: 'Examples', lookup: 'channel functions examples' },
-  ] });
-  const { pages, sections } = splitTopics({
-    'channel-functions': `${article}# Channel functions\n\nIntro.\n\n## cwho()\n\nWho.\n\n### Example\n\nX.\n\n## cowner()\n\nOwner.\n\n## Examples\n\nBoth.\n`,
-    'config-command': `${block({ lookup: '@config', sections: [{ heading: '@config/set', lookup: '@config/set' }, { heading: '@config/save', lookup: '@config/save' }] })}# @config\n\n## @config/set\n\n## @config/save\n`,
-  });
-  assert.equal(pages['cwho-function'], '# cwho()\n# cwhoall()\n\nWho.\n\n## Example\n\nX.\n\n::: seealso\n- [channel functions]\n:::\n');
-  assert.equal(pages['channel-functions'], `${article}# Channel functions\n\nIntro.\n\n## Examples\n\nBoth.\n`);
-  assert.deepEqual(sections['channel-functions'].map((entry) => [entry.page, entry.id]), [['cwho-function', 'cwho'], ['cowner-function', 'cowner']]);
-  assert.equal(sections['config-command'], undefined);
-  assert.match(movedSectionAnchors(sections['channel-functions']), /<a class="help-topic-moved" id="cwho" href="\/reference\/sharpmush-help\/cwho-function\/"/);
 });
