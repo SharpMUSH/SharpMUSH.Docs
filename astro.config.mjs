@@ -28,7 +28,7 @@ export default defineConfig({
               { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'SharpMUSH Docs: guides for your next text world. Sharpie shows an illustrated world-building manual.' } },
               // A help collection's page (sharpfunc, sharpcmd, ...) keeps each topic's old heading id on the
               // link to the topic's own page, so a link such as sharpfunc/#image goes on to image()'s page.
-              { tag: 'script', content: "addEventListener('DOMContentLoaded',()=>{const id=decodeURIComponent(location.hash.slice(1));const a=id&&document.getElementById(id);if(a&&a.classList.contains('help-topic-moved'))location.replace(a.href)})" },
+              { tag: 'script', content: "addEventListener('DOMContentLoaded',()=>{let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const a=id&&document.getElementById(id);if(a&&a.classList.contains('help-topic-moved'))location.replace(a.href)})" },
           ],
           logo: { src : './src/assets/logo.svg' },
           customCss: ['./src/styles/colors.css', './src/styles/diagrams.css', './src/styles/help.css'],

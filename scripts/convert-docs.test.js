@@ -222,5 +222,11 @@ test('a link to a topic of a split collection goes to its own page, and the inde
   }
   const index = topicIndexPage('Functions', indexes.sharpfunc);
   assert.match(index, /^title: "Functions"$/m);
-  assert.match(index, /<a class="help-topic-moved" id="mid" href="\/reference\/sharpmush-help\/mid-function\/">mid\(\)<\/a> <span class="help-topic-aliases">\(also <code>midstr\(\)<\/code>\)<\/span>/);
+  assert.match(index, /<a class="help-topic-moved" id="mid" href="\/reference\/sharpmush-help\/mid-function\/">mid\(\)<\/a> <span class="help-topic-aliases">\(also <a class="help-topic-moved" id="midstr" href="\/reference\/sharpmush-help\/mid-function\/"><code>midstr\(\)<\/code><\/a>\)<\/span>/);
+});
+
+test('a # line in code before the first topic is not a topic', () => {
+  const { pages, indexes } = splitTopics({ sharpcode: '```\n# a comment\n```\n\n# A\n\nText.\n\n# B\n' });
+  assert.deepEqual(indexes.sharpcode.map((entry) => [entry.names, entry.page, entry.id]), [[['A'], 'a', 'a'], [['B'], 'b', 'b']]);
+  assert.equal(pages.a, '```\n# a comment\n```\n\n# A\n\nText.\n');
 });

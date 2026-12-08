@@ -185,24 +185,24 @@ function topicGroups(content) {
   const topics = [];
   let fenced = false;
   let previousHeading = false;
+  let group = null;
   let lines = [];
   for (const line of content.split('\n')) {
     if (/^[ \t]*```/.test(line)) fenced = !fenced;
     const heading = !fenced && line.replace(/\r$/, '').match(/^# (.+)/);
-    if (heading && !previousHeading && lines.some((l) => /^# /.test(l))) {
-      topics.push(lines);
-      lines = [];
+    if (heading && !previousHeading) {
+      if (group) {
+        topics.push({ ...group, lines });
+        lines = [];
+      }
+      group = { names: [] };
     }
+    if (heading) group.names.push(heading[1].trim());
     lines.push(line);
     previousHeading = Boolean(heading);
   }
-  if (lines.some((l) => /^# /.test(l))) topics.push(lines);
-  return topics.map((topicLines) => {
-    const first = topicLines.findIndex((l) => /^# /.test(l));
-    const names = [];
-    for (let i = first; i < topicLines.length && /^# /.test(topicLines[i]); i++) names.push(topicLines[i].slice(2).replace(/\r$/, '').trim());
-    return { names, content: topicLines.join('\n').replace(/\n*$/, '\n') };
-  });
+  if (group) topics.push({ ...group, lines });
+  return topics.map(({ names, lines: topicLines }) => ({ names, content: topicLines.join('\n').replace(/\n*$/, '\n') }));
 }
 
 // Names for punctuation that a slug drops, so @@ and } still get a page name.
@@ -232,9 +232,15 @@ export function topicPageName(title, taken = new Set()) {
 // heading id, with the aliases the game also finds it by.
 export function topicIndexPage(title, entries) {
   const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const ids = new Set(entries.map((entry) => entry.id).filter(Boolean));
   const items = entries.map(({ names, page, id }) => {
     const link = `<a class="help-topic-moved" ${id ? `id="${escape(id)}" ` : ''}href="/reference/sharpmush-help/${page}/">${escape(names[0])}</a>`;
-    const aliases = names.slice(1).map((name) => `<code>${escape(name)}</code>`).join(', ');
+    // An alias keeps the id its heading would have had, so an old link to it follows its topic too.
+    const aliases = names.slice(1).map((name) => {
+      const aliasId = slug(name);
+      const anchor = aliasId && !ids.has(aliasId) ? (ids.add(aliasId), ` id="${escape(aliasId)}"`) : '';
+      return `<a class="help-topic-moved"${anchor} href="/reference/sharpmush-help/${page}/"><code>${escape(name)}</code></a>`;
+    }).join(', ');
     return `<li>${link}${aliases ? ` <span class="help-topic-aliases">(also ${aliases})</span>` : ''}</li>`;
   });
   return [
