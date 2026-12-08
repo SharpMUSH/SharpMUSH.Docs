@@ -12,6 +12,7 @@ Converts the help files in `SharpMUSH-help/help` into Starlight-compatible docum
 - **Frontmatter generation**: Adds Starlight-compatible YAML frontmatter with title and description
 - **Heading level adjustment**: Converts H1 (`#`) to H2 (`##`) and H2 (`##`) to H3 (`###`) for better integration with Starlight navigation
 - **Link conversion**: Converts SharpMUSH-style internal links (`[help TOPIC|DISPLAY]`) to Starlight navigation links
+- **One page per topic**: a help file with no `help-article` block that holds several topics (`sharpfunc.md`, `sharpcmd.md`, `sharpmedia.md` and the rest) is a collection. Each of its topics gets a page of its own, named as the engine names a topic file: `image()` is `image-function`, `@dig` is `dig-command`, anything else its slug, with punctuation spelled out when the name would be empty or is taken (`@@` is `at-command`, `+help` is `plus-help`). These pages are left out of the sidebar. The collection's own page lists its topics; each link carries the id the topic's heading had when the whole collection was one page, and a script in the site's head follows it, so an old link such as `sharpfunc/#mid` reaches `mid-function`.
 - **Links by lookup**: A link goes to the page and heading whose `help-article` block names the topic as its lookup, an alias or a redirect, as the game finds it. Every page's `#` headings are lookups too, after the blocks; only a topic none of them names falls back to `doc-mappings.json`
 
 ### `index-headers.js`
@@ -26,11 +27,9 @@ Analyzes all documentation files to generate comprehensive header mappings:
 
 #### Link Conversion Examples
 
-- `[help ATTRIBUTE FLAGS|attribute flags]` → `[attribute flags](/reference/sharpmush-help/sharpattr/#attribute-flags)`
-- `[help @set|@set]` → `[@set](/reference/sharpmush-help/sharpcmd/#set)`
-- `[help nearby()|nearby()]` → `[nearby()](/reference/sharpmush-help/sharpfunc/#nearby)`
-- `[attribute flags2]` → `[attribute flags2](/reference/sharpmush-help/sharpattr/#attribute-flags2)`
-- `[nearby()]` → `[nearby()](/reference/sharpmush-help/sharpfunc/#nearby)`
+- `[help @set|@set]` → `[@set](/reference/sharpmush-help/set-command/#set)`
+- `[help nearby()|nearby()]` → `[nearby()](/reference/sharpmush-help/nearby-function/#nearby)`
+- `[nearby()]` → `[nearby()](/reference/sharpmush-help/nearby-function/#nearby)`
 
 ### Exclusions
 
@@ -47,7 +46,7 @@ The converter intelligently excludes certain patterns from conversion:
 
 #### Document Mapping
 
-The script automatically categorizes topics into appropriate documents:
+A topic no page names falls back to a collection by its name; the script categorizes topics into appropriate documents:
 
 - **sharpattr**: Attribute-related topics (ATTRIBUTE FLAGS, ATTRIBUTE TREES, etc.)
 - **sharpcmd**: Commands (topics starting with @)
@@ -58,7 +57,7 @@ The script automatically categorizes topics into appropriate documents:
 - **sharpchat**: Chat/channel topics
 - **sharpevents**: Event system topics
 - **sharphttp**: HTTP-related topics
-- **sharppueb**: Pueblo client topics
+- **sharpmedia**: HTML, command link and media topics
 - **sharpconf**: Configuration and other topics (fallback)
 
 #### File Titles
@@ -78,7 +77,7 @@ Document titles are mapped from filenames for consistency:
 | `sharphttp.md` | HTTP Features |
 | `sharplock.md` | Locks |
 | `sharpmail.md` | Mail System |
-| `sharppueb.md` | Pueblo Client |
+| `sharpmedia.md` | HTML and Media |
 | `sharptop.md` | Top-Level Topics |
 
 ## Usage

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { convertHelpContainers, convertInternalLinks, escapeArgumentTags, helpLookups, topicAnchors, useLinkData } from './convert-docs.js';
+import { convertHelpContainers, convertInternalLinks, escapeArgumentTags, helpLookups, splitTopics, topicAnchors, topicIndexPage, topicPageName, useLinkData } from './convert-docs.js';
 
 test('links a help topic in plain text', () => {
   assert.equal(convertInternalLinks('See [@lock].'), 'See [@lock](/reference/sharpmush-help/sharpcmd/#lock).');
@@ -185,4 +185,42 @@ test('a bracketed name the game can look up links in prose, however short or wha
   } finally {
     useLinkData({ mappings: {}, anchors: {}, lookups: {} });
   }
+});
+
+test('a collection of topics becomes one page per topic, named as the engine names topic files', () => {
+  const pages = {
+    sharpmedia: '# HTML\n\nTags.\n\n# image()\n\nA picture.\n\n## Example\n\n```\n# not a topic\n```\n\n# @sockset\n# @sockset/list\n\nSet.\n',
+    'tagwrap-function': '<!-- help-article\n{"lookup": "tagwrap()"}\n-->\n# tagwrap()\n\n# other\n',
+    html: '# html\n',
+  };
+  const { pages: split, indexes } = splitTopics(pages);
+  assert.deepEqual(Object.keys(split).sort(), ['html', 'html-2', 'image-function', 'sockset-command', 'tagwrap-function']);
+  assert.equal(split['image-function'], '# image()\n\nA picture.\n\n## Example\n\n```\n# not a topic\n```\n');
+  assert.deepEqual(indexes.sharpmedia, [
+    { names: ['HTML'], page: 'html-2', id: 'html' },
+    { names: ['image()'], page: 'image-function', id: 'image' },
+    { names: ['@sockset', '@sockset/list'], page: 'sockset-command', id: 'sockset' },
+  ]);
+});
+
+test('a topic whose name is punctuation, or taken, spells it out', () => {
+  const taken = new Set(['help', 'attrib_set-function']);
+  assert.equal(topicPageName('@@', taken), 'at-command');
+  assert.equal(topicPageName('}', taken), 'close-brace');
+  assert.equal(topicPageName('+help', taken), 'plus-help');
+  assert.equal(topicPageName('attrib_set#()', taken), 'attrib_set-hash-function');
+  assert.equal(topicPageName('@config attribs', taken), 'config-attribs-command');
+});
+
+test('a link to a topic of a split collection goes to its own page, and the index keeps old ids', () => {
+  const { pages, indexes } = splitTopics({ sharpfunc: '# abs()\n\nText.\n\n# mid()\n# midstr()\n\nMore.\n' });
+  useLinkData({ anchors: topicAnchors(pages), lookups: helpLookups(pages) });
+  try {
+    assert.equal(convertInternalLinks('[MIDSTR()]'), '[MIDSTR()](/reference/sharpmush-help/mid-function/#mid)');
+  } finally {
+    useLinkData({ mappings: {}, anchors: {}, lookups: {} });
+  }
+  const index = topicIndexPage('Functions', indexes.sharpfunc);
+  assert.match(index, /^title: "Functions"$/m);
+  assert.match(index, /<a class="help-topic-moved" id="mid" href="\/reference\/sharpmush-help\/mid-function\/">mid\(\)<\/a> <span class="help-topic-aliases">\(also <code>midstr\(\)<\/code>\)<\/span>/);
 });
