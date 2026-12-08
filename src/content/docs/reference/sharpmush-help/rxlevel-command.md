@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @rxlevel"
   "corpus": "help",
   "id": "rxlevel-command",
   "lookup": "@rxlevel",
+  "since": "0.9.0",
   "aliases": [
     "@txlevel",
     "@leveldefault"
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @rxlevel"
 }
 -->
 ## @rxlevel
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@rxlevel[/reset] <object>=<levels>`<br>
 `@txlevel[/reset] <object>=<levels>`<br>

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for IMAGE"
   "corpus": "help",
   "id": "image-attributes",
   "lookup": "IMAGE",
+  "since": "0.9.0",
   "aliases": ["Image Attributes", "IMAGE\\`BANNER", "IMAGE\\`ALT", "IMAGE\\`FOCAL"],
   "sections": [
     {"id": "setting", "heading": "Setting a picture", "lookup": "image setting"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for IMAGE"
 }
 -->
 ## IMAGE
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 SharpMUSH seeds four standard attributes that name a picture for an object. The engine never reads them; the web portal and the bundled softcode do -- a player's portrait on `look`, a room's banner on the Play page, the preview of where an exit leads, a thing's thumbnail -- and any game that wants a picture somewhere reads the same four names rather than inventing its own.
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_array()"
   "corpus": "help",
   "id": "json-array-function",
   "lookup": "json_array()",
+  "since": "0.9.0",
   "aliases": [
     "json_array"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for json_array()"
 }
 -->
 ## json_array()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `json_array([<list>[, <delimiter>]])`
 

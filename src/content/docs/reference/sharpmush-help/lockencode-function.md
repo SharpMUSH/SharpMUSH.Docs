@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lockencode()"
   "corpus": "help",
   "id": "lockencode-function",
   "lookup": "lockencode()",
+  "since": "1.0.0",
   "aliases": [
     "LOCKDECODE()",
     "LOCKCHECK()",
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for lockencode()"
 }
 -->
 ## lockencode()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `lockencode(<key>)`<br>
 `lockdecode(<encoded>)`<br>

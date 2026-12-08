@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for while()"
   "corpus": "help",
   "id": "while-function",
   "lookup": "while()",
+  "since": "0.9.0",
   "aliases": [
     "while"
   ],
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for while()"
 }
 -->
 ## while()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `while([<object>/]<eval attribute>, [<object>/]<condition attribute>, <list>, <stop>[, <delimiter>[, <output separator>]])`
 

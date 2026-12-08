@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## atan()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `atan(<tangent>[, <angle type>])`<br>
 `atan2(<number1>, <number2>[, <angle type>])`
 

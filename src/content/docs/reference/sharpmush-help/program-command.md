@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @program"
   "corpus": "help",
   "id": "program-command",
   "lookup": "@program",
+  "since": "1.0.0",
   "aliases": [
     "@quitprogram",
     "@dialect_program",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for @program"
 }
 -->
 ## @program
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@program <player>=<object>/<attribute>[:<message>]`<br>
 `@quitprogram[/quiet] [<player>]`

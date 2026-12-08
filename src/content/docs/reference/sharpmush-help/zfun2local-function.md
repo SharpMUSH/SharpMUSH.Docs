@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for zfun2local()"
   "corpus": "help",
   "id": "zfun2local-function",
   "lookup": "zfun2local()",
+  "since": "1.0.0",
   "aliases": [
     "ZFUN2()",
     "ZFUNLOCAL()",
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for zfun2local()"
 }
 -->
 ## zfun2local()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `zfun2([<zone>/]<attribute>[, <arg0>[, ... , <arg29>]])`<br>
 `zfunlocal([<zone>/]<attribute>[, <arg0>[, ...]])`<br>

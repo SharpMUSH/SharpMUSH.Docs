@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## nvcon()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `ncon(<object>)`<br>
 `nvcon(<object>)`
 

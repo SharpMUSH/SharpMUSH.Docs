@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for tone()"
   "corpus": "help",
   "id": "tone-function",
   "lookup": "tone()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for tone()"
 }
 -->
 ## tone()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `tone(<colour>, <text>)`
 

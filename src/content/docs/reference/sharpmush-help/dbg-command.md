@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for dbg"
   "corpus": "help",
   "id": "dbg-command",
   "lookup": "dbg",
+  "since": "1.1.2",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for dbg"
 }
 -->
 ## dbg
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `dbg[/verbose][/puppet] <command>`<br>
 `dbg/stop`

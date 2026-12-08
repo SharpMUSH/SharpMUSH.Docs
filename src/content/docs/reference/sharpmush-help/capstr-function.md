@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## capstr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `capstr(<string>)`
 
   Returns `<string>` with the first character capitalized.

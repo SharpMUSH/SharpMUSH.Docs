@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for delextract()"
   "corpus": "help",
   "id": "delextract-function",
   "lookup": "delextract()",
+  "since": "0.9.0",
   "aliases": [
     "delextract"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for delextract()"
 }
 -->
 ## delextract()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `delextract(<list>, <first>, <count>[, <delimiter>])`
 

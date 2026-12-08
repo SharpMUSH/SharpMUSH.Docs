@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## connect
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `connect <player> [<password>]`<br>
 `connect "<player with spaces>" [<password>]`<br>
 `connect guest`

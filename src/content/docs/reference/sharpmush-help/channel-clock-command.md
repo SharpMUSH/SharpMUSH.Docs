@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @channel clock"
   "corpus": "help",
   "id": "channel-clock-command",
   "lookup": "@channel clock",
+  "since": "0.9.0",
   "aliases": ["@channel/clock", "@clock"],
   "sections": [
     {"id": "locks", "heading": "The five locks", "lookup": "@channel clock locks"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @channel clock"
 }
 -->
 ## @channel clock
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@clock/join <channel>[=<lock>]`<br>
 `@clock/speak <channel>[=<lock>]`<br>

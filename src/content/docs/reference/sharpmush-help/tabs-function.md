@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for tabs()"
   "corpus": "help",
   "id": "tabs-function",
   "lookup": "tabs()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for tabs()"
 }
 -->
 ## tabs()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `tabs(<options>, <label1>, <content1>[, ... <labelN>, <contentN>][, <otherwise>])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @elock
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@elock <object>[=<key>]`<br>
 `@eunlock <object>`
 

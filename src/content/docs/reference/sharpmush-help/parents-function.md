@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for parents()"
   "corpus": "help",
   "id": "parents-function",
   "lookup": "parents()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## parents()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `parents(<object>[, <objids>])`
 

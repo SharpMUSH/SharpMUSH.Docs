@@ -7,6 +7,9 @@ sidebar:
 
 ## wikiquery()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `wikiquery(<condition>[, <condition>...])`
 
 Returns a space-separated list of the references of the published pages

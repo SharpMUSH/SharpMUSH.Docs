@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## pack()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `pack(<number>[, <radix>[, <baseconv digits>]])`
 
   Writes the integer `<number>` in base `<radix>`, which is 2 to 64 and defaults to 64. unpack() reads it back. The digits are:

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for nameq()"
   "corpus": "help",
   "id": "nameq-function",
   "lookup": "nameq()",
+  "since": "0.9.0",
   "aliases": [
     "nameq"
   ],
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for nameq()"
 }
 -->
 ## nameq()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `nameq(<register>)`<br>
 `nameq(<register>, <label>)`<br>

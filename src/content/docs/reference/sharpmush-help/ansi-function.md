@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ansi()"
   "corpus": "help",
   "id": "ansi-function",
   "lookup": "ansi()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -28,6 +29,9 @@ description: "SharpMUSH documentation for ansi()"
 }
 -->
 ## ansi()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `ansi(<codes>[ ... <codesN>], <string>)`<br>
 `ansi(<codes>, <string>, <codes2>, <string2>[, ...])`

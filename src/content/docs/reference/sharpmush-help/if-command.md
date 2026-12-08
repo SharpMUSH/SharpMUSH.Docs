@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @if"
   "corpus": "help",
   "id": "if-command",
   "lookup": "@if",
+  "since": "0.9.0",
   "aliases": [
     "@ifelse",
     "@skip"
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for @if"
 }
 -->
 ## @if
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@if <boolean>=<true>[, <false>]`<br>
 `@skip <boolean>=<false>`

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for totpos()"
   "corpus": "help",
   "id": "totpos-function",
   "lookup": "totpos()",
+  "since": "0.9.0",
   "aliases": [
     "totpos"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for totpos()"
 }
 -->
 ## totpos()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `totpos(<match>, <string>[, <type>[, <colour-aware>]])`
 

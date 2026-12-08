@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## edit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `edit(<string>, <search>, <replace>[, ... , <searchN>, <replaceN>])`
 
   For each given `<search>` and `<replace>` pair, edit() replaces all occurrences of `<search>` in `<string>` with the corresponding `<replace>`.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for restrictedexpr()"
   "corpus": "help",
   "id": "restrictedexpr",
   "lookup": "restrictedexpr()",
+  "since": "0.9.0",
   "aliases": [
     "restrictedexpr"
   ],
@@ -46,6 +47,9 @@ description: "SharpMUSH documentation for restrictedexpr()"
 }
 -->
 ## restrictedexpr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `restrictedexpr(<allowlist>,<expression>[,<input0>,...,<input9>])`
 

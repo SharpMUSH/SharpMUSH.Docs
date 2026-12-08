@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## dismiss
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `dismiss <object>`<br>
 `dismiss`
 

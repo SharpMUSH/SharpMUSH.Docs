@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @flag"
   "corpus": "help",
   "id": "flag-command",
   "lookup": "@flag",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for @flag"
 }
 -->
 ## @flag
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@flag <flag name>`<br>
 `@flag/list [<flag name pattern>]`<br>

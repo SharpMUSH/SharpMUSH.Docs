@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## isregexp()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `isregexp(<string>)`
 
   This function returns 1 if `<string>` is a valid regular expression, and 0 if it is not.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for trim()"
   "corpus": "help",
   "id": "trim-function",
   "lookup": "trim()",
+  "since": "0.9.0",
   "aliases": ["trimpenn()", "trimtiny()"],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "trim examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for trim()"
 }
 -->
 ## trim()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `trim(<string>[, <characters to trim>[, <trim style>]])`<br>
 `trimpenn(<string>[, <characters to trim>[, <trim style>]])`<br>
 `trimtiny(<string>[, <trim style>[, <characters to trim>]])`

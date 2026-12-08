@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## nand()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `nand(<boolean1>[, ... , <booleanN>])`<br>
 `ncand(<boolean1>[, ... , <booleanN>])`<br>
 `cnand(<boolean1>[, ... , <booleanN>])`

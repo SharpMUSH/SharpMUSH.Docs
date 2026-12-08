@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @retry"
   "corpus": "help",
   "id": "retry-command",
   "lookup": "@retry",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @retry"
 }
 -->
 ## @retry
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@retry <boolean>`<br>
 `@retry <boolean>=<arg0>[,...[,<argN>]]`

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## allof()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `allof(<expr>[, ... , <exprN>], <osep>)`<br>
 `allof(<expr>)`
 

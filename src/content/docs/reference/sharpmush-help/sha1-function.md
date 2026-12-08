@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for sha1()"
   "corpus": "help",
   "id": "sha1-function",
   "lookup": "sha1()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## sha1()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `sha1([<string>])`
 

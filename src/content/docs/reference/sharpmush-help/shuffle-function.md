@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## shuffle()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `shuffle(<list>[, <delimiter>[, <osep>]])`
 
   This function shuffles the order of the items of a list, returning a random permutation of its elements.

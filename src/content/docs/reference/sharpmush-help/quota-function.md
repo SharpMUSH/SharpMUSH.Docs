@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## quota()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `quota(<player>)`
 
   Returns the player's quota, the maximum number of objects they can create if quotas are in effect. Returns 99999 for players with the No_Quota @power, so it's safe to use in numerical comparisons.

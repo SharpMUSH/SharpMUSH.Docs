@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## max()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `max(<number1>[, ... , <numberN>])`
 
   This function returns the largest number in its list of arguments. It can take any number of arguments.

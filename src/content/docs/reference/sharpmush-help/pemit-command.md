@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @pemit"
   "corpus": "help",
   "id": "pemit-command",
   "lookup": "@pemit",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @pemit"
 }
 -->
 ## @pemit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@pemit[/<switches>] <object>=<message>`<br>
 `@pemit/list[/<switches>] <object list>=<message>`<br>

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## chr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `chr(<number>)`<br>
 `ord(<character>)`
 

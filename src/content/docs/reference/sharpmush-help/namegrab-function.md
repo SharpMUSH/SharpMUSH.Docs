@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## namegrab()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `namegrab(<dbref list>, <name>[, <delimiter>])`<br>
 `namegraball(<dbref list>, <name>[, <delimiter>])`
 

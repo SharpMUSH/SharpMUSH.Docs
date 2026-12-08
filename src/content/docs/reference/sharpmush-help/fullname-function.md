@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## fullname()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `fullname(<object>)`
 
   fullname() returns the full name of object `<object>`. It is identical to name() except that for exits, fullname() returns the complete exit name, including all aliases.

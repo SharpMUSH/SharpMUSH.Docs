@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for @toggle"
   "corpus": "help",
   "id": "toggle-command",
   "lookup": "@toggle",
+  "since": "1.0.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @toggle
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@toggle <object>=[!]<toggle> [[!]<toggle> ...]`<br>
 `@toggle/check [<object>]`<br>

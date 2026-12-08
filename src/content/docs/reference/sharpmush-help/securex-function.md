@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for securex()"
   "corpus": "help",
   "id": "securex-function",
   "lookup": "securex()",
+  "since": "0.9.0",
   "aliases": [
     "securex"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for securex()"
 }
 -->
 ## securex()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `securex(<string>[, <keep>])`
 

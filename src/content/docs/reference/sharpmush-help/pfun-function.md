@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for pfun()"
   "corpus": "help",
   "id": "pfun-function",
   "lookup": "pfun()",
+  "since": "0.9.0",
   "aliases": [
     "pfun"
   ],
@@ -30,6 +31,9 @@ description: "SharpMUSH documentation for pfun()"
 }
 -->
 ## pfun()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `pfun(<attribute>[, <arg0>[, ... , <arg29>]])`
 

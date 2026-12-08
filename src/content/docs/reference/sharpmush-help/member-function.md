@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## member()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `member(<list>, <word>[, <delimiter>])`
 
   member() returns the position where `<word>` first occurs in `<list>`. If `<word>` is not present in `<list>`, it returns 0. Elements of `<list>` are `<delimiter>`-separated, or space-separated if no `<delimiter>` is given.

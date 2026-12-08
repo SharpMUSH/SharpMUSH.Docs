@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for mask()"
   "corpus": "help",
   "id": "mask-function",
   "lookup": "mask()",
+  "since": "0.9.0",
   "aliases": [
     "mask"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for mask()"
 }
 -->
 ## mask()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `mask(<number>, <number>)`
 `mask(<number>, <number>[, <number>...], <operation>)`

@@ -4,9 +4,12 @@ description: "SharpMUSH documentation for hasarg()"
 ---
 
 <!-- help-article
-{"corpus":"help","id":"hasarg-function","lookup":"hasarg()","aliases":["hasarg"],"sections":[{"id":"examples","heading":"Examples","lookup":"hasarg examples"}]}
+{"corpus":"help","id":"hasarg-function","lookup":"hasarg()", "since": "0.9.0","aliases":["hasarg"],"sections":[{"id":"examples","heading":"Examples","lookup":"hasarg examples"}]}
 -->
 ## hasarg()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `hasarg(<name>[, <scope>])`
 

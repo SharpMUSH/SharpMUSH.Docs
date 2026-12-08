@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for setqm()"
   "corpus": "help",
   "id": "setqm-function",
   "lookup": "setqm()",
+  "since": "0.9.0",
   "aliases": [
     "SETRM()",
     "setqm",
@@ -33,6 +34,9 @@ description: "SharpMUSH documentation for setqm()"
 }
 -->
 ## setqm()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `setqm(<register1>, <value1>[, ... , <registerN>, <valueN>])`<br>
 `setrm(<register1>, <value1>[, ... , <registerN>, <valueN>][, <delimiter>])`

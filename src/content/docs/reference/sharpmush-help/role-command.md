@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @role"
   "corpus": "help",
   "id": "role-command",
   "lookup": "@role",
+  "since": "0.9.0",
   "aliases": ["@roles"],
   "sections": [
     {
@@ -53,6 +54,9 @@ description: "SharpMUSH documentation for @role"
 }
 -->
 ## @role
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 @role shows and manages roles: named sets of permissions that decide what an object may do, in the game and in the web portal. See [roles](/reference/sharpmush-help/roles/#roles) for how roles combine. The permissions themselves, the game's own permissions and overrides on one object or account are [@permission](/reference/sharpmush-help/permission-command/#permission).
 

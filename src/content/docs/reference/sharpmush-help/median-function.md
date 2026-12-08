@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## median()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `median(<number>[, ... , <numberN>])`
 
   Returns the median (the middlemost numerically) of its arguments.

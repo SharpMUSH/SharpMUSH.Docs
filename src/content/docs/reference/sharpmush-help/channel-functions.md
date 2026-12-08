@@ -14,18 +14,21 @@ description: "SharpMUSH documentation for Channel Functions"
       "id": "channels",
       "heading": "channels()",
       "lookup": "channels()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "cowner",
       "heading": "cowner()",
       "lookup": "cowner()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "cflags",
       "heading": "cflags()",
       "lookup": "cflags()",
+      "since": "0.9.0",
       "aliases": [
         "clflags()"
       ]
@@ -34,18 +37,21 @@ description: "SharpMUSH documentation for Channel Functions"
       "id": "cstatus",
       "heading": "cstatus()",
       "lookup": "cstatus()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "ctitle",
       "heading": "ctitle()",
       "lookup": "ctitle()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "cbuffer",
       "heading": "cbuffer()",
       "lookup": "cbuffer()",
+      "since": "0.9.0",
       "aliases": [
         "cdesc()",
         "cmsgs()",
@@ -56,42 +62,49 @@ description: "SharpMUSH documentation for Channel Functions"
       "id": "cmogrifier",
       "heading": "cmogrifier()",
       "lookup": "cmogrifier()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "cinfo",
       "heading": "cinfo()",
       "lookup": "cinfo()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "cwho",
       "heading": "cwho()",
       "lookup": "cwho()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "crecall",
       "heading": "crecall()",
       "lookup": "crecall()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "cbufferadd",
       "heading": "cbufferadd()",
       "lookup": "cbufferadd()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "clock",
       "heading": "clock()",
       "lookup": "clock()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "comalias",
       "heading": "comalias()",
       "lookup": "comalias()",
+      "since": "0.9.0",
       "aliases": [
         "comtitle()",
         "chanobj()"
@@ -101,18 +114,21 @@ description: "SharpMUSH documentation for Channel Functions"
       "id": "chanfind",
       "heading": "chanfind()",
       "lookup": "chanfind()",
+      "since": "1.0.0",
       "aliases": []
     },
     {
       "id": "chaninfo",
       "heading": "chaninfo()",
       "lookup": "chaninfo()",
+      "since": "1.0.0",
       "aliases": []
     },
     {
       "id": "chanuser",
       "heading": "chanuser()",
       "lookup": "chanuser()",
+      "since": "1.0.0",
       "aliases": [
         "chanusers()"
       ]
@@ -131,6 +147,9 @@ Functions inspect membership, privileges, history, and channel metadata. For cha
 
 ### channels()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `channels([<player>][,<type>])`
 
 - **channels()**: Lists channels visible to *\<player\>* (or me). If *\<type\>* is given, only shows channels of that type:
@@ -143,11 +162,17 @@ With the `mux_arguments` @config option on, as after a TinyMUX import, channels(
 
 ### cowner()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `cowner(<channel>)`
 
 - **cowner()**: Returns the dbref of *\<channel\>*'s owner
 
 ### cflags()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `cflags(<channel>[,<object>])`<br>
 `clflags(<channel>[,<object>])`
@@ -156,17 +181,26 @@ With the `mux_arguments` @config option on, as after a TinyMUX import, channels(
 
 ### cstatus()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `cstatus(<object>, <channel>)`
 
 - **cstatus()**: *\<object\>*'s standing on *\<channel\>*, as a space-separated list drawn from `OFF`, `ON`, `GAG`, `HIDE`, `MUTE` and `COMBINE`; an object that is not a member answers `OFF`. Both arguments are required, and SharpMUSH takes them object-first where PennMUSH takes them channel-first.
 
 ### ctitle()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `ctitle(<object>, <channel>)`
 
 - **ctitle()**: *\<object\>*'s @channel/title on *\<channel\>*, or nothing when it has none. Argument order matches cstatus(), object first.
 
 ### cbuffer()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `cbuffer(<channel>)`<br>
 `cdesc(<channel>)`<br>
@@ -177,11 +211,17 @@ With the `mux_arguments` @config option on, as after a TinyMUX import, channels(
 
 ### cmogrifier()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `cmogrifier(<channel>)`
 
 - **cmogrifier()**: the dbref of *\<channel\>*'s mogrifier, or nothing when none is set. See [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin).
 
 ### cinfo()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `cinfo(<channel>[,<field>])`
 
@@ -189,11 +229,17 @@ With the `mux_arguments` @config option on, as after a TinyMUX import, channels(
 
 ### cwho()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `cwho(<channel>[,<on|off|all>[,<skip gagged?>]])`
 
 - **cwho()**: The dbrefs of *\<channel\>*'s members, space separated. The second argument selects which: **on** (default) lists connected members, **off** lists the rest, and **all** lists everyone. Members hiding on the channel are treated as off unless you are a wizard or royalty or have the See_All power; things are always listed. A true third argument omits members who are gagging the channel.
 
 ### crecall()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `crecall(<channel>[,<lines>[,<start>[,<osep>[,<timestamps?>]]]])`
 
@@ -201,17 +247,26 @@ With the `mux_arguments` @config option on, as after a TinyMUX import, channels(
 
 ### cbufferadd()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `cbufferadd(<channel>,<message>[,<spoof?>])`
 
 - **cbufferadd()**: Appends *\<message\>* to *\<channel\>*'s recall buffer WITHOUT broadcasting it, for softcode that reconstructs history. You must be able to modify the channel. A true third argument attributes the line to the enactor instead of you.
 
 ### clock()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `clock(<channel>[/<locktype>][, <new lock>])`
 
 - **clock()**: The key of one of *\<channel\>*'s locks. The lock type is a suffix on the channel argument, one of `JOIN` (the default), `SPEAK`, `MOD`, `SEE` or `HIDE`; anything else answers `#-1 NO SUCH LOCK TYPE`. You must be able to decompile the channel. See [@CHANNEL CLOCK](/reference/sharpmush-help/channel-clock-command/#channel-clock).
 
 ### comalias()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `comalias(<object>,<channel>)`<br>
 `comtitle(<object>,<channel>)`<br>
@@ -227,6 +282,9 @@ comalias() and comtitle() answer only for objects you control; for anything else
 
 ### chanfind()
 
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
+
 `chanfind(<text>)`
 
 TinyMUX's. The name of the channel called *\<text\>*, or whose header or @channel/describe text is *\<text\>*, ignoring case. A channel's header is its name in angle brackets, as its messages begin. A channel that is not there, or that you cannot see, answers `#-1 CHANNEL NOT FOUND`.
@@ -237,6 +295,9 @@ Public
 ```
 
 ### chaninfo()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `chaninfo(<channel>, <field>)`
 
@@ -255,6 +316,9 @@ Another field answers `#-1 INVALID FIELD`, and a channel you cannot see `#-1 CHA
 ```
 
 ### chanuser()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `chanuser(<channel>, <object>, <field>)`<br>
 `chanusers(<channel>[, <delimiter>[, <field>[, <offset>[, <limit>]]]])`

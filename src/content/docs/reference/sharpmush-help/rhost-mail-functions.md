@@ -14,12 +14,14 @@ description: "SharpMUSH documentation for RhostMUSH Mail Functions"
       "id": "mailquick",
       "heading": "mailquick()",
       "lookup": "mailquick()",
+      "since": "1.0.0",
       "aliases": []
     },
     {
       "id": "mailquota",
       "heading": "mailquota()",
       "lookup": "mailquota()",
+      "since": "1.0.0",
       "aliases": [
         "msizetot()"
       ]
@@ -28,12 +30,14 @@ description: "SharpMUSH documentation for RhostMUSH Mail Functions"
       "id": "mailread",
       "heading": "mailread()",
       "lookup": "mailread()",
+      "since": "1.0.0",
       "aliases": []
     },
     {
       "id": "foldercurrent",
       "heading": "foldercurrent()",
       "lookup": "foldercurrent()",
+      "since": "1.0.0",
       "aliases": [
         "folderlist()"
       ]
@@ -49,6 +53,9 @@ In the examples, Bob's inbox holds three messages from Alice (one read, one unre
 
 ### mailquick()
 
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
+
 `mailquick(<player>[, <folder>[, <type>]])`
 
 Counts of the messages in *\<folder\>*, the current folder when it is empty. Type 0, the default, gives total, new, unread, old, marked and saved. Type 1 gives old, new and marked, with the marked among the old; type 2 the total; type 3 old, new and marked, with the marked apart. A folder that does not exist counts nothing. For a player you do not control, every count is -1.
@@ -59,6 +66,9 @@ Counts of the messages in *\<folder\>*, the current folder when it is empty. Typ
 ```
 
 ### mailquota()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `mailquota(<player>[, <type>])`<br>
 `msizetot()`
@@ -73,6 +83,9 @@ Counts of the messages in *\<folder\>*, the current folder when it is empty. Typ
 
 ### mailread()
 
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
+
 `mailread(<player>, <message>, <type>[, <mark>])`
 
 One part of a message in the player's current folder. *\<message\>* is its number, or `new`, `unread` or `both` for the first unread one. Types: `B` text, `I` number, `S` subject, `F` sender's name, `T` recipient's name, `D` date, `C` 1 if the sender is connected, `G` NEW, OLD or MARKED, `?` FORWARD or nothing, `K` size, `U` nothing. Another type lists the letters. A true *\<mark\>* marks the message read and gives nothing.
@@ -83,6 +96,9 @@ One part of a message in the player's current folder. *\<message\>* is its numbe
 ```
 
 ### foldercurrent()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `foldercurrent(<player>[, <shared>])`<br>
 `folderlist(<player>)`

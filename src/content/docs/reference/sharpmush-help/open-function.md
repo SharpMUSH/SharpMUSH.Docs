@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## open()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `open(<exit name>[, <destination>[, <source>[, <dbref>]]])`
 
   This function attempts to open an exit named `<exit name>`. The exit will be opened in the room `<source>`, if given, or the caller's current location if no `<source>` is specified.

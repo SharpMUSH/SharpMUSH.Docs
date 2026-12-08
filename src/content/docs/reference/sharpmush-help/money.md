@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## Money
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
   SharpMUSH has no money system. Players get no starting money or daily allowance, and queued commands and building cost nothing.
 
   Giving pennies with "give" is refused, and the "buy" command does not buy anything. The `@cost`, `@payment` and `@pricelist` attributes can be set but nothing uses them.

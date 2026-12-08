@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @progreset"
   "corpus": "help",
   "id": "progreset-command",
   "lookup": "@progreset",
+  "since": "1.0.0",
   "aliases": [
     "@rhost_progreset"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @progreset"
 }
 -->
 ## @progreset
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@progreset <player>[=<prompt>]`
 

@@ -7,6 +7,9 @@ sidebar:
 
 ## MUX Comsys
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `addcom <alias>=<channel>`<br>
 `delcom <alias>`<br>
 `comlist`<br>

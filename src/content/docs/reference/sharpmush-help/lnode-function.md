@@ -7,6 +7,9 @@ sidebar:
 
 ## lnode()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `lnode(<content>, <children>[, <delimiter>])`
 
 [NODE()](/reference/sharpmush-help/node-function/#node) with its children given as one list, split on *&lt;delimiter&gt;* (a space when none is given). Each child is text, a layout or another node. Used on its own, lnode() draws a tree with *&lt;content&gt;* at the top; an empty list draws *&lt;content&gt;* alone.

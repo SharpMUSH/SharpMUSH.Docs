@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for randpos()"
   "corpus": "help",
   "id": "randpos-function",
   "lookup": "randpos()",
+  "since": "1.0.0",
   "aliases": [
     "randpos"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for randpos()"
 }
 -->
 ## randpos()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `randpos(<match>, <string>)`
 

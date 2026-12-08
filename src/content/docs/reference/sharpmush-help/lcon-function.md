@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lcon()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lcon(<object>[, <type>])`
 
   Returns a list of the dbrefs of objects which are located in `<object>`, the most recent arrival first.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lexits()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lexits(<room>)`
 
   Returns a list of the dbrefs of exits in a room.

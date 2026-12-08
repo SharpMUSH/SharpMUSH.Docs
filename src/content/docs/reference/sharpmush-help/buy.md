@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## buy
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `buy <item>[ from <vendor>][ for <cost>]`
 
 SharpMUSH does not track money, so buy only says so, as [money()](/reference/sharpmush-help/money-function/#money) does: "The buy command is not supported. SharpMUSH does not track money or pennies." It reads no PRICELIST, checks no @lock/pay and runs no @buy attributes. See [compatibility economy](/reference/sharpmush-help/compatibility-economy/#compatibility-economy).

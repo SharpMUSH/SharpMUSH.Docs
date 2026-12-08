@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## zfun()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `zfun(<attribute>[, <arg0>[, <arg1>[, ... , <arg29>]]])`<br>
 `zfun(<zone>/<attribute>[, <arg0>[, <arg1>[, ... , <arg29>]]])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## sin()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `sin(<angle>[, <angle type>])`
 
   Returns the sine of `<angle>`, which should be expressed in the given angle type, or radians by default.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @message"
   "corpus": "help",
   "id": "message-command",
   "lookup": "@message",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "switches", "heading": "Switches", "lookup": "@message switches", "aliases": ["@message/noeval", "@message/spoof", "@message/remit", "@message/oemit", "@message/nospoof", "@message/silent", "@message/noisy", "@message/say", "@message/pose", "@message/semipose", "@message/emit"]},
@@ -34,6 +35,9 @@ description: "SharpMUSH documentation for @message"
 }
 -->
 ## @message
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@message[/<switches>] <recipients>=<defmsg>,[<obj>/]<attr>[,<arg0>[, ... , <arg29>]]]`
 

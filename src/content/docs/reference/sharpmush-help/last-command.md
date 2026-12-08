@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @last"
   "corpus": "help",
   "id": "last-command",
   "lookup": "@last",
+  "since": "1.0.0",
   "aliases": [
     "@dialect_last"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @last"
 }
 -->
 ## @last
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@last [<player>]`
 

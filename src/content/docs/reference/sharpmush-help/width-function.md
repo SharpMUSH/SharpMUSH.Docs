@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## width()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `width(<player|descriptor>[, <default>])`<br>
 `height(<player|descriptor>[, <default>])`
 

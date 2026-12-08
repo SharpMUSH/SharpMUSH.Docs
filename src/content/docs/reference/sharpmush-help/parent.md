@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Parents"
   "corpus": "help",
   "id": "parent",
   "lookup": "parent",
+  "since": "0.9.0",
   "aliases": [
     "PARENTS",
     "OBJECT PARENTS"
@@ -43,6 +44,9 @@ description: "SharpMUSH documentation for Parents"
 }
 -->
 ## Parents
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 Objects may have "parent" objects, from which they can inherit attributes. Once an object is given a parent, it may use the attributes on the parent just as if the attributes were on the object itself, including checking for `$-commands`. Use the `@parent` command to change the parent of an object.
 

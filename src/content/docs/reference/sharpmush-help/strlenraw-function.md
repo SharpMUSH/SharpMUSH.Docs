@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for strlenraw()"
   "corpus": "help",
   "id": "strlenraw-function",
   "lookup": "strlenraw()",
+  "since": "0.9.0",
   "aliases": [
     "strlenraw"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for strlenraw()"
 }
 -->
 ## strlenraw()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `strlenraw(<string>)`
 

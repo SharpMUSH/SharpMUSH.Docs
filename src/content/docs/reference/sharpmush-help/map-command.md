@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @map
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@map[/<switches>] <object>[/<attribute>]=<list>`
 
 Runs an attribute once for each element of `<list>`, as [@dolist](/reference/sharpmush-help/dolist-command/#dolist) does, but passing the element as `%0` rather than substituting it into the command text. The attribute is named as `<object>/<attribute>`.

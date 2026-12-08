@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## stext()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `slev()`<br>
 `stext([<n>])`<br>
   `%$<n>`

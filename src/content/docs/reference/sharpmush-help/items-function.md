@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## items()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `items(<list>, <delim>)`
 
   items() counts the number of items in a list using an arbitrary `<delim>`. Null items are counted, so:

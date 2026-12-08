@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## xvplayers()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `xplayers(<object>, <start>, <count>)`<br>
 `xvplayers(<object>, <start>, <count>)`
 

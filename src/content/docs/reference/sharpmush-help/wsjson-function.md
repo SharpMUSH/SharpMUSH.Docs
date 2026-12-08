@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for wsjson()"
   "corpus": "help",
   "id": "wsjson-function",
   "lookup": "wsjson()",
+  "since": "1.0.3",
   "aliases": [],
   "sections": [
     {"id": "delivery", "heading": "What each reader gets", "lookup": "wsjson() delivery"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for wsjson()"
 }
 -->
 ## wsjson()
+
+<p class="help-since">Since SharpMUSH 1.0.3</p>
+
 
 `wsjson(<json>[, <default>])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for center()"
   "corpus": "help",
   "id": "center-function",
   "lookup": "center()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "center examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for center()"
 }
 -->
 ## center()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `center(<string>, <width>[, <fill>[, <rightfill>]])`
 
 This function will center `<string>` within a field `<width>` characters wide, using the `<fill>` string for padding on the left side of the string, and `<rightfill>` for padding on the right side. Each fill starts from its first character. Without `<rightfill>`, the right side is `<fill>` laid out the same way and then reversed. `<fill>` defaults to a space if neither `<fill>` nor `<rightfill>` are specified.

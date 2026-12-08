@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## shr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `shr(<number>, <count>)`
 
   Performs a rightwards bit-shift on `<number>`, shifting it `<count>` times. This is equivalent to div(`<number>`, power(2, `<count>`), but much faster.

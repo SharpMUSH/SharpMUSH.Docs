@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for soundex()"
   "corpus": "help",
   "id": "soundex-function",
   "lookup": "soundex()",
+  "since": "0.9.0",
   "aliases": [
     "soundex"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for soundex()"
 }
 -->
 ## soundex()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `soundex(<word>[, <hash type>])`
 

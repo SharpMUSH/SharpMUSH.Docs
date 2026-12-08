@@ -7,6 +7,9 @@ sidebar:
 
 ## wikicategory()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `wikicategory(<category>)`
 
 Returns a space-separated list of the references of the published pages in a

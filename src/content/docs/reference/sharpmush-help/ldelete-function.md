@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## ldelete()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `ldelete(<list>, <position(s)>[, <delimiter>[, <osep>]])`
 
   This function deletes the element(s) of `<list>` at the given `<position(s)>`. Elements of `<list>` are separated by `<delimiter>`, which defaults to a space. Null items are counted, as in 'items()'. Elements of `<position(s)>` must be numeric, and are always separated by a space, not by `<delimiter>`. Elements of the returned list are separated by `<osep>`, which defaults to the `<delimiter>`.

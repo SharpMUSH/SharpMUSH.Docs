@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Flags Overview"
   "corpus": "help",
   "id": "flags",
   "lookup": "flags",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for Flags Overview"
 }
 -->
 ## Flags
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 Flags give objects certain abilities or qualities. For example, a wizard player has wiz powers because s/he has the WIZARD flag set.
 

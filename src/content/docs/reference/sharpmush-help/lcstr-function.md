@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lcstr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lcstr(<string>)`<br>
 `lcstr2(<string>)`
 

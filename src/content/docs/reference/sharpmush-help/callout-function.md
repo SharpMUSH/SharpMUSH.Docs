@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for callout()"
   "corpus": "help",
   "id": "callout-function",
   "lookup": "callout()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for callout()"
 }
 -->
 ## callout()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `callout(<kind>, <body>[, <title>])`
 

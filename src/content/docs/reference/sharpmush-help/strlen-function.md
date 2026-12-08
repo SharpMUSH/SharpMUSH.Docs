@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## strlen()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `strlen(<string>[, <count controls>])`
 
   Returns terminal display columns, ignoring markup. Wide CJK characters count as two columns and combining marks add no columns. Use [GRAPHEMECOUNT()](/reference/sharpmush-help/graphemecount-function/#graphemecount) to count whole grapheme clusters.

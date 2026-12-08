@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for move()"
   "corpus": "help",
   "id": "move-function",
   "lookup": "move()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## move()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `move(<object>, <direction>)`
 

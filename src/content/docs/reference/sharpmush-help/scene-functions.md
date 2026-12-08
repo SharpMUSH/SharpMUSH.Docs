@@ -11,15 +11,15 @@ description: "SharpMUSH documentation for Scene Functions"
   "aliases": [],
   "listedIn": ["function list objects"],
   "sections": [
-    {"id": "scene", "heading": "scene()", "lookup": "scene()", "aliases": []},
-    {"id": "scenelist", "heading": "scenelist()", "lookup": "scenelist()", "aliases": []},
+    {"id": "scene", "heading": "scene()", "lookup": "scene()", "since": "0.9.0", "aliases": []},
+    {"id": "scenelist", "heading": "scenelist()", "lookup": "scenelist()", "since": "0.9.0", "aliases": []},
     {"id": "scenelist-members", "heading": "Scenes by Member", "lookup": "scenelist members", "aliases": ["scenelist mine", "scenelist shared"]},
-    {"id": "scenewhere", "heading": "scenewhere()", "lookup": "scenewhere()", "aliases": []},
-    {"id": "sceneposes", "heading": "sceneposes()", "lookup": "sceneposes()", "aliases": []},
-    {"id": "scenepose", "heading": "scenepose()", "lookup": "scenepose()", "aliases": []},
-    {"id": "scenemembers", "heading": "scenemembers()", "lookup": "scenemembers()", "aliases": []},
-    {"id": "scenemember", "heading": "scenemember()", "lookup": "scenemember()", "aliases": []},
-    {"id": "scenefocus", "heading": "scenefocus()", "lookup": "scenefocus()", "aliases": []}
+    {"id": "scenewhere", "heading": "scenewhere()", "lookup": "scenewhere()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneposes", "heading": "sceneposes()", "lookup": "sceneposes()", "since": "0.9.0", "aliases": []},
+    {"id": "scenepose", "heading": "scenepose()", "lookup": "scenepose()", "since": "0.9.0", "aliases": []},
+    {"id": "scenemembers", "heading": "scenemembers()", "lookup": "scenemembers()", "since": "0.9.0", "aliases": []},
+    {"id": "scenemember", "heading": "scenemember()", "lookup": "scenemember()", "since": "0.9.0", "aliases": []},
+    {"id": "scenefocus", "heading": "scenefocus()", "lookup": "scenefocus()", "since": "0.9.0", "aliases": []}
   ]
 }
 -->
@@ -39,6 +39,9 @@ These functions read the Scene System's records and change nothing. A scene can 
 The [scene type functions](/reference/sharpmush-help/scene-type-functions/#scene-type-and-detail-functions) read the pose types and scene details. The [scene write functions](/reference/sharpmush-help/scene-write-functions/#scene-write-functions) change scenes.
 
 ### scene()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scene(<id>[, <field>])`
 
@@ -65,6 +68,9 @@ Any other key the scene holds, such as `title` or `summary` (the pitch), reads a
 Output: Harbour Night
 
 ### scenelist()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scenelist([<filter>][, <from>, <to>])`
 `scenelist(room[, <room>])`
@@ -108,17 +114,26 @@ Output: 40 31 12
 
 ### scenewhere()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `scenewhere(<room>[, <player>])`
 
 The id of the active scene in `<room>`, or `#-1 NOT FOUND` when there is none. `here` names the room you are in. A room running several scenes answers the one with the latest activity; with `<player>`, the one there that player is focused on comes first. [scenelist()](/reference/sharpmush-help/scene-functions/#scenelist) with `room` lists them all.
 
 ### sceneposes()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `sceneposes(<scene>[, <author>][, <count>])`
 
 The ids of a scene's poses in their order, separated by spaces, deleted poses included. `<author>` keeps only that player's poses, and `<count>` only the last that many. A count that is not a whole number above 0 is `#-1 BAD ARGUMENT FORMAT TO SCENEPOSES`.
 
 ### scenepose()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scenepose(<scene>, <pose id>[, <field>])`
 
@@ -137,17 +152,26 @@ Anything else is `#-1 UNKNOWN POSE FIELD`.
 
 ### scenemembers()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `scenemembers(<scene>[, <role>])`
 
 The dbrefs of a scene's members, separated by spaces, or only those with `<role>`. A member whose object is gone is listed by name.
 
 ### scenemember()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `scenemember(<scene>, <player>[, <field>])`
 
 One field of a player's membership; `role` when no field is given. The others are `showas` (their name in the scene, empty for their own), `current` (1 when the scene is their focus), `grantedat` (when they joined, in UTC milliseconds) and `name`. Anything else is `#-1 UNKNOWN MEMBER FIELD`, and a player who is not a member is `#-1 NOT FOUND`.
 
 ### scenefocus()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scenefocus(<player>)`
 

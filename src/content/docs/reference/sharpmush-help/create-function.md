@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## create()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `create(<object>[, <cost>[, <dbref>]])`
 
    This function creates an object with name `<object>`, and returns the dbref number of the created object. It returns #-1 on error. The `<cost>` argument is accepted but ignored.

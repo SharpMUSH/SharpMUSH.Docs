@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## spellnum()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `spellnum(<number>)`
 
   Given a number, return its written-out representation in words.

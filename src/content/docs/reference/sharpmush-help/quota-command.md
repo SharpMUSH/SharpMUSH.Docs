@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @quota"
   "corpus": "help",
   "id": "quota-command",
   "lookup": "@quota",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -26,6 +27,9 @@ description: "SharpMUSH documentation for @quota"
 }
 -->
 ## @quota
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@quota [<player>]`
 

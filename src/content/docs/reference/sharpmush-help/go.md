@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## go
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `go[to] <direction>`<br>
 `go[to] home`<br>
 `move <direction>`<br>

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## if()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `if(<condition>, <true expression>[, <false expression>])`<br>
 `ifelse(<condition>, <true expression>[, <false expression>])`
 

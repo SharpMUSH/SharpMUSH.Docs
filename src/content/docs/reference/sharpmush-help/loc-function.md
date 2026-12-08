@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## loc()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `loc(<object>)`
 
   For things and players, loc() returns the dbref of the object which contains `<object>`. For rooms, it returns the drop-to, if one is set, or #-1 otherwise. For exits, it returns the destination (the source is an exits home()). This will be #-1 for unlinked exits, #-2 for variable exits, and #-3 for exits @linked to "home".

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for formdecode()"
   "corpus": "help",
   "id": "formdecode-function",
   "lookup": "formdecode()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "formdecode() examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for formdecode()"
 }
 -->
 ## formdecode()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `formdecode(<string>[, <paramname>[, <osep>]])`
 

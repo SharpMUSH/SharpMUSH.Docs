@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## ATTRIB_SET
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `&<attr> <object>[=<value>]`<br>
 `@_<attr> <object>[=<value>]`<br>
 `ATTRIB_SET/<attr> <object>=<value>`

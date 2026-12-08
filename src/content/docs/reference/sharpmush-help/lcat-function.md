@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lcat()"
   "corpus": "help",
   "id": "lcat-function",
   "lookup": "lcat()",
+  "since": "0.9.0",
   "aliases": [
     "lcat"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for lcat()"
 }
 -->
 ## lcat()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `lcat(<list>[, <delimiter>[, <osep>]])`
 

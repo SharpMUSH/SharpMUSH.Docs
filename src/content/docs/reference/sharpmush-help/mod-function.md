@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## mod()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `modulo(<number>, <number>[, ..., <numberN>])`<br>
 `remainder(<number>, <number>[, ..., <numberN>])`
 

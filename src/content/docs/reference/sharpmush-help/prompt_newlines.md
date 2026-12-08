@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## PROMPT_NEWLINES
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `PROMPT_NEWLINES [1|0]`
 
 This socket-level command is used to indicate whether a newline should be sent after the telnet GOAHEAD code issued by @prompt/prompt() to telnet-capable clients. By default, in order to maximize portability, newlines are sent.

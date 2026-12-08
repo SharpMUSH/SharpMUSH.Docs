@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for sandbox()"
   "corpus": "help",
   "id": "sandbox-function",
   "lookup": "sandbox()",
+  "since": "1.0.0",
   "aliases": [
     "sandbox"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for sandbox()"
 }
 -->
 ## sandbox()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `sandbox(<expression>, <functions>[, <unknown>[, <user functions>[, <allow>]]])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for pushregs()"
   "corpus": "help",
   "id": "pushregs-function",
   "lookup": "pushregs()",
+  "since": "1.0.0",
   "aliases": [
     "pushregs"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for pushregs()"
 }
 -->
 ## pushregs()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `pushregs(<number>)`<br>
 `pushregs(<changes>)`

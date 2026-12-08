@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## nor()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `nor(<boolean1>[, ... , <booleanN>])`<br>
 `ncor(<boolean1>[, ... , <booleanN>])`
 

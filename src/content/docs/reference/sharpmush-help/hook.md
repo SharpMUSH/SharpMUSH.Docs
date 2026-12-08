@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @hook"
   "corpus": "help",
   "id": "hook",
   "lookup": "@hook",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "override-extend", "heading": "Overriding and extending", "lookup": "@hook override and extend"},
@@ -56,6 +57,9 @@ description: "SharpMUSH documentation for @hook"
 }
 -->
 ## @hook
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@hook/<switch> <command>[=<object>[, <attribute>]]`<br>
 `@hook/list [<command>]`

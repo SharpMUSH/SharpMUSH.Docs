@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for citer()"
   "corpus": "help",
   "id": "citer-function",
   "lookup": "citer()",
+  "since": "0.9.0",
   "aliases": [
     "citer"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for citer()"
 }
 -->
 ## citer()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `citer(<string>, <pattern>[, <output separator>])`
 

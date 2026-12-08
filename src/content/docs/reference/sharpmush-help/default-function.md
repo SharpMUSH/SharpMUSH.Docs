@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## default()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `default([<obj>/]<attr>[, ... ,[<objN>]/<attrN>], <default>)`
 
   This function returns the value of the first `<obj>`/`<attr>` that exists, as if retrieved via the get() function. If none of them exists, it evaluates `<default>` and returns that; `<default>` is only evaluated then. An attribute you may not read is refused with `#-1 NO PERMISSION TO GET ATTRIBUTE`, not answered with `<default>`. Note further than an empty attribute counts as an existing attribute.

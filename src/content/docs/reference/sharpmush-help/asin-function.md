@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## asin()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `asin(<sine>[, <angle type>])`
 
   Returns the angle with the given `<sine>` (arc-sine), with the angle expressed in the given `<angle type>`, or radians by default.

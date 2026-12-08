@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @trigger"
   "corpus": "help",
   "id": "trigger-command",
   "lookup": "@trigger",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -33,6 +34,9 @@ description: "SharpMUSH documentation for @trigger"
 }
 -->
 ## @trigger
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@trigger[/<switches>] <object>/<attribute>[=<arg0>, ..., <arg29>]`<br>
 `@trigger/match[/<switches>] <object>/<attribute>=<string>`<br>

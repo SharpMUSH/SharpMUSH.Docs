@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## stripaccents()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `stripaccents(<string>[, <smart>])`
 
   Returns the string with accented characters converted to non-accented. As with the accent() function, this assumes the ISO 8859-1 character set.

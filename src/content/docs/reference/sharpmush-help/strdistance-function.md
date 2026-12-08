@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for strdistance()"
   "corpus": "help",
   "id": "strdistance-function",
   "lookup": "strdistance()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "limits", "heading": "Empty inputs and limits", "lookup": "strdistance limits"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for strdistance()"
 }
 -->
 ## strdistance()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `strdistance(<source>, <target>[, <ignore case>[, <transpositions>]])`
 

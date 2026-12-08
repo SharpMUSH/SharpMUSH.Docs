@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## syntaxdiagnostics()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `syntaxdiagnostics(<object>/<attribute>[, function|command])`
 
   Reads stored softcode without evaluating it and returns a JSON array of parser diagnostics. Each

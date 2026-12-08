@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lsearch()"
   "corpus": "help",
   "id": "lsearch-function",
   "lookup": "lsearch()",
+  "since": "0.9.0",
   "aliases": [
     "NLSEARCH()",
     "SEARCH()",
@@ -45,6 +46,9 @@ description: "SharpMUSH documentation for lsearch()"
 }
 -->
 ## lsearch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `lsearch(<player>[, ... , <classN>, <restrictionN>])`<br>
 `nlsearch(<player>[, ... , <classN>, <restrictionN>])`<br>

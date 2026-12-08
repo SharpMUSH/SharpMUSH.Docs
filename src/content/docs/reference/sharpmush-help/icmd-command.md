@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @icmd"
   "corpus": "help",
   "id": "icmd-command",
   "lookup": "@icmd",
+  "since": "1.0.0",
   "aliases": [
     "@dialect_icmd"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @icmd"
 }
 -->
 ## @icmd
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@icmd[/disable|/ignore] <player>=<command>, !<command>, ...`<br>
 `@icmd/<on|off|check|clear> <player>`<br>

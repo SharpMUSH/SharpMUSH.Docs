@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for foreach()"
   "corpus": "help",
   "id": "foreach-function",
   "lookup": "foreach()",
+  "since": "0.9.0",
   "aliases": [
     "foreach"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for foreach()"
 }
 -->
 ## foreach()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `foreach([<object>/]<attribute>, <string>[, <start>[, <end>]])`
 

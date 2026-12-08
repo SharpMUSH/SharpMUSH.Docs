@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## create
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `create <character> <password>`
 
 Creates a character, links it to the account you are logged in to, and connects you to it. Only works in account mode, which [login](/reference/sharpmush-help/login/#login) and [register](/reference/sharpmush-help/register/#register) put you in. To add a character that already exists, use [claim](/reference/sharpmush-help/claim/#claim).

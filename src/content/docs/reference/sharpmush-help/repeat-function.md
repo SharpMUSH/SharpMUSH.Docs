@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## repeat()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `repeat(<string>, <number>)`
 
   This function simply repeats `<string>`, `<number>` times. No spaces are inserted between each repetition.

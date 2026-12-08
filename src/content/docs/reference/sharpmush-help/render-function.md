@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## render()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `render(<string>, <formats>)`
 
   This function renders the given `<string>` into a given format. Most useful when coding bots, or inserting text into an SQL database to display on a website. `<formats>` is a space-separated list of one or more of the following:

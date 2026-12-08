@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## and()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `and(<boolean1>[, <boolean2>, ... , <booleanN>])`<br>
 `cand(<boolean1>[, <boolean2>, ... , <booleanN>])`
 

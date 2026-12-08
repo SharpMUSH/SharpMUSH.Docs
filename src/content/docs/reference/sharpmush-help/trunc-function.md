@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## trunc()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `trunc(<string>)`
 
   This function truncates floating point numbers to integers. It can also be used to return the leading numeric prefix of a string. If `<string>` does not start with a number, 0 is returned.

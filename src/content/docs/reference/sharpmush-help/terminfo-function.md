@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for terminfo()"
   "corpus": "help",
   "id": "terminfo-function",
   "lookup": "terminfo()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "capabilities", "heading": "Capabilities", "lookup": "terminfo capabilities"},
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for terminfo()"
 }
 -->
 ## terminfo()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `terminfo(<player|descriptor>)`<br>
 `terminfo(<part>[, ... , <partN>])`
 

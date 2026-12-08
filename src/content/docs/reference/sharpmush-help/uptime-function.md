@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## uptime()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `UPTIME([<type>[, <precision>]])`
 
   This function returns the time, as a number of seconds, that something happend (or will happen). Exactly what is returned depends on the given `<type>`, which should be one of:

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @hide
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@hide[/<switch>] <descriptor>`<br>
 `@hide[/<switch>] [<player>]`
 

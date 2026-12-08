@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @force"
   "corpus": "help",
   "id": "force-command",
   "lookup": "@force",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -28,6 +29,9 @@ description: "SharpMUSH documentation for @force"
 }
 -->
 ## @force
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@force[/noeval][/inline] <object>=<action list>`
 

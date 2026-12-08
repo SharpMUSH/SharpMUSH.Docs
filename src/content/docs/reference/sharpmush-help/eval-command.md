@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for @eval"
   "corpus": "help",
   "id": "eval-command",
   "lookup": "@eval",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @eval
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@eval <expression>`
 

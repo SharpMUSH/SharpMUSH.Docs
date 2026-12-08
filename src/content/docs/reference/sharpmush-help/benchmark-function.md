@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## benchmark()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `benchmark(<expression>, <number>[, <sendto>])`
 
   Evaluates `<expression>` `<number>` times, and returns the average, minimum, and maximum time one evaluation took, in microseconds. `<number>` must be at least 1.

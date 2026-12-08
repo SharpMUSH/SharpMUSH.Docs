@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## exit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `exit(<object>)`
 
   Returns the dbref of the first exit in room `<object>`.

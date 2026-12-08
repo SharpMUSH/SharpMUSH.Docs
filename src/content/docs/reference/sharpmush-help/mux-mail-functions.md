@@ -14,6 +14,7 @@ description: "SharpMUSH documentation for TinyMUX Mail Functions"
       "id": "mailcount",
       "heading": "mailcount()",
       "lookup": "mailcount()",
+      "since": "1.0.0",
       "aliases": [
         "mailsize()"
       ]
@@ -22,18 +23,21 @@ description: "SharpMUSH documentation for TinyMUX Mail Functions"
       "id": "mailflags",
       "heading": "mailflags()",
       "lookup": "mailflags()",
+      "since": "1.0.0",
       "aliases": []
     },
     {
       "id": "mailinfo",
       "heading": "mailinfo()",
       "lookup": "mailinfo()",
+      "since": "1.0.0",
       "aliases": []
     },
     {
       "id": "mailreview",
       "heading": "mailreview()",
       "lookup": "mailreview()",
+      "since": "1.0.0",
       "aliases": []
     }
   ]
@@ -46,6 +50,9 @@ Mail functions from TinyMUX. Each reads your own mailbox, or the mailbox of a pl
 In the examples, Alice has sent Bob four messages, and Bob has filed one in another folder. Bob asks, except where Alice does.
 
 ### mailcount()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `mailcount([<player>])`<br>
 `mailsize(<player>)`
@@ -60,6 +67,9 @@ In the examples, Alice has sent Bob four messages, and Bob has filed one in anot
 
 ### mailflags()
 
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
+
 `mailflags(<message>[, <player>])`
 
 The message's flags, as letters: `R`ead, `U`rgent, `C`leared, `T`agged and `F`orwarded. An unread message with no flags gives nothing.
@@ -71,6 +81,9 @@ UT
 
 ### mailinfo()
 
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
+
 `mailinfo(<message>, <field>[, <player>])`
 
 One field of the message: `from` (the sender's dbref, `#-1` when anonymous), `to` (the mailbox's player), `tolist` (the same player, as a number), `subject`, `time`, `body`, `size`, `flags` (as mailflags() gives them) or `read` (1 or 0). Another field answers `#-1 INVALID FIELD`.
@@ -81,6 +94,9 @@ Meeting
 ```
 
 ### mailreview()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `mailreview(<player>[, <message>])`
 

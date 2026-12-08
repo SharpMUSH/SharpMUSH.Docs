@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for @blacklist"
   "corpus": "help",
   "id": "blacklist-command",
   "lookup": "@blacklist",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @blacklist
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@blacklist[/<list>]`<br>
 `@blacklist/add[/<list>] <address>[ <mask>]`<br>

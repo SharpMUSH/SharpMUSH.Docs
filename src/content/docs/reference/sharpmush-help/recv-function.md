@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## recv()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `recv(<player|descriptor>)`
 
   Returns the number of characters received by a player during this connection as indicated by SESSION.

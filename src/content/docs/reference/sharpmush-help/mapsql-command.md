@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @mapsql"
   "corpus": "help",
   "id": "mapsql-command",
   "lookup": "@mapsql",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "rows", "heading": "Rows and column names", "lookup": "@mapsql rows", "aliases": ["@mapsql/colnames"]},
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for @mapsql"
 }
 -->
 ## @mapsql
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@mapsql[/notify][/colnames][/spoof][/prepare] <obj>/<attr>=<query>[, <param1>[, <param2>[, ...]]]`<br>
 `@mapsql/then <obj>/<attr>=<query>,<afterwards>`

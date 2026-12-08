@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @nspemit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@nsemit[/room][/silent|/noisy][/noeval][/spoof] [<message>]`<br>
 `@nslemit[/silent|/noisy][/noeval][/spoof] <message>`<br>
 `@nspemit[/list][/port][/silent|/noisy][/noeval] <object>=<message>`<br>

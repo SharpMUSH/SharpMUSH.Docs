@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for totcmds()"
   "corpus": "help",
   "id": "totcmds-function",
   "lookup": "totcmds()",
+  "since": "0.9.0",
   "aliases": [
     "totcmds"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for totcmds()"
 }
 -->
 ## totcmds()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `totcmds(<player>)`
 

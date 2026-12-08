@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for page"
   "corpus": "help",
   "id": "page",
   "lookup": "page",
+  "since": "0.9.0",
   "aliases": [
     "p"
   ],
@@ -54,6 +55,9 @@ description: "SharpMUSH documentation for page"
 }
 -->
 ## page
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `page[/<switch>] [<player-list>=]<message>`
 

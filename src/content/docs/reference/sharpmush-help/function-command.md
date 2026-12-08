@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @function"
   "corpus": "help",
   "id": "function-command",
   "lookup": "@function",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "switches", "heading": "Switches, aliases and clones", "lookup": "@function switches", "aliases": ["@function/disable", "@function/enable", "@function/delete", "@function/alias", "@function/clone"]},
@@ -47,6 +48,9 @@ description: "SharpMUSH documentation for @function"
 }
 -->
 ## @function
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@function [<function name>]`<br>
 `@function <name>=<obj>, <attrib>[, <min args>, <max args>[, <restrictions>]]`<br>

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @zemit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@zemit[/silent|/noisy] <zone>=<message>`
 
 Emits a message to all rooms in `<zone>`. You must have control `<zone>` in order to use this command.

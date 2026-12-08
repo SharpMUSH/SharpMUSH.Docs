@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @@
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@@ [<text>]`
 
 The "@@" command does nothing; it does not evaluate its input or show any messages to the executor. It can be used for commenting code.

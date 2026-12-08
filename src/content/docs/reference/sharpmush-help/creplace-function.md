@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for creplace()"
   "corpus": "help",
   "id": "creplace-function",
   "lookup": "creplace()",
+  "since": "0.9.0",
   "aliases": [
     "creplace"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for creplace()"
 }
 -->
 ## creplace()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `creplace(<string>, <position>, <replacement>[, <type>[, <count>]])`<br>
 `creplace(<string>, <positions>, <characters>)`

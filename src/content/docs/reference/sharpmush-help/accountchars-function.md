@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## accountchars()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `accountchars(<player>)`
 
   Returns the objids of every character on the same account as `<player>`, lowest dbref first, `<player>` included. A character on no account returns only itself.

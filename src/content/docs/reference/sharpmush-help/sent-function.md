@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## sent()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `sent(<player|descriptor>)`
 
   Returns the number of characters sent by a player during this connection as indicated by SESSION.

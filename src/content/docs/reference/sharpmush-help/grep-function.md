@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## grep()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `grep(<object>, <attrs>, <substring>)`<br>
 `wildgrep(<object>, <attrs>, <pattern>)`<br>
 `regrep(<object>, <attrs>, <regexp>)`<br>

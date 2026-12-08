@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for totmember()"
   "corpus": "help",
   "id": "totmember-function",
   "lookup": "totmember()",
+  "since": "0.9.0",
   "aliases": [
     "totmember"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for totmember()"
 }
 -->
 ## totmember()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `totmember(<list>, <word>[, <delimiter>])`
 

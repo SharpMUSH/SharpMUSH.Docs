@@ -14,48 +14,56 @@ description: "SharpMUSH documentation for Feed Functions"
       "id": "feedmsg",
       "heading": "feedmsg()",
       "lookup": "feedmsg()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "feedrecall",
       "heading": "feedrecall()",
       "lookup": "feedrecall()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "feeds",
       "heading": "feeds()",
       "lookup": "feeds()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "feedinfo",
       "heading": "feedinfo()",
       "lookup": "feedinfo()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "feedwho",
       "heading": "feedwho()",
       "lookup": "feedwho()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "feedmember",
       "heading": "feedmember()",
       "lookup": "feedmember()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "feedunread",
       "heading": "feedunread()",
       "lookup": "feedunread()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "feedsof",
       "heading": "feedsof()",
       "lookup": "feedsof()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
@@ -72,6 +80,9 @@ These functions read feeds (see [@feed](/reference/sharpmush-help/feed-command/#
 
 ### feedmsg()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `feedmsg(<id>, <fact>)`
 
 One fact of a stored line: `id`, `feed` (`<kind>/<key>`), `kind`, `key`, `time` (seconds since the epoch), `speaker` (objid), `name` (the speaker's name when it was sent), `executor` (the objid of the object whose code sent it), `executor_name` (its name then), `location` (the speaker's location then), `location_name` (its name then), `style`, `text` (the message as written, markup kept) or `display` (the `@feed/send/as` name, or empty). Names are kept as they were, so a line still reads whole after its speaker is destroyed or renamed. It returns `#-1 NO SUCH FEED LINE` for a line that is not stored, because it was never logged or has been dropped.
@@ -80,11 +91,17 @@ A line from an unrestricted Discord channel can have an external speaker instead
 
 ### feedrecall()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `feedrecall(<feed>, <count>[, <after id>])`
 
 The ids of the feed's newest *\<count\>* stored lines, oldest first, separated by spaces; 0 is every line kept. With *\<after id\>*, only lines after it, so `feedrecall(<feed>, 20, feedmember(<feed>, %#, joined_at))` starts no earlier than when the player joined. Read each line with [feedmsg()](/reference/sharpmush-help/feed-functions/#feedmsg).
 
 ### feeds()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `feeds([<kind>])`
 
@@ -92,11 +109,17 @@ The kinds you run, or one kind's feeds as `<kind>/<key>`, separated by spaces.
 
 ### feedinfo()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `feedinfo(<kind or feed>, <option>)`
 
 A setting as it applies: `max_messages`, `max_bytes`, `max_length`, `max_age` (in seconds), `logged` (1 or 0) or `style`; 0 is no limit. `read` and `send` are the locks set on the kind or feed itself. A kind also has `owner` and `description`. A feed has `messages` (its lines), `bytes` (the size of their text, which `max_bytes` limits), `stored` (what the lines take on disk, names and keys included), `last` (the newest line id) and `members`. On a kind, `feeds`, `messages`, `bytes` and `stored` are totals over all its feeds.
 
 ### feedwho()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `feedwho(<feed>[, <status>])`
 
@@ -104,17 +127,26 @@ The objids of the feed's members, separated by spaces. *\<status\>* narrows them
 
 ### feedmember()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `feedmember(<feed>, <object>[, <field>])`
 
 1 if *\<object\>* is a member of the feed, else 0. With *\<field\>*, one part of its membership: `joined_at` (the newest line id when it joined), `last_seen` (the line id it has read up to), or `gag` (1 or 0). Empty for an object that is not a member.
 
 ### feedunread()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `feedunread(<feed>, <object>)`
 
 How many stored lines of the feed are newer than the member's `last_seen` (see `@feed/seen`). Empty for an object that is not a member.
 
 ### feedsof()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `feedsof(<object>[, <kind>])`
 

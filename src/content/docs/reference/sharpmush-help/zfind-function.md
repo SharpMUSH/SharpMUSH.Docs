@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## zfind()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `zfind(<zone>[, <osep>])`
 
   Returns the dbrefs of every object @chzone'd to `<zone>` that you may examine, separated by `<osep>` (a space by default).

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## where()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `where(<object>)`
 
   This function returns the "true" location of an object. This is the standard location (i.e. where the object is) for things and players, the source room for exits, and #-1 for rooms.

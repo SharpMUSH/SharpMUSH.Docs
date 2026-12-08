@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for stat()"
   "corpus": "help",
   "id": "stat-function",
   "lookup": "stat()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for stat()"
 }
 -->
 ## stat()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `stat(<value>, <label>[, <note>[, <tone>]])`
 

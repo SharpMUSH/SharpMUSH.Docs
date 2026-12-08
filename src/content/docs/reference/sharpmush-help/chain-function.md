@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for chain()"
   "corpus": "help",
   "id": "chain-function",
   "lookup": "chain()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "steps", "heading": "Steps and fold()", "lookup": "chain steps"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for chain()"
 }
 -->
 ## chain()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `chain(<attribute list>, <base>[, <arg0>[, ... , <argN>]])`
 
   chain() threads a value through a sequence of user-defined attributes -- the functional "pipeline", or thread-first "arrow" (as in Clojure's `->`), pattern. `<attribute list>` is a space-separated list of `[<object>/]<attribute>` names.

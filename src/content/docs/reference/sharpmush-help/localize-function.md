@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## localize()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `localize(<code>)`
 
   localize() saves the q-registers, evaluates its argument, and restores the registers afterwards. It has the same effect as ulocal(), but doesn't require setting the code into an attribute.

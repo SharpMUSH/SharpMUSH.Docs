@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @lset
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@lset <object>/<lock type>=[!]<flag>`
 
 This commands sets or clears flags on locks.<br>

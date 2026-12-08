@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## secs()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `secs([<precision>])`<br>
 `secs(<zone>[, <digits>])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## rjust()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `rjust(<string>, <length>[, <fill>[, <truncate?>]])`
 
   This function returns `<string>`, padded on the left with the string `<fill>` until it's `<length>` characters long. `<fill>` can be more than one character in length, and defaults to a single space.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Character Tests"
   "corpus": "help",
   "id": "isalpha-function",
   "lookup": "isalpha()",
+  "since": "0.9.0",
   "aliases": [
     "isalpha",
     "isalnum()",
@@ -29,6 +30,9 @@ description: "SharpMUSH documentation for Character Tests"
 }
 -->
 ## Character Tests
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `isalpha(<string>)`<br>
 `isalnum(<string>)`<br>

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## WARN_ON_MISSING
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 This internal command is run when someone attempts to run a command which starts with a function, for example:
 ```sharp
 &test me=$test: [emit(test)]

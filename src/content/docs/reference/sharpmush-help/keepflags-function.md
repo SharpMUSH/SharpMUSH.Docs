@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for keepflags() and remflags()"
   "corpus": "help",
   "id": "keepflags-function",
   "lookup": "keepflags()",
+  "since": "0.9.0",
   "aliases": [
     "keepflags",
     "remflags()",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for keepflags() and remflags()"
 }
 -->
 ## keepflags() and remflags()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `keepflags(<list>, <flags>[, <delimiter>[, <output separator>[, <form>]]])`<br>
 `remflags(<list>, <flags>[, <delimiter>[, <output separator>[, <form>]]])`

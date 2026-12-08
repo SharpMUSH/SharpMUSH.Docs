@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## xvexits()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `xexits(<room>, <start>, <count>)`<br>
 `xvexits(<room>, <start>, <count>)`
 

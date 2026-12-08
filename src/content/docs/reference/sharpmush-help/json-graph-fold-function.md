@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_graph_fold()"
   "corpus": "help",
   "id": "json-graph-fold-function",
   "lookup": "json_graph_fold()",
+  "since": "1.1.2",
   "aliases": [
     "json_graph_fold"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for json_graph_fold()"
 }
 -->
 ## json_graph_fold()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `json_graph_fold(<graph>, <root>, [<obj>/]<format-attr>[, [<obj>/]<combine-attr>[, <options>[, <delimiter>[, <osep>[, <arg>...]]]]])`
 

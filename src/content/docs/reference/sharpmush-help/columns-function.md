@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for columns()"
   "corpus": "help",
   "id": "columns-function",
   "lookup": "columns()",
+  "since": "0.9.0",
   "aliases": [
     "columns"
   ],
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for columns()"
 }
 -->
 ## columns()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `columns(<text>, <width>, <columns>[, <justification>[, <crop>[, <cut>[, <left>[, <between>[, <right>[, <order>[, <delimiter>[, <filler>[, <fill rows>]]]]]]]]]])`
 

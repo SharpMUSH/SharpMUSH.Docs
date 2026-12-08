@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for wrapcolumns()"
   "corpus": "help",
   "id": "wrapcolumns-function",
   "lookup": "wrapcolumns()",
+  "since": "0.9.0",
   "aliases": [
     "wrapcolumns"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for wrapcolumns()"
 }
 -->
 ## wrapcolumns()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `wrapcolumns(<text>, <width>, <columns>[, <justify>[, <lborder>[, <mborder>[, <rborder>[, <order>]]]]])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_graph_path()"
   "corpus": "help",
   "id": "json-graph-path-function",
   "lookup": "json_graph_path()",
+  "since": "1.1.2",
   "aliases": [
     "json_graph_path"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for json_graph_path()"
 }
 -->
 ## json_graph_path()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `json_graph_path(<graph>, <from>, <to>[, <options>[, <cost-field>[, <delimiter>[, <osep>]]]])`
 

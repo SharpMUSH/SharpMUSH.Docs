@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for schemarender()"
   "corpus": "help",
   "id": "schema-functions",
   "lookup": "schemarender()",
+  "since": "0.9.0",
   "aliases": ["schemarender", "schemacheck()", "schemacheck", "schema functions"],
   "sections": [
     {
@@ -29,6 +30,9 @@ description: "SharpMUSH documentation for schemarender()"
 }
 -->
 ## schemarender()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `schemarender(<schema>, <data>[, <options>])`
 `schemacheck(<schema>[, <data>])`

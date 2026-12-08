@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## remit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `remit(<object list>, <message>)`<br>
 `nsremit(<object list>, <message>)`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## sortkey()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `sortkey([<obj>/]<attrib>, <list>[, <sort type>[, <delimiter>[, <osep>]]])`
 
   This function creates a list of keys by passing every element of `<list>` into the ufun given in `<attrib>`. The list is then sorted according to the sorting method in `<sort type>`, or is automatically guessed (as per [SORTING](/reference/sharpmush-help/sorting/#sorting)).

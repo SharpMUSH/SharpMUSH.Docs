@@ -4,9 +4,12 @@ description: "SharpMUSH documentation for @appdraft"
 ---
 
 <!-- help-article
-{"corpus":"help","id":"application-drafts","lookup":"@appdraft","aliases":["appfields()","appfields","application drafts","@appdraft/show"],"sections":[{"id":"fields","heading":"Fields and answers","lookup":"@appdraft fields"},{"id":"callbacks","heading":"Callbacks and ownership","lookup":"@appdraft callbacks"},{"id":"lifetime","heading":"Lifetime and retries","lookup":"@appdraft lifetime"}]}
+{"corpus":"help","id":"application-drafts","lookup":"@appdraft", "since": "0.9.0","aliases":["appfields()","appfields","application drafts","@appdraft/show"],"sections":[{"id":"fields","heading":"Fields and answers","lookup":"@appdraft fields"},{"id":"callbacks","heading":"Callbacks and ownership","lookup":"@appdraft callbacks"},{"id":"lifetime","heading":"Lifetime and retries","lookup":"@appdraft lifetime"}]}
 -->
 ## @appdraft
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@appdraft[/show] <object>/<declaration>=<action>[,<JSON fields>]`<br>
 `appfields(<declaration>, <JSON fields>)`

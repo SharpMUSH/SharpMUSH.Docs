@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## scan()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `scan(<looker>, <command>[, <switches>])`<br>
 `scan(<command>)`
 

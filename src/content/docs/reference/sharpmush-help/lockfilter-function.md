@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lockfilter()"
   "corpus": "help",
   "id": "lockfilter-function",
   "lookup": "lockfilter()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "lockfilter examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for lockfilter()"
 }
 -->
 ## lockfilter()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lockfilter(<key>, <dbrefs>[, <delim>])`
 
 lockfilter() goes through `<dbrefs>` and tests them all against the lock `<key>`, returning a list of all dbrefs that pass the `<key>`.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## grab()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `grab(<list>, <pattern>[, <delimiter>])`<br>
 `regrab(<list>, <regexp>[, <delimiter>[, <osep>]])`<br>
 `regrabi(<list>, <regexp>[, <delimiter>])`

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## power()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `power(<number>, <exponent>)`
 
   Returns `<number>` to the power of `<exponent>`.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## round()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `round(<number>, <places>[, <pad>])`<br>
 `floor(<number>)`<br>
 `ceil(<number>)`

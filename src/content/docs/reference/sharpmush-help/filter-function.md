@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## filter()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `filter([<obj>/]<attr>, <list>[, <delimiter>[, <osep>[, ..., <argN>]]])`<br>
 `filterbool([<obj>]/<attr>, <list>[, <delimiter>[, <osep>[, ..., <argN>]]])`
 

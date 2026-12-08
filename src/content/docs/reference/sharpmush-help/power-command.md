@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @power"
   "corpus": "help",
   "id": "power-command",
   "lookup": "@power",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -39,6 +40,9 @@ description: "SharpMUSH documentation for @power"
 }
 -->
 ## @power
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@power/list [<power name pattern>]`<br>
 `@power <power>`<br>

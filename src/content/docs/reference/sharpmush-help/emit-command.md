@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @emit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@emit[/<switch>] <message>`<br>
 `emit[/<switch>] <message>`<br>
 `\<message>`

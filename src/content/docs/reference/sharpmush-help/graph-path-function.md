@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for graph_path()"
   "corpus": "help",
   "id": "graph-path-function",
   "lookup": "graph_path()",
+  "since": "1.1.2",
   "aliases": [
     "graph_path"
   ],
@@ -26,6 +27,9 @@ description: "SharpMUSH documentation for graph_path()"
 }
 -->
 ## graph_path()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `graph_path([<obj>/]<link-attr>, <from>, <to>[, <options>[, [<obj>/]<cost-attr>[, <delimiter>[, <osep>[, <arg>...]]]]])`
 

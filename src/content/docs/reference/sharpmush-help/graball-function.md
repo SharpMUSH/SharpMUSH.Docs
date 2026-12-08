@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## graball()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `graball(<list>, <pattern>[, <delim>[, <osep>]])`<br>
 `regraball(<list>, <regexp>[, <delim>[, <osep>]])`<br>
 `regraballi(<list>, <regexp>[, <delim>[, <osep>]])`

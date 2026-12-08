@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## edefault()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `edefault([<obj>/]<attr>, <default case>)`
 
   This function returns the evaluated value of `<obj>`/`<attr>`, as if retrieved via the get_eval() function, if the attribute exists. Otherwise, it evaluates `<default case>`, and returns that; `<default case>` is only evaluated then. An attribute you may not read is refused with `#-1 NO PERMISSION TO GET ATTRIBUTE`, not answered with `<default case>`.

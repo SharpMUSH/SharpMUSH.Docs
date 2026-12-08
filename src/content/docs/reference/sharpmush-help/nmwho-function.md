@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## nmwho()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `nwho([<viewer>])`<br>
 `nmwho()`
 

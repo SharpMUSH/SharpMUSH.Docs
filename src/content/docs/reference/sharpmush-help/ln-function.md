@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## ln()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `ln(<number>)`
 
   Returns the natural log of `<number>`. This is equivalent to `log(<number>, e)`.

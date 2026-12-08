@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## e()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `every([<object>/]<attribute>, <list>[, <delimiter>[, <register>]])`<br>
 `some([<object>/]<attribute>, <list>[, <delimiter>[, <register>]])`
 

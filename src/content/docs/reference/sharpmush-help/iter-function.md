@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for iter()"
   "corpus": "help",
   "id": "iter-function",
   "lookup": "iter()",
+  "since": "0.9.0",
   "aliases": [
     "PARSE()",
     "iter"
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for iter()"
 }
 -->
 ## iter()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `iter(<list>, <pattern>[, <delimiter>[, <output separator>]])`
 

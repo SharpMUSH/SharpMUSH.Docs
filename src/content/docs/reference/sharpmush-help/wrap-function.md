@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for wrap()"
   "corpus": "help",
   "id": "wrap-function",
   "lookup": "wrap()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "tinymux", "heading": "TinyMUX form", "lookup": "wrap tinymux"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for wrap()"
 }
 -->
 ## wrap()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `wrap(<string>, <width>[, <first line width>[, <line separator>]])`<br>
 `wrap(<string>, <width>, <justification>[, <left>[, <right>[, <hanging>[, <osep>[, <first width>]]]]])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @set"
   "corpus": "help",
   "id": "set-command",
   "lookup": "@set",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "flags", "heading": "Setting flags", "lookup": "@set flags"},
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for @set"
 }
 -->
 ## @set
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@set <object>=[!]<flag> [[!]<flag> ...]`<br>
 `@<pre-defined attribute> <object>=<value>`<br>

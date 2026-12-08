@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## mtime()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `mtime(<object>[, <utc?>])`<br>
 `mtime(<object>/<attribute>[, <utc?>])`<br>
 `msecs(<object>[, <precision>])`<br>

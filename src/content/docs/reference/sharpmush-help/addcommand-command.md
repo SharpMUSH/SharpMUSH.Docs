@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @addcommand"
   "corpus": "help",
   "id": "addcommand-command",
   "lookup": "@addcommand",
+  "since": "1.0.0",
   "aliases": [
     "@delcommand",
     "@listcommands",
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for @addcommand"
 }
 -->
 ## @addcommand
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@addcommand <command>=<object>/<attribute>`<br>
 `@delcommand <command>[=<object>/<attribute>]`<br>

@@ -11,22 +11,22 @@ description: "SharpMUSH documentation for Scene Write Functions"
   "aliases": [],
   "listedIn": ["function list objects"],
   "sections": [
-    {"id": "scenecreate", "heading": "scenecreate()", "lookup": "scenecreate()", "aliases": []},
-    {"id": "sceneinvite", "heading": "sceneinvite()", "lookup": "sceneinvite()", "aliases": []},
-    {"id": "sceneuninvite", "heading": "sceneuninvite()", "lookup": "sceneuninvite()", "aliases": []},
-    {"id": "scenejoin", "heading": "scenejoin()", "lookup": "scenejoin()", "aliases": []},
-    {"id": "sceneset", "heading": "sceneset()", "lookup": "sceneset()", "aliases": []},
-    {"id": "sceneaddpose", "heading": "sceneaddpose()", "lookup": "sceneaddpose()", "aliases": []},
-    {"id": "scenesetpose", "heading": "scenesetpose()", "lookup": "scenesetpose()", "aliases": []},
-    {"id": "sceneeditpose", "heading": "sceneeditpose()", "lookup": "sceneeditpose()", "aliases": []},
-    {"id": "sceneundo", "heading": "sceneundo()", "lookup": "sceneundo()", "aliases": ["sceneredo()"]},
-    {"id": "scenemovepose", "heading": "scenemovepose()", "lookup": "scenemovepose()", "aliases": []},
-    {"id": "scenedelpose", "heading": "scenedelpose()", "lookup": "scenedelpose()", "aliases": []},
-    {"id": "sceneaddmember", "heading": "sceneaddmember()", "lookup": "sceneaddmember()", "aliases": []},
-    {"id": "sceneunmember", "heading": "sceneunmember()", "lookup": "sceneunmember()", "aliases": []},
-    {"id": "scenesetfocus", "heading": "scenesetfocus()", "lookup": "scenesetfocus()", "aliases": []},
-    {"id": "sceneshowas", "heading": "sceneshowas()", "lookup": "sceneshowas()", "aliases": []},
-    {"id": "sceneplot", "heading": "sceneplot()", "lookup": "sceneplot()", "aliases": []}
+    {"id": "scenecreate", "heading": "scenecreate()", "lookup": "scenecreate()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneinvite", "heading": "sceneinvite()", "lookup": "sceneinvite()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneuninvite", "heading": "sceneuninvite()", "lookup": "sceneuninvite()", "since": "1.1.2", "aliases": []},
+    {"id": "scenejoin", "heading": "scenejoin()", "lookup": "scenejoin()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneset", "heading": "sceneset()", "lookup": "sceneset()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneaddpose", "heading": "sceneaddpose()", "lookup": "sceneaddpose()", "since": "0.9.0", "aliases": []},
+    {"id": "scenesetpose", "heading": "scenesetpose()", "lookup": "scenesetpose()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneeditpose", "heading": "sceneeditpose()", "lookup": "sceneeditpose()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneundo", "heading": "sceneundo()", "lookup": "sceneundo()", "since": "0.9.0", "aliases": ["sceneredo()"]},
+    {"id": "scenemovepose", "heading": "scenemovepose()", "lookup": "scenemovepose()", "since": "0.9.0", "aliases": []},
+    {"id": "scenedelpose", "heading": "scenedelpose()", "lookup": "scenedelpose()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneaddmember", "heading": "sceneaddmember()", "lookup": "sceneaddmember()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneunmember", "heading": "sceneunmember()", "lookup": "sceneunmember()", "since": "0.9.0", "aliases": []},
+    {"id": "scenesetfocus", "heading": "scenesetfocus()", "lookup": "scenesetfocus()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneshowas", "heading": "sceneshowas()", "lookup": "sceneshowas()", "since": "0.9.0", "aliases": []},
+    {"id": "sceneplot", "heading": "sceneplot()", "lookup": "sceneplot()", "since": "0.9.0", "aliases": []}
   ]
 }
 -->
@@ -53,6 +53,9 @@ These functions change the Scene System's records, as [@scene](/reference/sharpm
 
 ### scenecreate()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `scenecreate(<room>, <owner>[, <title>[, <pitch>[, <scheduledfor>[, <public>[, <joinpolicy>]]]]])`
 
 Makes a scene owned by `<owner>` in `<room>` and returns its id. It is public unless `<public>` is 0, and its join policy is `open` unless `<joinpolicy>` is `invite-only`; both are stored with the scene, so a hidden scene is never shown. Another policy is `#-1 A new scene's join policy is open or invite-only.` An empty room makes a scene with no room yet. The scene's status is `new`, or `scheduled` when `<scheduledfor>` gives it a time in UTC milliseconds. A scheduled scene needs a title, a pitch and a time still to come, or the result is `#-1 A scheduled scene needs a title, pitch and future UTC millisecond time.` Making a scene raises the ``scene`status`` event (see [scene events](/reference/sharpmush-help/scene-events/#scene-events)).
@@ -65,17 +68,26 @@ Output: 12, the new scene's id.
 
 ### sceneinvite()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `sceneinvite(<scene>, <player>)`
 
 Saves an invitation for the player and returns the scene id. It does not make them a member: [scenejoin()](/reference/sharpmush-help/scene-write-functions/#scenejoin) does that, using the invitation up. Until then the player may read the scene even when it is hidden, as its members may. A player who already has a seat in the scene is `#-1 That player already participates.`
 
 ### sceneuninvite()
 
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
+
 `sceneuninvite(<scene>, <player>)`
 
 Withdraws the player's invitation and returns the scene id. On an `invite-only` scene it also takes back their RSVP or watch, which no longer lets them in; a player who joined keeps their seat. A player with none of these is `#-1 That player has no invitation.`
 
 ### scenejoin()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scenejoin(<scene>, <player>)`
 
@@ -87,11 +99,17 @@ Makes the player a member, as `owner` when they own the scene and `participant` 
 
 ### sceneset()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `sceneset(<scene>, <key>, <value>)`
 
 Sets one key of a scene, as `@scene/set` does, and returns the scene id. The keys and the values they take are in [@scene creating](/reference/sharpmush-help/scene-command/#creating-and-changing-scenes). A value those keys refuse is `#-1` and the reason, such as `#-1 A limited scene needs a player cap.`
 
 ### sceneaddpose()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `sceneaddpose(<scene>, <author>, <show as>, <origin>, <type>, <source>, <tags>, <content>)`
 
@@ -99,17 +117,26 @@ Adds a pose at the end of the scene, as `@scene/addpose` does, and returns its i
 
 ### scenesetpose()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `scenesetpose(<pose id>, <key>, <value>)`
 
 Sets one key of a pose, as `@scene/setpose` does, and returns the pose id. A `type` that cannot be a pose type is `#-1` and the reason.
 
 ### sceneeditpose()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `sceneeditpose(<pose id>, <editor>, <content>)`
 
 Replaces the pose's content with a new version, recording `<editor>` as its last editor, and returns the pose id. Versions undone before the edit are dropped. An edit that cannot be made is `#-1` and the reason. Live scene views show the edit.
 
 ### sceneundo()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `sceneundo(<pose id>)`<br>
 `sceneredo(<pose id>)`
@@ -118,11 +145,17 @@ Replaces the pose's content with a new version, recording `<editor>` as its last
 
 ### scenemovepose()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `scenemovepose(<pose id>[, <after>])`
 
 Puts the pose right after the pose `<after>`, or first in its scene when `<after>` is empty, and returns the pose id. Two poses of different scenes return `The two poses are not in the same scene.`
 
 ### scenedelpose()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scenedelpose(<pose id>)`
 
@@ -130,11 +163,17 @@ Marks the pose deleted and returns its id. It keeps its place, content and histo
 
 ### sceneaddmember()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `sceneaddmember(<scene>, <player>, <role>)`
 
 Adds the player to the scene with `<role>`, or changes their role, keeping their focus and persona, and returns the player's dbref. `owner`, `gm` and `participant` take a seat; when the scene's player cap has none left the result is `#-1 This scene has reached its player cap.`
 
 ### sceneunmember()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `sceneunmember(<scene>, <player>)`
 
@@ -142,17 +181,26 @@ Removes the player from the scene, every role they had in it, and returns the sc
 
 ### scenesetfocus()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `scenesetfocus(<player>[, <scene>])`
 
 Makes the scene the player's current one and returns its id. With no scene it clears their focus and returns nothing.
 
 ### sceneshowas()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `sceneshowas(<scene>, <player>, <name>)`
 
 Sets the name the member is shown under in the scene and returns it. An empty name goes back to their own. A player who is not a member is `#-1 NOT FOUND`.
 
 ### sceneplot()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `sceneplot(<op>, <plot>[, <id>])`
 

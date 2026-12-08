@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## strdelete()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `strdelete(<string>, <first>, <len>)`
 
   Return a modified `<string>`, with `<len>` characters starting after the character at position `<first>` deleted. In other words, it copies `<first>` characters, skips `<len>` characters, and then copies the remainder of the string. If `<len>` is negative, deletes characters leftwards from `<first>`. Characters are numbered starting at 0.

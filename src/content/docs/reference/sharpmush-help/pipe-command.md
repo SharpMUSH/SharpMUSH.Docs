@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for @pipe"
   "corpus": "help",
   "id": "pipe-command",
   "lookup": "@pipe",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @pipe
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@pipe/on <attribute>`<br>
 `@pipe/tee <attribute>`<br>

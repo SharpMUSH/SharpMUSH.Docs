@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for pose()"
   "corpus": "help",
   "id": "pose-function",
   "lookup": "pose()",
+  "since": "1.0.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## pose()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `pose(<object>, <text>[, <prefix>])`
 

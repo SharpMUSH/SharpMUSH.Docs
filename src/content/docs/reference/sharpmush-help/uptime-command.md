@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @uptime"
   "corpus": "help",
   "id": "uptime-command",
   "lookup": "@uptime",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @uptime"
 }
 -->
 ## @uptime
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@uptime[/mortal]`
 

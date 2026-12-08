@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for tagwrap()"
   "corpus": "help",
   "id": "tagwrap-function",
   "lookup": "tagwrap()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "example", "heading": "Example", "lookup": "tagwrap() example"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for tagwrap()"
 }
 -->
 ## tagwrap()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `tagwrap(<name>[, <parameters>], <string>)`
 

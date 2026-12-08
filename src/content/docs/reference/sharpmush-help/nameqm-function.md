@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for nameqm()"
   "corpus": "help",
   "id": "nameqm-function",
   "lookup": "nameqm()",
+  "since": "0.9.0",
   "aliases": [
     "nameqm"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for nameqm()"
 }
 -->
 ## nameqm()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `nameqm(<register>, <label>[, ... , <register>, <label>])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## examine
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `examine[/<switches>] <object>[/<attribute>]`
 
 Displays all available information about `<object>`. `<object>` may be an object, 'me' or 'here'. You must control the object to examine it. If you do not own the object, or it is not visible, you will just see the name of the object's owner. May be abbreviated 'ex `<object>`'. If the attribute parameter is given, you will only see that attribute (good for looking at code). You can also wildcard match on attributes.<br>

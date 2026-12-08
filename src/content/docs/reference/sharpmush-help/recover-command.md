@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @recover"
   "corpus": "help",
   "id": "recover-command",
   "lookup": "@recover",
+  "since": "0.9.0",
   "aliases": [
     "RECOVER LIST"
   ],
@@ -20,6 +21,9 @@ description: "SharpMUSH documentation for @recover"
 }
 -->
 ## @recover
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@recover[/list] [<pattern>]`<br>
 `@recover/type|/owner|/age <value>`<br>

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @firstexit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@firstexit <exit1>[, ... , <exitN>]`
 
 Normally, exits appear in a room's Obvious exits list in the order they were created, most recent first. You can use this command to rearrange them. @firstexit moves each exit, in the order given, to the top of the Obvious exits list for its source room. You must control the room.

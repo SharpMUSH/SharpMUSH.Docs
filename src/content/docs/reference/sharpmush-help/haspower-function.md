@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## haspower()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `haspower(<object>, <power>)`
 
   Returns 1 if `<object>` has the named power, and 0 if it does not.

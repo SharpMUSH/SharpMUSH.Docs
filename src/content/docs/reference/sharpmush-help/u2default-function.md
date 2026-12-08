@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for u2default()"
   "corpus": "help",
   "id": "u2default-function",
   "lookup": "u2default()",
+  "since": "0.9.0",
   "aliases": [
     "U2LDEFAULT()",
     "u2default",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for u2default()"
 }
 -->
 ## u2default()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `u2default([<object>/]<attribute>, <default>[, <arg0>[, ... , <arg31>]])`<br>
 `u2ldefault([<object>/]<attribute>, <default>[, <arg0>[, ... , <arg31>]])`

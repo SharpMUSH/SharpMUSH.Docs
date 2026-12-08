@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lreplace()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lreplace(<list>, <position(s)>, <new item>[, <delimiter>[, <osep>]])`
 
   This replaces the item(s) at the given `<position(s)>` in `<list>` with `<new item>`. `<delimiter>` defaults to a space, and `<osep>` defaults to `<delimiter>`. Null items are counted when determining position.

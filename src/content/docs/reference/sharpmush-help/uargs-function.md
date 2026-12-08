@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for uargs()"
   "corpus": "help",
   "id": "uargs-function",
   "lookup": "uargs()",
+  "since": "0.9.0",
   "aliases": [
     "uargs"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for uargs()"
 }
 -->
 ## uargs()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `uargs([<object>/]<attribute>[, <name>, <value>[, ... ]])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @whereis
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@whereis <player>`
 
 If `<player>` is not set UNFINDABLE, this command will tell you where the player is. It will also inform the player that you attempted to locate their position, and whether you succeeded or not.

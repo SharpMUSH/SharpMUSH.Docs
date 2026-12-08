@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @oob"
   "corpus": "help",
   "id": "oob-command",
   "lookup": "@oob",
+  "since": "1.1.2",
   "aliases": [],
   "sections": [
     {"id": "switches", "heading": "Switches", "lookup": "@oob switches", "aliases": ["@oob/supported", "@oob/noeval"]},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for @oob"
 }
 -->
 ## @oob
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `@oob[/supported][/noeval][/silent|/noisy] <players>=<package>[,<message>]`
 

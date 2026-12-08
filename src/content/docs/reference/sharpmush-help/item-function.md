@@ -7,6 +7,9 @@ sidebar:
 
 ## item()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `item(<content>[, <width>[, <min>[, <grow>]]])`
 
 One item of a [FLEX()](/reference/sharpmush-help/flex-function/#flex). *&lt;width&gt;* is `auto`, a number of cells (`35`) or a percentage (`40%`), optionally after [ALIGN()](/reference/sharpmush-help/align/#align)'s `<`, `-` or `>` to place the text left, centred or right. *&lt;min&gt;* is the fewest cells the item can be drawn in before the items stack. *&lt;grow&gt;* is its share of any spare width, against the other items'; an item with a fixed width takes none unless it is given one.

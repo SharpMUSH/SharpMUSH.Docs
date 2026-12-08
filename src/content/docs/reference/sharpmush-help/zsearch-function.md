@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for zsearch()"
   "corpus": "help",
   "id": "zsearch-function",
   "lookup": "zsearch()",
+  "since": "1.0.0",
   "aliases": [
     "ZSEARCHOBJID()",
     "zsearch",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for zsearch()"
 }
 -->
 ## zsearch()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `zsearch(<zone> [<class>=<restriction>][, <low>[, <high>]])`<br>
 `zsearchobjid(<zone> [<class>=<restriction>][, <low>[, <high>]])`

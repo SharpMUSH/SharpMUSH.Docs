@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_walk()"
   "corpus": "help",
   "id": "json-walk-function",
   "lookup": "json_walk()",
+  "since": "1.1.2",
   "aliases": [
     "json_walk"
   ],
@@ -26,6 +27,9 @@ description: "SharpMUSH documentation for json_walk()"
 }
 -->
 ## json_walk()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `json_walk([<obj>/]<attr>, <json>[, <children>[, <osep>[, <arg>[, ..., <argN>]]]])`
 

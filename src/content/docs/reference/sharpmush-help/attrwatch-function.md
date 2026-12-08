@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for attrwatch()"
   "corpus": "help",
   "id": "attrwatch-function",
   "lookup": "attrwatch()",
+  "since": "0.9.0",
   "aliases": [
     "attrwatch"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for attrwatch()"
 }
 -->
 ## attrwatch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `attrwatch(<attribute>)`
 

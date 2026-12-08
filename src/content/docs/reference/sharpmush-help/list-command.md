@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @list"
   "corpus": "help",
   "id": "list-command",
   "lookup": "@list",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "forms", "heading": "Switches, arguments and case", "lookup": "@list forms", "aliases": ["@list/lowercase"]}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @list"
 }
 -->
 ## @list
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@list/<switch>`<br>
 `@list[/lowercase] <switch>`

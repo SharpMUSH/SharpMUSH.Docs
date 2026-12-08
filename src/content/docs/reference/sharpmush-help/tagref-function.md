@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for tagref()"
   "corpus": "help",
   "id": "tagref-function",
   "lookup": "tagref()",
+  "since": "0.9.0",
   "aliases": [
     "tagref",
     "istag()",
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for tagref()"
 }
 -->
 ## tagref()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `tagref(<tag>)`<br>
 `istag(<string>)`<br>

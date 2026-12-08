@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for @roll"
   "corpus": "help",
   "id": "roll-command",
   "lookup": "@roll",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @roll
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@roll[/noeval] <formula>[=<object or JSON>]`
 

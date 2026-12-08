@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## right()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `right(<string>, <length>)`
 
   Returns the `<length>` rightmost characters from `<string>`.

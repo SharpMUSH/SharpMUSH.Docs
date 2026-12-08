@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for look"
   "corpus": "help",
   "id": "look",
   "lookup": "look",
+  "since": "0.9.0",
   "aliases": [
     "l",
     "read"
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for look"
 }
 -->
 ## look
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `look [<object>]`<br>
 `look <container>'s <object>`<br>

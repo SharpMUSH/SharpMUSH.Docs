@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## t()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `t(<expression>)`
 
   Returns 1 if `<expression>` is a true boolean value, and 0 otherwise. The definitions of true and false vary depending on the value of the 'tiny_booleans' @config option. See [boolean values](/reference/sharpmush-help/boolean-values/#boolean-values) for details.

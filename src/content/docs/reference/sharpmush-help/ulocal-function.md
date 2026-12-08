@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ulocal()"
   "corpus": "help",
   "id": "ulocal-function",
   "lookup": "ulocal()",
+  "since": "0.9.0",
   "aliases": [
     "ulocal"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for ulocal()"
 }
 -->
 ## ulocal()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `ulocal([<object>/]<attribute>[, <arg0>[, ... , <arg29>]])`
 

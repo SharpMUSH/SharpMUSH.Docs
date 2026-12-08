@@ -7,6 +7,9 @@ sidebar:
 
 ## pueblo()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `pueblo(<player|descriptor>)`
 
 This function returns 1 if the given player or descriptor is currently Pueblo-enabled, and 0 otherwise. An MXP client is not a Pueblo client: it returns 0 unless the client also sent the Pueblo handshake. [TERMINFO()](/reference/sharpmush-help/terminfo-function/#terminfo) lists "mxp" for an MXP client.

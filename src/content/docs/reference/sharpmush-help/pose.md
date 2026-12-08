@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for :"
   "corpus": "help",
   "id": "pose",
   "lookup": ":",
+  "since": "0.9.0",
   "aliases": [
     ";",
     "pose",
@@ -26,6 +27,9 @@ description: "SharpMUSH documentation for :"
 }
 -->
 ## :
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `pose[/noeval] <action>`<br>
 `:<action>`

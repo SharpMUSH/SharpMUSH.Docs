@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for exitmap()"
   "corpus": "help",
   "id": "exitmap-function",
   "lookup": "exitmap()",
+  "since": "0.9.0",
   "aliases": [
     "exitmap"
   ],
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for exitmap()"
 }
 -->
 ## exitmap()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `exitmap(<room>[, <viewer>])`
 

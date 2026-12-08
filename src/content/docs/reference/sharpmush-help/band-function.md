@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## band()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `band(<integer>[, ... , <integerN>])`
 
   Does a bitwise AND of all its arguments, returning the result (a number with only the bits set in every argument set in it).

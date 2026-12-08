@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## num()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `num(<object>)`
 
   Returns the dbref number of `<object>`. `<object>` must reference a valid object, as per [MATCHING](/reference/sharpmush-help/matching/#matching).

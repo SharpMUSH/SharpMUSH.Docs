@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## visible()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `visible(<object>, <victim>[/<attribute>])`
 
   If no attribute name is provided, this function returns 1 if `<object>` can examine `<victim>` (see [examine](/reference/sharpmush-help/examine/#examine)), or 0, if it cannot. If an attribute name is given, the function returns 1 if `<object>` can see the attribute `<attribute>` on `<victim>`, or 0, if it cannot.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @malias"
   "corpus": "help",
   "id": "malias-command",
   "lookup": "@malias",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -40,6 +41,9 @@ description: "SharpMUSH documentation for @malias"
 }
 -->
 ## @malias
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 - `@malias [<alias>]`
 

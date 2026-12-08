@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## hmac()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `HMAC(<digest>, <key>, <text>[, <encoding>])`<br>
 `HMAC(<text>, <key>[, <digest>])`
 

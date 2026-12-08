@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## revwords()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `revwords(<list>[, <delimiter>[, <output separator>]])`
 
   This function reverses the order of words in a list. List elements are separated by `<delimiter>`, which defaults to a space. Elements in the reversed list are separated by `<ouput separator>`, which defaults to the delimiter.

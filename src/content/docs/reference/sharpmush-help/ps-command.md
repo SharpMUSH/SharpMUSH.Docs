@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @ps"
   "corpus": "help",
   "id": "ps-command",
   "lookup": "@ps",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @ps"
 }
 -->
 ## @ps
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 See [@ps/history](/reference/sharpmush-help/pshistory-command/#pshistory) for recent outcomes and [@profile](/reference/sharpmush-help/profile-command/#profile) for temporary invocation timing.<br>
 `@ps[/<switch>] [<object>]`<br>

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for zonecmd()"
   "corpus": "help",
   "id": "zonecmd-function",
   "lookup": "zonecmd()",
+  "since": "1.0.0",
   "aliases": [
     "zonecmd"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for zonecmd()"
 }
 -->
 ## zonecmd()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `zonecmd(add, <object>, <zone>)`<br>
 `zonecmd(delete, <object>, <zone>)`<br>

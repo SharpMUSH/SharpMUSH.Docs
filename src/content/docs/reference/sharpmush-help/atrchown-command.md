@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @atrchown
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@atrchown <object>/<attribute>=<new owner>`
 
 This command changes the ownership of the attribute `<attribute>` on `<object>` to `<new owner>`. You can only @atrchown attributes which you can set. Wizards can @atrchown to any player, while mortals can only @atrchown attributes to themselves. `<new owner>` is `me` or a player's name, found wherever they are. Only players can own attributes, so a thing, room or exit you can see stands for its owner. `@chown <object>/<attribute>=<new owner>` does the same.

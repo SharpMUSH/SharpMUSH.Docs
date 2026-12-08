@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## rest()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `rest(<list>[, <delimiter>])`
 
   Returns a list minus its first element.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @destroy"
   "corpus": "help",
   "id": "destroy-command",
   "lookup": "@destroy",
+  "since": "0.9.0",
   "aliases": [
     "@recycle",
     "@nuke"
@@ -28,6 +29,9 @@ description: "SharpMUSH documentation for @destroy"
 }
 -->
 ## @destroy
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@destroy[/override][/instant] <object>` or `@recycle[/override] <object>`<br>
 `@nuke <object>`

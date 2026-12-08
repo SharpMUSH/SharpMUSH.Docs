@@ -7,6 +7,9 @@ sidebar:
 
 ## ldatatable()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `ldatatable(<options>, <headings>, <rows>[, <delimiter>])`
 
 [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable) with its rows given as one list, so one [ITER()](/reference/sharpmush-help/iter-function/#iter) can make a row for each record. It has two delimiters:

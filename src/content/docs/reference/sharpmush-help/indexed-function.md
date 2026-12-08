@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for indexed()"
   "corpus": "help",
   "id": "indexed-function",
   "lookup": "indexed()",
+  "since": "0.9.0",
   "aliases": [
     "indexed"
   ],
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for indexed()"
 }
 -->
 ## indexed()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `indexed(<attribute>, <operation>, <value>[, <start>, <count>])`<br>
 `indexed(<attribute>, <first|last>)`

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @package
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@package/scan <objects>`<br>
 `@package <objects>=<package-id>[,<version>[,<description>[,<title>]]]`
 

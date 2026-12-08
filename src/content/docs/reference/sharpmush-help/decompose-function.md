@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## decompose()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `decompose(<string>)`
 
   decompose() works like escape() with the additional caveat that it inserts parse-able characters to recreate `<string>` exactly after one parsing. It takes care of multiple spaces, '%r's, and '%t's.

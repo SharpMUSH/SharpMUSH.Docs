@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @wcheck
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@wcheck <object>`<br>
 `@wcheck/all`<br>
 `@wcheck/me`

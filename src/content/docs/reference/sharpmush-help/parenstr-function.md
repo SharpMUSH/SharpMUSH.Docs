@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for parenstr()"
   "corpus": "help",
   "id": "parenstr-function",
   "lookup": "parenstr()",
+  "since": "1.0.0",
   "aliases": [
     "parenstr"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for parenstr()"
 }
 -->
 ## parenstr()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `parenstr(<string>)`<br>
 `parenstr(<part>[, ... , <partN>])`

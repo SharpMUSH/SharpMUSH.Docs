@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for str()"
   "corpus": "help",
   "id": "str-function",
   "lookup": "str()",
+  "since": "0.9.0",
   "aliases": [
     "str"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for str()"
 }
 -->
 ## str()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `str(<string>, <match>)`
 

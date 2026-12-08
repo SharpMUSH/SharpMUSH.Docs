@@ -7,6 +7,9 @@ sidebar:
 
 ## mailfrom()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `mailfrom([<player>, ][<folder #>:]<mail message #>)`
 - `mailtime([<player>, ][<folder #>:]<mail message #>)`
 - `mailstatus([<player>, ][<folder #>:]<mail message #>)`

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @edit"
   "corpus": "help",
   "id": "edit-command",
   "lookup": "@edit",
+  "since": "0.9.0",
   "aliases": [
     "@gedit"
   ],
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for @edit"
 }
 -->
 ## @edit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@edit[/first][/check][/quiet] <object>/<attributes>=<search>, <replace>`<br>
 `@edit[/check][/quiet] <object>/<attributes>=$, <string to append>`<br>

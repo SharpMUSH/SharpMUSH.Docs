@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## playermem()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `playermem(<player>)`
 
   Returns how many bytes everything `<player>` owns holds, the player included, counted as [objmem()](/reference/sharpmush-help/objmem-function/#objmem) counts one object. You must be able to examine `<player>`; otherwise it returns `#-1 PERMISSION DENIED: CANNOT EXAMINE`. A name that is not a player's returns `#-1 NO MATCH`.

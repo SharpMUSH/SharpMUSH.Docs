@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for locate()"
   "corpus": "help",
   "id": "locate-function",
   "lookup": "locate()",
+  "since": "0.9.0",
   "aliases": [
     "locate"
   ],
@@ -30,6 +31,9 @@ description: "SharpMUSH documentation for locate()"
 }
 -->
 ## locate()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `locate(<looker>, <name>, <parameters>)`
 

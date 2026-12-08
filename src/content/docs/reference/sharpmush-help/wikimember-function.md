@@ -7,6 +7,9 @@ sidebar:
 
 ## wikimember()
 
+<p class="help-since">Since SharpMUSH 1.1.0</p>
+
+
 - `wikimember(<page>)`
 - `wikimember(<page>, <player>)`
 

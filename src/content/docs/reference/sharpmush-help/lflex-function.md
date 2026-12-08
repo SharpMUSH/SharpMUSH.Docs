@@ -7,6 +7,9 @@ sidebar:
 
 ## lflex()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `lflex(<options>, <items>[, <delimiter>])`
 
 [FLEX()](/reference/sharpmush-help/flex-function/#flex) with its items given as one list, split on *&lt;delimiter&gt;* (a space when none is given), so a row can be as long as a list another function made. Each item is text, a layout or an [ITEM()](/reference/sharpmush-help/item-function/#item), as in flex(). It takes [flex() options](/reference/sharpmush-help/flex-function/#options). An empty list draws nothing.

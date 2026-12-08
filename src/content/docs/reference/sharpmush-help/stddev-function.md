@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## stddev()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `stddev(<number1>[, ... , <numberN>])`
 
   Returns the sample standard deviation of its arguments.

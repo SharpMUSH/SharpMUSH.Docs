@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @dump
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@dump`<br>
 `@dump[/paranoid|/debug|/nofork] [<check interval>]`
 

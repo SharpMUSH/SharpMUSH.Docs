@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for fbetween()"
   "corpus": "help",
   "id": "fbetween-function",
   "lookup": "fbetween()",
+  "since": "0.9.0",
   "aliases": [
     "fbetween"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for fbetween()"
 }
 -->
 ## fbetween()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `fbetween(<low>, <high>, <number>[, <inclusive>])`
 

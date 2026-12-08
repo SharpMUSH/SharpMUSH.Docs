@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## andflags()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `andflags(<object>, <string of flag letters>)`<br>
 `andlflags(<object>, <list of flag names>)`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @input"
   "corpus": "help",
   "id": "input-command",
   "lookup": "@input",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "start", "heading": "Starting a session", "lookup": "@input start", "aliases": ["@input/start"]},
@@ -23,6 +24,9 @@ description: "SharpMUSH documentation for @input"
 }
 -->
 ## @input
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@input/start[/wild|/regex] <prompt>=<exit pattern>,<exit attribute>[,<pattern>,<attribute>...][,<timeout-seconds>]`<br>
 `@input/prompt <prompt>`<br>

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## left()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `left(<string>, <length>)`
 
   Returns the first `<length>` characters from `<string>`.

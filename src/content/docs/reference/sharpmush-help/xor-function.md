@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## xor()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `xor(<boolean1>[, <boolean2>, ... , <booleanN>])`
 
   Takes one or more booleans and returns a 1 if one, and only one, of the inputs is equivalent to true(1).

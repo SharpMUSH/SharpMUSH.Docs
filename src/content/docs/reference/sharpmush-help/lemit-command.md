@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @lemit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@lemit[/<switch>] <message>`
 
 Emits a message to the outermost container object. For example, if you are carrying a bird, and are inside a vehicle which is in room #10, and you force the bird to @lemit "Cheep", everyone in room #10 will hear "Cheep". This command is the same as "@emit/room".

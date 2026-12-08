@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for tree()"
   "corpus": "help",
   "id": "tree-function",
   "lookup": "tree()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -29,6 +30,9 @@ description: "SharpMUSH documentation for tree()"
 }
 -->
 ## tree()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `tree(<options>, <item1>[, ... , <itemN>])`
 

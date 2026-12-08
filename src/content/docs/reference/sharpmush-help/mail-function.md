@@ -7,6 +7,9 @@ sidebar:
 
 ## mail()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `mail()`
 - `mail(<player name>)`
 - `mail([<folder #>:]<mail message #>)`

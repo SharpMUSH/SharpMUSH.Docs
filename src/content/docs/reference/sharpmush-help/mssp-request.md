@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## MSSP-REQUEST
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `MSSP-REQUEST`
 
 This socket command shows what the game reports to MUD crawlers and bots through the MUD Server Status Protocol (MSSP), as tab-separated `NAME<tab>value` lines between `MSSP-REPLY-START` and `MSSP-REPLY-END`. The MSSP telnet option sends the same report.

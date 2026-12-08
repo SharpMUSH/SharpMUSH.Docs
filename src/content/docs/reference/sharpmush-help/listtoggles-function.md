@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for listtoggles()"
   "corpus": "help",
   "id": "listtoggles-function",
   "lookup": "listtoggles()",
+  "since": "1.0.0",
   "aliases": [
     "listtoggles"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for listtoggles()"
 }
 -->
 ## listtoggles()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `listtoggles()`
 

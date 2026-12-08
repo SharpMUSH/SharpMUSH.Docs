@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Object Snapshots"
   "corpus": "help",
   "id": "object-snapshots",
   "lookup": "object snapshots",
+  "since": "0.9.0",
   "aliases": [
     "@SNAPSHOT"
   ],
@@ -52,6 +53,9 @@ description: "SharpMUSH documentation for Object Snapshots"
 }
 -->
 ## Object Snapshots
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 An object snapshot saves a room, exit or code object's attributes, and optionally its locks, flags and name, so a mistake on that one object can be undone without restoring the whole world. Players cannot be snapshotted.
 

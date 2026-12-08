@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## ibreak()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `ibreak([<level>])`
 
   The ibreak() function stops an iter() from running at the end of the current loop. When used in nested iter()s, you can give a `<level>` to specify how many iter()s to break from. iter() will stop evaluating at the end of the current loop, and NOT immediately after ibreak() is called.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## restarts()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `restarts()`
 
   Returns the number of times the server has been rebooted with @shutdown/reboot since the last full startup.

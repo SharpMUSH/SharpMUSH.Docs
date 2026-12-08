@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## itemize()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `itemize(<list>[, <delim>[, <conjunction>[, <punctuation>]]])`<br>
 `elist(<list>[, <conjunction>[, <delim>[, <osep>[, <punctuation>]]]])`
 

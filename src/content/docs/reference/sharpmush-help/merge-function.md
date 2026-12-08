@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## merge()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `merge(<string1>, <string2>, <characters>)`
 
   This function merges `<string1>` and `<string2>`, depending on `<characters>`. If a character in `<string1>` is the same as one in `<characters>`, it is replaced by the character in the corresponding position in `<string2>`. The two strings must be of the same length.

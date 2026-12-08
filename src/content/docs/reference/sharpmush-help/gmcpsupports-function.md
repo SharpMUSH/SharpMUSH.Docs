@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for gmcpsupports()"
   "corpus": "help",
   "id": "gmcpsupports-function",
   "lookup": "gmcpsupports()",
+  "since": "0.9.0",
   "aliases": [
     "gmcpsupports",
     "GMCP_SUPPORTS"
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for gmcpsupports()"
 }
 -->
 ## gmcpsupports()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `gmcpsupports(<descriptor|player>[, <package>])`
 

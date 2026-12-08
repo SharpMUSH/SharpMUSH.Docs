@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for connlog()"
   "corpus": "help",
   "id": "connlog-function",
   "lookup": "connlog()",
+  "since": "0.9.0",
   "aliases": [
     "connlog"
   ],
@@ -30,6 +31,9 @@ description: "SharpMUSH documentation for connlog()"
 }
 -->
 ## connlog()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `CONNLOG(all|[not] logged in|<name>, <spec>, <spec>...[, <osep>])`<br>
 `CONNLOG(<player>[, <limit>])`

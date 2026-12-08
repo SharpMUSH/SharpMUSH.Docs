@@ -7,6 +7,9 @@ sidebar:
 
 ## HTML
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 Hyper Text Markup Language (http://www.w3.org)
 
 Three kinds of client receive HTML tags: Pueblo clients (see [pueblo](/reference/sharpmush-help/pueblo/#pueblo)), MXP clients, and the web portal. To utilize HTML, use one of the MUSH HTML Functions (see [HTML FUNCTIONS](/reference/sharpmush-help/html-functions/#html-functions) for a list).

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @remit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@remit[/switches] <object>=<message>`
 
 Sends the message to all contents of `<object>`, which can be a room, thing, or player. The message is also sent to the `<object>` itself. (The TinyMUSH equivalent is `@pemit/contents`).

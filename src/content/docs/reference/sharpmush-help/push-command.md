@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @push"
   "corpus": "help",
   "id": "push-command",
   "lookup": "@push",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "delivery", "heading": "When a notification is sent", "lookup": "@push delivery", "aliases": ["@push/always", "@push/urgent"]},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for @push"
 }
 -->
 ## @push
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@push[/always][/urgent] <player>=<title>[,<text>[,<path>[,<topic>]]]`
 

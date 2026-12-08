@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_fill()"
   "corpus": "help",
   "id": "json-fill-function",
   "lookup": "json_fill()",
+  "since": "0.9.0",
   "aliases": [
     "json_fill"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for json_fill()"
 }
 -->
 ## json_fill()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `json_fill(<json>, <pointer>, <value>[, <pointer>, <value>, ...])`
 

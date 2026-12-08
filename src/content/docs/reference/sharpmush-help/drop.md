@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## drop
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `drop <object>`
 
 Drops `<object>`, if you are presently carrying it. If the room the object is dropped in has a DROP-TO set, the object may automatically be sent to another location.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for parsestr()"
   "corpus": "help",
   "id": "parsestr-function",
   "lookup": "parsestr()",
+  "since": "0.9.0",
   "aliases": [
     "parsestr"
   ],
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for parsestr()"
 }
 -->
 ## parsestr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `parsestr(<string>, <eval>[, <delimiter>[, <output>[, <type>[, <target>[, <transchar>[, <endchar>[, <transeval>[, <says>[, <emit prefix>]]]]]]]]])`
 

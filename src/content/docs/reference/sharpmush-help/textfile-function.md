@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for textfile()"
   "corpus": "help",
   "id": "textfile-function",
   "lookup": "textfile()",
+  "since": "0.9.0",
   "aliases": ["textentries()", "textsearch()", "dynhelp()"],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "textfile examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for textfile()"
 }
 -->
 ## textfile()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `textfile(<type>, <entry>)`<br>
 `textfile(<object>, <topic>[, <prefix>])`<br>

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for zlcon()"
   "corpus": "help",
   "id": "zlcon-function",
   "lookup": "zlcon()",
+  "since": "1.0.0",
   "aliases": [
     "zlcon"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for zlcon()"
 }
 -->
 ## zlcon()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `zlcon(<zone>[, <type>[, <separator>]])`
 

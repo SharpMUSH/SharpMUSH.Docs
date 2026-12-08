@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## LAST
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
   LAST and LASTLOGOUT
 
   These attributes show the last times you connected and disconnected from the MUSH.

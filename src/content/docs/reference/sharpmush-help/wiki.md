@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Wiki Overview"
   "corpus": "help",
   "id": "wiki",
   "lookup": "wiki",
+  "since": "0.9.0",
   "aliases": ["@WIKI", "@WIKI/SOURCE", "@WIKI/DRAFT"],
   "sections": [
     {"id": "viewing-and-discovery", "heading": "Viewing and discovery", "lookup": "wiki viewing and discovery", "aliases": ["@WIKI/VIEW", "@WIKI/LIST", "@WIKI/RECENT"]},
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for Wiki Overview"
 }
 -->
 ## Wiki
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 - `@wiki <page>`
 - `@wiki/<switch> <page>[=<value>]`

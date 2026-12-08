@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for timeline()"
   "corpus": "help",
   "id": "timeline-function",
   "lookup": "timeline()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for timeline()"
 }
 -->
 ## timeline()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `timeline(<options>, <when1>, <entry1>[, ... <whenN>, <entryN>])`
 

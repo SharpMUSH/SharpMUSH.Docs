@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @cpattr"
   "corpus": "help",
   "id": "cpattr-command",
   "lookup": "@cpattr",
+  "since": "0.9.0",
   "aliases": ["@mvattr"],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "@cpattr examples"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @cpattr"
 }
 -->
 ## @cpattr
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@cpattr[/noflagcopy][/clear] <obj>/<attr>=<obj1>[/<attr1>][, ..., <objN>[/<attrN>]]`<br>
 `@mvattr[/noflagcopy] <obj>/<attr>=<obj1>[/<attr1>][, ..., <objN>[/<attrN>]]`<br>

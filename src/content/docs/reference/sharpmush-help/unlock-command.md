@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @unlock
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@unlock[/<switch>] <object>`
 
 Removes the lock on `<object>`. It can take as many switches as @lock can.

@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for livewire()"
   "corpus": "help",
   "id": "livewire-function",
   "lookup": "livewire()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## livewire()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `livewire(<kind>[, <object>[, <owner too>]])`
 

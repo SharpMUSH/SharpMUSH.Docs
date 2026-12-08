@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for subeval()"
   "corpus": "help",
   "id": "subeval-function",
   "lookup": "subeval()",
+  "since": "0.9.0",
   "aliases": [
     "subeval"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for subeval()"
 }
 -->
 ## subeval()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `subeval(<string>)`
 

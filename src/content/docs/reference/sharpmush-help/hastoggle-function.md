@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for hastoggle()"
   "corpus": "help",
   "id": "hastoggle-function",
   "lookup": "hastoggle()",
+  "since": "1.0.0",
   "aliases": [
     "hastoggle"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for hastoggle()"
 }
 -->
 ## hastoggle()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `hastoggle(<object>, <toggle>)`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## json_group_by()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `json_group_by([<object>/]<attribute>, <list>[, <delimiter>])`
 
   json_group_by() buckets the elements of `<list>` by a computed key: `<attribute>` (or a #lambda) is evaluated once per element (the element passed as %0, as in filter() and map()), and its result becomes that element's group key. The result is a JSON object mapping each key, in first-seen order, to a JSON array of the elements that produced it.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## randextract()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `randextract(<list>[, <count>[, <delim>[, <type>[, <osep>]]]])`
 
   Returns up to `<count>` random elements from the `<delim>`-separated `<list>`. The following `<type>`s are available:<br>

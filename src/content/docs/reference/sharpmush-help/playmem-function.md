@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for playmem()"
   "corpus": "help",
   "id": "playmem-function",
   "lookup": "playmem()",
+  "since": "0.9.0",
   "aliases": [
     "playmem"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for playmem()"
 }
 -->
 ## playmem()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `playmem([<player>])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @create
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@create <name>[=<cost>[,<dbref>]]`
 
 This command creates a new thing called `<name>`. SharpMUSH has no money, so creating an object costs nothing and `<cost>` is accepted and ignored.

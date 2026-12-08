@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for andbool()"
   "corpus": "help",
   "id": "andbool-function",
   "lookup": "andbool()",
+  "since": "0.9.0",
   "aliases": [
     "ORBOOL()",
     "CANDBOOL()",
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for andbool()"
 }
 -->
 ## andbool()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `andbool([<boolean1>[, ... <booleanN>]])`<br>
 `orbool([<boolean1>[, ... <booleanN>]])`<br>

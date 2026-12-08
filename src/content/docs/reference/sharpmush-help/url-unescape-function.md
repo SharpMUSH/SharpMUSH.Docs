@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for url_unescape()"
   "corpus": "help",
   "id": "url-unescape-function",
   "lookup": "url_unescape()",
+  "since": "0.9.0",
   "aliases": [
     "url_unescape"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for url_unescape()"
 }
 -->
 ## url_unescape()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `url_unescape(<string>)`
 

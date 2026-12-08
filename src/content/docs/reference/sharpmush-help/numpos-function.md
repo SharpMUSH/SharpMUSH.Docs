@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for numpos()"
   "corpus": "help",
   "id": "numpos-function",
   "lookup": "numpos()",
+  "since": "0.9.0",
   "aliases": [
     "numpos"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for numpos()"
 }
 -->
 ## numpos()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `numpos(<match>, <string>[, <type>[, <colour-aware>]])`
 

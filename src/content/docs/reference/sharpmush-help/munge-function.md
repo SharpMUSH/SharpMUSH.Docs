@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for munge()"
   "corpus": "help",
   "id": "munge-function",
   "lookup": "munge()",
+  "since": "0.9.0",
   "aliases": [
     "munge"
   ],
@@ -30,6 +31,9 @@ description: "SharpMUSH documentation for munge()"
 }
 -->
 ## munge()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `munge([<object>/]<attribute>, <list1>, <list2>[, <delimiter>[, <osep>]])`
 

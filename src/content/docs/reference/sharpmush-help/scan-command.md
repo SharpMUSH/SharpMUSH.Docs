@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @scan
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@scan[/<switches>] <command>`
 
 @scan gives you a list of all objects containing $-commands (user-defined commands) which could match `<command>`. If given no switches, it checks you, your possessions, your location, objects in your location, the zone/zone master room of your location, your zone, and objects in the master room. It does NOT stop when it gets a match, but rather, finds all possible matches. It also tells how many commands on each object were matched, and what attributes they are in. It does NOT scan objects that you do not control and are not set VISUAL.

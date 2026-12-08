@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## words()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `words(<list>[, <delimiter>])`
 
   words() returns the number of elements in `<list>`. Elements of `<list>` are separated by `<delimiter>`, which defaults to a space.

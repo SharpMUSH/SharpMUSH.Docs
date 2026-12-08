@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @email"
   "corpus": "help",
   "id": "email-command",
   "lookup": "@email",
+  "since": "1.0.0",
   "aliases": [
     "@dialect_email"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @email"
 }
 -->
 ## @email
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@email <address>[/<subject>]=<body>`
 

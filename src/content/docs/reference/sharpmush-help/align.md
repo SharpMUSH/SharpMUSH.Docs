@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for align()"
   "corpus": "help",
   "id": "align",
   "lookup": "align()",
+  "since": "0.9.0",
   "aliases": [
     "LALIGN()",
     "align"
@@ -48,6 +49,9 @@ description: "SharpMUSH documentation for align()"
 }
 -->
 ## align()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `align(<widths>, <col>[, ... , <colN>[, <filler>[, <colsep>[, <rowsep>]]]])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @reality"
   "corpus": "help",
   "id": "reality",
   "lookup": "@reality",
+  "since": "0.9.0",
   "aliases": [
     "Reality layers"
   ],
@@ -51,6 +52,9 @@ description: "SharpMUSH documentation for @reality"
 }
 -->
 ## @reality
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 Reality layers let objects share a room while being present to some viewers and not to others: a ghost can walk among the living unseen. The feature starts disabled. When it is on, locks, DARK and permissions still apply as usual.
 

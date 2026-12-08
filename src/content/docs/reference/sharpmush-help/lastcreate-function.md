@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lastcreate()"
   "corpus": "help",
   "id": "lastcreate-function",
   "lookup": "lastcreate()",
+  "since": "1.0.0",
   "aliases": [
     "lastcreate"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for lastcreate()"
 }
 -->
 ## lastcreate()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `lastcreate([<object>[, <type>]])`
 

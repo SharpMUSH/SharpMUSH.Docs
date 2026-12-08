@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @scene"
   "corpus": "help",
   "id": "scene-command",
   "lookup": "@scene",
+  "since": "0.9.0",
   "aliases": ["@scene/noeval"],
   "listedIn": ["@-wizard"],
   "sections": [
@@ -57,6 +58,9 @@ description: "SharpMUSH documentation for @scene"
 }
 -->
 ## @scene
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@scene[/<switch>][/noeval] <target>[=<value>]`
 

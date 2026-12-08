@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for convtime()"
   "corpus": "help",
   "id": "convtime-function",
   "lookup": "convtime()",
+  "since": "0.9.0",
   "aliases": ["convutctime()"],
   "sections": [
     {"id": "formats", "heading": "Other date formats", "lookup": "convtime formats"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for convtime()"
 }
 -->
 ## convtime()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `convtime(<time string>[, <timezone>[, <precision>]])`<br>
 `convutctime(<time string>[, <precision>])`

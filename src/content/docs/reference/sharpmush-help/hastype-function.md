@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## hastype()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `hastype(<object>, <type list>)`
 
   Returns 1 if `<object>` belongs to one of the types given in `<type list>`, and 0 otherwise. Valid types are PLAYER, THING, ROOM, EXIT and GARBAGE. GARBAGE matches a `#<number>` that is free (see [garbage](/reference/sharpmush-help/garbage/#garbage)).

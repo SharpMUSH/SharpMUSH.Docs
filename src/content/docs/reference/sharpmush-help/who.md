@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for WHO"
   "corpus": "help",
   "id": "who",
   "lookup": "who",
+  "since": "0.9.0",
   "aliases": [
     "DOING"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for WHO"
 }
 -->
 ## WHO
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `WHO [<pattern>]`<br>
 `DOING [<pattern>]`

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## leave
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `leave`
 
 The command leave allows you to exit an object you have enter'ed into. When you leave an object, its @leave/@oleave/@oxleave messages are triggered, and its @aleave actions are triggered.

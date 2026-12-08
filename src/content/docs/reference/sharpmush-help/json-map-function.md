@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_map()"
   "corpus": "help",
   "id": "json-map-function",
   "lookup": "json_map()",
+  "since": "0.9.0",
   "aliases": [
     "json_map"
   ],
@@ -35,6 +36,9 @@ description: "SharpMUSH documentation for json_map()"
 }
 -->
 ## json_map()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `json_map([<object>/]<attribute>, <json>[, <osep>[, <arg>[, ..., <argN>]]])`
 

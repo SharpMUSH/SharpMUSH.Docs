@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for memo()"
   "corpus": "help",
   "id": "memo-function",
   "lookup": "memo()",
+  "since": "1.0.0",
   "aliases": [
     "memo"
   ],
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for memo()"
 }
 -->
 ## memo()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `memo([<object>/]<attribute>[, <arg0>[, ... , <arg29>]])`
 

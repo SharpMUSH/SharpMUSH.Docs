@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @switch"
   "corpus": "help",
   "id": "switch-command",
   "lookup": "@switch",
+  "since": "0.9.0",
   "aliases": [
     "@sw",
     "@select"
@@ -47,6 +48,9 @@ description: "SharpMUSH documentation for @switch"
 }
 -->
 ## @switch
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@switch[/<switch>] <string>=<expr1>, <action1> [,<exprN>, <actionN>]... [,<default>]`<br>
 `@select[/<switch>] <string>=<expr1>, <action1> [,<exprN>, <actionN>]... [,<default>]`

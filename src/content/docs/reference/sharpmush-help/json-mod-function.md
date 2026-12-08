@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_mod()"
   "corpus": "help",
   "id": "json-mod-function",
   "lookup": "json_mod()",
+  "since": "0.9.0",
   "aliases": [
     "json_mod"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for json_mod()"
 }
 -->
 ## json_mod()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `json_mod(<json>, <action>, <path-or-patch>[, <json2>])`
 

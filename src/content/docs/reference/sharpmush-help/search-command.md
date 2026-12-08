@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @search"
   "corpus": "help",
   "id": "search-command",
   "lookup": "@search",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -45,6 +46,9 @@ description: "SharpMUSH documentation for @search"
 }
 -->
 ## @search
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@search [<player>] [<classN>=<restrictionN>[,...]][,<begin>,<end>]`
 

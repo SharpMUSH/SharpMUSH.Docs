@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @feed"
   "corpus": "help",
   "id": "feed-command",
   "lookup": "@feed",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -82,6 +83,9 @@ description: "SharpMUSH documentation for @feed"
 }
 -->
 ## @feed
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@feed/<switch> <kind>[/<key>][=<value>]`
 

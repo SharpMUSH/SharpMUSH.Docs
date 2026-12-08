@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @enable
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@enable <option>`<br>
 `@disable <option>`
 

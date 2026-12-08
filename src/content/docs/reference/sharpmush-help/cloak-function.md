@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for cloak()"
   "corpus": "help",
   "id": "cloak-function",
   "lookup": "cloak()",
+  "since": "0.9.0",
   "aliases": [
     "cloak"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for cloak()"
 }
 -->
 ## cloak()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `cloak(<viewer>, <target>)`
 

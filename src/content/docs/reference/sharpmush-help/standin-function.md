@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for standin()"
   "corpus": "help",
   "id": "standin-function",
   "lookup": "standin()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "standin() examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for standin()"
 }
 -->
 ## standin()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `standin(<text>, <stand-in>)`
 

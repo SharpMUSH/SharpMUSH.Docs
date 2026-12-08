@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ofparse()"
   "corpus": "help",
   "id": "ofparse-function",
   "lookup": "ofparse()",
+  "since": "1.0.0",
   "aliases": [
     "ofparse"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for ofparse()"
 }
 -->
 ## ofparse()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `ofparse(<type>[, <value>, ... ], <default>)`<br>
 `ofparse(<type>[, <value>, ... ], <separator>)`

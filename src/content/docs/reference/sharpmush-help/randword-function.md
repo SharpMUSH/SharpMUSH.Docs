@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## randword()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `randword(<list>[, <delimiter>])`
 
   Returns a randomly selected element from `<list>`. Elements of the list are separated by `<delimiter>`, which defaults to a space.

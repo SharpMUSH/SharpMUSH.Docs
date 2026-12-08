@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @discord"
   "corpus": "help",
   "id": "discord-command",
   "lookup": "@discord",
+  "since": "0.9.0",
   "aliases": ["discord"],
   "listedIn": ["@-general"],
   "sections": [
@@ -72,6 +73,9 @@ description: "SharpMUSH documentation for @discord"
 }
 -->
 ## @discord
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@discord[/<switch>] [<argument>[=<value>]]`
 

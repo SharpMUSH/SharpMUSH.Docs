@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for mrpage"
   "corpus": "help",
   "id": "mrpage-command",
   "lookup": "mrpage",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## mrpage
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `mrpage <message>`
 

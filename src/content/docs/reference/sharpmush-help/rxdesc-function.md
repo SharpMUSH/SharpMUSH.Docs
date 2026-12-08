@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for rxdesc()"
   "corpus": "help",
   "id": "rxdesc-function",
   "lookup": "rxdesc()",
+  "since": "0.9.0",
   "aliases": [
     "rxdesc"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for rxdesc()"
 }
 -->
 ## rxdesc()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `rxdesc(<object>)`<br>
 `rxdesc(<what>, <layer>)`

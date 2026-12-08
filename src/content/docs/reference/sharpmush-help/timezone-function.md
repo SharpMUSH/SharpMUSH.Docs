@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## timezone()
+
+<p class="help-since">Since SharpMUSH 1.1.1</p>
+
 `timezone(<object>)`
 
   Returns the time zone time(`<object>`) uses, as its TZ attribute names it: the object's own TZ, or, for a player with none, the TZ of the player's account. It reads TZ as get() does. It returns nothing when neither has a TZ, which is when time() uses the server's zone. `<object>` may also be an account, `#acct:<key>`.

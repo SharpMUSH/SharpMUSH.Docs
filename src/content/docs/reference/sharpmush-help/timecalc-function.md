@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for timecalc()"
   "corpus": "help",
   "id": "timecalc-function",
   "lookup": "timecalc()",
+  "since": "0.9.0",
   "aliases": [
     "SECSCALC()",
     "timecalc"
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for timecalc()"
 }
 -->
 ## timecalc()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `timecalc(<timestring>[, <modifier>, ... ])`<br>
 `secscalc(<timestring>[, <modifier>, ... ])`

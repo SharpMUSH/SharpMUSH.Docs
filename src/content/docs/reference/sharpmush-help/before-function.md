@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## before()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `before(<string1>[, <string2>])`
 
   Returns the portion of `<string1>` that occurs before `<string2>`. If `<string2>` isn't in `<string1>`, `<string1>` is returned. This is case-sensitive. An empty `<string2>` is a space. Without `<string2>`, as TinyMUX takes it, the spaces at both ends of `<string1>` are trimmed first.

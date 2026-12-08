@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @sockset"
   "corpus": "help",
   "id": "sockset-command",
   "lookup": "@sockset",
+  "since": "0.9.0",
   "aliases": ["SOCKSET"],
   "sections": [
     {"id": "display-options", "heading": "Display options", "lookup": "@sockset display options"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @sockset"
 }
 -->
 ## @sockset
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `SOCKSET [<option>=<value>]`<br>
 `@sockset [<descriptor>][=<option>, <value>[, ..., <optionN>, <valueN>]]`

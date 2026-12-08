@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for caplist()"
   "corpus": "help",
   "id": "caplist-function",
   "lookup": "caplist()",
+  "since": "0.9.0",
   "aliases": [
     "caplist"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for caplist()"
 }
 -->
 ## caplist()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `caplist(<list>[, <delimiter>[, <osep>]])`
 

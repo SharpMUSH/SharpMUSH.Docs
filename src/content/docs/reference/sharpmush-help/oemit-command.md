@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @oemit"
   "corpus": "help",
   "id": "oemit-command",
   "lookup": "@oemit",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @oemit"
 }
 -->
 ## @oemit
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@oemit[/<switch>] [<room>/]<object> [... <object>]=<message>`
 

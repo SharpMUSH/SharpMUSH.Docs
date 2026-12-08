@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @folder"
   "corpus": "help",
   "id": "folder-command",
   "lookup": "@folder",
+  "since": "0.9.0",
   "aliases": [
     "@mux_folder"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @folder"
 }
 -->
 ## @folder
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@folder [<folder>]`<br>
 `@folder <folder>=<messages>`<br>

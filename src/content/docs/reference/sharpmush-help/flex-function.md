@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for flex()"
   "corpus": "help",
   "id": "flex-function",
   "lookup": "flex()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -34,6 +35,9 @@ description: "SharpMUSH documentation for flex()"
 }
 -->
 ## flex()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `flex(<options>, <item1>[, ... , <itemN>])`
 

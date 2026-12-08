@@ -7,6 +7,9 @@ sidebar:
 
 ## MUX Channel Admin
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `@ccreate <channel>`<br>
 `@cdestroy <channel>`<br>
 `@cboot[/quiet] <channel>=<object>`<br>

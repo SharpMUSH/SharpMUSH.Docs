@@ -7,6 +7,9 @@ sidebar:
 
 ## mailthread()
 
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
+
 - `mailthread([<player>, ][<folder #>:]<mail message #>)`
 
 mailthread() returns the id of the thread a message is in, which [@mail/thread](/reference/sharpmush-help/mail-threads/#mail-threads) takes. Every copy of a message, and every reply to it, has the same thread id.

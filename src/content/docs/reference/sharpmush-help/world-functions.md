@@ -11,12 +11,12 @@ description: "SharpMUSH documentation for World Functions"
   "aliases": [],
   "listedIn": ["function list objects"],
   "sections": [
-    {"id": "worldmap", "heading": "worldmap()", "lookup": "worldmap()", "aliases": []},
-    {"id": "worldcell", "heading": "worldcell()", "lookup": "worldcell()", "aliases": []},
-    {"id": "worldway", "heading": "worldway()", "lookup": "worldway()", "aliases": []},
-    {"id": "worlddraw", "heading": "worlddraw()", "lookup": "worlddraw()", "aliases": []},
-    {"id": "worldroom", "heading": "worldroom()", "lookup": "worldroom()", "aliases": []},
-    {"id": "worldplace", "heading": "worldplace()", "lookup": "worldplace()", "aliases": []}
+    {"id": "worldmap", "heading": "worldmap()", "lookup": "worldmap()", "since": "0.9.0", "aliases": []},
+    {"id": "worldcell", "heading": "worldcell()", "lookup": "worldcell()", "since": "0.9.0", "aliases": []},
+    {"id": "worldway", "heading": "worldway()", "lookup": "worldway()", "since": "0.9.0", "aliases": []},
+    {"id": "worlddraw", "heading": "worlddraw()", "lookup": "worlddraw()", "since": "0.9.0", "aliases": []},
+    {"id": "worldroom", "heading": "worldroom()", "lookup": "worldroom()", "since": "0.9.0", "aliases": []},
+    {"id": "worldplace", "heading": "worldplace()", "lookup": "worldplace()", "since": "0.9.0", "aliases": []}
   ]
 }
 -->
@@ -34,6 +34,9 @@ A place whose data hides it reads as bare terrain to anyone who may not examine 
 - [worldplace()](/reference/sharpmush-help/world-functions/#worldplace): the place a room stands on
 
 ### worldmap()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `worldmap(<map>[, <field>])`
 
@@ -61,6 +64,9 @@ n e s w ne nw se sw u d
 
 ### worldcell()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `worldcell(<map>, <x>, <y>[, <z>[, <field>]])`
 
 Returns one field of a place:
@@ -85,6 +91,9 @@ Any other field is `#-1 BAD FIELD`.
 Output: forest/Old Oak
 
 ### worldway()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `worldway(<map>, <x>, <y>, <z>, <direction>[, <field>[, <mover>]])`
 
@@ -111,6 +120,9 @@ lock/open
 ```
 
 ### worlddraw()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `worlddraw(<map>, <x>, <y>[, <z>[, <radius>[, <mark>]]])`
 
@@ -139,6 +151,9 @@ G   G
 
 ### worldroom()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `worldroom(<map>, <x>, <y>[, <z>])`
 - `worldroom(<map>, <x>,<y>,<z>)`
 
@@ -153,6 +168,9 @@ Because it can change the game, it gives `#-1 FUNCTION DISABLED` where side-effe
 Output: Old Oak
 
 ### worldplace()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `worldplace(<room>[, <field>])`
 

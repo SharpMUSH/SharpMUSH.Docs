@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for map()"
   "corpus": "help",
   "id": "map-function",
   "lookup": "map()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "arguments", "heading": "Extra arguments", "lookup": "map arguments"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for map()"
 }
 -->
 ## map()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `map([<object>/]<attribute>, <list>[, <delim>[, <osep>[, <arg1>, ... , <argN>]]])`
 
 This function works much like ITER(). The given `<attribute>` is evaluated once for each element of `<list>`, and the results of the evaluations are returned. For each evaluation, the current list element is passed to the attribute as %0, and its position in the list as %1. Elements of `<list>` are separated by `<delim>`, or a space if none is given, and the results are returned separated by `<osep>`, if given, or the delimiter otherwise. An empty `<osep>` puts nothing between them.

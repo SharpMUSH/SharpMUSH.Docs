@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for gradient()"
   "corpus": "help",
   "id": "gradient-function",
   "lookup": "gradient()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -49,6 +50,9 @@ description: "SharpMUSH documentation for gradient()"
 }
 -->
 ## gradient()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `gradient(<text>, <colors>[, <options>])`
 

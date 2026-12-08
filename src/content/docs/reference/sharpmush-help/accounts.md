@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Accounts"
   "corpus": "help",
   "id": "accounts",
   "lookup": "accounts",
+  "since": "0.9.0",
   "aliases": ["account"],
   "sections": [
     {
@@ -59,6 +60,9 @@ description: "SharpMUSH documentation for Accounts"
 }
 -->
 ## Accounts
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 An account is one login for the web portal and the account menu at the connect screen. Characters are linked to it: one account can hold many characters, and each character belongs to at most one account. The account's roles come from its characters, and its characters share the account's roles (see [roles](/reference/sharpmush-help/roles/#roles)).
 

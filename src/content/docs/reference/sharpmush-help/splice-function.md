@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## splice()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `splice(<list1>, <list2>, <word>[, <delimiter>[, <osep>]])`
 
   This function splices `<list1>` and `<list2>` together. `<list1>` and `<list2>` are space-separated lists of words.

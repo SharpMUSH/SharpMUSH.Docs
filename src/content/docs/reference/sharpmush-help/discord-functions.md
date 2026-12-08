@@ -8,12 +8,16 @@ description: "SharpMUSH documentation for discordlink()"
   "corpus": "help",
   "id": "discordlink",
   "lookup": "discordlink()",
+  "since": "0.9.0",
   "aliases": [],
   "listedIn": ["function list objects"],
   "sections": []
 }
 -->
 ## discordlink()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `discordlink(<channel id>)`
 

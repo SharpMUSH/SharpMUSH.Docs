@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_graph_reach()"
   "corpus": "help",
   "id": "json-graph-reach-function",
   "lookup": "json_graph_reach()",
+  "since": "1.1.2",
   "aliases": [
     "json_graph_reach"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for json_graph_reach()"
 }
 -->
 ## json_graph_reach()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `json_graph_reach(<graph>, <starts>[, <options>[, <depth>[, <delimiter>[, <osep>[, <lsep>[, [<obj>/]<format-attr>[, <arg>...]]]]]]])`
 

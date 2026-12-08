@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for hasdepower()"
   "corpus": "help",
   "id": "hasdepower-function",
   "lookup": "hasdepower()",
+  "since": "1.0.0",
   "aliases": [
     "hasdepower",
     "ldepowers()",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for hasdepower()"
 }
 -->
 ## hasdepower()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `hasdepower(<object>, <depower>)`
 `ldepowers(<object>)`

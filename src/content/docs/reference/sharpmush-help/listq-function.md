@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## listq()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `listq([<pattern>])`<br>
 `unsetq([<pattern1> [<pattern2> [...]]])`
 

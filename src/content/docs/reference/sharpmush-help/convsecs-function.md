@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## convsecs()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `convsecs(<seconds>[, <timezone>[, <places>]])`<br>
 `convutcsecs(<seconds>)`
 

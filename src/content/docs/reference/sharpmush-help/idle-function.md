@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## idle()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `idle(<player|descriptor>[, <precision>])`<br>
 `idlesecs([<player|descriptor>[, <precision>]])`
 

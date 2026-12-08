@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for regmatch()"
   "corpus": "help",
   "id": "regmatch-function",
   "lookup": "regmatch()",
+  "since": "0.9.0",
   "aliases": [
     "REGMATCHI()",
     "regmatch"
@@ -30,6 +31,9 @@ description: "SharpMUSH documentation for regmatch()"
 }
 -->
 ## regmatch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 (Help text from TinyMUSH 2.2.4, with permission)<br>
 `regmatch(<string>, <regexp>[, <register list>])`<br>

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for printf()"
   "corpus": "help",
   "id": "printf-function",
   "lookup": "printf()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "width", "heading": "Width and precision", "lookup": "printf width"},
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for printf()"
 }
 -->
 ## printf()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `printf(<format>[, <value>...])`
 

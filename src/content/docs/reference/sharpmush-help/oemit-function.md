@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## oemit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `oemit([<room>/]<object> [... <object>], <message>)`<br>
 `nsoemit([<room>/]<object> [... <object>], <message>)`
 

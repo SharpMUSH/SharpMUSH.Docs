@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## v()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `v(<variable>)`<br>
 `v(<integer>)`<br>
 `v(<attribute>)`

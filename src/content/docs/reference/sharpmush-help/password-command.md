@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @password
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@password <old password>=<new password>`
 
 This changes your password. Please note that passwords ARE case-sensitive. The arguments are not evaluated.<br>

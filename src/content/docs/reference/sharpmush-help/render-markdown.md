@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for rendermarkdown()"
   "corpus": "help",
   "id": "render-markdown",
   "lookup": "rendermarkdown()",
+  "since": "0.9.0",
   "aliases": [
     "rendermarkdown"
   ],
@@ -81,6 +82,9 @@ description: "SharpMUSH documentation for rendermarkdown()"
 }
 -->
 ## rendermarkdown()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `rendermarkdown([<markdown>[, <width>]])`
 

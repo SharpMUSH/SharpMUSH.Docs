@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @entrances
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@entrances[/<switch>] [<object>][=<begin>[, <end>]]`
 
 `@entrances` lists what links to `<object>` (default: your location), by dbref: exits that lead there, things and players whose home it is, and rooms whose drop-to it is. `<begin>` and `<end>` limit the dbrefs searched. It outputs the dbrefs, as `entrances()` returns them, and says `Nothing found.` when there are none.

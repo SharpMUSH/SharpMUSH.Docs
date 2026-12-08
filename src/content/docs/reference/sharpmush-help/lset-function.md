@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lset()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lset(<object>/<locktype>,[!]<flag>)`
 
   This function sets or clears flags on locks and returns an empty string. It requires side effects to be enabled.

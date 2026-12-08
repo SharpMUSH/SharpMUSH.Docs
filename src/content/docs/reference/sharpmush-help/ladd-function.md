@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ladd()"
   "corpus": "help",
   "id": "ladd-function",
   "lookup": "ladd()",
+  "since": "0.9.0",
   "aliases": [
     "LSUB()",
     "LMUL()",
@@ -30,6 +31,9 @@ description: "SharpMUSH documentation for ladd()"
 }
 -->
 ## ladd()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `ladd(<list>[, <delimiter>])`<br>
 `lsub(<list>[, <delimiter>])`<br>

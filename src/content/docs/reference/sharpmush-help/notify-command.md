@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @notify"
   "corpus": "help",
   "id": "notify-command",
   "lookup": "@notify",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for @notify"
 }
 -->
 ## @notify
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@notify[/any][/all][/quiet] <object>[/<attribute>][=<number>]`<br>
 `@notify/setq[/quiet] <object>[/<attribute>]=<qreg1>,<qval1>[,...]`

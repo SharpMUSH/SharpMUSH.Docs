@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## or()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `or(<boolean1>[, <boolean2>, ... , <booleanN>])`<br>
 `cor(<boolean1>[, <boolean2>, ... , <booleanN>])`
 

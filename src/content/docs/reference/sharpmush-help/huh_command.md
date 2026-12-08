@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## HUH_COMMAND
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 This internal command is run whenever someone attempts to run a command which doesn't match any built-in or softcoded commands. The huh_command command cannot be run directly, but it can be @hook'd to perform custom actions when an invalid command is entered.
 
 ### Examples

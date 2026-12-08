@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for isdbref()"
   "corpus": "help",
   "id": "isdbref-function",
   "lookup": "isdbref()",
+  "since": "0.9.0",
   "aliases": ["isobjid()"],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "isdbref examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for isdbref()"
 }
 -->
 ## isdbref()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `isdbref(<string>)`<br>
 `isobjid(<string>)`
 

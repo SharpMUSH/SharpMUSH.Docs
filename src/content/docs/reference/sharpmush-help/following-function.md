@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## following()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `following(<object>)`
 
   Returns the list of things and players that the object is following. You must control `<object>`.

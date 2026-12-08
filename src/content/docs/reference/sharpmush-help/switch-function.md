@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for switch()"
   "corpus": "help",
   "id": "switch-function",
   "lookup": "switch()",
+  "since": "0.9.0",
   "aliases": [
     "SWITCHALL()",
     "CASE()",
@@ -32,6 +33,9 @@ description: "SharpMUSH documentation for switch()"
 }
 -->
 ## switch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `switch(<str>, <expr1>, <list1>[, ... , <exprN>, <listN>][, <default>])`<br>
 `switchall(<str>, <expr1>, <list1>[, ... , <exprN>, <listN>][, <default>])`<br>

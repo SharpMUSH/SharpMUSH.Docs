@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## hasflag()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `hasflag(<object>[/<attrib>], <flag>)`
 
   With no `<attrib>`, hasflag() returns 1 if `<object>` has the `<flag>` flag set. If `<attrib>` is specified, the attribute is checked for the `<flag>` attribute flag instead. If the flag is not present, 0 is returned.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## secure()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `secure(<string>)`
 
   This function returns `<string>` with all "dangerous" characters replaced by spaces. Dangerous characters are<br>

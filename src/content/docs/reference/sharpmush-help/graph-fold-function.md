@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for graph_fold()"
   "corpus": "help",
   "id": "graph-fold-function",
   "lookup": "graph_fold()",
+  "since": "1.1.2",
   "aliases": [
     "graph_fold"
   ],
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for graph_fold()"
 }
 -->
 ## graph_fold()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `graph_fold([<obj>/]<link-attr>, <root>, [<obj>/]<format-attr>[, [<obj>/]<combine-attr>[, <options>[, <delimiter>[, <osep>[, <arg>...]]]]])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @newpassword
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@newpassword <player>=<password>`<br>
 `@newpassword/generate <player>`
 

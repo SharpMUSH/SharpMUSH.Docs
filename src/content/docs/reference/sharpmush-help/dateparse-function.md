@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for dateparse()"
   "corpus": "help",
   "id": "dateparse-function",
   "lookup": "dateparse()",
+  "since": "0.9.0",
   "aliases": ["dateparse"],
   "sections": [
     {"id": "forms", "heading": "What it understands", "lookup": "dateparse forms"},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for dateparse()"
 }
 -->
 ## dateparse()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `dateparse(<expression>[, <timezone>[, <reference>[, <output>]]])`
 

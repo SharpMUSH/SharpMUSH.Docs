@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## con()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `con(<object>)`
 
   Returns the dbref of the first object in the `<object>`'s inventory.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for inf()"
   "corpus": "help",
   "id": "inf-function",
   "lookup": "inf()",
+  "since": "0.9.0",
   "aliases": [
     "inf"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for inf()"
 }
 -->
 ## inf()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `inf(<list>, <pattern>[, <delimiter>[, <output separator>]])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for mailalias()"
   "corpus": "help",
   "id": "mailalias-function",
   "lookup": "mailalias()",
+  "since": "0.9.0",
   "aliases": [
     "mailalias"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for mailalias()"
 }
 -->
 ## mailalias()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `mailalias(<alias>[, <type>])`
 

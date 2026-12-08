@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for @toggledef"
   "corpus": "help",
   "id": "toggledef-command",
   "lookup": "@toggledef",
+  "since": "1.0.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @toggledef
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@toggledef[/list] [<pattern>]`<br>
 `@toggledef/set <toggle>=<permissions>`<br>

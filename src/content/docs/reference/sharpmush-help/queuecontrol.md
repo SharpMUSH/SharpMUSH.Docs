@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @queue"
   "corpus": "help",
   "id": "queue-control",
   "lookup": "@queue",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -44,6 +45,9 @@ description: "SharpMUSH documentation for @queue"
 }
 -->
 ## @queue
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@queue/list [pid]`<br>
 `@queue/pause pid=reason`<br>

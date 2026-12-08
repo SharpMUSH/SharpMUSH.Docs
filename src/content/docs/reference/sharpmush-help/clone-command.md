@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @clone"
   "corpus": "help",
   "id": "clone-command",
   "lookup": "@clone",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "details", "heading": "Placement, flags and dbrefs", "lookup": "@clone details", "aliases": ["@clone/preserve"]},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @clone"
 }
 -->
 ## @clone
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@clone <object>[=<new name>[, <dbref>]]`<br>
 `@clone/preserve <object>[=<new name>[, <dbref>]]`<br>

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for pager()"
   "corpus": "help",
   "id": "pager-function",
   "lookup": "pager()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for pager()"
 }
 -->
 ## pager()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `pager(<page>, <pages>[, <previous>[, <next>[, <output delimiter>]]])`
 

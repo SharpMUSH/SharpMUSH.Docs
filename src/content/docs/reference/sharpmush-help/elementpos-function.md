@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for elementpos()"
   "corpus": "help",
   "id": "elementpos-function",
   "lookup": "elementpos()",
+  "since": "0.9.0",
   "aliases": [
     "elementpos"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for elementpos()"
 }
 -->
 ## elementpos()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `elementpos(<string>, <positions>[, <output separator>])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## desert
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `desert <object>`<br>
 `desert`
 

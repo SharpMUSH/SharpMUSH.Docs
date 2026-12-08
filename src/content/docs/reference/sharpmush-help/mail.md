@@ -7,6 +7,9 @@ sidebar:
 
 ## Mail
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `@mail[/<switches>] [<msg-list>[=<target>]]`
 - `@mail[/<switches>] <player-list>=[<subject>/]<message>`
 

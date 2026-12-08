@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @query"
   "corpus": "help",
   "id": "query-command",
   "lookup": "@query",
+  "since": "1.0.0",
   "aliases": [
     "@dialect_query"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @query"
 }
 -->
 ## @query
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@query/sql <object>/<attribute>=<database>/<query>`
 

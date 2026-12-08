@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for lpage"
   "corpus": "help",
   "id": "lpage-command",
   "lookup": "lpage",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## lpage
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `lpage <message>`
 

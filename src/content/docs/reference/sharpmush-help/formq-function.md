@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for formq()"
   "corpus": "help",
   "id": "formq-function",
   "lookup": "formq()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "examples", "heading": "Examples", "lookup": "formq() examples"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for formq()"
 }
 -->
 ## formq()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `formq(<string>[, <prefix>])`
 

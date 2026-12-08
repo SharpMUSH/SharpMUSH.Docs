@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @storage"
   "corpus": "help",
   "id": "storage-command",
   "lookup": "@storage",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "panel", "heading": "The storage panel", "lookup": "@storage panel"},
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for @storage"
 }
 -->
 ## @storage
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@storage`<br>
 `@storage/history`<br>

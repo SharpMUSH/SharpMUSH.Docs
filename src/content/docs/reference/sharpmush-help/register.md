@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## register
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `register <name> [<email>] <password>`
 
 Creates a web-portal account from the login screen and puts your connection into account mode, where [create](/reference/sharpmush-help/create/#create), [play](/reference/sharpmush-help/play/#play) and [claim](/reference/sharpmush-help/claim/#claim) work. Characters are then linked to the account rather than carrying their own login.

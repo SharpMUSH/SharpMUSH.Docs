@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## moniker()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `moniker(<object>)`
 
   Returns `<object>`'s accented name, with the color template from its @moniker applied. moniker() always returns the colored name, even if monikers are disabled via @config.

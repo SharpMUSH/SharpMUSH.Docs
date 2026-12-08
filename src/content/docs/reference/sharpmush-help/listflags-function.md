@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for listflags()"
   "corpus": "help",
   "id": "listflags-function",
   "lookup": "listflags()",
+  "since": "0.9.0",
   "aliases": [
     "listflags"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for listflags()"
 }
 -->
 ## listflags()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `listflags()`
 

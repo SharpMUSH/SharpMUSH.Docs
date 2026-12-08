@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## set()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `set(<object>[/<attribute pattern>], <flag>)`<br>
 `set(<object>, <attribute>:<value>)`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for listcommands()"
   "corpus": "help",
   "id": "listcommands-function",
   "lookup": "listcommands()",
+  "since": "0.9.0",
   "aliases": [
     "listcommands"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for listcommands()"
 }
 -->
 ## listcommands()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `listcommands([<type>])`
 

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lports()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lports([<viewer>[, <status>]])`<br>
 `ports(<player name>)`
 

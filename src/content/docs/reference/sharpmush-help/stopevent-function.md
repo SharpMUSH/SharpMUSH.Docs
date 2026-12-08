@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for stopevent()"
   "corpus": "help",
   "id": "stopevent-function",
   "lookup": "stopevent()",
+  "since": "0.9.0",
   "aliases": [
     "stopevent"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for stopevent()"
 }
 -->
 ## stopevent()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `stopevent()`
 

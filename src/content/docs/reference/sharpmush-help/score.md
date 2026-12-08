@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## score
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `score`
 
 The score command is not supported: SharpMUSH does not track money, so it only says so. To find looping objects, see [@ps](/reference/sharpmush-help/ps-command/#ps).

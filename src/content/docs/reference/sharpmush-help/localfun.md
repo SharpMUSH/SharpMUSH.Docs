@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for localfun"
   "corpus": "help",
   "id": "localfun",
   "lookup": "localfun",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "example", "heading": "Example and evaluation", "lookup": "localfun example"},
@@ -26,6 +27,9 @@ description: "SharpMUSH documentation for localfun"
 }
 -->
 ## localfun
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `localfun(<name>[,<argument>...])` calls an owner-local function. The executing object's current owner selects the registry scope. Ordinary built-in and global function calls keep their existing resolution rules; local functions require this explicit call. Two owners can register the same local name independently.
 

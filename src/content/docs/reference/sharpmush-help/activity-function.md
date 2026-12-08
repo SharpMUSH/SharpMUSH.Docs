@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for activity()"
   "corpus": "help",
   "id": "activity-function",
   "lookup": "activity()",
+  "since": "0.9.0",
   "aliases": [
     "activity"
   ],
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for activity()"
 }
 -->
 ## activity()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `activity(<report>[, <options>])`
 

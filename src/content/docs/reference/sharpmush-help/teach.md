@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## teach
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `teach <command>`<br>
 `teach/list <action list>`
 

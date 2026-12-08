@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## not()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `not(<boolean>)`
 
   not() returns 1 if `<boolean>` is false, and 0 if it's true.

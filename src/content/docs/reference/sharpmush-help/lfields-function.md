@@ -7,6 +7,9 @@ sidebar:
 
 ## lfields()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `lfields(<options>, <labels>, <values>[, <delimiter>])`
 
 [FIELDS()](/reference/sharpmush-help/fields-function/#fields) with the labels in one list and the values in another, the way [LALIGN()](/reference/sharpmush-help/align/#align) takes [ALIGN()](/reference/sharpmush-help/align/#align)'s columns as a list. The first label goes with the first value, and so on. Use it when the fields are only known when the code runs, such as a sheet built from a list of attributes.

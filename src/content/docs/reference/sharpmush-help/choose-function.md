@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## choose()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `choose(<items>, <weights>[, <delimiter>])`
 
   Picks one element of `<items>` at random. Each element's chance is its weight over the total of all weights. `<weights>` is a space-separated list of whole numbers, one for each element; a negative weight counts as 0. `<delimiter>` separates `<items>` and defaults to a space.

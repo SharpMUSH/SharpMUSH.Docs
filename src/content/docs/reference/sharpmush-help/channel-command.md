@@ -7,6 +7,9 @@ sidebar:
 
 ## @channel
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 The `@channel` command is used to add, join, list and modify channels in the chat system. It takes many different switches.
 
 Help for `@channel` is split into a number of topics. For help on a specific switch to `@channel`, use `help @channel/<switch>`.

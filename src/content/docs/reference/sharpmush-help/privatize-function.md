@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for privatize()"
   "corpus": "help",
   "id": "privatize-function",
   "lookup": "privatize()",
+  "since": "0.9.0",
   "aliases": [
     "privatize"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for privatize()"
 }
 -->
 ## privatize()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `privatize(<on>)`<br>
 `privatize(<on>, <code>[, <registers>[, <omit>[, <multi>]]])`

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for pid()"
   "corpus": "help",
   "id": "pid-function",
   "lookup": "pid()",
+  "since": "1.0.0",
   "aliases": [
     "pid"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for pid()"
 }
 -->
 ## pid()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `pid([<display>[, <separator>[, <type>[, <target>[, <owned>]]]]])`
 

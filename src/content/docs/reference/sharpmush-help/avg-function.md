@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## avg()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `mean(<number1>[, ... , <numberN>])`
 
   Returns the mean (arithmetic average) of its arguments.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for setq()"
   "corpus": "help",
   "id": "setq-function",
   "lookup": "setq()",
+  "since": "0.9.0",
   "aliases": [
     "SETR()",
     "setq"
@@ -52,6 +53,9 @@ description: "SharpMUSH documentation for setq()"
 }
 -->
 ## setq()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `setq(<register1>, <string1>[, ... , <registerN>, <stringN>])`<br>
 `setr(<register1>, <string1>[, ... , <registerN>, <stringN>])`<br>

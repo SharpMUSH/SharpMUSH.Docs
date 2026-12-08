@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## bnot()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `bnot(<integer>)`
 
   Returns the bitwise complement of `<integer>`. Every bit set in it is cleared, and every clear bit is set.

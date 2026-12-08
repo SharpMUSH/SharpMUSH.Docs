@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## error()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `error([<object>])`
 
   Returns the message a command that matches nothing gets. RhostMUSH softcode calls it to answer a player who may not use a command as if the command did not exist. `<object>` is accepted and changes nothing.

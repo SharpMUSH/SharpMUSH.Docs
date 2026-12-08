@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @purge
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@purge`<br>
 `@purge[/confirm] #<number>`<br>
 `@purge[/confirm] /all|/time <days>|/type <type>|/owner <player>`

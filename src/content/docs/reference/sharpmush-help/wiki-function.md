@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for wiki()"
   "corpus": "help",
   "id": "wiki-function",
   "lookup": "wiki()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "fields", "heading": "Fields", "lookup": "wiki() fields"},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for wiki()"
 }
 -->
 ## wiki()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 - `wiki(<page>)`
 - `wiki(<page>, <field>)`

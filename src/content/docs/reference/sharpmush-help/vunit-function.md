@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## vunit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `vunit(<vector>[, <delimiter>])`
 
   Returns the unit vector (a vector of magnitude 1), which points in the same direction as the given vector.

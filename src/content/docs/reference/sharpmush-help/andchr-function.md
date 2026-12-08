@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for andchr()"
   "corpus": "help",
   "id": "andchr-function",
   "lookup": "andchr()",
+  "since": "0.9.0",
   "aliases": [
     "andchr",
     "orchr()",
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for andchr()"
 }
 -->
 ## andchr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `andchr(<string>, <characters>[, <each once>])`<br>
 `orchr(<string>, <characters>[, <each once>])`<br>

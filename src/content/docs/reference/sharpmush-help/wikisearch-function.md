@@ -7,6 +7,9 @@ sidebar:
 
 ## wikisearch()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `wikisearch(<text>)`
 
 Returns a space-separated list of page references whose title or content

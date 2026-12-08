@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## decomposeweb()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `decomposeweb(<string>)`
 
   Returns `<string>` as HTML, ready to place in a web page. Characters such as `<` and `&` in the text are encoded, and colour, links, tags and other markup are written as the HTML the web portal uses for them.

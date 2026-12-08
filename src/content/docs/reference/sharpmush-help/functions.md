@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Functions Overview"
   "corpus": "help",
   "id": "functions",
   "lookup": "functions",
+  "since": "0.9.0",
   "aliases": [
     "FUNCTION"
   ],
@@ -33,6 +34,9 @@ description: "SharpMUSH documentation for Functions Overview"
 }
 -->
 ## Functions
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 Functions are specialized commands used to manipulate strings and other input. Functions take the general form: `FUNCTION(<input>)`
 

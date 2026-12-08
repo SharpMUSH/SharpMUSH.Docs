@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @attribute"
   "corpus": "help",
   "id": "attribute-command",
   "lookup": "@attribute",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -83,6 +84,9 @@ description: "SharpMUSH documentation for @attribute"
 }
 -->
 ## @attribute
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@attribute <attrib>`
 

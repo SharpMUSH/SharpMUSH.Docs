@@ -7,6 +7,9 @@ sidebar:
 
 ## ltree()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `ltree(<options>, <items>[, <delimiter>])`
 
 [TREE()](/reference/sharpmush-help/tree-function/#tree) with its top-level items given as one list, split on *&lt;delimiter&gt;* (a space when none is given). Each item is text, a layout or a [NODE()](/reference/sharpmush-help/node-function/#node) or [LNODE()](/reference/sharpmush-help/lnode-function/#lnode), as in tree(). It takes [tree() options](/reference/sharpmush-help/tree-function/#options). An empty list draws nothing.

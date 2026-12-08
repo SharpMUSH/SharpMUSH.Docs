@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @backup"
   "corpus": "help",
   "id": "backup-command",
   "lookup": "@backup",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "copy", "heading": "How a copy is taken", "lookup": "@backup copy"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @backup"
 }
 -->
 ## @backup
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@backup`<br>
 `@backup/list`

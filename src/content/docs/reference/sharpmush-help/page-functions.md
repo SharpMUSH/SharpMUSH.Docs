@@ -14,12 +14,14 @@ description: "SharpMUSH documentation for Page Functions"
       "id": "pagerecall",
       "heading": "pagerecall()",
       "lookup": "pagerecall()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
       "id": "pageconversations",
       "heading": "pageconversations()",
       "lookup": "pageconversations()",
+      "since": "0.9.0",
       "aliases": []
     },
     {
@@ -36,11 +38,17 @@ These functions read your own page log, the same reads as `page/recall` and `pag
 
 ### pagerecall()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `pagerecall(<player list>[, <lines>[, <delimiter>]])`
 
 Your last *\<lines\>* logged pages with the players in *\<player list\>*, oldest first, each as `page/recall` shows it but without a timestamp, joined by *\<delimiter\>* (`%r` by default). The players are matched as `page/recall` matches them (see [page recall](/reference/sharpmush-help/page/#page-recall)): as `page` matches recipients, then among the people in your own conversations by full objid or by the name your log gave them, so every list [pageconversations()](/reference/sharpmush-help/page-functions/#pageconversations) returns recalls its conversation. A list of several is the group conversation with exactly those players. An empty *\<player list\>* is your latest pages across all your conversations. *\<lines\>* is 10 unless given, and at most 500; 0 returns as many as that. It returns nothing when there are no pages, `#-1 NO SUCH PLAYER` or `#-2 I DON'T KNOW WHICH ONE YOU MEAN` for a name that matches no one, or more than one connected player or logged partner, and `#-1 ARGUMENT MUST BE INTEGER` for a *\<lines\>* that is not a whole number of 0 or more.
 
 ### pageconversations()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `pageconversations([<delimiter>])`
 

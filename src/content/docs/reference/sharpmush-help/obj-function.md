@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## obj()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `obj(<object>)`
 
   Returns the objective pronoun - him/her/it - for an object. The %o substitution will return the objective pronoun of the enactor.

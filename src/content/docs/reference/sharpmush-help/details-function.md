@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for details()"
   "corpus": "help",
   "id": "details-function",
   "lookup": "details()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for details()"
 }
 -->
 ## details()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `details(<summary>, <content>[, <otherwise>[, <options>]])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ]"
   "corpus": "help",
   "id": "literal-command",
   "lookup": "]",
+  "since": "0.9.0",
   "aliases": ["literal command"],
   "sections": [
     {
@@ -23,6 +24,9 @@ description: "SharpMUSH documentation for ]"
 }
 -->
 ## ]
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 "]" is a special prefix which can be used before any command. It instructs the MUSH that it shouldn't evaluate the arguments to the command (similar to the "/noeval" switch available on some commands). For example:
 

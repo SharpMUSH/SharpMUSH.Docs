@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for u()"
   "corpus": "help",
   "id": "u-function",
   "lookup": "u()",
+  "since": "0.9.0",
   "aliases": [
     "UFUN()",
     "ULAMBDA()",
@@ -34,6 +35,9 @@ description: "SharpMUSH documentation for u()"
 }
 -->
 ## u()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `ufun([<object>/]<attribute>[, <arg0>[, ... , <arg29>]])`<br>
 `ulambda([<object>/]<attribute>[, <arg0>[, ... , <arg29>]])`

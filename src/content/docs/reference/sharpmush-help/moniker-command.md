@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @moniker
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@moniker <object>[=<moniker>]`
 
 This command sets or clears the "moniker" for `<object>`. A moniker is an ansi template, to show the object's name in color. Exactly where this color is displayed depends on the "monikers" @config option; see [monikers](/reference/sharpmush-help/monikers/#monikers) for more information.

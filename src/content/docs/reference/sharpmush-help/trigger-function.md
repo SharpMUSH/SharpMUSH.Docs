@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## trigger()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `trigger(<object>/<attribute>[, <arg0>[, ... <argN>]])`
 
   Does what `@trigger/quiet <object>/<attribute>=<arg0>,...` does, and returns nothing.

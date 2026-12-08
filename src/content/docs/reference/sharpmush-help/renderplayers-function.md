@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for renderplayers()"
   "corpus": "help",
   "id": "renderplayers-function",
   "lookup": "renderplayers()",
+  "since": "1.1.0",
   "aliases": [
     "renderplayers"
   ],
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for renderplayers()"
 }
 -->
 ## renderplayers()
+
+<p class="help-since">Since SharpMUSH 1.1.0</p>
+
 
 `renderplayers([<object>/]<attribute>, <text>[, <count>[, <players>[, <prefix>[, <options>]]]])`
 

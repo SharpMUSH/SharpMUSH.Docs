@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## stripansi()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `stripansi(<string>)`
 
   Returns the string with all ansi and HTML codes removed. Marked list separators stay marked: see [list separators](/reference/sharpmush-help/list-separators/#list-separators).

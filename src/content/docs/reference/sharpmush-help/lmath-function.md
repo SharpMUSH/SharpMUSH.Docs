@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lmath()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lmath(<op>, <list>[, <delim>])`
 
   This function performs generic math operations on `<list>`, returning the result. Each element of the list is treated as one argument to an operation, so that lmath(`<op>`, 1 2 3) is equivalent to `<op>`(1, 2, 3). Using @function, one can easily write ladd, lsub, etc as per TinyMUSH.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## version
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `version`
 
 Reports the game's name, its address if one is published, and the server version (the same lines [@version](/reference/sharpmush-help/version-command/#version) prints). It works from the login screen, before you have connected.

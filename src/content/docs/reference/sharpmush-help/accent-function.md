@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for accent()"
   "corpus": "help",
   "id": "accent-function",
   "lookup": "accent()",
+  "since": "0.9.0",
   "aliases": [
     "accent"
   ],
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for accent()"
 }
 -->
 ## accent()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `accent(<string>, <template>)`
 

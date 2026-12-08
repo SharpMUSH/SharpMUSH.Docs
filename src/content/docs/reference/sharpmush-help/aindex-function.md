@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for aindex()"
   "corpus": "help",
   "id": "aindex-function",
   "lookup": "aindex()",
+  "since": "0.9.0",
   "aliases": [
     "aindex",
     "aiindex()",
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for aindex()"
 }
 -->
 ## aindex()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `aindex(<list>, <elements>, <position>, <delimiter>)`<br>
 `aiindex(<list>, <elements>, <position>, <delimiter>)`<br>

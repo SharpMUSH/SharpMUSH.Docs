@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## QUIT
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `QUIT`
 
 Log out and leave the game. Must be in all capitals.

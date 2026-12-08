@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## ~
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `~<command>`
 
 Runs `<command>` with strict argument parsing. SharpMUSH normally splits a command's arguments with error recovery: a syntax error in the argument text is patched up and the split returns its best effort. Under `~`, the recovery is switched off and that error answers `#-1 PARSER FAILURE` instead.

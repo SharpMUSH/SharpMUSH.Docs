@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for @rollback"
   "corpus": "help",
   "id": "rollback-command",
   "lookup": "@rollback",
+  "since": "0.9.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @rollback
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@rollback <count>[/<repeats>][=<arg0>[,...[,<argN>]]]`<br>
 `@rollback/retry <boolean>[=<arg0>[,...[,<argN>]]]`

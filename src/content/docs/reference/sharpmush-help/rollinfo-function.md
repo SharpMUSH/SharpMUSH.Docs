@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for rollinfo()"
   "corpus": "help",
   "id": "rollinfo-function",
   "lookup": "rollinfo()",
+  "since": "0.9.0",
   "aliases": [
     "rollinfo"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for rollinfo()"
 }
 -->
 ## rollinfo()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `rollinfo(<number>)`
 

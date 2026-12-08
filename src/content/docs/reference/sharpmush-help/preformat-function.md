@@ -7,6 +7,9 @@ sidebar:
 
 ## preformat()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `preformat(<text>)`
 
 Says *&lt;text&gt;* is laid out by its own spacing: a table, a map, a listing.

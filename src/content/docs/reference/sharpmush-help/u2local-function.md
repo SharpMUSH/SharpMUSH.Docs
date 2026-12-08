@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for u2local()"
   "corpus": "help",
   "id": "u2local-function",
   "lookup": "u2local()",
+  "since": "0.9.0",
   "aliases": [
     "U2()",
     "u2local"
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for u2local()"
 }
 -->
 ## u2local()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `u2([<object>/]<attribute>[, <arg0>[, ... , <arg29>]])`<br>
 `u2local([<object>/]<attribute>[, <arg0>[, ... , <arg29>]])`

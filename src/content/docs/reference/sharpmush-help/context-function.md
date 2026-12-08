@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for context()"
   "corpus": "help",
   "id": "context-function",
   "lookup": "context()",
+  "since": "0.9.0",
   "aliases": [
     "context"
   ],
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for context()"
 }
 -->
 ## context()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `context(<player>[, <count>[, <osep>[, <object>/<attribute>]]])`
 

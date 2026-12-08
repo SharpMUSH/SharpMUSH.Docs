@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## moon()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `moon([<seconds>[, <numeric>]])`
 
   Describes the phase of the moon at `<seconds>` (a time as secs() gives it), or now. The answer is one of these, with the percentage of the moon that is lit:

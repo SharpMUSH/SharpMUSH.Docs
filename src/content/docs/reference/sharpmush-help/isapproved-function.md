@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## isapproved()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `isapproved(<object>)`
 
   Returns 1 if `<object>` is royalty or above, or holds the `approved` role (on itself or through its account), and 0 otherwise. A guest is never approved, whatever else is set on it.

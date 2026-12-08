@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for size()"
   "corpus": "help",
   "id": "size-function",
   "lookup": "size()",
+  "since": "0.9.0",
   "aliases": [
     "size"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for size()"
 }
 -->
 ## size()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `size(<player>[, <type>])`
 

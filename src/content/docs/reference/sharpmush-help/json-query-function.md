@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_query()"
   "corpus": "help",
   "id": "json-query-function",
   "lookup": "json_query()",
+  "since": "0.9.0",
   "aliases": [
     "json_query"
   ],
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for json_query()"
 }
 -->
 ## json_query()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `json_query(<json>[, <action>[, <arg>, ...<argN>]])`
 

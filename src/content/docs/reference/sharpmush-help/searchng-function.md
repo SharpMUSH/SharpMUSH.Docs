@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for searchng()"
   "corpus": "help",
   "id": "searchng-function",
   "lookup": "searchng()",
+  "since": "1.0.0",
   "aliases": [
     "SEARCHNGOBJID()",
     "SEARCHOBJID()",
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for searchng()"
 }
 -->
 ## searchng()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `searchng([<player>[, <class>, <restriction>]...])`<br>
 `searchngobjid([<player>[, <class>, <restriction>]...])`<br>

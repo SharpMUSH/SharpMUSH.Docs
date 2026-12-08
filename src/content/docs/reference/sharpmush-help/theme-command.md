@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @theme"
   "corpus": "help",
   "id": "theme-command",
   "lookup": "@theme",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -81,6 +82,9 @@ description: "SharpMUSH documentation for @theme"
 }
 -->
 ## @theme
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 - `@theme[/light|/dark] <object>=<theme>`
 - `@theme <object>=`

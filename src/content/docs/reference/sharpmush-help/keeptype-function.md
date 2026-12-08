@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for keeptype() and remtype()"
   "corpus": "help",
   "id": "keeptype-function",
   "lookup": "keeptype()",
+  "since": "0.9.0",
   "aliases": [
     "keeptype",
     "remtype()",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for keeptype() and remtype()"
 }
 -->
 ## keeptype() and remtype()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `keeptype(<list>, <types>[, <delimiter>[, <output separator>[, <form>]]])`<br>
 `remtype(<list>, <types>[, <delimiter>[, <output separator>[, <form>]]])`

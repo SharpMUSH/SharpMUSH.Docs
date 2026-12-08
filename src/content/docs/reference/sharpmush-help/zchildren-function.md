@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for zchildren()"
   "corpus": "help",
   "id": "zchildren-function",
   "lookup": "zchildren()",
+  "since": "1.0.0",
   "aliases": [
     "ZROOMS()",
     "ZEXITS()",
@@ -23,6 +24,9 @@ description: "SharpMUSH documentation for zchildren()"
 }
 -->
 ## zchildren()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `zchildren(<zone>)`<br>
 `zrooms(<zone>)`<br>

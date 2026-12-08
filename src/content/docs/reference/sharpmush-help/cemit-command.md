@@ -7,6 +7,9 @@ sidebar:
 
 ## @cemit
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 - `@cemit[/noisy|/silent][/noeval][/spoof] <channel>=<message>`
 - `@nscemit[/noisy|/silent][/noeval] <channel>=<message>`
 - `cemit(<channel>, <message>[, <noisy>[, <picture>]])`

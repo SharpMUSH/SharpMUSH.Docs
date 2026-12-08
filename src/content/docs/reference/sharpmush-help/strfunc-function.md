@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for strfunc()"
   "corpus": "help",
   "id": "strfunc-function",
   "lookup": "strfunc()",
+  "since": "0.9.0",
   "aliases": [
     "strfunc"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for strfunc()"
 }
 -->
 ## strfunc()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `strfunc(<function>, <list>[, <delimiter>])`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for valid()"
   "corpus": "help",
   "id": "valid-function",
   "lookup": "valid()",
+  "since": "0.9.0",
   "aliases": [
     "valid"
   ],
@@ -34,6 +35,9 @@ description: "SharpMUSH documentation for valid()"
 }
 -->
 ## valid()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `valid(<category>, <string>[, <target>])`
 

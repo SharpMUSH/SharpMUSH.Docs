@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lpos()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lpos(<string>, <character>)`
 
   This function returns a list of the positions where `<character>` appears in `<string>`, with the first character of the string being 0. Note that this differs from the pos() function, but is consistent with other string functions like mid() and strdelete().

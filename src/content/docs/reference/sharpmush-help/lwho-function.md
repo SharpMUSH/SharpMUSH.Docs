@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lwho()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lwho([<viewer>[, <status>]])`<br>
 `lwhoid([<viewer>[, <status>]])`
 

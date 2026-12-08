@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @open
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@open <exit name>[=<destination>,<return exit name>,<source room>,<dbref>,<return dbref>]`
 
 This command opens an exit, named `<exit name>`, in your current location, or in `<source room>` if one is given. Exits can only be opened from rooms. If a `<destination>` is given, the exit will be linked (as per @link) to that object. If you don't have permission to link to `<destination>`, the exit will be created but unlinked.

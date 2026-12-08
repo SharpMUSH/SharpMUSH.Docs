@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @dolist"
   "corpus": "help",
   "id": "dolist-command",
   "lookup": "@dolist",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "substitutions", "heading": "Element substitutions", "lookup": "@dolist substitutions"},
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for @dolist"
 }
 -->
 ## @dolist
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@dolist[/<switches>][/notify][/delimit <delim>] <list>=<action list>`<br>
 `@dolist/pid <object> <list>=<action list>`<br>

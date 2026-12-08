@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for exptime()"
   "corpus": "help",
   "id": "exptime-function",
   "lookup": "exptime()",
+  "since": "1.0.0",
   "aliases": [
     "WRITETIME()",
     "SINGLETIME()",
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for exptime()"
 }
 -->
 ## exptime()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `exptime(<seconds>)`<br>
 `writetime(<seconds>)`<br>

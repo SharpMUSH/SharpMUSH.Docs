@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## index()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `index(<list>, <character>, <first>, <length>)`
 
   This function is similar to extract(), except that it requires four arguments, while extract() uses defaults for its arguments if they aren't given. The function returns `<length>` items starting from the `<first>` position. Trailing spaces are trimmed.

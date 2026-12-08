@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## alias()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `alias(<object>[, <new alias>])`<br>
 `fullalias(<object>)`
 

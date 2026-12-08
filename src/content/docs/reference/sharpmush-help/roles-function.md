@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## roles()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `roles(<object>[, <category>])`
 
   Returns the short names of the roles `<object>` holds, its own and its account's, highest priority first, with `everyone` last. With `<category>`, only the roles in that category.

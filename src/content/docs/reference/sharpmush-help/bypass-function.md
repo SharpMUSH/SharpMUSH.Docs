@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for bypass()"
   "corpus": "help",
   "id": "bypass-function",
   "lookup": "bypass()",
+  "since": "1.0.0",
   "aliases": [
     "bypass"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for bypass()"
 }
 -->
 ## bypass()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `bypass([<on>])`
 

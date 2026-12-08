@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## clientzone()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `clientzone(<player|descriptor>)`
 
   Returns the time zone the player's client reported for its connection, such as Europe/Paris, or nothing when it reported none. The web portal reports the browser's zone. A telnet client reports one when it sends TZ through NEW-ENVIRON, which BSD telnet does after `environ export TZ` and PuTTY does when TZ is set under Connection, Data, Environment variables. Most MUD clients send none.

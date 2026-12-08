@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for mix()"
   "corpus": "help",
   "id": "mix-function",
   "lookup": "mix()",
+  "since": "0.9.0",
   "aliases": [
     "mix"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for mix()"
 }
 -->
 ## mix()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `mix([<object>/]<attribute>, <list1>, <list2>[, ... , <list33>, <delim>])`<br>
 `mix([<object>/]<attribute>, <list1>)`

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## bound()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `bound(<number>, <lower bound>[, <higher bound>])`
 
   bound() returns `<number>` if it is between `<lower bound>` and `<higher bound>`. If it's lower than `<lower bound>`, `<lower bound>` is returned. If it's higher than `<higher bound>`, `<higher bound>` is returned.

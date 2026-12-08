@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @locale
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@locale`<br>
 `@locale <tag>`<br>
 `@locale =`

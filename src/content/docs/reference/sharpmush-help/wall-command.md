@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @wall
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@wall[/emit][/noeval][/pose][/admin|/wizard] <message>`<br>
 `@rwall[/emit][/noeval] <message>`<br>
 `@wizwall[/emit][/noeval] <message>`

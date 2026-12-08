@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## zemit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `zemit(<zone>, <message>)`<br>
 `nszemit(<zone>, <message>)`
 

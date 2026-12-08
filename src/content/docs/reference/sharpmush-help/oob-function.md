@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for oob()"
   "corpus": "help",
   "id": "oob-function",
   "lookup": "oob()",
+  "since": "0.9.0",
   "aliases": ["GMCP"],
   "sections": [
     {"id": "supported", "heading": "Sending only supported packages", "lookup": "oob supported"},
@@ -18,6 +19,9 @@ description: "SharpMUSH documentation for oob()"
 }
 -->
 ## oob()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `oob(<players>, <package>[, <message>[, supported]])`
 
   This function sends an out-of-band message using the General MUD Communication Protocol (GMCP - http://www.gammon.com.au/gmcp) and a WebSocket.

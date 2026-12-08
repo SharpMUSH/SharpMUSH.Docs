@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for graph_reach()"
   "corpus": "help",
   "id": "graph-reach-function",
   "lookup": "graph_reach()",
+  "since": "1.1.2",
   "aliases": [
     "graph_reach"
   ],
@@ -41,6 +42,9 @@ description: "SharpMUSH documentation for graph_reach()"
 }
 -->
 ## graph_reach()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `graph_reach([<obj>/]<link-attr>, <starts>[, <options>[, <depth>[, <delimiter>[, <osep>[, <lsep>[, [<obj>/]<format-attr>[, <arg>...]]]]]]])`
 

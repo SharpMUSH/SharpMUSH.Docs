@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @teleport"
   "corpus": "help",
   "id": "teleport-command",
   "lookup": "@teleport",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @teleport"
 }
 -->
 ## @teleport
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@teleport[/<switches>] [<object>=]<destination>`<br>
 `@teleport/list[/<switches>] <object-list>=<destination>`

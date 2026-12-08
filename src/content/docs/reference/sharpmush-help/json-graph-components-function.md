@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json_graph_components()"
   "corpus": "help",
   "id": "json-graph-components-function",
   "lookup": "json_graph_components()",
+  "since": "1.1.2",
   "aliases": [
     "json_graph_components"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for json_graph_components()"
 }
 -->
 ## json_graph_components()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `json_graph_components(<graph>, <nodes>[, <delimiter>[, <osep>[, <gsep>]]])`
 

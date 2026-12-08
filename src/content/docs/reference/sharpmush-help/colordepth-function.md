@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for colordepth()"
   "corpus": "help",
   "id": "colordepth-function",
   "lookup": "colordepth()",
+  "since": "1.0.0",
   "aliases": [
     "colordepth"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for colordepth()"
 }
 -->
 ## colordepth()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `colordepth(<player|descriptor>)`
 

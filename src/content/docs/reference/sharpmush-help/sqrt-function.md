@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## sqrt()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `sqrt(<number>)`
 
   Returns the square root of `<number>`. `<number>` cannot be negative.

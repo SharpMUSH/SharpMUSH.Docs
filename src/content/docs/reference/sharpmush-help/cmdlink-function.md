@@ -7,6 +7,9 @@ sidebar:
 
 ## cmdlink()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `cmdlink(<string>, <command>[, <hint>])`
 
 Outputs *&lt;string&gt;* as a link that runs *&lt;command&gt;* when clicked. *&lt;hint&gt;*, which defaults to *&lt;command&gt;*, is shown as a tooltip.

@@ -7,6 +7,9 @@ sidebar:
 
 ## sound()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `sound(<file>[, <volume>[, <repeats>]])`
 
 Plays a sound effect. *&lt;file&gt;* is a file the client resolves against the game's own sound directory, or an absolute address. *&lt;volume&gt;* is 0 to 100. *&lt;repeats&gt;* is how many times to play it, or `-1` to play it until it is stopped.

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## namelist()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `namelist(<player-list>[, [<object>/]<attribute>])`
 
   namelist() takes a list of players of the form used by the page command and returns a corresponding list of dbrefs. Invalid and ambiguous names return the dbrefs #-1 and #-2, respectively.

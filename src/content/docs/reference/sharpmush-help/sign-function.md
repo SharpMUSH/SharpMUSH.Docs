@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## sign()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `sign(<number>)`
 
   Essentially returns the sign of a number -- 0 if the number is 0, 1 if the number is positive, and -1 if the number is negative. This is equivalent to bound(`<number>`, -1, 1).

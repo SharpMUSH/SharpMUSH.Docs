@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Locking"
   "corpus": "help",
   "id": "locking",
   "lookup": "Locking",
+  "since": "0.9.0",
   "aliases": ["Locks", "@lock"],
   "sections": [
     {"id": "success-failure", "heading": "Passing and failing a lock", "lookup": "locking success and failure"},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for Locking"
 }
 -->
 ## Locking
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@lock[/<switch>] <object>=<key>`
 

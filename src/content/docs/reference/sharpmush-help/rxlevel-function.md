@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for rxlevel()"
   "corpus": "help",
   "id": "rxlevel-function",
   "lookup": "rxlevel()",
+  "since": "0.9.0",
   "aliases": [
     "rxlevel",
     "txlevel()",
@@ -29,6 +30,9 @@ description: "SharpMUSH documentation for rxlevel()"
 }
 -->
 ## rxlevel()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `rxlevel(<object>[, <levels>])`<br>
 `txlevel(<object>[, <levels>])`<br>

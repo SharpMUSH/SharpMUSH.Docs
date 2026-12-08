@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for escapex()"
   "corpus": "help",
   "id": "escapex-function",
   "lookup": "escapex()",
+  "since": "0.9.0",
   "aliases": [
     "escapex"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for escapex()"
 }
 -->
 ## escapex()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `escapex(<string>[, <omissions>[, <substitutions>]])`
 

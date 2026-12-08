@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for globalroom()"
   "corpus": "help",
   "id": "globalroom-function",
   "lookup": "globalroom()",
+  "since": "0.9.0",
   "aliases": [
     "globalroom"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for globalroom()"
 }
 -->
 ## globalroom()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `globalroom()`
 

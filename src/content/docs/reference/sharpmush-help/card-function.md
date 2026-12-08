@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for card()"
   "corpus": "help",
   "id": "card-function",
   "lookup": "card()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for card()"
 }
 -->
 ## card()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `card(<body>[, <title>[, <footer>[, <options>]]])`
 

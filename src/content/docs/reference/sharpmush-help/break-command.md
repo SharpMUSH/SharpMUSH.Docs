@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @break"
   "corpus": "help",
   "id": "break-command",
   "lookup": "@break",
+  "since": "0.9.0",
   "aliases": [
     "@assert"
   ],
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for @break"
 }
 -->
 ## @break
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@break[/queued] <boolean>[=<action list>]`<br>
 `@assert[/queued] <boolean>[=<action list>]`

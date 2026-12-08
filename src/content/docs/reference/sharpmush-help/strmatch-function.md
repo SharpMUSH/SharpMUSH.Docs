@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## strmatch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `strmatch(<string>, <pattern>[, <register list>])`
 
   This function matches `<pattern>` against the entire `<string>`. It returns 1 if it matches and 0 if it doesn't. It is not case-sensitive, and `<pattern>` may contain wildcards.

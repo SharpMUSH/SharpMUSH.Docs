@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @include"
   "corpus": "help",
   "id": "include-command",
   "lookup": "@include",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "example", "heading": "Example", "lookup": "@include example"},
@@ -34,6 +35,9 @@ description: "SharpMUSH documentation for @include"
 }
 -->
 ## @include
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@include[/<switches>] <object>/<attribute>[=<arg1>,<arg2>,...]`<br>
 `@include/args[/<switches>] <object>/<attribute>=<name>,<value>[,<name>,<value>...]`

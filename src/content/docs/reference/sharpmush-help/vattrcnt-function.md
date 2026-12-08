@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for vattrcnt()"
   "corpus": "help",
   "id": "vattrcnt-function",
   "lookup": "vattrcnt()",
+  "since": "0.9.0",
   "aliases": [
     "vattrcnt"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for vattrcnt()"
 }
 -->
 ## vattrcnt()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `vattrcnt(<object>[, <recount>])`
 

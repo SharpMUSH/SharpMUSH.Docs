@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @atrlock
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@atrlock <object>/<attribute>`<br>
 `@atrlock <object>/<attribute>=[on|off]`
 

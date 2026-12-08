@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## xvcon()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `xcon(<object>, <start>, <count>)`<br>
 `xvcon(<object>, <start>, <count>)`
 

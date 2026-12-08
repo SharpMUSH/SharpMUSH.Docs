@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ltoggles()"
   "corpus": "help",
   "id": "ltoggles-function",
   "lookup": "ltoggles()",
+  "since": "1.0.0",
   "aliases": [
     "ltoggles"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for ltoggles()"
 }
 -->
 ## ltoggles()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `ltoggles(<object>)`
 

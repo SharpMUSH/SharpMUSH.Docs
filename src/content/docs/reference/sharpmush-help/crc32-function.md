@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## crc32()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `crc32([<string1>[, ... <stringN>]])`
 
   Returns the CRC-32 checksum of the strings as one unsigned number. The strings are checked one after another, so crc32(ab, c) is the same as crc32(abc). Markup is left out, and the text is read as UTF-8.

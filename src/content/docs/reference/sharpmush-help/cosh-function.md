@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for cosh(), sinh() and tanh()"
   "corpus": "help",
   "id": "cosh-function",
   "lookup": "cosh()",
+  "since": "0.9.0",
   "aliases": [
     "cosh",
     "sinh()",
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for cosh(), sinh() and tanh()"
 }
 -->
 ## cosh(), sinh() and tanh()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `cosh(<number>[, <angle type>])`<br>
 `sinh(<number>[, <angle type>])`<br>

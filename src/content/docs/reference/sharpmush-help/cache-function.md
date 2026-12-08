@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for cache()"
   "corpus": "help",
   "id": "cache-function",
   "lookup": "cache()",
+  "since": "1.0.0",
   "aliases": [
     "cache"
   ],
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for cache()"
 }
 -->
 ## cache()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `cache(<object>, <attribute>, <value>[, <window>[, <sliding?>]])`
 

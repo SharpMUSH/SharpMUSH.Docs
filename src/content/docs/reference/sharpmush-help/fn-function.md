@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for fn()"
   "corpus": "help",
   "id": "fn-function",
   "lookup": "fn()",
+  "since": "0.9.0",
   "aliases": [
     "fn"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for fn()"
 }
 -->
 ## fn()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `fn([<obj>/]<function name>[, <arg0>[, ... , <argN>]])`
 

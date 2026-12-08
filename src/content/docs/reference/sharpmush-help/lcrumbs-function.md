@@ -7,6 +7,9 @@ sidebar:
 
 ## lcrumbs()
 
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
+
 `lcrumbs(<list>[, <delimiter>])`
 
 [CRUMBS()](/reference/sharpmush-help/crumbs-function/#crumbs) with its items in one list, the last the page the reader is on. *&lt;delimiter&gt;* splits the list; a space by default.

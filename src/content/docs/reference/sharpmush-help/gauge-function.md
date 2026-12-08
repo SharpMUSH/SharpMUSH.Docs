@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for gauge()"
   "corpus": "help",
   "id": "gauge-function",
   "lookup": "gauge()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for gauge()"
 }
 -->
 ## gauge()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `gauge(<value>, <maximum>[, <label>[, <options>]])`
 

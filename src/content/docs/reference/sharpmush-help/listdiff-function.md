@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for listdiff()"
   "corpus": "help",
   "id": "listdiff-function",
   "lookup": "listdiff()",
+  "since": "0.9.0",
   "aliases": [
     "LISTINTER()",
     "LISTUNION()",
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for listdiff()"
 }
 -->
 ## listdiff()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `listdiff(<list1>, <list2>[, <delimiter>[, <output separator>[, <type>]]])`<br>
 `listinter(<list1>, <list2>[, <delimiter>[, <output separator>[, <type>]]])`<br>

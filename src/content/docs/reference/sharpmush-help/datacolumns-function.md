@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for datacolumns()"
   "corpus": "help",
   "id": "datacolumns-function",
   "lookup": "datacolumns()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for datacolumns()"
 }
 -->
 ## datacolumns()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `datacolumns(<options>, <column1>[, ... , <columnN>])`
 

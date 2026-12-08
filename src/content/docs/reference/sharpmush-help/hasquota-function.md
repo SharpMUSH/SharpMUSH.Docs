@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for hasquota()"
   "corpus": "help",
   "id": "hasquota-function",
   "lookup": "hasquota()",
+  "since": "1.0.0",
   "aliases": [
     "hasquota"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for hasquota()"
 }
 -->
 ## hasquota()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `hasquota(<player>[, <amount>[, <type>]])`
 

@@ -7,6 +7,9 @@ sidebar:
 
 ## pane()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `pane(<text>, <name>[, <title>])`
 
 Sends *&lt;text&gt;* to a pane of its own (a window or region the client keeps apart from the main output), opening it if the client has none by that name. *&lt;title&gt;* is what the pane is labelled.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for trace()"
   "corpus": "help",
   "id": "trace-function",
   "lookup": "trace()",
+  "since": "1.0.0",
   "aliases": [
     "trace"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for trace()"
 }
 -->
 ## trace()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `trace(<expression>)`
 

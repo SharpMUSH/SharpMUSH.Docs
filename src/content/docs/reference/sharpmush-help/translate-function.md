@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for translate()"
   "corpus": "help",
   "id": "translate-function",
   "lookup": "translate()",
+  "since": "0.9.0",
   "aliases": [
     "translate"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for translate()"
 }
 -->
 ## translate()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `translate(<string>, <type>)`
 

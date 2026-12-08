@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## acos()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `acos(<cosine>[, <angle type>])`
 
   Returns the angle that has the given `<cosine>` (arc-cosine), with the angle expressed in the given `<angle type>`, or radians by default.

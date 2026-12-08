@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for crumbs()"
   "corpus": "help",
   "id": "crumbs-function",
   "lookup": "crumbs()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for crumbs()"
 }
 -->
 ## crumbs()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `crumbs(<item1>[, ... <itemN>])`
 

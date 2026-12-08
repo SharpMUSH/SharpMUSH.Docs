@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## help
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 This is the index to the MUSH online help files.
 
 ### New players

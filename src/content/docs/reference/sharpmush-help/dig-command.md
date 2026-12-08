@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @dig"
   "corpus": "help",
   "id": "dig-command",
   "lookup": "@dig",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @dig"
 }
 -->
 ## @dig
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@dig[/teleport] <room name>[=<exit to>, <exit from>, <room dbref>, <to dbref>, <from dbref>]`
 

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @permission"
   "corpus": "help",
   "id": "permission-command",
   "lookup": "@permission",
+  "since": "0.9.0",
   "aliases": ["@permissions"],
   "sections": [
     {
@@ -44,6 +45,9 @@ description: "SharpMUSH documentation for @permission"
 }
 -->
 ## @permission
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@permission[/list]`<br>
 `@permission[/info] <permission>`<br>

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## get()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `get(<object>/<attribute>)`<br>
 `xget(<object>, <attribute>)`
 

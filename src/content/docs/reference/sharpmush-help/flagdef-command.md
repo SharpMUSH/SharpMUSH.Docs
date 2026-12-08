@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @flagdef"
   "corpus": "help",
   "id": "flagdef-command",
   "lookup": "@flagdef",
+  "since": "1.0.0",
   "aliases": [
     "@rhost_flagdef"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @flagdef"
 }
 -->
 ## @flagdef
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `@flagdef[/list] [<pattern>]`<br>
 `@flagdef/set <flag>=<permissions>`<br>

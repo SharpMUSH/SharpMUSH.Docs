@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for butlast()"
   "corpus": "help",
   "id": "butlast-function",
   "lookup": "butlast()",
+  "since": "0.9.0",
   "aliases": [
     "LREST()",
     "butlast",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for butlast()"
 }
 -->
 ## butlast()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `butlast([<list>[, <delimiter>]])`<br>
 `lrest([<list>[, <delimiter>]])`

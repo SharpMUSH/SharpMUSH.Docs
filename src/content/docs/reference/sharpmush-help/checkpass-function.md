@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## checkpass()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `checkpass(<player>, <string>)`
 
   Returns 1 if `<string>` matches `<player>`'s password, and 0 otherwise. If `<player>` has no password, this function always returns 0.

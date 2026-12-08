@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @chzone"
   "corpus": "help",
   "id": "chzone-command",
   "lookup": "@chzone",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -27,6 +28,9 @@ description: "SharpMUSH documentation for @chzone"
 }
 -->
 ## @chzone
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@chzone[/preserve] <object>=<zone>`<br>
 `@chzone <object>=none`<br>

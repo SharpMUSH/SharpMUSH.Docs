@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for nummember()"
   "corpus": "help",
   "id": "nummember-function",
   "lookup": "nummember()",
+  "since": "1.0.0",
   "aliases": [
     "nummember",
     "numwildmatch()",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for nummember()"
 }
 -->
 ## nummember()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `nummember(<list>, <word>[, <delimiter>])`<br>
 `numwildmatch(<list>, <word>[, <delimiter>])`

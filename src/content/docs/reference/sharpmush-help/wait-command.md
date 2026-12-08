@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @wait"
   "corpus": "help",
   "id": "wait-command",
   "lookup": "@wait",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -28,6 +29,9 @@ description: "SharpMUSH documentation for @wait"
 }
 -->
 ## @wait
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@wait[/until] <time>=<command_list>`<br>
 `@wait <object>=<command_list>`<br>

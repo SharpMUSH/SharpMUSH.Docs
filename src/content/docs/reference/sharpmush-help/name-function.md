@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## name()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `name(<object>[, <new name>])`
 
   name() returns the name of object `<object>`. For exits, name() returns only the displayed name of the exit.

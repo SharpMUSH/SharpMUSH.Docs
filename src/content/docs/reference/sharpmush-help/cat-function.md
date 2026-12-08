@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## cat()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `cat(<string>[, ... , <stringN>])`<br>
 `strcat(<string1>[, ... , <stringN>])`
 

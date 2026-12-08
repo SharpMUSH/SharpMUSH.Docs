@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## news
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `news [<topic>]`<br>
 `news/search <text>`<br>
 `news/query[/brief] <query>`

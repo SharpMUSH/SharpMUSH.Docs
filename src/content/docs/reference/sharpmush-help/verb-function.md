@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## verb()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `verb(<victim>[, <actor>[, <what>, <whatd>, <owhat>, <owhatd>, <awhat>[, <arg0>, ... <argN>]]])`
 
   Does what `@verb <victim>=<actor>,<what>,...` does, with the same arguments in the same order, and returns nothing. `<actor>` defaults to the enactor.

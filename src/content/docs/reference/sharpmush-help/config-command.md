@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @config"
   "corpus": "help",
   "id": "config-command",
   "lookup": "@config",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "listing", "heading": "Listing options", "lookup": "@config listing"},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for @config"
 }
 -->
 ## @config
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@config`<br>
 `@config [<category>|<option>]`<br>

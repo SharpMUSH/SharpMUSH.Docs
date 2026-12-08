@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for setqmatch()"
   "corpus": "help",
   "id": "setqmatch-function",
   "lookup": "setqmatch()",
+  "since": "1.0.0",
   "aliases": [
     "setqmatch",
     "listmatch()",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for setqmatch()"
 }
 -->
 ## setqmatch()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `setqmatch(<string>, <pattern>[, <quiet>])`<br>
 `listmatch(<string>, <pattern>[, <delimiter>[, <wildcards>]])`

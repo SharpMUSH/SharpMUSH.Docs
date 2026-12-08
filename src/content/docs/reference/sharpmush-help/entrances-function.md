@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## entrances()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `entrances([<object>[, <type>[, <begin>[, <end>]]]])`
 
   With no arguments, the entrances() function returns a list of all exits, things, players, and rooms linked to your location, like @entrances. You can specify an object other than your current location with `<object>`. You can limit the type of objects found by specifying one or more of the following for `<type>`:<br>

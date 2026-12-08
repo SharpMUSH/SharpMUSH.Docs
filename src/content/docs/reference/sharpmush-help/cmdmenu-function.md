@@ -7,6 +7,9 @@ sidebar:
 
 ## cmdmenu()
 
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
+
 `cmdmenu(<string>, <command>[, <label>, <command>, <label>...])`
 
 Outputs *&lt;string&gt;* as a menu of commands, each command followed by its label. A command with an empty label, or none at the end, is shown as itself. The web portal shows each choice's command as its tooltip. [lcmdmenu()](/reference/sharpmush-help/lcmdmenu-function/#lcmdmenu) takes the commands and labels as two lists instead.

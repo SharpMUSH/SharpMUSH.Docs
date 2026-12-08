@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lzone()"
   "corpus": "help",
   "id": "lzone-function",
   "lookup": "lzone()",
+  "since": "1.0.0",
   "aliases": [
     "lzone"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for lzone()"
 }
 -->
 ## lzone()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `lzone(<object>[, <page>[, <objid>]])`
 

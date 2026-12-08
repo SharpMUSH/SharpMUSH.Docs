@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## vdim()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `vdim(<vector>[, <delimiter>])`
 
   Returns the dimensionality of a vector.

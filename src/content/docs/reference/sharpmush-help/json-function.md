@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for json()"
   "corpus": "help",
   "id": "json-function",
   "lookup": "json()",
+  "since": "0.9.0",
   "aliases": [
     "json"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for json()"
 }
 -->
 ## json()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `json(<type>[, <data>[, ... , <dataN>]])`
 

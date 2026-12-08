@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## account()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `account(<player>[, <field>])`
 
   Returns the account `<player>` is linked to, or nothing when it is on no account. `<field>` is `ref` (the default), the account's `#acct:<key>`, which never changes, is what to store or compare, and holds the account's attributes (see [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)); or `name`, the account's username.

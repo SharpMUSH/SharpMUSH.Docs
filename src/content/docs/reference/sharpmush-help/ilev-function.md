@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ilev()"
   "corpus": "help",
   "id": "ilev-function",
   "lookup": "ilev()",
+  "since": "0.9.0",
   "aliases": [
     "ITEXT()",
     "INUM()",
@@ -28,6 +29,9 @@ description: "SharpMUSH documentation for ilev()"
 }
 -->
 ## ilev()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `ilev()`<br>
 `itext([<n>])`<br>

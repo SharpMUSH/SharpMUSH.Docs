@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for element()"
   "corpus": "help",
   "id": "element-function",
   "lookup": "element()",
+  "since": "0.9.0",
   "aliases": [
     "MATCH()",
     "MATCHALL()",
@@ -26,6 +27,9 @@ description: "SharpMUSH documentation for element()"
 }
 -->
 ## element()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `match(<list>, <pattern>[, <delimiter>])`<br>
 `matchall(<list>, <pattern>[, <delimiter>[, <output separator>]])`

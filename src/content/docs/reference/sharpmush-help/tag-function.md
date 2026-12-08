@@ -7,6 +7,9 @@ sidebar:
 
 ## tag()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `tag(<name>[, <param1>[, ... , <paramN>]])`
 
 In PennMUSH this outputs an opening HTML/Pueblo tag. SharpMUSH's markup is a span over the text it applies to, so it has no tag without an end, and tag() returns `#-1 USE TAGWRAP INSTEAD`. Use [TAGWRAP()](/reference/sharpmush-help/tagwrap-function/#tagwrap).

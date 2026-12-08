@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## fraction()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `fraction(<number>[, <whole>])`
 
   This function returns a fraction representing the floating-point `<number>`, reduced to its

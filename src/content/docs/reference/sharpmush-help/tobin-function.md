@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for tobin()"
   "corpus": "help",
   "id": "tobin-function",
   "lookup": "tobin()",
+  "since": "0.9.0",
   "aliases": [
     "tobin",
     "tooct()",
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for tobin()"
 }
 -->
 ## tobin()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `tobin(<number>)`<br>
 `tooct(<number>)`<br>

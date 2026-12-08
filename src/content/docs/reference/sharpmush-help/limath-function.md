@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for limath()"
   "corpus": "help",
   "id": "limath-function",
   "lookup": "limath()",
+  "since": "0.9.0",
   "aliases": [
     "limath"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for limath()"
 }
 -->
 ## limath()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `limath(<operation>, <list>[, <delimiter>])`
 

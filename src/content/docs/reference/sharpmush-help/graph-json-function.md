@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for graph_json()"
   "corpus": "help",
   "id": "graph-json-function",
   "lookup": "graph_json()",
+  "since": "1.1.2",
   "aliases": [
     "graph_json"
   ],
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for graph_json()"
 }
 -->
 ## graph_json()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `graph_json([<obj>/]<link-attr>, <starts>[, <delimiter>[, <arg>...]])`
 

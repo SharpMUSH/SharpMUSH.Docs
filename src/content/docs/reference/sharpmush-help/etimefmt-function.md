@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for etimefmt()"
   "corpus": "help",
   "id": "etimefmt-function",
   "lookup": "etimefmt()",
+  "since": "0.9.0",
   "aliases": [
     "etimefmt"
   ],
@@ -30,6 +31,9 @@ description: "SharpMUSH documentation for etimefmt()"
 }
 -->
 ## etimefmt()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `etimefmt(<format>, <secs>[, <precision>])`
 

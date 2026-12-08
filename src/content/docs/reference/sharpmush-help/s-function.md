@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## s()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `s(<string>)`
 
   This function performs a second round of evaluation on `<string>`, and returns the result. It should be considered extremely dangerous to use on user input, or any other string which you don't have complete control over. There are very few genuine uses for this function; things can normally be achieved another, safer way.

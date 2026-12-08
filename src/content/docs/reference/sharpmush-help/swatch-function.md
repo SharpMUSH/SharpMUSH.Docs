@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for swatch()"
   "corpus": "help",
   "id": "swatch-function",
   "lookup": "swatch()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for swatch()"
 }
 -->
 ## swatch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `swatch(<theme>[, <width>])`
 

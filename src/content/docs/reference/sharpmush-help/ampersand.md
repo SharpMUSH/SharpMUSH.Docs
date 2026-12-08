@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## &
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `&<attribute> <object>[=<value>]`
 
 Sets `<attribute>` on `<object>` to `<value>`, and clears it when `<value>` is omitted. It is the short form of `@set <object>=<attribute>:<value>`, and the form almost all softcode uses.

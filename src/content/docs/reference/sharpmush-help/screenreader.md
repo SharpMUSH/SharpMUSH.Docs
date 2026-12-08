@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Screen Readers"
   "corpus": "help",
   "id": "screenreader",
   "lookup": "screenreader",
+  "since": "0.9.0",
   "aliases": ["screen reader", "screen readers"],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for Screen Readers"
 }
 -->
 ## Screen Readers
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 SharpMUSH can be played with a screen reader, in a MU\* client or in the web portal. Once the game knows a screen reader is reading, it sends text that reads well aloud:
 

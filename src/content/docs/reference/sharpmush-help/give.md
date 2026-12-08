@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## give
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `give <recipient>=<object>`
 
 SharpMUSH has no money: `give <recipient>=<number>` only answers "Money transfer will not be implemented.", and the `/silent` switch has no effect.

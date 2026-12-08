@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for land()"
   "corpus": "help",
   "id": "land-function",
   "lookup": "land()",
+  "since": "0.9.0",
   "aliases": [
     "LOR()",
     "LXOR()",
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for land()"
 }
 -->
 ## land()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `land(<list>[, <delimiter>])`<br>
 `lor(<list>[, <delimiter>])`<br>

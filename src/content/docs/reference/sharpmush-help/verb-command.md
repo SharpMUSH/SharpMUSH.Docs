@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @verb"
   "corpus": "help",
   "id": "verb-command",
   "lookup": "@verb",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -34,6 +35,9 @@ description: "SharpMUSH documentation for @verb"
 }
 -->
 ## @verb
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@verb[/no_name] <victim>=<actor>,<what>,<whatd>,<owhat>,<owhatd>,<awhat>,<args>`
 

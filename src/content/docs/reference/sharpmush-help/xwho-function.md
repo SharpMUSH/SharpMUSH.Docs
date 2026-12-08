@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## xwho()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `xwho([<looker>, ]<start>, <count>)`<br>
 `xmwho(<start>, <count>)`<br>
 `xwhoid([<looker>, ]<start>, <count>)`<br>

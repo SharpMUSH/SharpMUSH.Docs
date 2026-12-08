@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## reswitch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `reswitch(<str>, <re1>, <list1>[, ... , <reN>, <listN>][, <default>])`<br>
 `reswitchall(<str>, <re1>, <list1>[, ... , <reN>, <listN>][, <default>])`<br>
 `reswitchi(<str>, <re1>, <list1>[, ... , <reN>, <listN>][, <default>])`<br>

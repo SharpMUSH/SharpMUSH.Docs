@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## attrib_set()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `attrib_set(<object>/<attrib>[, <value>])`
 
   Sets or clears an attribute. With a `<value>`, it sets the attribute, without one, it clears the attribute. This is an easier-to-read replacement for the set(`<object>`, `<attrib>`:`<value>`) notation, and a less destructive replacement for wipe() that won't destroy entire attribute trees in one shot.

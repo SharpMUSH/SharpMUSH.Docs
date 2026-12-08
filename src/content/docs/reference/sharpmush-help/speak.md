@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for speak()"
   "corpus": "help",
   "id": "speak",
   "lookup": "speak()",
+  "since": "0.9.0",
   "aliases": [
     "SPEAKPENN()",
     "speak"
@@ -65,6 +66,9 @@ description: "SharpMUSH documentation for speak()"
 }
 -->
 ## speak()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `speak(<speaker>, <string>[, <say string>[, [<transform obj>/]<transform attr>[, [<isnull obj>/]<isnull attr>[, <open>[, <close>]]]]])`
 

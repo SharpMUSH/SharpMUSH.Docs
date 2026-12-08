@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for rendermarkdowncustom()"
   "corpus": "help",
   "id": "render-markdown-custom",
   "lookup": "rendermarkdowncustom()",
+  "since": "0.9.0",
   "aliases": [
     "rendermarkdowncustom"
   ],
@@ -111,6 +112,9 @@ description: "SharpMUSH documentation for rendermarkdowncustom()"
 }
 -->
 ## rendermarkdowncustom()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `rendermarkdowncustom(<markdown>, <object>[, <width>[, <spoiler>]])`
 

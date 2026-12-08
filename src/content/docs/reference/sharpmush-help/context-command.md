@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @context"
   "corpus": "help",
   "id": "context-command",
   "lookup": "@context",
+  "since": "0.9.0",
   "aliases": [
     "@context/push",
     "@context/drop",
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for @context"
 }
 -->
 ## @context
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@context/push <player>=<name>[,<values>[,<lifetime>[,<info>]]]`<br>
 `@context/drop <player>=<name>`<br>

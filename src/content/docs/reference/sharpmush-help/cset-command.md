@@ -7,6 +7,9 @@ sidebar:
 
 ## @cset
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `@cset/<option> <channel>[=<value>]`
 
 TinyMUX's `@cset` changes one channel setting. Each option is a `@channel` or `@clock` change, made as you:

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for reglmatch()"
   "corpus": "help",
   "id": "reglmatch-function",
   "lookup": "reglmatch()",
+  "since": "0.9.0",
   "aliases": [
     "REGLMATCHI()",
     "REGLMATCHALL()",
@@ -28,6 +29,9 @@ description: "SharpMUSH documentation for reglmatch()"
 }
 -->
 ## reglmatch()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `reglmatch(<list>, <regexp>[, <delimiter>])`<br>
 `reglmatchi(<list>, <regexp>[, <delimiter>])`<br>

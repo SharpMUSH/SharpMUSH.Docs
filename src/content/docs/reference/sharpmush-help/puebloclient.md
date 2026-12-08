@@ -8,11 +8,15 @@ description: "SharpMUSH documentation for PUEBLOCLIENT"
   "corpus": "help",
   "id": "puebloclient",
   "lookup": "PUEBLOCLIENT",
+  "since": "1.0.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## PUEBLOCLIENT
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `PUEBLOCLIENT <version>`
 

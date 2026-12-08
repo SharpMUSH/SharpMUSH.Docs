@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @account"
   "corpus": "help",
   "id": "account-command",
   "lookup": "@account",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "claim", "heading": "Claiming a character", "lookup": "@account claim", "aliases": ["@account/claim"]},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for @account"
 }
 -->
 ## @account
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@account <name>`<br>
 `@account/list [<pattern>]`<br>

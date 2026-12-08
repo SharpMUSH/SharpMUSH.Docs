@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## cmds()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `cmds(<player|descriptor>)`
 
   Returns the number of commands issued by a player during this connection as indicated by WHO.

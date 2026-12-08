@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## whisper
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `whisper <player>=<message>`<br>
 `whisper/silent <player>=<message>`<br>
 `whisper/noisy <player>=<message>`<br>

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for bullets()"
   "corpus": "help",
   "id": "bullets-function",
   "lookup": "bullets()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for bullets()"
 }
 -->
 ## bullets()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `bullets(<list>[, <delimiter>[, <options>]])`
 

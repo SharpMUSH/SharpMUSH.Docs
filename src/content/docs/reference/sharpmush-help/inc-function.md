@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## inc()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `inc(<integer>)`<br>
 `inc(<string-ending-in-integer>)`
 

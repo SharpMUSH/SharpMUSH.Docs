@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## accname()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `accname(<object>)`
 
   accname() returns the name of `<object>`, applying the object's<br>

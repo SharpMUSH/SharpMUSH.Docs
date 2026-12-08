@@ -7,6 +7,9 @@ sidebar:
 
 ## themes()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `themes()`
 
 The names of the themes the game offers, for the `"theme"` layout option, [@THEME](/reference/sharpmush-help/theme-command/#theme) and the `layout_theme` game option: the built-in ones staff have not disabled, then those staff added (see [@THEME/LIST](/reference/sharpmush-help/theme-command/#the-games-themes)).

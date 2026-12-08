@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for figure()"
   "corpus": "help",
   "id": "figure-function",
   "lookup": "figure()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -29,6 +30,9 @@ description: "SharpMUSH documentation for figure()"
 }
 -->
 ## figure()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `figure(<address>[, <description>[, <art>[, <float>[, <beside>[, <width>]]]]])`
 

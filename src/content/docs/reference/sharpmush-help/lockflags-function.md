@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lockflags()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lockflags(<object>[/<locktype>])`<br>
 `lockflags()`
 

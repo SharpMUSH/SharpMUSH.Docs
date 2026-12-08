@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @motd"
   "corpus": "help",
   "id": "motd-command",
   "lookup": "@motd",
+  "since": "0.9.0",
   "aliases": ["@listmotd", "@wizmotd", "@rejectmotd"],
   "sections": [
     {"id": "types", "heading": "Types of MotD", "lookup": "@motd types", "aliases": ["@motd/list"]}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @motd"
 }
 -->
 ## @motd
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@motd[/<type>] <message>`<br>
 `@motd/clear[/<type>]`<br>

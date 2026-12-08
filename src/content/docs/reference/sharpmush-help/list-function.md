@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for list()"
   "corpus": "help",
   "id": "list-function",
   "lookup": "list()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "rhost", "heading": "RhostMUSH form", "lookup": "list rhost"}
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for list()"
 }
 -->
 ## list()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `list(<option>[, <type>])`<br>
 `list(<list>, <eval>[, <delimiter>][, <header>][, <target>])`
 

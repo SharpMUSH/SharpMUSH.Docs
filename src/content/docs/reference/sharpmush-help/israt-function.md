@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for israt()"
   "corpus": "help",
   "id": "israt-function",
   "lookup": "israt()",
+  "since": "0.9.0",
   "aliases": [
     "israt"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for israt()"
 }
 -->
 ## israt()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `israt(<string>)`
 

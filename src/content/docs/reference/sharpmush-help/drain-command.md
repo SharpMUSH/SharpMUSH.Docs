@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @drain
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@drain[/any][/all] <object>[/<attribute>][=<number>]`
 
 This command discards commands waiting on a semaphore without executing them. (For non-semaphore queues, use @halt or @halt/pid.)

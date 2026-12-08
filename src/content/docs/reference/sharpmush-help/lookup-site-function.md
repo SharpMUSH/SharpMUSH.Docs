@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lookup_site()"
   "corpus": "help",
   "id": "lookup-site-function",
   "lookup": "lookup_site()",
+  "since": "1.0.0",
   "aliases": [
     "lookup_site"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for lookup_site()"
 }
 -->
 ## lookup_site()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `lookup_site(<player>[, <port>[, <type>]])`
 

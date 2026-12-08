@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## cond()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `cond(<cond>, <expr>[, ... , <condN>, <exprN>][, <default>])`<br>
 `condall(<cond>, <expr>[, ... , <condN>, <exprN>][, <default>])`<br>
 `ncond(<cond>, <expr>[, ... , <condN>, <exprN>][, <default>])`<br>

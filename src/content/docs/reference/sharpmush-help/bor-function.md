@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## bor()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `bor(<integer>[, ... , <integerN>])`
 
   Does a bitwise OR of all its arguments, returning the result. (A number with a bit set if that bit appears in any of its arguments).

@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## escape()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `escape(<string>)`
 
   The escape() function "escapes out" potentially "dangerous" characters, preventing function evaluation in the next pass of the parser. It returns `<string>` after adding the escape character ('\') at the beginning of the string, and before the following characters:

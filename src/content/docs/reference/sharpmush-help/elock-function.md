@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## elock()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `elock(<object>[/<locktype>], <victim>)`
 
   elock() returns 1 if the `<victim>` would pass the @lock/`<locktype>` on `<object>`, and 0 if it would fail. Any locktype can be given, including user-defined "user:" @locks. If no `<locktype>` is given, it defaults to the Basic lock.

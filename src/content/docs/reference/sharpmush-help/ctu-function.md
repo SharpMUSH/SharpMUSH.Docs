@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## ctu()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `ctu(<angle>, <from>, <to>)`
 
   Converts between the different ways to measure angles. `<from>` controls what the angle is treated as, and `<to>` what form it is turned into. See HELP ANGLES for more information.

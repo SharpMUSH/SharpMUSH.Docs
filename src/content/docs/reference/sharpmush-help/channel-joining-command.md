@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @channel joining"
   "corpus": "help",
   "id": "channel-joining-command",
   "lookup": "@channel joining",
+  "since": "0.9.0",
   "aliases": [
     "@channel/list",
     "@CLIST",
@@ -42,6 +43,9 @@ description: "SharpMUSH documentation for @channel joining"
 }
 -->
 ## @channel joining
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 - `@channel/list[/on|/off][/quiet] [<prefix>]`
 - `@channel/what [<prefix>]`

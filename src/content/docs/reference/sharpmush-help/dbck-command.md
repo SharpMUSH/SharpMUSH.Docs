@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @dbck
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@dbck`
 
 Wizard-only. Reads every entry in every table of the newest backup of the world, and reports how

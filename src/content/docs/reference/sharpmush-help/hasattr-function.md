@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## hasattr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `hasattr(<object>[/<attribute>][, <attribute>])`<br>
 `hasattrp(<object>[/<attribute>][, <attribute>])`<br>
 `hasattrval(<object>[/<attribute>][, <attribute>])`<br>

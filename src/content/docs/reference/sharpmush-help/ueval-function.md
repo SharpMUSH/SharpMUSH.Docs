@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for ueval() and streval()"
   "corpus": "help",
   "id": "ueval-function",
   "lookup": "ueval()",
+  "since": "0.9.0",
   "aliases": [
     "ueval",
     "streval()",
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for ueval() and streval()"
 }
 -->
 ## ueval() and streval()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `ueval([<object>/]<attribute>/<role>[, <arg0>[, ... , <argN>]])`<br>
 `streval(<string>, <role>[, <arg0>[, ... , <argN>]])`

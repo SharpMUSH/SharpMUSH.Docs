@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## message()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `message(<recipients>, <message>, [<object>/]<attribute>[, <arg0>[, ... , <arg9>][, <switches>]])`
 
   message() is the function form of @message/silent, and sends a message, formatted through an attribute, to a list of objects. See [@message](/reference/sharpmush-help/message-command/#message) for more information.

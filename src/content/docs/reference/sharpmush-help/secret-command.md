@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @secret"
   "corpus": "help",
   "id": "secret-command",
   "lookup": "@secret",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "list", "heading": "Listing secrets", "lookup": "@secret list", "aliases": ["@secret/list"]},
@@ -21,6 +22,9 @@ description: "SharpMUSH documentation for @secret"
 }
 -->
 ## @secret
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@secret[/list]`<br>
 `@secret <name>=<value>`<br>

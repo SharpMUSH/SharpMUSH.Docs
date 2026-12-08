@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @halt"
   "corpus": "help",
   "id": "halt-command",
   "lookup": "@halt",
+  "since": "0.9.0",
   "aliases": ["@allhalt"],
   "sections": [
     {"id": "pid", "heading": "Cancelling one queue entry", "lookup": "@halt pid", "aliases": ["@halt/pid"]},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @halt"
 }
 -->
 ## @halt
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@halt[/noeval][/quiet] <object>[=<action list>]`<br>
 `@halt/pid[/quiet] <pid>`<br>

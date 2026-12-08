@@ -7,6 +7,9 @@ sidebar:
 
 ## node()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `node(<content>[, <child1>[, ... , <childN>]])`
 
 One item of a [TREE()](/reference/sharpmush-help/tree-function/#tree) and the items under it. Each child is text, a layout, or another node(). Used on its own, node() draws a tree with *&lt;content&gt;* at the top.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for toggle()"
   "corpus": "help",
   "id": "toggle-function",
   "lookup": "toggle()",
+  "since": "1.0.0",
   "aliases": [
     "toggle"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for toggle()"
 }
 -->
 ## toggle()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `toggle(<object>, [!]<toggle> [[!]<toggle> ...])`
 

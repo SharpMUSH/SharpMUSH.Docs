@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## owner()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `owner(<object>[/<attribute>][, <new owner>[, preserve]])`
 
   Given just an object, it returns the owner of the object. Given an object/attribute pair, it returns the owner of that attribute, or #-1 if the attribute is missing or you cannot read it.

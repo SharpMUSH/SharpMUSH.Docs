@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## soundlike()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `soundslike(<word>, <word>[, <hash type>])`<br>
 `soundlike(<word>, <word>[, <hash type>])`
 

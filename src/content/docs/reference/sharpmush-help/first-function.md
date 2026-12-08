@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## first()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `first(<list>[, <delimiter>])`
 
   Returns the first element of a list.

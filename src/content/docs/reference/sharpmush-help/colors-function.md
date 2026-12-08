@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for colors()"
   "corpus": "help",
   "id": "colors-function",
   "lookup": "colors()",
+  "since": "0.9.0",
   "aliases": [
     "colors"
   ],
@@ -29,6 +30,9 @@ description: "SharpMUSH documentation for colors()"
 }
 -->
 ## colors()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `colors()`<br>
 `colors(<wildcard>)`<br>

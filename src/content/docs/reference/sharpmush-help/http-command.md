@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @http"
   "corpus": "help",
   "id": "http-command",
   "lookup": "@http",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -44,6 +45,9 @@ description: "SharpMUSH documentation for @http"
 }
 -->
 ## @http
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@http <obj>/<attr>=<URL>[,<headers>]`<br>
 `@http/<verb> <obj>/<attr>=<URL>[,<data>[,<headers>]]`

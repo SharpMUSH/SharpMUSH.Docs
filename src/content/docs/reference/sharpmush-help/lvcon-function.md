@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lvcon()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lvcon(<object>)`
 
   This function returns the dbrefs of all objects that are inside `<object>` and visible (non-dark). You must be in `<object>` or control it to use this function.

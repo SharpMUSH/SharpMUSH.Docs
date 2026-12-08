@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for successes()"
   "corpus": "help",
   "id": "successes-function",
   "lookup": "successes()",
+  "since": "1.0.0",
   "aliases": [
     "successes"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for successes()"
 }
 -->
 ## successes()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `successes(<dice>, <difficulty>[, <version>])`
 

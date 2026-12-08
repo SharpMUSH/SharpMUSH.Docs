@@ -7,6 +7,9 @@ sidebar:
 
 ## grid()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `grid(<list>[, <delimiter>[, <options>]])`
 
 Short items, such as names, in as many columns as fit the width. *&lt;delimiter&gt;* splits *&lt;list&gt;*; a space when none is given. Each column is as wide as its longest item. The items run down each column, the way `ls` lists files, or across each row with `across`. In the web portal the columns follow the width of the page.

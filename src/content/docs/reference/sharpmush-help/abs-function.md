@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## abs()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `abs(<number>)`
 
   Returns the absolute value of a number.

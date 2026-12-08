@@ -11,9 +11,9 @@ description: "SharpMUSH documentation for Scene Type and Detail Functions"
   "aliases": ["scene detail functions"],
   "listedIn": ["function list objects"],
   "sections": [
-    {"id": "scenetype", "heading": "scenetype()", "lookup": "scenetype()", "aliases": []},
+    {"id": "scenetype", "heading": "scenetype()", "lookup": "scenetype()", "since": "0.9.0", "aliases": []},
     {"id": "scenetype-check", "heading": "scenetype() check", "lookup": "scenetype check", "aliases": []},
-    {"id": "scenedetail", "heading": "scenedetail()", "lookup": "scenedetail()", "aliases": []},
+    {"id": "scenedetail", "heading": "scenedetail()", "lookup": "scenedetail()", "since": "0.9.0", "aliases": []},
     {"id": "scenedetail-check", "heading": "scenedetail() check", "lookup": "scenedetail check", "aliases": []},
     {"id": "scenedetail-value", "heading": "scenedetail() value", "lookup": "scenedetail value", "aliases": []}
   ]
@@ -32,6 +32,9 @@ The scene package defines the game's pose types and scene details on its Scene L
 A JSON object cannot be typed with braces, which are taken as grouping; build it with [json()](/reference/sharpmush-help/json-function/#json).
 
 ### scenetype()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scenetype([<key>[, <field>]])`
 
@@ -64,6 +67,9 @@ Empty when `<json>` would read as the pose type `<key>`, otherwise `#-1` and the
 Output: #-1 hidden must be true, false, "reading" or "playing"
 
 ### scenedetail()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `scenedetail([<key>[, <field>]])`
 

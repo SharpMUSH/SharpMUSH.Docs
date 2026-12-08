@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## type()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `type(<object>)`
 
   This function returns the type of an object - one of PLAYER, THING, EXIT or ROOM - or #-1 if the object can't be found.

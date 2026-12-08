@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @chown
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@chown[/preserve] <object>=<player>`<br>
 `@chown <object>/<attribute>=<player>`
 

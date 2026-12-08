@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for reglattri()"
   "corpus": "help",
   "id": "reglattri-function",
   "lookup": "reglattri()",
+  "since": "0.9.0",
   "aliases": [
     "REGNATTRI()",
     "reglattri",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for reglattri()"
 }
 -->
 ## reglattri()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `reglattri(<object>, <regexp>)`<br>
 `regnattri(<object>, <regexp>)`

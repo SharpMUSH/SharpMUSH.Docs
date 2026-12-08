@@ -7,6 +7,9 @@ sidebar:
 
 ## music()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `music(<file>[, <volume>[, <repeats>]])`
 
 As [SOUND()](/reference/sharpmush-help/sound-function/#sound), for background music: one piece plays at a time, and MXP has a channel of its own for it. `music(theme.mid,,-1)` plays until something stops it.

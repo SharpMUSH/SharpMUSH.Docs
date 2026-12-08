@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @pcreate
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@pcreate <name>=<password>[, <dbref>]`
 
 This wizard-only command creates a player with the given name and password. If specified, `<dbref>` is the dbref of a garbage object to be used for the new player.

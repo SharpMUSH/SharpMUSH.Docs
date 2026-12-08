@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lit(<string>)`
 
   This function returns `<string>` literally - without even squishing spaces, and without evaluating *anything*. This can be useful for writing ASCII maps with spaces or whatever.

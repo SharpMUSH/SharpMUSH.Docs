@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for lband()"
   "corpus": "help",
   "id": "lband-function",
   "lookup": "lband()",
+  "since": "0.9.0",
   "aliases": [
     "LBOR()",
     "LBXOR()",
@@ -19,6 +20,9 @@ description: "SharpMUSH documentation for lband()"
 }
 -->
 ## lband()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `lband([<list>[, <delimiter>]])`<br>
 `lbor([<list>[, <delimiter>]])`<br>

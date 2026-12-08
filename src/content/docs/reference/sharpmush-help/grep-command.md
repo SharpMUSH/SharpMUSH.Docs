@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## @grep
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `@grep[/<switches>] <object>[/<attrs>]=<pattern>`
 
 @grep returns a list of all attributes on `<object>` which match `<pattern>`. If `<attrs>` is specified, only attributes which match the wildcard pattern `<attrs>` are checked; it defaults to "*". Use "**" for all attributes.

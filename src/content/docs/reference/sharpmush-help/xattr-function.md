@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## xattr()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `xattr(<object>[/<attribute pattern>], <start>, <count>[, <osep>])`<br>
 `xattrp(<object>[/<attribute pattern>], <start>, <count>[, <osep>])`<br>
 `regxattr(<object>[/<regexp>], <start>, <count>[, <osep>])`<br>

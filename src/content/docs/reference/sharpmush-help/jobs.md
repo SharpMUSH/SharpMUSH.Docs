@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Recurring Jobs"
   "corpus": "help",
   "id": "recurring-jobs",
   "lookup": "recurring jobs",
+  "since": "0.9.0",
   "aliases": [
     "@JOB"
   ],
@@ -51,6 +52,9 @@ description: "SharpMUSH documentation for Recurring Jobs"
 }
 -->
 ## Recurring Jobs
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 A recurring job runs one attribute on a schedule, as the player who created it. Its definition lives in the world database, so world backups carry it and there are no cron files to copy.
 

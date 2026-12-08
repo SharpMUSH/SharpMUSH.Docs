@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @sql"
   "corpus": "help",
   "id": "sql-command",
   "lookup": "@sql",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "prepare", "heading": "Prepared statements", "lookup": "@sql prepare", "aliases": ["@sql/prepare"]},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @sql"
 }
 -->
 ## @sql
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@sql[/prepare] <query>[, <param1>[, <param2>[, ...]]]`
 

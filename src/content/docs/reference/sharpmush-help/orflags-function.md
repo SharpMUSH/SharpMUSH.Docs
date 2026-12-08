@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## orflags()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `orflags(<object>, <string of flag characters>)`<br>
 `orlflags(<object>, <list of flag names>)`
 

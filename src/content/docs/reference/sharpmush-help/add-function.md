@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## add()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `add(<number1>[, <number2>, ... , <numberN>])`
 
   Returns the sum of the given numbers. As in TinyMUX, a single number is returned as it is: `add(5)` is 5.

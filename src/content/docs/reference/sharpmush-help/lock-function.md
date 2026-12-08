@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## lock()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `lock(<object>[/<locktype>][, <new value>])`
 
   lock() returns the text string equivalent of the @lock on `<object>`. `<locktype>` can be any valid switch for @lock ("Enter", "user:foo", etc) and defaults to "Basic". You must be able to examine the lock.

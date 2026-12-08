@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for pfind()"
   "corpus": "help",
   "id": "pfind-function",
   "lookup": "pfind()",
+  "since": "0.9.0",
   "aliases": [
     "pfind"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for pfind()"
 }
 -->
 ## pfind()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `pfind(<name>)`
 

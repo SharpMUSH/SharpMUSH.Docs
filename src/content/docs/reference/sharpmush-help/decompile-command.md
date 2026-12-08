@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @decompile"
   "corpus": "help",
   "id": "decompile-command",
   "lookup": "@decompile",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -28,6 +29,9 @@ description: "SharpMUSH documentation for @decompile"
 }
 -->
 ## @decompile
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@decompile[/<switches>] <object>[=<prefix>]`<br>
 `@decompile[/<switches>] <object>/<attribute patterns>[=<prefix>]`

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for conntotal()"
   "corpus": "help",
   "id": "connstats-function",
   "lookup": "conntotal()",
+  "since": "1.0.0",
   "aliases": [
     "CONNMAX()",
     "CONNLAST()",
@@ -23,6 +24,9 @@ description: "SharpMUSH documentation for conntotal()"
 }
 -->
 ## conntotal()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `conntotal(<player>)`<br>
 `connmax(<player>)`<br>

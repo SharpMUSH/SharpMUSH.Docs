@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for time()"
   "corpus": "help",
   "id": "time-function",
   "lookup": "time()",
+  "since": "0.9.0",
   "aliases": [
     "UTCTIME()",
     "time"
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for time()"
 }
 -->
 ## time()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `time()`<br>
 `time(<timezone>)`<br>

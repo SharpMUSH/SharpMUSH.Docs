@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for parenmatch()"
   "corpus": "help",
   "id": "parenmatch-function",
   "lookup": "parenmatch()",
+  "since": "1.0.0",
   "aliases": [
     "parenmatch"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for parenmatch()"
 }
 -->
 ## parenmatch()
+
+<p class="help-since">Since SharpMUSH 1.0.0</p>
+
 
 `parenmatch([<object>/]<attribute>[, <type>[, <key>[, <spacing>]]])`
 

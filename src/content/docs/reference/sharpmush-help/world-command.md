@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @world"
   "corpus": "help",
   "id": "world-command",
   "lookup": "@world",
+  "since": "0.9.0",
   "aliases": [],
   "listedIn": ["commands with @"],
   "sections": [
@@ -25,6 +26,9 @@ description: "SharpMUSH documentation for @world"
 }
 -->
 ## @world
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@world[/<switch>] <map>[/<x>,<y>[,<z>][/<side or way>]][=<value>]`
 

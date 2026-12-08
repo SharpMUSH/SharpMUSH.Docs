@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## strfirstof()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `strfirstof(<expr>[, ... , <exprN>], <default>)`<br>
 `strallof(<expr>[, ... , <exprN>], <osep>)`<br>
 `strfirstof(<expr>)`<br>

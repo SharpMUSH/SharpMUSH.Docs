@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for wshtml()"
   "corpus": "help",
   "id": "wshtml-function",
   "lookup": "wshtml()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "permissions", "heading": "Permissions", "lookup": "wshtml() permissions"},
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for wshtml()"
 }
 -->
 ## wshtml()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `wshtml(<html>[, <default>])`
 

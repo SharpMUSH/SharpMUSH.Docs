@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for roll()"
   "corpus": "help",
   "id": "roll-function",
   "lookup": "roll()",
+  "since": "0.9.0",
   "aliases": [
     "roll",
     "dice"
@@ -32,6 +33,9 @@ description: "SharpMUSH documentation for roll()"
 }
 -->
 ## roll()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `roll(<formula>[, <data>[, <options>]])`
 

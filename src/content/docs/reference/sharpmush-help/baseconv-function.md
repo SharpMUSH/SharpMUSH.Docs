@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## baseconv()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `baseconv(<number>, <from base>, <to base>)`
 
   Converts `<number>`, which is in base `<from base>` into base `<to base>`. The bases can be between 2 (binary) and 64, inclusive.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for sql()"
   "corpus": "help",
   "id": "sql-function",
   "lookup": "sql()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {"id": "prepared", "heading": "Prepared statements", "lookup": "sql prepared statements"},
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for sql()"
 }
 -->
 ## sql()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `sql(<query>[, <row separator>[, <field separator>[, <register>[, <param1>[, <param2>[, ...]]]]]])`
 
 Performs an SQL query if the MUSH is configured to connect to an SQL database server. This function requires a WIZARD flag or the Sql_Ok power. A query can change the database it reaches, so the function is refused when side-effect functions are turned off.

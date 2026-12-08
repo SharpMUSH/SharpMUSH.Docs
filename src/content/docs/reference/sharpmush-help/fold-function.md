@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for fold()"
   "corpus": "help",
   "id": "fold-function",
   "lookup": "fold()",
+  "since": "0.9.0",
   "aliases": [
     "fold"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for fold()"
 }
 -->
 ## fold()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `fold([<obj>/]<attr>, <list>[, <base case>[, <delimiter>]])`
 

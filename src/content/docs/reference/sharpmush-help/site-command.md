@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @site"
   "corpus": "help",
   "id": "site-command",
   "lookup": "@site",
+  "since": "0.9.0",
   "aliases": [
     "@rhost_site"
   ],
@@ -15,6 +16,9 @@ description: "SharpMUSH documentation for @site"
 }
 -->
 ## @site
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@site/<list> <address>=<mask>`<br>
 `@site/all <address>=<mask>`<br>

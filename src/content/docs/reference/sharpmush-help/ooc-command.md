@@ -8,12 +8,16 @@ description: "SharpMUSH documentation for ooc"
   "corpus": "help",
   "id": "ooc-command",
   "lookup": "ooc",
+  "since": "0.9.0",
   "aliases": ["ooc/noeval"],
   "listedIn": ["Commands"],
   "sections": []
 }
 -->
 ## ooc
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `ooc[/noeval] <message>`<br>
 `ooc[/noeval] :<action>`<br>

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for steps()"
   "corpus": "help",
   "id": "steps-function",
   "lookup": "steps()",
+  "since": "1.1.6",
   "aliases": [],
   "sections": [
     {
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for steps()"
 }
 -->
 ## steps()
+
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
 
 `steps(<current>, <list>[, <delimiter>[, <options>]])`
 

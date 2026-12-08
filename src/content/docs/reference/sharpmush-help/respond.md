@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @respond"
   "corpus": "help",
   "id": "respond",
   "lookup": "@respond",
+  "since": "0.9.0",
   "aliases": [
     "@RESPOND/TYPE",
     "@RESPOND/HEADER"
@@ -31,6 +32,9 @@ description: "SharpMUSH documentation for @respond"
 }
 -->
 ## @respond
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@respond <code> <text>`<br>
 `@respond/type <content-type>`<br>

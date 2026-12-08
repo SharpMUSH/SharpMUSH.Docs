@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## firstof()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `firstof([<expr>, ... , <exprN>][, <default>])`
 
   Returns the first evaluated `<expr>` that is true. If no `<expr>` arguments are true, `<default>` is returned.

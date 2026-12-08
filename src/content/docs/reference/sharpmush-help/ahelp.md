@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## ahelp
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `ahelp[/search] [<topic>]`<br>
 `ahelp/query[/brief] <query>`<br>
 `anews[/search] [<topic>]`<br>

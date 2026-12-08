@@ -7,6 +7,9 @@ sidebar:
 
 ## theme()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `theme(<theme>)`
 
 Writes *&lt;theme&gt;* out in full as JSON: its name, whether it is for a dark or light background, and each colour with the standard colour a sixteen-colour client is sent. *&lt;theme&gt;* is anything the `"theme"` option takes; see [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes). A theme made from a seed colour can be made once and kept:

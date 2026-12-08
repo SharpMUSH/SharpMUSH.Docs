@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for datatable()"
   "corpus": "help",
   "id": "datatable-function",
   "lookup": "datatable()",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -34,6 +35,9 @@ description: "SharpMUSH documentation for datatable()"
 }
 -->
 ## datatable()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `datatable(<options>, <headings>[, <row1>, ... , <rowN>])`
 

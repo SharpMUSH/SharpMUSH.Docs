@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## cos()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `cos(<angle>[, <angle type>])`
 
   Returns the cosine of `<angle>`. Angle must be in the given angle type, or radians by default.

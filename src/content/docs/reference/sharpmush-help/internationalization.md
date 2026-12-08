@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## Internationalization
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 SharpMUSH supports Unicode: server strings use UTF-16 internally, and network
 text supports UTF-8. The `accent()` and `stripaccents()` functions and the
 NOACCENTS flag provide compatibility with older clients. See [unicode](/reference/sharpmush-help/unicode/#unicode).

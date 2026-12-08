@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## regedit()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `regedit(<string>, <regexp>, <replace>[, ... , <regexpN>, <replaceN>])`<br>
 `regediti(<string>, <regexp>, <replace>[, ... , <regexpN>, <replaceN>])`<br>
 `regeditall(<string>, <regexp>, <replace>[, ... , <regexpN>, <replaceN>])`<br>

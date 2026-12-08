@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## div()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `div(<number1>, <number2>[, ... , <numberN>])`<br>
 `fdiv(<number1>, <number2>[, ... , <numberN>])`<br>
 `floordiv(<number1>, <number2>[, ... , <numberN>])`

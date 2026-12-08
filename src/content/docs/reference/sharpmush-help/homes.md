@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## Homes
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
   Every thing or player has a home, which is usually the room where it was created. You can reset your home or the home of any object you own with the `@link` command: `@link [me | <object>]=<location>`. You must also control `<location>`, unless that location (room or thing) is set ABODE or LINK_OK.
 
   The 'home' command outputs the dbref of the room you arrive in (see [command output](/reference/sharpmush-help/command-output/#command-output)).

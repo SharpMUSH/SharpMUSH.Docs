@@ -7,6 +7,9 @@ sidebar:
 
 ## image()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `image(<address>[, <description>[, <width>[, <height>]]])`
 
 A picture. *&lt;width&gt;* and *&lt;height&gt;* are in pixels.

@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for @tag"
   "corpus": "help",
   "id": "tag-command",
   "lookup": "@tag",
+  "since": "0.9.0",
   "aliases": [
     "@ltag",
     "tags"
@@ -16,6 +17,9 @@ description: "SharpMUSH documentation for @tag"
 }
 -->
 ## @tag
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `@tag <tag>`<br>
 `@tag/list [<pattern>]`<br>

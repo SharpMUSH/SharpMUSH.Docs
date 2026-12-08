@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for timefmt()"
   "corpus": "help",
   "id": "timefmt-function",
   "lookup": "timefmt()",
+  "since": "0.9.0",
   "aliases": [
     "timefmt"
   ],
@@ -24,6 +25,9 @@ description: "SharpMUSH documentation for timefmt()"
 }
 -->
 ## timefmt()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `timefmt(<format>[, <secs>[, <timezone>]])`
 

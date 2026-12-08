@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for Pueblo"
   "corpus": "help",
   "id": "pueblo",
   "lookup": "pueblo",
+  "since": "0.9.0",
   "aliases": [],
   "sections": [
     {
@@ -22,6 +23,9 @@ description: "SharpMUSH documentation for Pueblo"
 }
 -->
 ## Pueblo
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 Pueblo is a client made by Chaco (a now defunct company). It attempts to mix HTML with MUSH. There are other clients (notably MUSHclient) that also offer Pueblo features. SharpMUSH can offer support for some of the enhanced features of Pueblo, enabled via the 'pueblo' @config option.
 

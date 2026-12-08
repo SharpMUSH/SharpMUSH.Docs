@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for cansee()"
   "corpus": "help",
   "id": "cansee-function",
   "lookup": "cansee()",
+  "since": "0.9.0",
   "aliases": [
     "cansee",
     "chkreality()",
@@ -17,6 +18,9 @@ description: "SharpMUSH documentation for cansee()"
 }
 -->
 ## cansee()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 
 `cansee(<viewer>, <target>)`<br>
 `chkreality(<viewer>, <target>)`

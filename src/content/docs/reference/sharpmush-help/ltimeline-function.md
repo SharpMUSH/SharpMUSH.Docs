@@ -7,6 +7,9 @@ sidebar:
 
 ## ltimeline()
 
+<p class="help-since">Since SharpMUSH 1.1.6</p>
+
+
 `ltimeline(<options>, <list>[, <delimiter>])`
 
 [TIMELINE()](/reference/sharpmush-help/timeline-function/#timeline) with its dates and entries in one list that alternates them: `when|entry|when|entry`. *&lt;delimiter&gt;* splits the list; a space by default, so dates with spaces in them need another one. The list must split into pairs, or it returns `#-1 LIST MUST HOLD PAIRS`. An empty list draws nothing.

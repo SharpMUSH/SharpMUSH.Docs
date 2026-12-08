@@ -8,6 +8,7 @@ description: "SharpMUSH documentation for graph_components()"
   "corpus": "help",
   "id": "graph-components-function",
   "lookup": "graph_components()",
+  "since": "1.1.2",
   "aliases": [
     "graph_components"
   ],
@@ -26,6 +27,9 @@ description: "SharpMUSH documentation for graph_components()"
 }
 -->
 ## graph_components()
+
+<p class="help-since">Since SharpMUSH 1.1.2</p>
+
 
 `graph_components([<obj>/]<link-attr>, <nodes>[, <delimiter>[, <osep>[, <gsep>[, <arg>...]]]])`
 

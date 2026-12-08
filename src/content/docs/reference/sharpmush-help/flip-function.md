@@ -6,6 +6,9 @@ sidebar:
 ---
 
 ## flip()
+
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
 `flip(<string>)`
 
   flip() reverses a string. reverse() is an alias for flip().

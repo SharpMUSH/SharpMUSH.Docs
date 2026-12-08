@@ -7,6 +7,9 @@ sidebar:
 
 ## stopsound()
 
+<p class="help-since">Since SharpMUSH 0.9.0</p>
+
+
 `stopsound([<channel>])`
 
 Silences what is playing. *&lt;channel&gt;* is `effects` or `music`; with none, both stop.
