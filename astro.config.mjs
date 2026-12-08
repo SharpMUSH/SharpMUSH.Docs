@@ -237,6 +237,7 @@ export default defineConfig({
                     { label: 'Features', slug: 'reference/features'},
                     { label: 'Compatibility', slug: 'reference/compatibility'},
                     { label: 'Comparison', slug: 'reference/comparison'},
+                    { label: 'Changelog', slug: 'reference/changelog'},
                     { label: 'Package Format', slug: 'reference/package-format'},
                     { label: 'Package Declarations', slug: 'reference/package-declarations'},
                     { label: 'Application, Plugin, UI and Theme Packages', slug: 'reference/package-kinds'},
