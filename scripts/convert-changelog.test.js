@@ -28,3 +28,19 @@ test('shows an argument written as a tag outside code', () => {
   const page = changelogPage('# Changelog\n\n- Says "You pemit to <name>." with `<name>` in code.\n');
   assert.match(page, /You pemit to &lt;name&gt;\." with `<name>` in code/);
 });
+
+test('points a link with a title into the SharpMUSH repository at GitHub', () => {
+  const page = changelogPage('# Changelog\n\nSee [the setup](docs/SETUP.md "Setup") and [x](<docs/A B.md>).\n');
+  assert.match(page, /\[the setup\]\(https:\/\/github\.com\/SharpMUSH\/SharpMUSH\/blob\/main\/docs\/SETUP\.md "Setup"\)/);
+  assert.match(page, /\[x\]\(<https:\/\/github\.com\/SharpMUSH\/SharpMUSH\/blob\/main\/docs\/A B\.md>\)/);
+});
+
+test('points a relative link definition at GitHub', () => {
+  assert.match(changelogPage('# Changelog\n\nSee [setup].\n\n[setup]: docs/SETUP.md\n'),
+    /\[setup\]: https:\/\/github\.com\/SharpMUSH\/SharpMUSH\/blob\/main\/docs\/SETUP\.md/);
+});
+
+test('leaves a link written in code as it is', () => {
+  const markdown = '# Changelog\n\nWrite `[setup](docs/SETUP.md)` for it.\n\n```md\n[setup](docs/SETUP.md)\n```\n';
+  assert.doesNotMatch(changelogPage(markdown), /github\.com/);
+});

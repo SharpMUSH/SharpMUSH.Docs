@@ -32,8 +32,11 @@ export function validateContent({ root = process.cwd(), requiredRoutes = ['guide
   }
 
   for (const file of markdownFiles(docsRoot)) {
-    // Code is shown, not followed: an image or link written in a code block or code span is an example.
-    const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '').replace(/(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g, '');
+    // Code is shown, not followed: an image or link written in a code block or code span is an example. A code
+    // span may run over lines within its paragraph, a backslash-escaped backtick opens none, and each span
+    // leaves a word behind, so a paragraph that had one is still more than its picture.
+    const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '')
+      .replace(/(?<![`\\])(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)/g, 'code');
     for (const paragraph of text.split(/\n[ \t]*\n/)) {
       for (const match of paragraph.matchAll(/!\[[^\]]*\]\(([^)]*assets\/guide\/([^/)]+\.svg))\)/g)) {
         if (!KEEP_AS_IMAGE.has(match[2]) && paragraph.trim() !== match[0]) {
