@@ -504,6 +504,53 @@ function convertTopicToLink(topic, displayText) {
   return `[${displayText}](${link})`;
 }
 
+// The release that introduced a function or command, as its help says it: "since" in the help-article
+// block, on the article (shown under the page's title) or on a section (under that section's heading), or
+// a <!-- since: 1.0.3 --> line under a topic's headings in a file without a block. Run after the headings
+// are lowered, so the title is ## and a section ###.
+export const UNRELEASED = 'unreleased';
+
+export function sinceLine(since) {
+  const text = since === UNRELEASED ? 'Unreleased: in the next SharpMUSH release' : `Since SharpMUSH ${since}`;
+  return `<p class="help-since">${text}</p>`;
+}
+
+export function addSinceLines(content) {
+  let article = null;
+  const block = content.match(/^<!-- help-article\s*\n([\s\S]*?)\n-->/);
+  if (block) {
+    try {
+      article = JSON.parse(block[1]);
+    } catch {
+      article = null;
+    }
+  }
+  const sections = new Map((article?.sections ?? []).filter((section) => typeof section.since === 'string')
+    .map((section) => [section.heading, section.since]));
+  const out = [];
+  let fenced = false;
+  let titled = false;
+  for (const line of content.split('\n')) {
+    if (/^[ \t]*```/.test(line)) fenced = !fenced;
+    const legacy = !fenced && line.match(/^<!--\s*since:\s*(\S+)\s*-->[ \t]*\r?$/);
+    if (legacy) {
+      out.push('', sinceLine(legacy[1]), '');
+      continue;
+    }
+    out.push(line);
+    if (fenced) continue;
+    const heading = line.replace(/\r$/, '').match(/^(#{2,4}) (.+)$/);
+    if (!heading) continue;
+    if (heading[1] === '##' && !titled) {
+      titled = true;
+      if (typeof article?.since === 'string') out.push('', sinceLine(article.since), '');
+    } else if (heading[1] !== '##' && sections.has(heading[2].trim())) {
+      out.push('', sinceLine(sections.get(heading[2].trim())), '');
+    }
+  }
+  return out.join('\n');
+}
+
 function convertHeadingLevels(content) {
   // Remove alias headers (consecutive # headers where subsequent ones are aliases)
   // Split content into lines to process aliases
@@ -590,6 +637,9 @@ async function convertFile(source, targetFile, { hidden = false } = {}) {
 
     // Draw ::: containers, such as See Also, as the game does
     content = convertHelpContainers(content);
+
+    // Say which release introduced each function and command
+    content = addSinceLines(content);
     
     // Add Starlight frontmatter
     content = addFrontmatter(content, sourceFile, { hidden });
