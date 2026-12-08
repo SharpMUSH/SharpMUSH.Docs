@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-08T00:42:52.293Z",
+    "generatedAt": "2026-12-08T22:35:31.726Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -35,9 +35,11 @@
       "butlast-function.md",
       "bypass-function.md",
       "cache-function.md",
+      "callout-function.md",
       "cansee-function.md",
       "capabilities.md",
       "caplist-function.md",
+      "card-function.md",
       "center-function.md",
       "chain-function.md",
       "channel-admin-command.md",
@@ -96,6 +98,7 @@
       "cosh-function.md",
       "cpattr-command.md",
       "creplace-function.md",
+      "crumbs-function.md",
       "database.md",
       "datacolumns-function.md",
       "datatable-function.md",
@@ -105,6 +108,7 @@
       "decompile-command.md",
       "delextract-function.md",
       "destroy-command.md",
+      "details-function.md",
       "dialect-switches.md",
       "dig-command.md",
       "discord-command.md",
@@ -176,6 +180,7 @@
       "http.md",
       "icmd-command.md",
       "if-command.md",
+      "ifpicture-function.md",
       "ilev-function.md",
       "image-attributes.md",
       "include-command.md",
@@ -279,6 +284,7 @@
       "page-functions.md",
       "page.md",
       "pageformat-command.md",
+      "pager-function.md",
       "palette.md",
       "parenmatch-function.md",
       "parenstr-function.md",
@@ -399,6 +405,8 @@
       "sql-command.md",
       "sql-function.md",
       "standin-function.md",
+      "stat-function.md",
+      "steps-function.md",
       "stopevent-function.md",
       "storage-command.md",
       "str-function.md",
@@ -411,6 +419,7 @@
       "swatch-function.md",
       "switch-command.md",
       "switch-function.md",
+      "tabs-function.md",
       "tag-command.md",
       "tagref-function.md",
       "tagwrap-function.md",
@@ -421,6 +430,7 @@
       "time-function.md",
       "timecalc-function.md",
       "timefmt-function.md",
+      "timeline-function.md",
       "timezones.md",
       "tinymux-forms.md",
       "tobin-function.md",
@@ -477,7 +487,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1581
+    "totalMappings": 1594
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -513,9 +523,11 @@
     "BUTLAST()": "butlast-function",
     "BYPASS()": "bypass-function",
     "CACHE()": "cache-function",
+    "CALLOUT()": "callout-function",
     "CANSEE()": "cansee-function",
     "ADMINISTRATIVE CAPABILITIES": "capabilities",
     "CAPLIST()": "caplist-function",
+    "CARD()": "card-function",
     "CENTER()": "center-function",
     "CHAIN()": "chain-function",
     "@CHANNEL ADMIN": "channel-admin-command",
@@ -574,6 +586,7 @@
     "COSH(), SINH() AND TANH()": "cosh-function",
     "@CPATTR": "cpattr-command",
     "CREPLACE()": "creplace-function",
+    "CRUMBS()": "crumbs-function",
     "DATABASE": "database",
     "DATACOLUMNS()": "datacolumns-function",
     "DATATABLE()": "datatable-function",
@@ -583,6 +596,7 @@
     "@DECOMPILE": "decompile-command",
     "DELEXTRACT()": "delextract-function",
     "@DESTROY": "destroy-command",
+    "DETAILS()": "details-function",
     "DIALECT SWITCHES": "dialect-switches",
     "@DIG": "dig-command",
     "@DISCORD": "discord-command",
@@ -654,6 +668,7 @@
     "HTTP": "http",
     "@ICMD": "icmd-command",
     "@IF": "if-command",
+    "IFPICTURE()": "ifpicture-function",
     "ILEV()": "ilev-function",
     "IMAGE": "image-attributes",
     "@INCLUDE": "include-command",
@@ -697,6 +712,9 @@
     "GRID()": "layout-functions",
     "LDATATABLE()": "layout-functions",
     "BADGE()": "layout-functions",
+    "LTIMELINE()": "layout-functions",
+    "LCRUMBS()": "layout-functions",
+    "LTABS()": "layout-functions",
     "LAYOUT THEMES": "layout-themes",
     "LAYOUT FUNCTIONS": "layout",
     "LBAND()": "lband-function",
@@ -766,6 +784,7 @@
     "PAGE FUNCTIONS": "page-functions",
     "PAGE": "page",
     "@PAGEFORMAT": "pageformat-command",
+    "PAGER()": "pager-function",
     "PALETTE ENTRIES": "palette",
     "PARENMATCH()": "parenmatch-function",
     "PARENSTR()": "parenstr-function",
@@ -1984,6 +2003,8 @@
     "@SQL": "sql-command",
     "SQL()": "sql-function",
     "STANDIN()": "standin-function",
+    "STAT()": "stat-function",
+    "STEPS()": "steps-function",
     "STOPEVENT()": "stopevent-function",
     "@STORAGE": "storage-command",
     "STR()": "str-function",
@@ -1996,6 +2017,7 @@
     "SWATCH()": "swatch-function",
     "@SWITCH": "switch-command",
     "SWITCH()": "switch-function",
+    "TABS()": "tabs-function",
     "@TAG": "tag-command",
     "TAGREF()": "tagref-function",
     "TAGWRAP()": "tagwrap-function",
@@ -2006,6 +2028,7 @@
     "TIME()": "time-function",
     "TIMECALC()": "timecalc-function",
     "TIMEFMT()": "timefmt-function",
+    "TIMELINE()": "timeline-function",
     "TIMEZONES": "timezones",
     "TINYMUX FORMS": "tinymux-forms",
     "TOBIN()": "tobin-function",
@@ -2261,6 +2284,12 @@
         "normalized": "CACHE()"
       }
     ],
+    "callout-function": [
+      {
+        "original": "callout()",
+        "normalized": "CALLOUT()"
+      }
+    ],
     "cansee-function": [
       {
         "original": "cansee()",
@@ -2277,6 +2306,12 @@
       {
         "original": "caplist()",
         "normalized": "CAPLIST()"
+      }
+    ],
+    "card-function": [
+      {
+        "original": "card()",
+        "normalized": "CARD()"
       }
     ],
     "center-function": [
@@ -2627,6 +2662,12 @@
         "normalized": "CREPLACE()"
       }
     ],
+    "crumbs-function": [
+      {
+        "original": "crumbs()",
+        "normalized": "CRUMBS()"
+      }
+    ],
     "database": [
       {
         "original": "Database",
@@ -2679,6 +2720,12 @@
       {
         "original": "@destroy",
         "normalized": "@DESTROY"
+      }
+    ],
+    "details-function": [
+      {
+        "original": "details()",
+        "normalized": "DETAILS()"
       }
     ],
     "dialect-switches": [
@@ -3107,6 +3154,12 @@
         "normalized": "@IF"
       }
     ],
+    "ifpicture-function": [
+      {
+        "original": "ifpicture()",
+        "normalized": "IFPICTURE()"
+      }
+    ],
     "ilev-function": [
       {
         "original": "ilev()",
@@ -3343,6 +3396,18 @@
       {
         "original": "badge()",
         "normalized": "BADGE()"
+      },
+      {
+        "original": "ltimeline()",
+        "normalized": "LTIMELINE()"
+      },
+      {
+        "original": "lcrumbs()",
+        "normalized": "LCRUMBS()"
+      },
+      {
+        "original": "ltabs()",
+        "normalized": "LTABS()"
       }
     ],
     "layout-themes": [
@@ -3757,6 +3822,12 @@
       {
         "original": "@pageformat",
         "normalized": "@PAGEFORMAT"
+      }
+    ],
+    "pager-function": [
+      {
+        "original": "pager()",
+        "normalized": "PAGER()"
       }
     ],
     "palette": [
@@ -8869,6 +8940,18 @@
         "normalized": "STANDIN()"
       }
     ],
+    "stat-function": [
+      {
+        "original": "stat()",
+        "normalized": "STAT()"
+      }
+    ],
+    "steps-function": [
+      {
+        "original": "steps()",
+        "normalized": "STEPS()"
+      }
+    ],
     "stopevent-function": [
       {
         "original": "stopevent()",
@@ -8941,6 +9024,12 @@
         "normalized": "SWITCH()"
       }
     ],
+    "tabs-function": [
+      {
+        "original": "tabs()",
+        "normalized": "TABS()"
+      }
+    ],
     "tag-command": [
       {
         "original": "@tag",
@@ -9003,6 +9092,12 @@
       {
         "original": "timefmt()",
         "normalized": "TIMEFMT()"
+      }
+    ],
+    "timeline-function": [
+      {
+        "original": "timeline()",
+        "normalized": "TIMELINE()"
       }
     ],
     "timezones": [
