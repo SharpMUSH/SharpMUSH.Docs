@@ -3,7 +3,7 @@ title: "themes()"
 description: "SharpMUSH documentation for themes()"
 ---
 
-Each of these 11 help topics has a page of its own.
+Each of these 14 help topics has a page of its own.
 
 <ul class="help-topic-index">
 <li><a class="help-topic-moved" id="themes" href="/reference/sharpmush-help/themes-function/">themes()</a></li>
@@ -17,4 +17,7 @@ Each of these 11 help topics has a page of its own.
 <li><a class="help-topic-moved" id="grid" href="/reference/sharpmush-help/grid-function/">grid()</a></li>
 <li><a class="help-topic-moved" id="ldatatable" href="/reference/sharpmush-help/ldatatable-function/">ldatatable()</a></li>
 <li><a class="help-topic-moved" id="badge" href="/reference/sharpmush-help/badge-function/">badge()</a></li>
+<li><a class="help-topic-moved" id="ltimeline" href="/reference/sharpmush-help/ltimeline-function/">ltimeline()</a></li>
+<li><a class="help-topic-moved" id="lcrumbs" href="/reference/sharpmush-help/lcrumbs-function/">lcrumbs()</a></li>
+<li><a class="help-topic-moved" id="ltabs" href="/reference/sharpmush-help/ltabs-function/">ltabs()</a></li>
 </ul>

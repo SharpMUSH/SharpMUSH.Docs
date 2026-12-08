@@ -16,6 +16,16 @@ description: "SharpMUSH documentation for Layout Functions"
       "lookup": "layout function list"
     },
     {
+      "id": "marks",
+      "heading": "Colour, notes and messages",
+      "lookup": "layout marks"
+    },
+    {
+      "id": "forms",
+      "heading": "Page forms",
+      "lookup": "layout forms"
+    },
+    {
       "id": "nesting",
       "heading": "Text and nesting",
       "lookup": "layout nesting"
@@ -65,6 +75,8 @@ Boxes, titled rules, columns, labelled fields, trees and pictures, described onc
 The l-prefixed forms take their items as one list instead of an argument each, for code that only knows how many there are when it runs, such as a row per player from one [ITER()](/reference/sharpmush-help/iter-function/#iter).
 
 - [layout function list](/reference/sharpmush-help/layout/#the-functions): every layout function and what it draws
+- [layout marks](/reference/sharpmush-help/layout/#colour-notes-and-messages): colour, badges, notes and show/hide
+- [layout forms](/reference/sharpmush-help/layout/#page-forms): cards, stats, steps, timelines, breadcrumbs, pagers and tabs
 - [layout nesting](/reference/sharpmush-help/layout/#text-and-nesting): layouts as text, and layouts inside layouts
 - [layout width](/reference/sharpmush-help/layout/#width): the width a layout is drawn at
 - [layout readers](/reference/sharpmush-help/layout/#readers): ASCII clients and screen readers
@@ -84,16 +96,38 @@ The l-prefixed forms take their items as one list instead of an argument each, f
 | [FIELDS()](/reference/sharpmush-help/fields-function/#fields) and [LFIELDS()](/reference/sharpmush-help/lfields-function/#lfields) | labels and values, the values lined up |
 | [TREE()](/reference/sharpmush-help/tree-function/#tree), [LTREE()](/reference/sharpmush-help/ltree-function/#ltree), [NODE()](/reference/sharpmush-help/node-function/#node) and [LNODE()](/reference/sharpmush-help/lnode-function/#lnode) | items under their parents |
 | [FIGURE()](/reference/sharpmush-help/figure-function/#figure) | a picture, with text art for a terminal |
+| [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture) | a section only clients that draw its pictures there see |
 | [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge) | a bar filled to a value |
 | [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets) | a bulleted or numbered list |
 | [GRID()](/reference/sharpmush-help/grid-function/#grid) | short items in as many columns as fit |
 | [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable), [LDATATABLE()](/reference/sharpmush-help/ldatatable-function/#ldatatable) and [DATACOLUMNS()](/reference/sharpmush-help/datacolumns-function/#datacolumns) | a table that gives way on a narrow screen, given by rows or by columns |
 | [SCHEMARENDER()](/reference/sharpmush-help/schema-functions/#schemarender) | a portal view or form, from the same document and data |
+
+### Colour, notes and messages
+
+| Function | Draws |
+|---|---|
 | [GRADIENT()](/reference/sharpmush-help/gradient-function/#gradient) | text shaded through colours |
 | [BADGE()](/reference/sharpmush-help/badge-function/#badge) | a coloured status tag |
 | [TONE()](/reference/sharpmush-help/tone-function/#tone) | text in a theme colour, which each reader sees in their own theme |
 | [NOTICE()](/reference/sharpmush-help/notice-function/#notice) | a message led by the badge of the system it comes from |
+| [CALLOUT()](/reference/sharpmush-help/callout-function/#callout) | a note beside a bar in its kind's colour |
+| [DETAILS()](/reference/sharpmush-help/details-function/#details) | a summary the portal opens to show more |
 | [THEMES()](/reference/sharpmush-help/themes-function/#themes), [THEME()](/reference/sharpmush-help/theme-function/#theme) and [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch) | colour themes for layouts; see [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes) |
+
+### Page forms
+
+The elements web pages are built from. The portal draws each as its web element; every other client gets the box, line or text the other layouts draw, and a screen reader words alone.
+
+| Function | Draws |
+|---|---|
+| [CARD()](/reference/sharpmush-help/card-function/#card) | a panel with a title, a footer and an optional tinted background |
+| [STAT()](/reference/sharpmush-help/stat-function/#stat) | one figure with what it counts |
+| [STEPS()](/reference/sharpmush-help/steps-function/#steps) | stages done, under way and to come |
+| [TIMELINE()](/reference/sharpmush-help/timeline-function/#timeline) and [LTIMELINE()](/reference/sharpmush-help/ltimeline-function/#ltimeline) | dated entries along a line |
+| [CRUMBS()](/reference/sharpmush-help/crumbs-function/#crumbs) and [LCRUMBS()](/reference/sharpmush-help/lcrumbs-function/#lcrumbs) | the path to the page a reader is on |
+| [PAGER()](/reference/sharpmush-help/pager-function/#pager) | which page of a listing, between links to the pages either side |
+| [TABS()](/reference/sharpmush-help/tabs-function/#tabs) and [LTABS()](/reference/sharpmush-help/ltabs-function/#ltabs) | panes the portal shows one at a time |
 
 ### Text and nesting
 
@@ -110,6 +144,7 @@ Layouts nest. A `flex()`, `fields()` or `tree()` on a line of its own inside a `
 - [FIELDS()](/reference/sharpmush-help/fields-function/#fields)
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
 - [FIGURE()](/reference/sharpmush-help/figure-function/#figure)
+- [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture)
 - [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge)
 - [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets)
 - [GRID()](/reference/sharpmush-help/grid-function/#grid)
@@ -118,6 +153,10 @@ Layouts nest. A `flex()`, `fields()` or `tree()` on a line of its own inside a `
 - [GRADIENT()](/reference/sharpmush-help/gradient-function/#gradient)
 - [BADGE()](/reference/sharpmush-help/badge-function/#badge)
 - [NOTICE()](/reference/sharpmush-help/notice-function/#notice)
+- [CALLOUT()](/reference/sharpmush-help/callout-function/#callout)
+- [DETAILS()](/reference/sharpmush-help/details-function/#details)
+- [CARD()](/reference/sharpmush-help/card-function/#card)
+- [TABS()](/reference/sharpmush-help/tabs-function/#tabs)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 - [ALIGN()](/reference/sharpmush-help/align/#align)
@@ -127,7 +166,7 @@ Layouts nest. A `flex()`, `fields()` or `tree()` on a line of its own inside a `
 
 ### Width
 
-Every layout function takes a width. Leave it empty, or write `auto`, and the layout is drawn at the width of the connection that ran the command (78 if it never said). Each telnet reader is then sent it again at the width their own client reported. A number fixes the width for everyone.
+Most layout functions take a width, as an argument or a `"width"` option. Leave it empty, or write `auto`, and the layout is drawn at the width of the connection that ran the command (78 if it never said). Each telnet reader is then sent it again at the width their own client reported. A number fixes the width for everyone. `stat()`, `crumbs()`, `pager()` and `callout()` take no width: they are always drawn as an empty width is.
 
 ### Readers
 

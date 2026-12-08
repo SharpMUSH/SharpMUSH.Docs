@@ -42,6 +42,7 @@ A picture, the text art a terminal shows instead of it, and the text that goes b
 <span class="help-see-also-label">See Also</span>
 
 - [IMAGE()](/reference/sharpmush-help/image-function/#image)
+- [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture)
 - [MEDIA FUNCTIONS](/reference/sharpmush-help/media-functions/#media-functions)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 

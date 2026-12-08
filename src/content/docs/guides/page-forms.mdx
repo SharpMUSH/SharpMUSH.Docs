@@ -1,0 +1,237 @@
+---
+title: Cards, Tabs and Other Page Forms
+description: Nine softcode functions that draw the parts of a web page, such as cards, tabs, steps and timelines, for every client at once.
+---
+
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+Web pages are built from familiar parts: a card for a person, tabs for a long sheet, a row of
+figures, a trail of steps. SharpMUSH has nine softcode functions that draw these parts. You write
+each one once. The web portal draws it as part of the page, a terminal draws it with text, and a
+screen reader reads it as plain words.
+
+![One call to steps() reaches four readers. The web portal draws circles along a line, the current one filled. A terminal with UTF-8 gets a tick, a filled dot and empty dots joined by lines. A terminal without UTF-8 gets [x], [>] and [ ]. A screen reader hears: Step 2 of 4: Concept. Done: Name.](../../../assets/guide/page-forms-readers.svg)
+
+| Function | What it is for |
+| --- | --- |
+| [`card()`](/reference/sharpmush-help/card-function/) | A panel with a title and a footer: a character, a scene, a shop item |
+| [`stat()`](/reference/sharpmush-help/stat-function/) | One figure on its own, such as players online |
+| [`steps()`](/reference/sharpmush-help/steps-function/) | How far a reader is through a process, such as character creation |
+| [`timeline()`](/reference/sharpmush-help/timeline-function/) | Dated entries in order: a history, a job's log |
+| [`crumbs()`](/reference/sharpmush-help/crumbs-function/) | Where the reader is, as the path to it |
+| [`pager()`](/reference/sharpmush-help/pager-function/) | Page 3 of 7, with the way to the pages on either side |
+| [`tabs()`](/reference/sharpmush-help/tabs-function/) | Panes the portal shows one at a time |
+| [`callout()`](/reference/sharpmush-help/callout-function/) | A note a reader should not miss, beside a coloured bar |
+| [`details()`](/reference/sharpmush-help/details-function/) | A summary the portal opens to show the rest |
+
+`timeline()`, `crumbs()` and `tabs()` also come as list forms (`ltimeline()`, `lcrumbs()` and
+`ltabs()`). These take their items as one list and a delimiter, so a single `iter()` can build them.
+
+Every example on this page was run on a SharpMUSH server. The text shown is what it printed.
+
+## You write the actions
+
+A form never makes up a command or a link. Whatever a reader can click or type is something you
+wrote into the call:
+
+- Use `cmdlink()` to make a link. A client that cannot click links shows the link's text, so make
+  that text name the command, or the place, in a way that reads well on its own.
+- `tabs()` and `details()` take a last argument, *otherwise*. Only the portal can open and close
+  panes in place. Every other client is sent *otherwise* instead, so it should say how to get the
+  same content, for example `Type +sheet/bio or +sheet/stats.`
+
+The options argument only changes how a form looks: its width, border, theme, which tab is open
+first. It never adds behaviour.
+
+## card()
+
+```text
+> think card(Keeps the night ledger at the Harbour Watch.,Marrow,Last seen 2 hours ago,{{"width":46,"background":"info"}})
+╔═════════════════╡ Marrow ╞═════════════════╗
+║ Keeps the night ledger at the Harbour      ║
+║ Watch.                                     ║
+╠════════════════════════════════════════════╣
+║ Last seen 2 hours ago                      ║
+╚════════════════════════════════════════════╝
+```
+
+![The portal's card for Marrow: a rounded panel tinted blue, the title Marrow in green, the text, and Last seen 2 hours ago under a divider](../../../assets/guide/page-forms-card-portal.webp)
+
+`card(<body>, <title>, <footer>, <options>)` takes a title and footer, which are both optional. A
+picture at the start of the body fills the portal card's width. To put cards side by side, place
+several of them in a `flex()`.
+
+`"background"` takes any `tone()` name and tints the card in that colour, as it looks in each
+reader's own theme. Telnet clients with 256 colours or more get the tint behind every line, with or
+without UTF-8. Clients with 16 colours or none, and screen readers, get no tint, because the nearest
+of 16 colours is too strong to read text over. A screen reader hears the title, the body and the
+footer, one after another.
+
+## stat()
+
+```text
+> think flex({{"gap":4}},stat(42,Players online,up 3 today,success),stat(7,Open scenes),stat(3,Jobs waiting,oldest 2 days,warning))
+           42                          7                           3
+     Players online               Open scenes                 Jobs waiting
+       up 3 today                                            oldest 2 days
+```
+
+![Three figures in the portal: 42 Players online with up 3 today in green, 7 Open scenes, and 3 Jobs waiting with oldest 2 days in amber](../../../assets/guide/page-forms-stat-portal.webp)
+
+`stat(<value>, <label>, <note>, <tone>)` shows the value in bold with its label under it. The note
+is drawn in the tone's colour. A screen reader hears each figure as one line, such as
+`Players online: 42, up 3 today`.
+
+## steps()
+
+```text
+> think steps(Concept,Name|Concept|Stats|Submit,|)
+✓ Name ─ ● Concept ─ ○ Stats ─ ○ Submit
+```
+
+![The portal's steps: a ticked circle for Name, a filled circle for Concept in bold, and empty circles for Stats and Submit, joined by lines](../../../assets/guide/page-forms-steps-portal.webp)
+
+`steps(<current>, <list>, <delimiter>, <options>)` takes the current stage by its number or its
+name. Stages before it are done. Without UTF-8 the markers are `[x]`, `[>]` and `[ ]`. When the line
+is too narrow for every stage, it becomes `Step 2 of 4: Concept`. `{"vertical":true}` puts one stage
+on each line.
+
+## timeline()
+
+```text
+> think timeline(,Dec 1,Marrow joins the Harbour Watch,Dec 4,Fire at the docks%rThree ships lost,Dec 12,Made sergeant)
+Dec 1  ● Marrow joins the Harbour Watch
+Dec 4  ● Fire at the docks
+       │ Three ships lost
+Dec 12 ● Made sergeant
+```
+
+![The portal's timeline: dates in a grey column, a dot for each entry on a vertical line, and the entries beside them](../../../assets/guide/page-forms-timeline-portal.webp)
+
+The arguments after the options come in pairs: a date, then what happened. Each entry takes one
+line, which keeps long histories short. Three options change the layout:
+
+- `{"layout":"spaced"}` puts a line of the timeline between entries.
+- `{"layout":"across"}` lays the entries side by side where they fit.
+- `{"dates":"above"}` puts each date on a line of its own:
+
+```text
+> think timeline({{"dates":"above"}},Dec 1,Marrow joins the Harbour Watch,Dec 4,Fire at the docks)
+Dec 1
+● Marrow joins the Harbour Watch
+Dec 4
+● Fire at the docks
+```
+
+## crumbs() and pager()
+
+```text
+> think crumbs(cmdlink(Wiki,+wiki),cmdlink(Places,+wiki Places),The Docks)
+Wiki › Places › The Docks
+> think pager(3,7,cmdlink(Previous,+bb/read 1/2),cmdlink(Next,+bb/read 1/4))
+Previous  Page 3 of 7  Next
+```
+
+![The portal's breadcrumb bar: Wiki and Places as links, then The Docks](../../../assets/guide/page-forms-crumbs-portal.webp)
+
+![The portal's pager: Previous and Next as buttons either side of Page 3 of 7](../../../assets/guide/page-forms-pager-portal.webp)
+
+Each item of `crumbs()` can be a link back to that place. If the trail is too wide for the reader,
+the first and last items stay and the middle becomes an ellipsis. `pager()` puts the count between
+whatever you give it for the previous and next pages. When the reader's client cannot click links,
+write the command itself:
+
+```text
+> think pager(3,7,+bb/read 1/2,+bb/read 1/4)
++bb/read 1/2  Page 3 of 7  +bb/read 1/4
+```
+
+A screen reader hears `Wiki, Places, The Docks, current page`, and the page count before the links.
+
+## tabs()
+
+```text
+> think tabs(,Bio,Born in the harbour.%rRaised on the docks.,Stats,fields(,Str,3,Dex,4),Gear,Lantern%rOilskin coat,Type +sheet/bio or +sheet/stats or +sheet/gear.)
+Type +sheet/bio or +sheet/stats or +sheet/gear.
+```
+
+![The portal's tabs Bio, Stats and Gear, with Bio open: Born in the harbour. Raised on the docks.](../../../assets/guide/page-forms-tabs-portal.webp)
+
+![The same tabs with Stats open: Str 3 and Dex 4](../../../assets/guide/page-forms-tabs-2-portal.webp)
+
+The arguments after the options come in pairs: a label, then its pane. The portal opens a pane when
+the reader clicks its label. The last argument, the one without a pair, is what every other client
+gets. Without it, they get every pane one after another, each under a rule bearing its label:
+
+```text
+> think tabs({{"width":40}},Bio,Born in the harbour.,Gear,Lantern%rOilskin coat)
+═════════════════╡ Bio ╞════════════════
+Born in the harbour.
+════════════════╡ Gear ╞════════════════
+Lantern
+Oilskin coat
+```
+
+`{"selected":2}` opens the portal on the second pane.
+
+<Aside type="caution" title="Every pane is sent to the reader">
+The portal hides the panes that are not open, but they still reach the reader's browser. Never
+put anything in a pane that the reader is not allowed to see.
+</Aside>
+
+## callout() and details()
+
+```text
+> think callout(warning,Poses here are logged to the public scene archive.,Combat zone)
+┃ ⚠ Warning: Combat zone
+┃ Poses here are logged to the public scene archive.
+> think details(House rules,No godmoding.%rAsk before a character death.,Type +rules to read them.)
+Type +rules to read them.
+```
+
+![The portal's callout: an amber bar beside a warning sign, Warning: Combat zone in amber, and the text under it](../../../assets/guide/page-forms-callout-portal.webp)
+
+![The portal's details opened: House rules with the arrow pointing down, then No godmoding. and Ask before a character death.](../../../assets/guide/page-forms-details-open-portal.webp)
+
+`callout()` takes one of six kinds: `note`, `tip`, `important`, `warning`, `danger` or `secret`. These
+are the same kinds a wiki page's `:::note[Title]` boxes use. The title always starts with the kind's
+word, so a reader without colour still knows what kind of note it is. Without UTF-8, the bar is `|`
+and the icon is a letter. A screen reader hears `Warning: Combat zone` and the text, with no bar.
+
+`details()` is closed until the reader opens it in the portal. Other clients get *otherwise*. If
+there is no *otherwise*, they get the summary line alone. `{"open":true}` shows it open from the
+start.
+
+<Aside type="tip" title="Keep text to copy outside a card or callout">
+A card's sides and a callout's bar are part of every line a terminal receives. Copied commands
+would pick them up, so put commands and code outside these forms.
+</Aside>
+
+## When a call is wrong
+
+A mistake in the call returns an error, not a half-drawn form:
+
+```text
+> think card(Hi,,,{{"background":"sparkly"}})
+#-1 UNKNOWN TONE
+> think steps(Gear,Name Concept Stats)
+#-1 NO SUCH STEP
+> think ltimeline(,Dec1 Joined Dec4)
+#-1 LIST MUST HOLD PAIRS
+> think pager(9,7)
+#-1 ARGUMENT OUT OF RANGE
+```
+
+`help <function>()` in the game lists every argument and option, with an example of each.
+
+<LinkCard
+  title="Layout functions"
+  href="/reference/sharpmush-help/layout-functions/"
+  description="Every layout function, including the list forms ltimeline(), lcrumbs() and ltabs()."
+/>
+
+<LinkCard
+  title="Visual layouts and images"
+  href="/guides/visual-layouts/"
+  description="Boxes, fields, tables and pictures, and how each client draws them."
+/>

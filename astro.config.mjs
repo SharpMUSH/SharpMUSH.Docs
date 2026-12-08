@@ -113,6 +113,7 @@ export default defineConfig({
                       { label: 'Character Galleries', slug: 'guides/galleries' },
                       { label: 'Portal Themes', slug: 'guides/portal-themes' },
                       { label: 'Visual Layouts and Images', slug: 'guides/visual-layouts' },
+                      { label: 'Cards, Tabs and Page Forms', slug: 'guides/page-forms' },
                       { label: 'Layout Themes', slug: 'guides/layout-themes' },
                   ],
               },
