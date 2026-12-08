@@ -18,6 +18,7 @@ sidebar:
 - [REST()](/reference/sharpmush-help/rest-function/#rest)
 - [BEFORE()](/reference/sharpmush-help/before-function/#before)
 - [AFTER()](/reference/sharpmush-help/after-function/#after)
+- [BUTLAST()](/reference/sharpmush-help/butlast-function/#butlast)
 
 </nav>
 

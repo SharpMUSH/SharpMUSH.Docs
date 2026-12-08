@@ -61,6 +61,7 @@ ladd(), lsub(), lmul(), ldiv(), lavg(), lmax() and lmin() come from RhostMUSH an
 - [FDIV()](/reference/sharpmush-help/div-function/#div)
 - [MEAN()](/reference/sharpmush-help/avg-function/#avg)
 - [land()](/reference/sharpmush-help/land-function/#land)
+- [STRFUNC()](/reference/sharpmush-help/strfunc-function/#strfunc)
 
 </nav>
 

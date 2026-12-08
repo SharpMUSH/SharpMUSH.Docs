@@ -60,6 +60,7 @@ To clone a room and all its exits, use code like:
 - [CLONE()](/reference/sharpmush-help/clone-function/#clone)
 - [CREATE()](/reference/sharpmush-help/create-function/#create)
 - [@cpattr](/reference/sharpmush-help/cpattr-command/#cpattr)
+- [@aclone](/reference/sharpmush-help/aclone-command/#aclone)
 
 </nav>
 

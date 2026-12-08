@@ -18,6 +18,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [Vector functions](/reference/sharpmush-help/vector-functions/#vector-functions)
+- [SUB()](/reference/sharpmush-help/sub-function/#sub)
 
 </nav>
 

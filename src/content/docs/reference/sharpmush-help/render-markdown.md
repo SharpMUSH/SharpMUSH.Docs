@@ -365,6 +365,8 @@ Output:
 - [rendermarkdowncustom()](/reference/sharpmush-help/render-markdown-custom/#rendermarkdowncustom)
 - `[MARKUP]`
 - [ANSI](/reference/sharpmush-help/ansi/#ansi)
+- [Markdown](/reference/sharpmush-help/markdown/#markdown)
+- [wiki](/reference/sharpmush-help/wiki/#wiki)
 
 </nav>
 

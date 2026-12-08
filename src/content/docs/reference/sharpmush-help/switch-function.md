@@ -56,6 +56,8 @@ switch() and switchall() use wildcard and lt/gt `<expr>`s, as described in [SWIT
 - [IF()](/reference/sharpmush-help/if-function/#if)
 - [COND()](/reference/sharpmush-help/cond-function/#cond)
 - [FIRSTOF()](/reference/sharpmush-help/firstof-function/#firstof)
+- [@switch](/reference/sharpmush-help/switch-command/#switch)
+- [RESWITCHALLI()](/reference/sharpmush-help/reswitch-function/#reswitch)
 
 </nav>
 

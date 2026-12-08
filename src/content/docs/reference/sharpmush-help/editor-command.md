@@ -49,6 +49,7 @@ A syntax error keeps the editor open and leaves the stored attribute unchanged; 
 - [@input](/reference/sharpmush-help/input-command/#input)
 - [@edit](/reference/sharpmush-help/edit-command/#edit)
 - [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
+- [syntaxdiagnostics()](/reference/sharpmush-help/syntaxdiagnostics-function/#syntaxdiagnostics)
 
 </nav>
 

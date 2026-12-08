@@ -36,6 +36,7 @@ You say, "-- BOOM --"
 - [EDEFAULT()](/reference/sharpmush-help/edefault-function/#edefault)
 - [ulocal()](/reference/sharpmush-help/ulocal-function/#ulocal)
 - [LOCALIZE()](/reference/sharpmush-help/localize-function/#localize)
+- [u2default()](/reference/sharpmush-help/u2default-function/#u2default)
 
 </nav>
 

@@ -61,6 +61,7 @@ Output: each line shows one type, and the last the list form.
 - [replace()](/reference/sharpmush-help/lreplace-function/#lreplace)
 - [mid()](/reference/sharpmush-help/mid-function/#mid)
 - [numpos()](/reference/sharpmush-help/numpos-function/#numpos)
+- [totpos()](/reference/sharpmush-help/totpos-function/#totpos)
 
 </nav>
 

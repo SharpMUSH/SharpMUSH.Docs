@@ -30,6 +30,7 @@ Normally, @chown'ing an object clears privileged flags and powers, and sets the 
 - [@chownall](/reference/sharpmush-help/chownall-command/#chownall)
 - [OWNER()](/reference/sharpmush-help/owner-function/#owner)
 - [@atrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
+- [@attrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
 
 </nav>
 

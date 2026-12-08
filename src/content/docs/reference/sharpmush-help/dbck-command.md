@@ -21,6 +21,8 @@ a copy with `@backup` first.
 
 - [@backup](/reference/sharpmush-help/backup-command/#backup)
 - [event db](/reference/sharpmush-help/database-events/#database-events)
+- [@purge](/reference/sharpmush-help/purge-command/#purge)
+- [UPTIME()](/reference/sharpmush-help/uptime-function/#uptime)
 
 </nav>
 

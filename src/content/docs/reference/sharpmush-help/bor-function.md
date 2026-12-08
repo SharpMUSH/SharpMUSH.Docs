@@ -16,6 +16,8 @@ sidebar:
 
 - [Bitwise functions](/reference/sharpmush-help/bitwise-functions/#bitwise-functions)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [LBAND()](/reference/sharpmush-help/lband-function/#lband)
+- [mask()](/reference/sharpmush-help/mask-function/#mask)
 
 </nav>
 

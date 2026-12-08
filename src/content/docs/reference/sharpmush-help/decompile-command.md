@@ -94,6 +94,7 @@ Set your Options -> Grab Password
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
 - [mushcode](/reference/sharpmush-help/mushcode/#mushcode)
 - [accounts examine](/reference/sharpmush-help/accounts/#examining-and-decompiling-an-account)
+- [@package](/reference/sharpmush-help/package-command/#package)
 
 </nav>
 

@@ -50,6 +50,8 @@ Normally each object has its own queue count, but if the 'owner_queues' option i
 - [@ps](/reference/sharpmush-help/ps-command/#ps)
 - [LOOPING](/reference/sharpmush-help/looping/#looping)
 - [action lists](/reference/sharpmush-help/action-lists/#action-lists)
+- [@break](/reference/sharpmush-help/break-command/#break)
+- [@kick](/reference/sharpmush-help/kick-command/#kick)
 
 </nav>
 

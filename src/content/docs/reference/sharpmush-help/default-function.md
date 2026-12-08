@@ -35,6 +35,7 @@ You say, "apple orange banana"
 - [EDEFAULT()](/reference/sharpmush-help/edefault-function/#edefault)
 - [UDEFAULT()](/reference/sharpmush-help/udefault-function/#udefault)
 - [STRFIRSTOF()](/reference/sharpmush-help/strfirstof-function/#strfirstof)
+- [ULDEFAULT()](/reference/sharpmush-help/udefault-function/#udefault)
 
 </nav>
 

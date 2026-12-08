@@ -28,6 +28,8 @@ think syntaxdiagnostics(me/TOTAL,function)
 - [@editor](/reference/sharpmush-help/editor-command/#editor)
 - [GET()](/reference/sharpmush-help/get-function/#get)
 - [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
+- [parenmatch()](/reference/sharpmush-help/parenmatch-function/#parenmatch)
+- [parenstr()](/reference/sharpmush-help/parenstr-function/#parenstr)
 
 </nav>
 

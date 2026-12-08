@@ -54,6 +54,7 @@ A large structure that is mostly the same each time, such as a portal form, is f
 - [json_query()](/reference/sharpmush-help/json-query-function/#json_query)
 - [json_map()](/reference/sharpmush-help/json-map-function/#json_map)
 - [RENDER()](/reference/sharpmush-help/render-function/#render)
+- [JSON_GROUP_BY()](/reference/sharpmush-help/json_group_by-function/#json_group_by)
 
 </nav>
 

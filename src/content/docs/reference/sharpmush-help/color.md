@@ -22,6 +22,7 @@ ANSI colors can also be enabled on a per-connection basis with `@sockset`.
 - [TRUECOLOR](/reference/sharpmush-help/truecolor/#truecolor)
 - [ansi()](/reference/sharpmush-help/ansi-function/#ansi)
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
+- [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)
 
 </nav>
 

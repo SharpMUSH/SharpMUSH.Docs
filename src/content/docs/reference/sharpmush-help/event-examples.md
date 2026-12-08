@@ -53,6 +53,7 @@ Broadcast: [Event Handler]: On descriptor 3, from IP '127.0.0.1', a failed conne
 
 - [event examples player creation example](/reference/sharpmush-help/event-examples/#player-creation-example)
 - [event examples discord presence example](/reference/sharpmush-help/event-examples/#discord-presence-example)
+- [EVENTS](/reference/sharpmush-help/events/#events)
 
 </nav>
 

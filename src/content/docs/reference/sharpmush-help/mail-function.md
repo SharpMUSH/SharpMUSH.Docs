@@ -28,6 +28,7 @@ When given numeric arguments, mail() returns the text of the corresponding messa
 
 - [maillist()](/reference/sharpmush-help/maillist-function/#maillist)
 - [mailfrom()](/reference/sharpmush-help/mailfrom-function/#mailfrom)
+- [TinyMUX Mail Functions](/reference/sharpmush-help/mux-mail-functions/#tinymux-mail-functions)
 
 </nav>
 

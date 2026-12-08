@@ -54,6 +54,7 @@ The second form is TinyMUX's: each `<string>` is marked up with the `<codes>` be
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
 - [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)
 - [colors()](/reference/sharpmush-help/colors-function/#colors)
+- [STRIPANSI()](/reference/sharpmush-help/stripansi-function/#stripansi)
 
 </nav>
 

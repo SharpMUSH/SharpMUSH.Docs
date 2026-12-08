@@ -16,6 +16,7 @@ SharpMUSH has no money, so nothing is ever charged and this flag reports nothing
 <span class="help-see-also-label">See Also</span>
 
 - [compatibility economy](/reference/sharpmush-help/compatibility-economy/#compatibility-economy)
+- [score](/reference/sharpmush-help/score/#score)
 
 </nav>
 

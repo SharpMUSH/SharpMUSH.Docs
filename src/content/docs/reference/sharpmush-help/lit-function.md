@@ -22,10 +22,11 @@ sidebar:
   Leaving out the {}'s will not work in the above.
 
 
-<nav class="help-see-also help-see-also-names" aria-label="See also">
+<nav class="help-see-also" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [DECOMPOSE()](/reference/sharpmush-help/decompose-function/#decompose)
+- []]
 
 </nav>
 

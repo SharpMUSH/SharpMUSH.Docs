@@ -31,6 +31,8 @@ You say, "abcdefgh"
 - [STRINSERT()](/reference/sharpmush-help/strinsert-function/#strinsert)
 - [LDELETE()](/reference/sharpmush-help/ldelete-function/#ldelete)
 - [LREPLACE()](/reference/sharpmush-help/lreplace-function/#lreplace)
+- [DELETE()](/reference/sharpmush-help/strdelete-function/#strdelete)
+- [replace()](/reference/sharpmush-help/lreplace-function/#lreplace)
 
 </nav>
 

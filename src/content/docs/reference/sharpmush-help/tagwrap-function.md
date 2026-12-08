@@ -52,6 +52,7 @@ Without Send_OOB, *&lt;name&gt;* must be one of PennMUSH's allowed tags (A, B, I
 - [TAG()](/reference/sharpmush-help/tag-function/#tag)
 - [ENDTAG()](/reference/sharpmush-help/endtag-function/#endtag)
 - [HTML()](/reference/sharpmush-help/html-function/#html)
+- [RENDER()](/reference/sharpmush-help/render-function/#render)
 
 </nav>
 

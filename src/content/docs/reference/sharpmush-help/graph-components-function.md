@@ -52,6 +52,7 @@ COOKING needs nothing and nothing needs it, so it is a group of its own. `words(
 - [GRAPH_REACH()](/reference/sharpmush-help/graph-reach-function/#graph_reach)
 - [graph_components() examples](/reference/sharpmush-help/graph-components-function/#examples)
 - [graph_components() every node](/reference/sharpmush-help/graph-components-function/#every-node)
+- [JSON_GRAPH_COMPONENTS()](/reference/sharpmush-help/json-graph-components-function/#json_graph_components)
 
 </nav>
 

@@ -67,6 +67,7 @@ Output: `#10` receives both layers, and transmits only `normal`.
 - [@reality](/reference/sharpmush-help/reality/#reality)
 - [@rxlevel](/reference/sharpmush-help/rxlevel-command/#rxlevel)
 - [cansee()](/reference/sharpmush-help/cansee-function/#cansee)
+- [RXDESC()](/reference/sharpmush-help/rxdesc-function/#rxdesc)
 
 </nav>
 

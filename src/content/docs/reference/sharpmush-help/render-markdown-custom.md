@@ -411,6 +411,8 @@ Every element the renderer can be asked to style is in the list above. What is l
 - [GET()](/reference/sharpmush-help/get-function/#get)
 - [u()](/reference/sharpmush-help/u-function/#u)
 - [ANSI](/reference/sharpmush-help/ansi/#ansi)
+- [Markdown](/reference/sharpmush-help/markdown/#markdown)
+- [wiki](/reference/sharpmush-help/wiki/#wiki)
 
 </nav>
 

@@ -21,6 +21,8 @@ sidebar:
 - [@open](/reference/sharpmush-help/open-command/#open)
 - [CREATE()](/reference/sharpmush-help/create-function/#create)
 - [PCREATE()](/reference/sharpmush-help/pcreate-function/#pcreate)
+- [CLONE()](/reference/sharpmush-help/clone-function/#clone)
+- [LASTCREATE()](/reference/sharpmush-help/lastcreate-function/#lastcreate)
 
 </nav>
 

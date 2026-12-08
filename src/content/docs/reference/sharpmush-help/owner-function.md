@@ -19,6 +19,8 @@ sidebar:
 - [LOCKOWNER()](/reference/sharpmush-help/lockowner-function/#lockowner)
 - [@chown](/reference/sharpmush-help/chown-command/#chown)
 - [@atrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
+- [@attrchown](/reference/sharpmush-help/atrchown-command/#atrchown)
+- [ATTRIB-OWNERSHIP](/reference/sharpmush-help/attribute-ownership/#attribute-ownership)
 
 </nav>
 

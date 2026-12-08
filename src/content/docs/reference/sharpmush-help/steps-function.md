@@ -11,6 +11,11 @@ description: "SharpMUSH documentation for steps()"
   "aliases": [],
   "sections": [
     {
+      "id": "options",
+      "heading": "Options",
+      "lookup": "steps() options"
+    },
+    {
       "id": "examples",
       "heading": "Examples",
       "lookup": "steps() examples"
@@ -26,11 +31,8 @@ Where a reader is in a run of stages, such as character generation or an applica
 
 A terminal gets the stages on one line, each marked done, current or to come: a tick, a filled dot and an empty dot on a UTF-8 terminal, `[x]`, `[>]` and `[ ]` without UTF-8. When that line does not fit, it is `Step 2 of 3: Concept`. A screen reader hears `Step 2 of 3: Concept. Done: Name.` The web portal draws circles along a line, the current one filled.
 
-Options (the last argument, which may be empty):
-- `"vertical":true` - one stage on each line.
-- `"width":<n>` and `"theme":"<theme>"` - as [BOX()](/reference/sharpmush-help/box-function/#box) takes them.
-
-- [steps() examples](/reference/sharpmush-help/steps-function/#examples): on one line, down the page, and too narrow
+- [steps() options](/reference/sharpmush-help/steps-function/#options): down the page, width and theme
+- [steps() examples](/reference/sharpmush-help/steps-function/#examples): on one line, by name, and too narrow
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
@@ -42,15 +44,27 @@ Options (the last argument, which may be empty):
 </nav>
 
 
+### Options
+
+Options (the last argument, which may be empty):
+- `"vertical":true` - one stage on each line.
+- `"width":<n>` and `"theme":"<theme>"` - as [BOX()](/reference/sharpmush-help/box-function/#box) takes them.
+
+### Example
+```sharp
+> think steps(Concept,Name|Concept|Stats,|,{{"vertical":true}})
+[x] Name
+[>] Concept
+[ ] Stats
+```
+
 ### Examples
 
 ```sharp
 > think steps(2,Name Concept Stats Submit)
 [x] Name - [>] Concept - [ ] Stats - [ ] Submit
-> think steps(Concept,Name|Concept|Stats,|,{{"vertical":true}})
-[x] Name
-[>] Concept
-[ ] Stats
+> think steps(Concept,Name|Concept|Stats,|)
+[x] Name - [>] Concept - [ ] Stats
 > think steps(2,Name Concept Stats Submit,,{{"width":20}})
 Step 2 of 4: Concept
 > think steps(Gear,Name Concept Stats)

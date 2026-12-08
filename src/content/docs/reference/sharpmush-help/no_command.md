@@ -22,6 +22,7 @@ There is also a NO_COMMAND attribute flag, which disables `$`-command AND `^`-li
 - [attribute flags](/reference/sharpmush-help/attribute-flags/#attribute-flags)
 - [@config](/reference/sharpmush-help/config-command/#config)
 - [@set](/reference/sharpmush-help/set-command/#set)
+- [@config flags](/reference/sharpmush-help/config-flags-command/#config-flags)
 
 </nav>
 

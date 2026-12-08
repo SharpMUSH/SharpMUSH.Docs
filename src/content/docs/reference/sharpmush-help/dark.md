@@ -25,6 +25,8 @@ DARK does not hide a player from the WHO list. To disappear completely, use `@hi
 
 - [LIGHT](/reference/sharpmush-help/light/#light)
 - [@hide](/reference/sharpmush-help/hide-command/#hide)
+- [cv](/reference/sharpmush-help/cd/#cd)
+- [HEAR_CONNECT](/reference/sharpmush-help/hear_connect/#hear_connect)
 
 </nav>
 

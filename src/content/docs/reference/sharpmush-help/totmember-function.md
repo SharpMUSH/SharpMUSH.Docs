@@ -37,6 +37,7 @@ Output: `red` is the first and third element; `Red` matches nothing.
 - [member()](/reference/sharpmush-help/member-function/#member)
 - [matchall()](/reference/sharpmush-help/element-function/#element)
 - [totpos()](/reference/sharpmush-help/totpos-function/#totpos)
+- [NUMMEMBER()](/reference/sharpmush-help/nummember-function/#nummember)
 
 </nav>
 

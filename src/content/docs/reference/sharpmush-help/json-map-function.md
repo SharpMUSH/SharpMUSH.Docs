@@ -49,6 +49,8 @@ When the attribute is called, %0 will be the type of the json object and %1 will
 
 - [json()](/reference/sharpmush-help/json-function/#json)
 - [json_query()](/reference/sharpmush-help/json-query-function/#json_query)
+- [json_array()](/reference/sharpmush-help/json-array-function/#json_array)
+- [JSON_WALK()](/reference/sharpmush-help/json-walk-function/#json_walk)
 
 </nav>
 

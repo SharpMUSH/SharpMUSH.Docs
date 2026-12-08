@@ -17,6 +17,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [Connection functions](/reference/sharpmush-help/connection-functions/#connection-functions)
+- [@adisconnect](/reference/sharpmush-help/adisconnect-command/#adisconnect)
 
 </nav>
 

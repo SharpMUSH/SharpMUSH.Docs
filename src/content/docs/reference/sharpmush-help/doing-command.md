@@ -27,6 +27,7 @@ To change the message shown above player @doings in WHO, use @poll.
 - [@poll](/reference/sharpmush-help/poll-command/#poll)
 - [who](/reference/sharpmush-help/who/#who)
 - [DOING()](/reference/sharpmush-help/doing-function/#doing)
+- [POLL()](/reference/sharpmush-help/poll-function/#poll)
 
 </nav>
 

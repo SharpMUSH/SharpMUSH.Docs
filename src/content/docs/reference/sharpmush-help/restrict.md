@@ -169,6 +169,8 @@ Examples:
 - [@attribute](/reference/sharpmush-help/attribute-command/#attribute)
 - [roles](/reference/sharpmush-help/roles/#roles)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
+- [fn()](/reference/sharpmush-help/fn-function/#fn)
+- [security](/reference/sharpmush-help/security/#security)
 
 </nav>
 

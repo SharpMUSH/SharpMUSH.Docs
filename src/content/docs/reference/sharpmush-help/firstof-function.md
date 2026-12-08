@@ -37,6 +37,7 @@ You say, "2"
 - [boolean values](/reference/sharpmush-help/boolean-values/#boolean-values)
 - [STRFIRSTOF()](/reference/sharpmush-help/strfirstof-function/#strfirstof)
 - [FILTER()](/reference/sharpmush-help/filter-function/#filter)
+- [FIRST()](/reference/sharpmush-help/first-function/#first)
 
 </nav>
 

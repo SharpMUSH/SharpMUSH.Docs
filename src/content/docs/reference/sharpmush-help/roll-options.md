@@ -68,6 +68,8 @@ min and max leave out explosions and rerolls, so `2d6x` reaches at most 12. A fo
 - [roll()](/reference/sharpmush-help/roll-function/#roll)
 - [ROLL MODIFIERS](/reference/sharpmush-help/roll-modifiers/#roll-modifiers)
 - [json()](/reference/sharpmush-help/json-function/#json)
+- [ROLL POOLS](/reference/sharpmush-help/roll-pools/#roll-pools)
+- [ROLL RECORDS](/reference/sharpmush-help/roll-records/#roll-records)
 
 </nav>
 

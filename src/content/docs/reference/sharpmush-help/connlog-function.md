@@ -65,6 +65,8 @@ Others:
 
 - [ADDRLOG()](/reference/sharpmush-help/addrlog-function/#addrlog)
 - [CONNRECORD()](/reference/sharpmush-help/connrecord-function/#connrecord)
+- [@last](/reference/sharpmush-help/last-command/#last)
+- [CONNTOTAL()](/reference/sharpmush-help/connstats-function/#conntotal)
 
 </nav>
 

@@ -31,6 +31,8 @@ You say, "Ack Moo"
 - [EXTRACT()](/reference/sharpmush-help/extract-function/#extract)
 - [INDEX()](/reference/sharpmush-help/index-function/#index)
 - [GRAB()](/reference/sharpmush-help/grab-function/#grab)
+- [ELEMENTPOS()](/reference/sharpmush-help/elementpos-function/#elementpos)
+- [REGRABI()](/reference/sharpmush-help/grab-function/#grab)
 
 </nav>
 

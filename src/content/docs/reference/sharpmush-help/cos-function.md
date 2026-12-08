@@ -31,6 +31,9 @@ You say, "0"
 - [CTU()](/reference/sharpmush-help/ctu-function/#ctu)
 - [SIN()](/reference/sharpmush-help/sin-function/#sin)
 - [TAN()](/reference/sharpmush-help/tan-function/#tan)
+- [Angles](/reference/sharpmush-help/angles/#angles)
+- [ATAN2()](/reference/sharpmush-help/atan-function/#atan)
+- [COSH()](/reference/sharpmush-help/cosh-function/#cosh-sinh-and-tanh)
 
 </nav>
 

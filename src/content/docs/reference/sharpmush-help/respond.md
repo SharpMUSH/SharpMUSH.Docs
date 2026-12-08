@@ -54,6 +54,7 @@ If `@respond` is run outside of an HTTP Context, the enactor will see "(HTTP): .
 
 - [@respond examples](/reference/sharpmush-help/respond/#response-examples)
 - [@respond requirements](/reference/sharpmush-help/respond/#response-requirements)
+- [http](/reference/sharpmush-help/http/#http)
 
 </nav>
 

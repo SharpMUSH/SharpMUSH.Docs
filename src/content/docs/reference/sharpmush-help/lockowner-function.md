@@ -19,6 +19,9 @@ sidebar:
 - [LSET()](/reference/sharpmush-help/lset-function/#lset)
 - [LOCK()](/reference/sharpmush-help/lock-function/#lock)
 - [LLOCKS()](/reference/sharpmush-help/llocks-function/#llocks)
+- [LOCKING](/reference/sharpmush-help/locking/#locking)
+- [LOCKS()](/reference/sharpmush-help/llocks-function/#llocks)
+- [OWNER()](/reference/sharpmush-help/owner-function/#owner)
 
 </nav>
 

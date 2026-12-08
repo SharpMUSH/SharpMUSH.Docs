@@ -22,6 +22,8 @@ sidebar:
 
 - [SORTBY()](/reference/sharpmush-help/sortby-function/#sortby)
 - [SORTKEY()](/reference/sharpmush-help/sortkey-function/#sortkey)
+- [SORTING](/reference/sharpmush-help/sorting/#sorting)
+- [UNIQUE()](/reference/sharpmush-help/unique-function/#unique)
 
 </nav>
 

@@ -45,6 +45,8 @@ A picture, the text art a terminal shows instead of it, and the text that goes b
 - [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture)
 - [MEDIA FUNCTIONS](/reference/sharpmush-help/media-functions/#media-functions)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [GRAPHICS](/reference/sharpmush-help/graphics/#graphics)
+- [Screen Reader Support](/reference/sharpmush-help/screenreader-support/#screen-reader-support)
 
 </nav>
 

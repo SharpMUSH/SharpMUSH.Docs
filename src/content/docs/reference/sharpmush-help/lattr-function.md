@@ -48,6 +48,8 @@ With the `rhost_lattr` option on, lattr() and lattrp() take RhostMUSH's argument
 - [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)
 - [GREP()](/reference/sharpmush-help/grep-function/#grep)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
+- [LATTRCMDS()](/reference/sharpmush-help/lattrcmds-function/#lattrcmds)
+- [REGLATTRI()](/reference/sharpmush-help/reglattri-function/#reglattri)
 
 </nav>
 

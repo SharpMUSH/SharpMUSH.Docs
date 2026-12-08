@@ -97,6 +97,9 @@ These are all your OWN settings on a channel. There is no command for muting or 
 - [cflags()](/reference/sharpmush-help/channel-functions/#cflags)
 - [channels()](/reference/sharpmush-help/channel-functions/#channels)
 - [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin)
+- [@channel list](/reference/sharpmush-help/channel-list-command/#channel-list)
+- [@CHANNEL PRIVS](/reference/sharpmush-help/channel-privs-command/#channel-privs)
+- [@channel/buffer](/reference/sharpmush-help/channel-other-command/#channel-other)
 
 </nav>
 

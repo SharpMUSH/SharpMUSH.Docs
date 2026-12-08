@@ -47,6 +47,8 @@ You say, "name,hobby,like,like"
 <span class="help-see-also-label">See Also</span>
 
 - [FORMQ()](/reference/sharpmush-help/formq-function/#formq)
+- [http](/reference/sharpmush-help/http/#http)
+- [http examples](/reference/sharpmush-help/http-examples/#http-examples)
 
 </nav>
 

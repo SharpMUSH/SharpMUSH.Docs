@@ -23,6 +23,9 @@ ANSI highlight can also be enabled on a per-connection basis with `@sockset`.
 - [TRUECOLOR](/reference/sharpmush-help/truecolor/#truecolor)
 - [@config](/reference/sharpmush-help/config-command/#config)
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
+- [COLORSTYLE](/reference/sharpmush-help/colorstyle/#colorstyle)
+- [rendermarkdown()](/reference/sharpmush-help/render-markdown/#rendermarkdown)
+- [rendermarkdowncustom()](/reference/sharpmush-help/render-markdown-custom/#rendermarkdowncustom)
 
 </nav>
 

@@ -15,6 +15,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [LN()](/reference/sharpmush-help/ln-function/#ln)
+- [EXP()](/reference/sharpmush-help/exp-function/#exp)
 
 </nav>
 

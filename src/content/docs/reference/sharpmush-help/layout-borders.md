@@ -109,6 +109,7 @@ A double box stays recognisably double, and colour is kept. A piece that is not 
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
 - [CHARSET](/reference/sharpmush-help/charset/#charset)
+- [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 
 </nav>
 

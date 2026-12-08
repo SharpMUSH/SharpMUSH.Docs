@@ -54,6 +54,7 @@ setqm() and setrm() come from RhostMUSH and take the same arguments.
 - [LISTQ()](/reference/sharpmush-help/listq-function/#listq)
 - [UNSETQ()](/reference/sharpmush-help/listq-function/#listq)
 - [nameq()](/reference/sharpmush-help/nameq-function/#nameq)
+- [NAMEQM()](/reference/sharpmush-help/nameqm-function/#nameqm)
 
 </nav>
 

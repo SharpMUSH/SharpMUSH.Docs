@@ -32,6 +32,7 @@ Example: asking every uploader to confirm they may share a picture.
 
 - [gallery moderation](/reference/sharpmush-help/gallery/#moderation)
 - [gallery portraits](/reference/sharpmush-help/gallery/#portrait-approval)
+- [Gallery](/reference/sharpmush-help/gallery/#gallery)
 
 </nav>
 

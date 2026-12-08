@@ -102,6 +102,9 @@ System roles keep their name and priority, are never deleted, and are never assi
 - [@role](/reference/sharpmush-help/role-command/#role)
 - [@permission](/reference/sharpmush-help/permission-command/#permission)
 - [security](/reference/sharpmush-help/security/#security)
+- [@reality](/reference/sharpmush-help/reality/#reality)
+- [object snapshots](/reference/sharpmush-help/snapshots/#object-snapshots)
+- [Recurring Jobs](/reference/sharpmush-help/jobs/#recurring-jobs)
 
 </nav>
 

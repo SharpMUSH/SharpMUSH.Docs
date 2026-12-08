@@ -42,8 +42,11 @@ Shows *&lt;content&gt;* only to a reader whose client can draw its pictures wher
 <span class="help-see-also-label">See Also</span>
 
 - [FIGURE()](/reference/sharpmush-help/figure-function/#figure)
+- [IMAGE()](/reference/sharpmush-help/image-function/#image)
 - [BOX()](/reference/sharpmush-help/box-function/#box)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [DETAILS()](/reference/sharpmush-help/details-function/#details)
+- [GRAPHICS](/reference/sharpmush-help/graphics/#graphics)
 
 </nav>
 

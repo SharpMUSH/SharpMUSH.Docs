@@ -32,6 +32,8 @@ In the event that your client receives a color that it is unable to display, Sha
 - [COLOR](/reference/sharpmush-help/color/#color)
 - [XTERM256](/reference/sharpmush-help/xterm256/#xterm256)
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
+- [ansi()](/reference/sharpmush-help/ansi-function/#ansi)
+- [colors()](/reference/sharpmush-help/colors-function/#colors)
 
 </nav>
 

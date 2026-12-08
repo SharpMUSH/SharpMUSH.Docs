@@ -17,6 +17,8 @@ Normally, when an object attempts to speak on the channel system with @chat, usi
 - [CHAT](/reference/sharpmush-help/chat/#chat)
 - [@chat](/reference/sharpmush-help/chat-command/#chat)
 - [@CEMIT](/reference/sharpmush-help/cemit-command/#cemit)
+- [Channels](/reference/sharpmush-help/chat/#chat)
+- [clearcom](/reference/sharpmush-help/mux-comsys/#mux-comsys)
 
 </nav>
 

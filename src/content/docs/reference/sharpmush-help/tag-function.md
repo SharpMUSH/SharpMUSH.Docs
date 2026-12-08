@@ -18,6 +18,7 @@ In PennMUSH this outputs an opening HTML/Pueblo tag. SharpMUSH's markup is a spa
 - [ENDTAG()](/reference/sharpmush-help/endtag-function/#endtag)
 - [TAGWRAP()](/reference/sharpmush-help/tagwrap-function/#tagwrap)
 - [HTML()](/reference/sharpmush-help/html-function/#html)
+- [STRIPANSI()](/reference/sharpmush-help/stripansi-function/#stripansi)
 
 </nav>
 

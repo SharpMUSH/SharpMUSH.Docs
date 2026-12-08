@@ -37,6 +37,7 @@ Announcement: Room Zero shouts, "Dunce wins his first typo trophy!"
 - [evaluation order](/reference/sharpmush-help/evaluation-order/#evaluation-order)
 - [WARN_ON_MISSING](/reference/sharpmush-help/warn_on_missing/#warn_on_missing)
 - [UNIMPLEMENTED_COMMAND](/reference/sharpmush-help/unimplemented_command/#unimplemented_command)
+- [ERROR()](/reference/sharpmush-help/error-function/#error)
 
 </nav>
 

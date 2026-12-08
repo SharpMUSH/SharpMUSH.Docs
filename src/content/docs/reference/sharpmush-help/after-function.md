@@ -30,6 +30,8 @@ You say, "r baz"
 
 - [BEFORE()](/reference/sharpmush-help/before-function/#before)
 - [REST()](/reference/sharpmush-help/rest-function/#rest)
+- [LAST()](/reference/sharpmush-help/last-function/#last)
+- [STR()](/reference/sharpmush-help/str-function/#str)
 
 </nav>
 

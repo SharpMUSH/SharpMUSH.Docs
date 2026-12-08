@@ -18,6 +18,9 @@ This command manipulate the message at the top of WHO/DOING. By itself, it displ
 
 - [@doing](/reference/sharpmush-help/doing-command/#doing)
 - [who](/reference/sharpmush-help/who/#who)
+- [DOING()](/reference/sharpmush-help/doing-function/#doing)
+- [FULLMOTD()](/reference/sharpmush-help/motd-function/#motd)
+- [POLL()](/reference/sharpmush-help/poll-function/#poll)
 
 </nav>
 

@@ -28,6 +28,7 @@ You say, "2"
 
 - [WORDS()](/reference/sharpmush-help/words-function/#words)
 - [STRFIRSTOF()](/reference/sharpmush-help/strfirstof-function/#strfirstof)
+- [STRLENRAW()](/reference/sharpmush-help/strlenraw-function/#strlenraw)
 
 </nav>
 

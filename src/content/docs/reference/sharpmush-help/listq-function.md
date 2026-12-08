@@ -39,6 +39,7 @@ LOC
 - [LOCALIZE()](/reference/sharpmush-help/localize-function/#localize)
 - [REGISTERS()](/reference/sharpmush-help/registers-function/#registers)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
+- [setqm()](/reference/sharpmush-help/setqm-function/#setqm)
 
 </nav>
 

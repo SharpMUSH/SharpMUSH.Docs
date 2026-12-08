@@ -16,6 +16,9 @@ sidebar:
 
 - [NEQ()](/reference/sharpmush-help/neq-function/#neq)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [COMP()](/reference/sharpmush-help/comp-function/#comp)
+- [GT()](/reference/sharpmush-help/gt-function/#gt)
+- [GTE()](/reference/sharpmush-help/gte-function/#gte)
 
 </nav>
 

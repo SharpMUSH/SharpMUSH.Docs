@@ -25,6 +25,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
+- [@switch](/reference/sharpmush-help/switch-command/#switch)
 
 </nav>
 

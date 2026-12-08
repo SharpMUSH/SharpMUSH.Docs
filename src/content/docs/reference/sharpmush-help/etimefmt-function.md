@@ -54,6 +54,8 @@ think etimefmt($2mm $2ss, 500) - [timestring(500)]
 - [TIMESTRING()](/reference/sharpmush-help/timestring-function/#timestring)
 - [timefmt()](/reference/sharpmush-help/timefmt-function/#timefmt)
 - [ETIME()](/reference/sharpmush-help/etime-function/#etime)
+- [EXPTIME()](/reference/sharpmush-help/exptime-function/#exptime)
+- [STRINGSECS()](/reference/sharpmush-help/stringsecs-function/#stringsecs)
 
 </nav>
 

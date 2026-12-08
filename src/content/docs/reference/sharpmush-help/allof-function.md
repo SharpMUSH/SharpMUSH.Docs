@@ -40,6 +40,7 @@ sidebar:
 - [boolean values](/reference/sharpmush-help/boolean-values/#boolean-values)
 - [STRFIRSTOF()](/reference/sharpmush-help/strfirstof-function/#strfirstof)
 - [FILTER()](/reference/sharpmush-help/filter-function/#filter)
+- [STRALLOF()](/reference/sharpmush-help/strfirstof-function/#strfirstof)
 
 </nav>
 

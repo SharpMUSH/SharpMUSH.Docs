@@ -20,6 +20,7 @@ sidebar:
 - [@quota administrative quota changes](/reference/sharpmush-help/quota-command/#administrative-quota-changes)
 - [QUOTAS](/reference/sharpmush-help/quotas/#quotas)
 - [@power](/reference/sharpmush-help/power-command/#power)
+- [HASQUOTA()](/reference/sharpmush-help/hasquota-function/#hasquota)
 
 </nav>
 

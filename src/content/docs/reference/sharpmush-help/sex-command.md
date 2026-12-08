@@ -33,6 +33,7 @@ You can use this command to set yourself or any of your objects to be male, fema
 - [POSS()](/reference/sharpmush-help/poss-function/#poss)
 - [APOSS()](/reference/sharpmush-help/aposs-function/#aposs)
 - [OBJ()](/reference/sharpmush-help/obj-function/#obj)
+- [SEX](/reference/sharpmush-help/gender/#gender)
 
 </nav>
 

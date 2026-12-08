@@ -78,6 +78,8 @@ Replace a literal '^' with 'v'
 - [REGEDIT()](/reference/sharpmush-help/regedit-function/#regedit)
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [WILDCARDS](/reference/sharpmush-help/wildcards/#wildcards)
+- [@editor](/reference/sharpmush-help/editor-command/#editor)
+- [REGEDITALLI()](/reference/sharpmush-help/regedit-function/#regedit)
 
 </nav>
 

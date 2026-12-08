@@ -56,6 +56,8 @@ You say, "*HELLO*!"
 - [JITER()](/reference/sharpmush-help/jiter-function/#jiter)
 - [u()](/reference/sharpmush-help/u-function/#u)
 - [@include attribute pipelines](/reference/sharpmush-help/include-command/#attribute-pipelines)
+- [JSON_GROUP_BY()](/reference/sharpmush-help/json_group_by-function/#json_group_by)
+- [SOME()](/reference/sharpmush-help/e-function/#e)
 
 </nav>
 

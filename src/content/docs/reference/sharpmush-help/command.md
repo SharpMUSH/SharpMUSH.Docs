@@ -110,6 +110,9 @@ Commands added with `@command/add`, like other standard commands, are always cas
 - [@hook](/reference/sharpmush-help/hook/#hook)
 - [restrict](/reference/sharpmush-help/restrict/#restrict)
 - [evaluation order](/reference/sharpmush-help/evaluation-order/#evaluation-order)
+- [@addcommand](/reference/sharpmush-help/addcommand-command/#addcommand)
+- [LISTCOMMANDS()](/reference/sharpmush-help/listcommands-function/#listcommands)
+- [UNIMPLEMENTED_COMMAND](/reference/sharpmush-help/unimplemented_command/#unimplemented_command)
 
 </nav>
 

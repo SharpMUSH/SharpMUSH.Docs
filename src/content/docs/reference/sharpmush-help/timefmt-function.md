@@ -44,6 +44,8 @@ Monday, the 17th day of July.
 - [CONVSECS()](/reference/sharpmush-help/convsecs-function/#convsecs)
 - [etimefmt()](/reference/sharpmush-help/etimefmt-function/#etimefmt)
 - [timezones](/reference/sharpmush-help/timezones/#timezones)
+- [CONVUTCSECS()](/reference/sharpmush-help/convsecs-function/#convsecs)
+- [time()](/reference/sharpmush-help/time-function/#time)
 
 </nav>
 

@@ -19,6 +19,7 @@ sidebar:
 - [OBJID()](/reference/sharpmush-help/objid-function/#objid)
 - [@LOCK-SIMPLE](/reference/sharpmush-help/lock-simple-command/#lock-simple)
 - [database](/reference/sharpmush-help/database/#database)
+- [ISDBREF()](/reference/sharpmush-help/isdbref-function/#isdbref)
 
 </nav>
 

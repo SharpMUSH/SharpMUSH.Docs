@@ -32,6 +32,7 @@ arcane|primal
 
 - [WIKI()](/reference/sharpmush-help/wiki-function/#wiki)
 - [wiki facts](/reference/sharpmush-help/wiki-facts/#wiki-facts)
+- [WIKIQUERY()](/reference/sharpmush-help/wikiquery-function/#wikiquery)
 
 </nav>
 

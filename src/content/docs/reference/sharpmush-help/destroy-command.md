@@ -50,6 +50,8 @@ To destroy objects set SAFE, you must use `@destroy/override` or @nuke. If the r
 - [@open](/reference/sharpmush-help/open-command/#open)
 - [DESTROY_OK](/reference/sharpmush-help/destroy_ok/#destroy_ok)
 - [SAFE](/reference/sharpmush-help/safe/#safe)
+- [@adestroy](/reference/sharpmush-help/adestroy-command/#adestroy)
+- [DESTROY()](/reference/sharpmush-help/destroy-function/#destroy)
 
 </nav>
 

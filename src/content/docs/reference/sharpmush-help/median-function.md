@@ -17,6 +17,8 @@ sidebar:
 - [AVG()](/reference/sharpmush-help/avg-function/#avg)
 - [STDDEV()](/reference/sharpmush-help/stddev-function/#stddev)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [LIMATH()](/reference/sharpmush-help/limath-function/#limath)
+- [MEAN()](/reference/sharpmush-help/avg-function/#avg)
 
 </nav>
 

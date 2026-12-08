@@ -221,6 +221,8 @@ A hook can't refuse its command, so when a command named with `...` is given an 
 - [@include](/reference/sharpmush-help/include-command/#include)
 - [r()](/reference/sharpmush-help/r-function/#r)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
+- [@HTTP](/reference/sharpmush-help/http-command/#http)
+- [hasarg()](/reference/sharpmush-help/hasarg/#hasarg)
 
 </nav>
 

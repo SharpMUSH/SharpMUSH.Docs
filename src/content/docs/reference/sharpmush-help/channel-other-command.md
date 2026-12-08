@@ -22,6 +22,7 @@ sidebar:
 
 - [@channel joining](/reference/sharpmush-help/channel-joining-command/#channel-joining)
 - [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin)
+- [@cset](/reference/sharpmush-help/cset-command/#cset)
 
 </nav>
 

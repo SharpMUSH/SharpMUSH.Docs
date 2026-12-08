@@ -18,6 +18,9 @@ sidebar:
 - [LVPLAYERS()](/reference/sharpmush-help/lvplayers-function/#lvplayers)
 - [LVTHINGS()](/reference/sharpmush-help/lvthings-function/#lvthings)
 - [LVEXITS()](/reference/sharpmush-help/lvexits-function/#lvexits)
+- [LVOBJECTS()](/reference/sharpmush-help/lvthings-function/#lvthings)
+- [NCON()](/reference/sharpmush-help/nvcon-function/#nvcon)
+- [XCON()](/reference/sharpmush-help/xvcon-function/#xvcon)
 
 </nav>
 

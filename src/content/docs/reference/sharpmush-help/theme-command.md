@@ -110,6 +110,7 @@ Sets the theme every layout is drawn in for a player: boxes, tables, gauges and 
 - [THEMES()](/reference/sharpmush-help/themes-function/#themes)
 - [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch)
 - [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors)
+- [TONE()](/reference/sharpmush-help/tone-function/#tone)
 
 </nav>
 

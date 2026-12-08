@@ -24,6 +24,7 @@ You say, "baz foo gleep bar"
 
 - [SCRAMBLE()](/reference/sharpmush-help/scramble-function/#scramble)
 - [RANDWORD()](/reference/sharpmush-help/randword-function/#randword)
+- [RANDPOS()](/reference/sharpmush-help/randpos-function/#randpos)
 
 </nav>
 

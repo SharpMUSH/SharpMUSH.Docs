@@ -27,6 +27,7 @@ ROOM
 
 - [HASTYPE()](/reference/sharpmush-help/hastype-function/#hastype)
 - [TYPES OF OBJECTS](/reference/sharpmush-help/types-of-objects/#types-of-objects)
+- [KEEPTYPE()](/reference/sharpmush-help/keeptype-function/#keeptype-and-remtype)
 
 </nav>
 

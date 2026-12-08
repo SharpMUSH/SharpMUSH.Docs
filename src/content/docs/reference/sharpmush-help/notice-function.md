@@ -44,6 +44,8 @@ A message from a system, such as `+job` or `+scene`: *&lt;source&gt;* as a badge
 - [BADGE()](/reference/sharpmush-help/badge-function/#badge)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [CALLOUT()](/reference/sharpmush-help/callout-function/#callout)
+- [Screen Reader Support](/reference/sharpmush-help/screenreader-support/#screen-reader-support)
 
 </nav>
 

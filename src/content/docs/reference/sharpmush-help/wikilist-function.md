@@ -30,6 +30,9 @@ help:markdown_guide
 
 - [WIKI()](/reference/sharpmush-help/wiki-function/#wiki)
 - [WIKISEARCH()](/reference/sharpmush-help/wikisearch-function/#wikisearch)
+- [wiki](/reference/sharpmush-help/wiki/#wiki)
+- [WIKICATEGORY()](/reference/sharpmush-help/wikicategory-function/#wikicategory)
+- [WIKIRECENT()](/reference/sharpmush-help/wikirecent-function/#wikirecent)
 
 </nav>
 

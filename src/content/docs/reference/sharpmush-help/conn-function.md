@@ -17,6 +17,9 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [Connection functions](/reference/sharpmush-help/connection-functions/#connection-functions)
+- [CONNECTED](/reference/sharpmush-help/connected/#connected)
+- [CONNTOTAL()](/reference/sharpmush-help/connstats-function/#conntotal)
+- [IDLESECS()](/reference/sharpmush-help/idle-function/#idle)
 
 </nav>
 

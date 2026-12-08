@@ -21,6 +21,10 @@ sidebar:
 - [INAME()](/reference/sharpmush-help/iname-function/#iname)
 - [ALIAS()](/reference/sharpmush-help/alias-function/#alias)
 - [MONIKER()](/reference/sharpmush-help/moniker-function/#moniker)
+- [@aname](/reference/sharpmush-help/oname-command/#oname)
+- [@name](/reference/sharpmush-help/name-command/#name)
+- [CNAME()](/reference/sharpmush-help/moniker-function/#moniker)
+- [NAMELIST()](/reference/sharpmush-help/namelist-function/#namelist)
 
 </nav>
 

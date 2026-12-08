@@ -25,6 +25,7 @@ sidebar:
 
 - [%#](/reference/sharpmush-help/enactor/#enactor)
 - [%!](/reference/sharpmush-help/executor/#executor)
+- [%:](/reference/sharpmush-help/enactor/#enactor)
 
 </nav>
 

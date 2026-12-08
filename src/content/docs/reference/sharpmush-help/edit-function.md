@@ -31,6 +31,8 @@ You say, "I think this is an exam."
 
 - [@edit](/reference/sharpmush-help/edit-command/#edit)
 - [REGEDIT()](/reference/sharpmush-help/regedit-function/#regedit)
+- [LEDIT()](/reference/sharpmush-help/ledit-function/#ledit)
+- [REGEDITALLI()](/reference/sharpmush-help/regedit-function/#regedit)
 
 </nav>
 

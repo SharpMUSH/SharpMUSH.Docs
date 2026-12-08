@@ -53,6 +53,7 @@ You say, "2;4;6;8;10"
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
 - [iter()](/reference/sharpmush-help/iter-function/#iter)
 - [@dolist](/reference/sharpmush-help/dolist-command/#dolist)
+- [@map](/reference/sharpmush-help/map-command/#map)
 
 </nav>
 

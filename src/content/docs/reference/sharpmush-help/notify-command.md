@@ -68,6 +68,8 @@ Hello, Walker!
 - [@drain](/reference/sharpmush-help/drain-command/#drain)
 - [@wait](/reference/sharpmush-help/wait-command/#wait)
 - [@halt](/reference/sharpmush-help/halt-command/#halt)
+- [@dolist](/reference/sharpmush-help/dolist-command/#dolist)
+- [@ps](/reference/sharpmush-help/ps-command/#ps)
 
 </nav>
 

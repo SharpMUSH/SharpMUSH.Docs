@@ -41,6 +41,9 @@ Output: three t's; three overlapping aa's; six characters that are s or t.
 - [pos()](/reference/sharpmush-help/pos-function/#pos)
 - [matchall()](/reference/sharpmush-help/element-function/#element)
 - [creplace()](/reference/sharpmush-help/creplace-function/#creplace)
+- [ANDCHR()](/reference/sharpmush-help/andchr-function/#andchr)
+- [RANDPOS()](/reference/sharpmush-help/randpos-function/#randpos)
+- [totpos()](/reference/sharpmush-help/totpos-function/#totpos)
 
 </nav>
 

@@ -24,6 +24,7 @@ sidebar:
 
 - [PLAYERMEM()](/reference/sharpmush-help/playermem-function/#playermem)
 - [SIZE()](/reference/sharpmush-help/size-function/#size)
+- [PLAYMEM()](/reference/sharpmush-help/playmem-function/#playmem)
 
 </nav>
 

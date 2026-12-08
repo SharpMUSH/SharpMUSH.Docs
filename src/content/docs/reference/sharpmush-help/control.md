@@ -33,6 +33,7 @@ sidebar:
 - [CONTROLS()](/reference/sharpmush-help/controls-function/#controls)
 - [zones](/reference/sharpmush-help/zones/#zones)
 - [zone masters](/reference/sharpmush-help/zone-masters/#zone-masters)
+- [@lock/examine](/reference/sharpmush-help/lockcontrol-command/#lockcontrol)
 
 </nav>
 

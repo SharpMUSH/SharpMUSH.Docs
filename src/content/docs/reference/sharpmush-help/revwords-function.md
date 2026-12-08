@@ -21,6 +21,7 @@ You say, "eep baz bar foo"
 <span class="help-see-also-label">See Also</span>
 
 - [FLIP()](/reference/sharpmush-help/flip-function/#flip)
+- [REVERSE()](/reference/sharpmush-help/flip-function/#flip)
 
 </nav>
 

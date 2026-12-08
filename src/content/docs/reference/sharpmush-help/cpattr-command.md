@@ -56,6 +56,7 @@ Output: one "Attribute &lt;name&gt; copied to 1 destination." line for each attr
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [NON-STANDARD ATTRIBUTES](/reference/sharpmush-help/non-standard-attributes/#non-standard-attributes)
 - [@set](/reference/sharpmush-help/set-command/#set)
+- [@clone](/reference/sharpmush-help/clone-command/#clone)
 
 </nav>
 

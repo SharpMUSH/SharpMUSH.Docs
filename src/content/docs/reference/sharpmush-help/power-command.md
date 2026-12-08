@@ -59,6 +59,9 @@ God can add, delete, and otherwise manipulate power definitions.
 - [POWERS()](/reference/sharpmush-help/powers-function/#powers)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)
 - [roles](/reference/sharpmush-help/roles/#roles)
+- [ANDLPOWERS()](/reference/sharpmush-help/andlpowers-function/#andlpowers)
+- [haspower()](/reference/sharpmush-help/haspower-function/#haspower)
+- [ORLPOWERS()](/reference/sharpmush-help/orlpowers-function/#orlpowers)
 
 </nav>
 

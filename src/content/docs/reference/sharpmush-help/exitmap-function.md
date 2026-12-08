@@ -52,6 +52,7 @@ Output: an object with one entry, the exit back to the room you came from, numbe
 - [lexits()](/reference/sharpmush-help/lexits-function/#lexits)
 - [oob()](/reference/sharpmush-help/oob-function/#oob)
 - [look](/reference/sharpmush-help/look/#look)
+- [LROOMS()](/reference/sharpmush-help/lrooms-function/#lrooms)
 
 </nav>
 

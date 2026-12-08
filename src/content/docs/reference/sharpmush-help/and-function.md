@@ -25,6 +25,7 @@ sidebar:
 - [XOR()](/reference/sharpmush-help/xor-function/#xor)
 - [NOT()](/reference/sharpmush-help/not-function/#not)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [ANDBOOL()](/reference/sharpmush-help/andbool-function/#andbool)
 
 </nav>
 

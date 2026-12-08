@@ -78,6 +78,9 @@ Without `/inline` or `/inplace`, /localize and /clearregs do nothing: each queue
 - [@notify](/reference/sharpmush-help/notify-command/#notify)
 - [semaphores](/reference/sharpmush-help/semaphores/#semaphores)
 - [action lists](/reference/sharpmush-help/action-lists/#action-lists)
+- [@include](/reference/sharpmush-help/include-command/#include)
+- [@map](/reference/sharpmush-help/map-command/#map)
+- [list separators](/reference/sharpmush-help/list-separators/#list-separators)
 
 </nav>
 

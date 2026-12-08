@@ -19,6 +19,7 @@ sidebar:
 - [MEDIAN()](/reference/sharpmush-help/median-function/#median)
 - [STDDEV()](/reference/sharpmush-help/stddev-function/#stddev)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [ladd()](/reference/sharpmush-help/ladd-function/#ladd)
 
 </nav>
 

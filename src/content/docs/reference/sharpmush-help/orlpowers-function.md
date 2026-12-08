@@ -22,6 +22,7 @@ sidebar:
 - [ANDLPOWERS()](/reference/sharpmush-help/andlpowers-function/#andlpowers)
 - [@power](/reference/sharpmush-help/power-command/#power)
 - [ORFLAGS()](/reference/sharpmush-help/orflags-function/#orflags)
+- [ORLFLAGS()](/reference/sharpmush-help/orflags-function/#orflags)
 
 </nav>
 

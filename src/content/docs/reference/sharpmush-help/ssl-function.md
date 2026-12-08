@@ -15,6 +15,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [TERMINFO()](/reference/sharpmush-help/terminfo-function/#terminfo)
+- [CLIENTZONE()](/reference/sharpmush-help/clientzone-function/#clientzone)
 
 </nav>
 

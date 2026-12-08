@@ -17,6 +17,7 @@ sidebar:
 - [FOLLOWERS()](/reference/sharpmush-help/followers-function/#followers)
 - [follow](/reference/sharpmush-help/follow/#follow)
 - [unfollow](/reference/sharpmush-help/unfollow/#unfollow)
+- [desert](/reference/sharpmush-help/desert/#desert)
 
 </nav>
 

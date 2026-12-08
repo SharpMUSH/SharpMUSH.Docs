@@ -19,6 +19,7 @@ sidebar:
 - [NUM()](/reference/sharpmush-help/num-function/#num)
 - [NAMELIST()](/reference/sharpmush-help/namelist-function/#namelist)
 - [locate()](/reference/sharpmush-help/locate-function/#locate)
+- [PFIND()](/reference/sharpmush-help/pfind-function/#pfind)
 
 </nav>
 

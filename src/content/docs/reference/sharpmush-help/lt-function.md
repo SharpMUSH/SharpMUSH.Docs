@@ -29,6 +29,7 @@ th lt(1,3,2)
 - [GTE()](/reference/sharpmush-help/gte-function/#gte)
 - [LNUM()](/reference/sharpmush-help/lnum-function/#lnum)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [BETWEEN()](/reference/sharpmush-help/between-function/#between)
 
 </nav>
 

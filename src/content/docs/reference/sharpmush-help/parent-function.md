@@ -18,6 +18,7 @@ sidebar:
 - [ANCESTORS](/reference/sharpmush-help/ancestors/#ancestors)
 - [pfun()](/reference/sharpmush-help/pfun-function/#pfun)
 - [LPARENT()](/reference/sharpmush-help/lparent-function/#lparent)
+- [PARENTS()](/reference/sharpmush-help/parents-function/#parents)
 
 </nav>
 

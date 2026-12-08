@@ -58,6 +58,7 @@ To send a package only to clients that asked for it, give oob() its fourth argum
 - [oob()](/reference/sharpmush-help/oob-function/#oob)
 - [terminfo()](/reference/sharpmush-help/terminfo-function/#terminfo)
 - [event socket](/reference/sharpmush-help/socket-events/#socket-events)
+- [@oob](/reference/sharpmush-help/oob-command/#oob)
 
 </nav>
 

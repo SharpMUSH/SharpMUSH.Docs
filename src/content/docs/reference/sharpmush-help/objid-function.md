@@ -21,6 +21,7 @@ sidebar:
 - [NUM()](/reference/sharpmush-help/num-function/#num)
 - [CTIME()](/reference/sharpmush-help/ctime-function/#ctime)
 - [%#](/reference/sharpmush-help/enactor/#enactor)
+- [OBJIDS](/reference/sharpmush-help/object-ids/#object-ids)
 
 </nav>
 

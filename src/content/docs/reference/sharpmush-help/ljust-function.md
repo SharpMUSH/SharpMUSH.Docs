@@ -37,6 +37,7 @@ You say, "foo   "
 - [CENTER()](/reference/sharpmush-help/center-function/#center)
 - [RJUST()](/reference/sharpmush-help/rjust-function/#rjust)
 - [LEFT()](/reference/sharpmush-help/left-function/#left)
+- [LPAD()](/reference/sharpmush-help/lpad-function/#lpad)
 
 </nav>
 

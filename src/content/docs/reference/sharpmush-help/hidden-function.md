@@ -15,6 +15,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [@hide](/reference/sharpmush-help/hide-command/#hide)
+- [CLOAK()](/reference/sharpmush-help/cloak-function/#cloak)
 
 </nav>
 

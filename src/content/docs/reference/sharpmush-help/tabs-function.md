@@ -11,6 +11,11 @@ description: "SharpMUSH documentation for tabs()"
   "aliases": [],
   "sections": [
     {
+      "id": "options",
+      "heading": "Options",
+      "lookup": "tabs() options"
+    },
+    {
       "id": "examples",
       "heading": "Examples",
       "lookup": "tabs() examples"
@@ -28,11 +33,7 @@ Only the portal switches panes in place. A last argument with no pair, *&lt;othe
 
 Every pane is sent with the layout, so keep out of it what the reader may not see.
 
-Options (the first argument, which may be empty):
-- `"selected":<n>` - the pane the portal opens first; 1 by default. Out of range returns `#-1 LAYOUT OPTION SELECTED: ARGUMENT OUT OF RANGE`.
-- `"border":"<style>"` and the border pieces - see [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders). They set the rules and boxes inside.
-- `"width":<n>` and `"theme":"<theme>"` - as [BOX()](/reference/sharpmush-help/box-function/#box) takes them.
-
+- [tabs() options](/reference/sharpmush-help/tabs-function/#options): the pane that opens first, borders, width and theme
 - [tabs() examples](/reference/sharpmush-help/tabs-function/#examples): every pane stacked, and a line for telnet
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
@@ -44,6 +45,19 @@ Options (the first argument, which may be empty):
 
 </nav>
 
+
+### Options
+
+Options (the first argument, which may be empty):
+- `"selected":<n>` - the pane the portal opens first; 1 by default. Out of range returns `#-1 LAYOUT OPTION SELECTED: ARGUMENT OUT OF RANGE`.
+- `"border":"<style>"` and the border pieces - see [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders). They set the rules and boxes inside.
+- `"width":<n>` and `"theme":"<theme>"` - as [BOX()](/reference/sharpmush-help/box-function/#box) takes them.
+
+### Example
+```sharp
+> think tabs({{"selected":3}},Stats,Str 3,Gear,Sword)
+#-1 LAYOUT OPTION SELECTED: ARGUMENT OUT OF RANGE
+```
 
 ### Examples
 

@@ -33,6 +33,7 @@ You say, "this test is this is is"
 
 - [RAND()](/reference/sharpmush-help/rand-function/#rand)
 - [RANDWORD()](/reference/sharpmush-help/randword-function/#randword)
+- [PICKRAND()](/reference/sharpmush-help/randword-function/#randword)
 
 </nav>
 

@@ -20,6 +20,7 @@ sidebar:
 
 - [OBJMEM()](/reference/sharpmush-help/objmem-function/#objmem)
 - [PLAYMEM()](/reference/sharpmush-help/playmem-function/#playmem)
+- [SIZE()](/reference/sharpmush-help/size-function/#size)
 
 </nav>
 

@@ -16,6 +16,7 @@ You can set this flag on an object you own to allow other players to transfer ow
 <span class="help-see-also-label">See Also</span>
 
 - [@chown](/reference/sharpmush-help/chown-command/#chown)
+- [@lock/zone](/reference/sharpmush-help/lock-zone-command/#lockzone)
 
 </nav>
 

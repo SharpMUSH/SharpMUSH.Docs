@@ -26,6 +26,8 @@ The NO_LEAVE flag may be enabled on some MUSHes. Objects set with this flag cann
 - [@ealias](/reference/sharpmush-help/ealias-command/#ealias)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
 - [interiors](/reference/sharpmush-help/interiors/#interiors)
+- [@aleave](/reference/sharpmush-help/leave-command/#leave)
+- [NO_LEAVE](/reference/sharpmush-help/no_leave/#no_leave)
 
 </nav>
 

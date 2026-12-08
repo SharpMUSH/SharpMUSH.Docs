@@ -20,6 +20,7 @@ The PRICELIST attribute can be set, but nothing reads it: SharpMUSH has no money
 - [@cost](/reference/sharpmush-help/cost-command/#cost)
 - [give](/reference/sharpmush-help/give/#give)
 - [LOCKING](/reference/sharpmush-help/locking/#locking)
+- [@obuy](/reference/sharpmush-help/buy-command/#buy)
 
 </nav>
 

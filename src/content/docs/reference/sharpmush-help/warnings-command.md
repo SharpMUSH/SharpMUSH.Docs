@@ -44,6 +44,7 @@ For examples, see [@warnings building warning profiles](/reference/sharpmush-hel
 
 - [@wcheck](/reference/sharpmush-help/wcheck-command/#wcheck)
 - `[NO_WARN]`
+- [UPTIME()](/reference/sharpmush-help/uptime-function/#uptime)
 
 </nav>
 

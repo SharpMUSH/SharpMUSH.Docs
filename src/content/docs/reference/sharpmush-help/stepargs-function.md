@@ -23,6 +23,7 @@ Output: `Bob has 3 posts.` and `Alice has 1 post.`, one per line.
 - [STEP()](/reference/sharpmush-help/step-function/#step)
 - [UARGS()](/reference/sharpmush-help/uargs-function/#uargs)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
+- [named arguments](/reference/sharpmush-help/named-arguments/#named-arguments)
 
 </nav>
 

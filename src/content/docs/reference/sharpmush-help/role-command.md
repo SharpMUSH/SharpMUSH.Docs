@@ -182,6 +182,9 @@ Player #1 is exempt from all of these. Role priority decides only who may manage
 - [PERMISSION()](/reference/sharpmush-help/permission-function/#permission)
 - [@power](/reference/sharpmush-help/power-command/#power)
 - [lock keys](/reference/sharpmush-help/lock-keys/#lock-keys)
+- [administrative capabilities](/reference/sharpmush-help/capabilities/#administrative-capabilities)
+- [security](/reference/sharpmush-help/security/#security)
+- [valid()](/reference/sharpmush-help/valid-function/#valid)
 
 </nav>
 

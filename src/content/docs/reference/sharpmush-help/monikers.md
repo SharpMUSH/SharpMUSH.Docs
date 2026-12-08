@@ -57,6 +57,7 @@ Words may be shortened, and !&lt;word&gt; removes one. The default is "alltypes 
 - [@moniker](/reference/sharpmush-help/moniker-command/#moniker)
 - [MONIKER()](/reference/sharpmush-help/moniker-function/#moniker)
 - [MONIKER](/reference/sharpmush-help/moniker/#moniker)
+- [CNAME()](/reference/sharpmush-help/moniker-function/#moniker)
 
 </nav>
 

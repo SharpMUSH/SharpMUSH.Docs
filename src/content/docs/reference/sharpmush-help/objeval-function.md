@@ -16,6 +16,9 @@ sidebar:
 
 - [S()](/reference/sharpmush-help/s-function/#s)
 - [OBJEVALS()](/reference/sharpmush-help/objevals-function/#objevals)
+- [@force](/reference/sharpmush-help/force-command/#force)
+- [s-function](/reference/sharpmush-help/s-function/#s)
+- [SUBEVAL()](/reference/sharpmush-help/subeval-function/#subeval)
 
 </nav>
 

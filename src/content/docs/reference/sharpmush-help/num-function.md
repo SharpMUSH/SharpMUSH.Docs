@@ -17,6 +17,9 @@ sidebar:
 - [locate()](/reference/sharpmush-help/locate-function/#locate)
 - [RNUM()](/reference/sharpmush-help/rnum-function/#rnum)
 - [PMATCH()](/reference/sharpmush-help/pmatch-function/#pmatch)
+- [ISDBREF()](/reference/sharpmush-help/isdbref-function/#isdbref)
+- [NAMELIST()](/reference/sharpmush-help/namelist-function/#namelist)
+- [OBJID()](/reference/sharpmush-help/objid-function/#objid)
 
 </nav>
 

@@ -38,6 +38,7 @@ A bar filled to *&lt;value&gt;*'s share of *&lt;maximum&gt;*, with *&lt;label&gt
 - [GRADIENT()](/reference/sharpmush-help/gradient-function/#gradient)
 - [DATATABLE()](/reference/sharpmush-help/datatable-function/#datatable)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [STAT()](/reference/sharpmush-help/stat-function/#stat)
 
 </nav>
 

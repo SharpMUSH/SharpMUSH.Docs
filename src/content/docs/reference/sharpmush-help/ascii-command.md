@@ -52,6 +52,7 @@ Output: the game says a middle dot is now sent to clients without Unicode as a s
 - [CHARSET](/reference/sharpmush-help/charset/#charset)
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
 - [LAYOUT BORDERS ASCII](/reference/sharpmush-help/layout-borders/#ascii-clients)
+- [STANDIN()](/reference/sharpmush-help/standin-function/#standin)
 
 </nav>
 

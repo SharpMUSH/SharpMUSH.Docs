@@ -23,6 +23,9 @@ think permission(me, wiki.delete)
 - [HASROLE()](/reference/sharpmush-help/hasrole-function/#hasrole)
 - [roles](/reference/sharpmush-help/roles/#roles)
 - [@role](/reference/sharpmush-help/role-command/#role)
+- [@permission](/reference/sharpmush-help/permission-command/#permission)
+- [HASDEPOWER()](/reference/sharpmush-help/hasdepower-function/#hasdepower)
+- [ROLES()](/reference/sharpmush-help/roles-function/#roles)
 
 </nav>
 

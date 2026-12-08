@@ -73,6 +73,8 @@ With exactly three arguments, the third is a label: another name for the registe
 - [ulocal()](/reference/sharpmush-help/ulocal-function/#ulocal)
 - [REGISTERS()](/reference/sharpmush-help/registers-function/#registers)
 - [nameq()](/reference/sharpmush-help/nameq-function/#nameq)
+- [SETQMATCH()](/reference/sharpmush-help/setqmatch-function/#setqmatch)
+- [UNSETQ()](/reference/sharpmush-help/listq-function/#listq)
 
 </nav>
 

@@ -30,6 +30,7 @@ Output: "Yourname/SEX - Cleared." on a game that keeps gender in SEX.
 - [@config attribs](/reference/sharpmush-help/config-attribs-command/#config-attribs)
 - [GENDER](/reference/sharpmush-help/gender/#gender)
 - [SUBJ()](/reference/sharpmush-help/subj-function/#subj)
+- [SEX](/reference/sharpmush-help/gender/#gender)
 
 </nav>
 

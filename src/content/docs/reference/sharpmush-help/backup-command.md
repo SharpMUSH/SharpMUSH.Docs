@@ -43,6 +43,8 @@ Older copies are deleted as new ones arrive, keeping 2 unless the server is set 
 - [@dump](/reference/sharpmush-help/dump-command/#dump)
 - [@dbck](/reference/sharpmush-help/dbck-command/#dbck)
 - [@shutdown](/reference/sharpmush-help/shutdown-command/#shutdown)
+- [@storage](/reference/sharpmush-help/storage-command/#storage)
+- [object snapshots](/reference/sharpmush-help/snapshots/#object-snapshots)
 
 </nav>
 

@@ -69,6 +69,7 @@ With no switch, shows one account's details. `/list` lists every account, or tho
 - [@newpassword](/reference/sharpmush-help/newpassword-command/#newpassword)
 - [register](/reference/sharpmush-help/register/#register)
 - [accounts](/reference/sharpmush-help/accounts/#accounts)
+- [ACCOUNT()](/reference/sharpmush-help/account-function/#account)
 
 </nav>
 

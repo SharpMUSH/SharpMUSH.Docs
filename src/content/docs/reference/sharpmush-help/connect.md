@@ -24,6 +24,8 @@ See [cd](/reference/sharpmush-help/cd/#cd), [ch](/reference/sharpmush-help/cd/#c
 - [login](/reference/sharpmush-help/login/#login)
 - [register](/reference/sharpmush-help/register/#register)
 - [who](/reference/sharpmush-help/who/#who)
+- [play](/reference/sharpmush-help/play/#play)
+- [version](/reference/sharpmush-help/version/#version)
 
 </nav>
 

@@ -22,6 +22,9 @@ Foo bar baz
 
 - [LCSTR()](/reference/sharpmush-help/lcstr-function/#lcstr)
 - [UCSTR()](/reference/sharpmush-help/ucstr-function/#ucstr)
+- [CAPLIST()](/reference/sharpmush-help/caplist-function/#caplist)
+- [LCSTR2()](/reference/sharpmush-help/lcstr-function/#lcstr)
+- [UCSTR2()](/reference/sharpmush-help/ucstr-function/#ucstr)
 
 </nav>
 

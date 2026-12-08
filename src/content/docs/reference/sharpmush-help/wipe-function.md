@@ -19,6 +19,7 @@ sidebar:
 - [@wipe](/reference/sharpmush-help/wipe-command/#wipe)
 - [ATTRIB_SET()](/reference/sharpmush-help/attrib_set-function/#attrib_set)
 - [SET()](/reference/sharpmush-help/set-function/#set)
+- [SETTING-ATTRIBUTES](/reference/sharpmush-help/setting-attributes/#setting-attributes)
 
 </nav>
 

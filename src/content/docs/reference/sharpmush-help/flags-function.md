@@ -32,6 +32,9 @@ Tnp
 
 - [LFLAGS()](/reference/sharpmush-help/lflags-function/#lflags)
 - [LIST()](/reference/sharpmush-help/list-function/#list)
+- [ANDLFLAGS()](/reference/sharpmush-help/andflags-function/#andflags)
+- [flags](/reference/sharpmush-help/flags/#flags)
+- [ORLFLAGS()](/reference/sharpmush-help/orflags-function/#orflags)
 
 </nav>
 

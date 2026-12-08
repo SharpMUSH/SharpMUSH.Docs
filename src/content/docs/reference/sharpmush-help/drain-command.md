@@ -26,6 +26,7 @@ You may not specify both the `/any` switch and a specific attribute. Similarly, 
 - [@wait](/reference/sharpmush-help/wait-command/#wait)
 - [@notify](/reference/sharpmush-help/notify-command/#notify)
 - [@halt](/reference/sharpmush-help/halt-command/#halt)
+- [@ps](/reference/sharpmush-help/ps-command/#ps)
 
 </nav>
 

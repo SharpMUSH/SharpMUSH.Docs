@@ -19,6 +19,7 @@ folderstats() returns the number of read, unread, and cleared messages in a spec
 <span class="help-see-also-label">See Also</span>
 
 - [mailstats()](/reference/sharpmush-help/mailstats-function/#mailstats)
+- [MAILFSTATS()](/reference/sharpmush-help/mailstats-function/#mailstats)
 
 </nav>
 

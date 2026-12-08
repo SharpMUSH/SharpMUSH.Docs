@@ -18,6 +18,8 @@ sidebar:
 
 - [CONTROLS()](/reference/sharpmush-help/controls-function/#controls)
 - [VISUAL](/reference/sharpmush-help/visual/#visual)
+- [HASATTRPVAL()](/reference/sharpmush-help/hasattr-function/#hasattr)
+- [XGET()](/reference/sharpmush-help/get-function/#get)
 
 </nav>
 

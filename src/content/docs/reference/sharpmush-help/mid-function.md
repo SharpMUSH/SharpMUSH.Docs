@@ -25,6 +25,9 @@ You say, "es"
 - [LEFT()](/reference/sharpmush-help/left-function/#left)
 - [RIGHT()](/reference/sharpmush-help/right-function/#right)
 - [STRDELETE()](/reference/sharpmush-help/strdelete-function/#strdelete)
+- [creplace()](/reference/sharpmush-help/creplace-function/#creplace)
+- [DELETE()](/reference/sharpmush-help/strdelete-function/#strdelete)
+- [ELEMENTPOS()](/reference/sharpmush-help/elementpos-function/#elementpos)
 
 </nav>
 

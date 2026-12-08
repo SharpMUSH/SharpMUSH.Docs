@@ -28,6 +28,8 @@ You say, "00d 00h 05m 01s"
 - [CONVSECS()](/reference/sharpmush-help/convsecs-function/#convsecs)
 - [ETIME()](/reference/sharpmush-help/etime-function/#etime)
 - [etimefmt()](/reference/sharpmush-help/etimefmt-function/#etimefmt)
+- [EXPTIME()](/reference/sharpmush-help/exptime-function/#exptime)
+- [time()](/reference/sharpmush-help/time-function/#time)
 
 </nav>
 

@@ -39,6 +39,7 @@ VPAGE(v) set: wizard unset: anyone
 
 - [toggles](/reference/sharpmush-help/toggles/#toggles)
 - [@flag](/reference/sharpmush-help/flag-command/#flag)
+- [@flagdef](/reference/sharpmush-help/flagdef-command/#flagdef)
 
 </nav>
 

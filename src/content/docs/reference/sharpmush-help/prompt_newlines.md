@@ -20,6 +20,8 @@ Some clients, like TinyFugue, are smart enough to interpret GOAHEAD and treat pr
 - [PEMIT()](/reference/sharpmush-help/pemit-function/#pemit)
 - [TERMINFO()](/reference/sharpmush-help/terminfo-function/#terminfo)
 - [@SOCKSET](/reference/sharpmush-help/sockset-command/#sockset)
+- [@nsprompt](/reference/sharpmush-help/nspemit-command/#nspemit)
+- [NSPROMPT()](/reference/sharpmush-help/pemit-function/#pemit)
 
 </nav>
 

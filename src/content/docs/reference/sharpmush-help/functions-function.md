@@ -16,6 +16,7 @@ sidebar:
 
 - [LIST()](/reference/sharpmush-help/list-function/#list)
 - [CONFIG()](/reference/sharpmush-help/config-function/#config)
+- [@list](/reference/sharpmush-help/list-command/#list)
 
 </nav>
 

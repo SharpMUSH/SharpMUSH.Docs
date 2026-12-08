@@ -22,3 +22,14 @@ It needs a Wizard, the Send_OOB @power or the Send_Image @power (which the appro
 > @pemit %#=image(map.png,A map of the city,200)
 > @pemit %#=cmdlink(image(map.png,A map),look map)
 ```
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [FIGURE()](/reference/sharpmush-help/figure-function/#figure)
+- [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture)
+- [CMDLINK()](/reference/sharpmush-help/cmdlink-function/#cmdlink)
+- [IMAGE ATTRIBUTES](/reference/sharpmush-help/image-attributes/#image)
+
+</nav>
+

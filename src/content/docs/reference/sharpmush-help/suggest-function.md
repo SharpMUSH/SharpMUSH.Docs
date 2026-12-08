@@ -25,6 +25,7 @@ AARDVARK AARDVARKS AARDVARK'S etc...
 <span class="help-see-also-label">See Also</span>
 
 - [@SUGGEST](/reference/sharpmush-help/suggest-command/#suggest)
+- [STRDISTANCE()](/reference/sharpmush-help/strdistance-function/#strdistance)
 
 </nav>
 

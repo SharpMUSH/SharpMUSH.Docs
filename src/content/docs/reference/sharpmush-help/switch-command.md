@@ -92,6 +92,7 @@ When using `@switch/inline`, an @break in an `<action>` will stop the calling ac
 - [@if](/reference/sharpmush-help/if-command/#if)
 - [@break](/reference/sharpmush-help/break-command/#break)
 - [STEXT()](/reference/sharpmush-help/stext-function/#stext)
+- [%$0](/reference/sharpmush-help/stext-function/#stext)
 
 </nav>
 

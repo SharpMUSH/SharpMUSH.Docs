@@ -30,6 +30,8 @@ NO_COMMAND PUPPET
 
 - [FLAGS()](/reference/sharpmush-help/flags-function/#flags)
 - [LIST()](/reference/sharpmush-help/list-function/#list)
+- [ANDLFLAGS()](/reference/sharpmush-help/andflags-function/#andflags)
+- [ORLFLAGS()](/reference/sharpmush-help/orflags-function/#orflags)
 
 </nav>
 

@@ -19,6 +19,8 @@ PennMUSH's `create` makes a character with no account before you log in. SharpMU
 - [login](/reference/sharpmush-help/login/#login)
 - [play](/reference/sharpmush-help/play/#play)
 - [register](/reference/sharpmush-help/register/#register)
+- [accounts](/reference/sharpmush-help/accounts/#accounts)
+- [claim](/reference/sharpmush-help/claim/#claim)
 
 </nav>
 

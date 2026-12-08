@@ -32,6 +32,7 @@ You say, "&lt;Test 1&gt; &amp; <u>Test 2</u>"
 - [@sql](/reference/sharpmush-help/sql-command/#sql)
 - [TAGWRAP()](/reference/sharpmush-help/tagwrap-function/#tagwrap)
 - [json()](/reference/sharpmush-help/json-function/#json)
+- [DECOMPOSEWEB()](/reference/sharpmush-help/decomposeweb-function/#decomposeweb)
 
 </nav>
 

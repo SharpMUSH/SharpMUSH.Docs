@@ -44,6 +44,9 @@ This command manipulates the list of flags in the database. With no switches, th
 - [@set](/reference/sharpmush-help/set-command/#set)
 - [@power](/reference/sharpmush-help/power-command/#power)
 - [flag permissions](/reference/sharpmush-help/flag-permissions/#flag-permissions)
+- [@flagdef](/reference/sharpmush-help/flagdef-command/#flagdef)
+- [HASFLAG()](/reference/sharpmush-help/hasflag-function/#hasflag)
+- [listflags()](/reference/sharpmush-help/listflags-function/#listflags)
 
 </nav>
 

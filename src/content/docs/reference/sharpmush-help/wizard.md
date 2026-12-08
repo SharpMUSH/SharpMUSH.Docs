@@ -26,6 +26,7 @@ With great power comes great responsibility!
 <span class="help-see-also-label">See Also</span>
 
 - [roles](/reference/sharpmush-help/roles/#roles)
+- [ROYALTY](/reference/sharpmush-help/royalty/#royalty)
 
 </nav>
 

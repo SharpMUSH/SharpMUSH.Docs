@@ -59,6 +59,7 @@ Now, if you want people inside to be able to hear and communicate with the outsi
 - [@filter](/reference/sharpmush-help/filter-command/#filter)
 - [AUDIBLE](/reference/sharpmush-help/audible/#audible)
 - [@listen](/reference/sharpmush-help/listen-command/#listen)
+- [listening](/reference/sharpmush-help/listening/#listening)
 
 </nav>
 

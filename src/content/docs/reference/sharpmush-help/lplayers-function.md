@@ -17,6 +17,8 @@ sidebar:
 - [LVPLAYERS()](/reference/sharpmush-help/lvplayers-function/#lvplayers)
 - [LCON()](/reference/sharpmush-help/lcon-function/#lcon)
 - [LTHINGS()](/reference/sharpmush-help/lthings-function/#lthings)
+- [NPLAYERS()](/reference/sharpmush-help/nvplayers-function/#nvplayers)
+- [XPLAYERS()](/reference/sharpmush-help/xvplayers-function/#xvplayers)
 
 </nav>
 

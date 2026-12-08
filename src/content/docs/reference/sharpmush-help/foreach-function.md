@@ -62,6 +62,8 @@ You say, "1 1 1 1 0 "
 
 - [MAP()](/reference/sharpmush-help/map-function/#map)
 - [anonymous attributes](/reference/sharpmush-help/anonymous-attributes/#anonymous-attributes)
+- [RENDERPLAYERS()](/reference/sharpmush-help/renderplayers-function/#renderplayers)
+- [while()](/reference/sharpmush-help/while-function/#while)
 
 </nav>
 

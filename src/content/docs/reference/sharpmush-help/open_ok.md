@@ -17,6 +17,7 @@ If a room is set OPEN_OK, anyone who passes its `@lock/open` can `@open` exits i
 
 - [@open](/reference/sharpmush-help/open-command/#open)
 - [LINK_OK](/reference/sharpmush-help/link_ok/#link_ok)
+- [@lock/zone](/reference/sharpmush-help/lock-zone-command/#lockzone)
 
 </nav>
 

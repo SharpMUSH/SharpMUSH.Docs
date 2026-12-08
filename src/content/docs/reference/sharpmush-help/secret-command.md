@@ -112,6 +112,8 @@ email.password is cleared.
 - [@config](/reference/sharpmush-help/config-command/#config)
 - [@sql](/reference/sharpmush-help/sql-command/#sql)
 - [@http](/reference/sharpmush-help/http-command/#http)
+- [@email](/reference/sharpmush-help/email-command/#email)
+- [@push](/reference/sharpmush-help/push-command/#push)
 
 </nav>
 

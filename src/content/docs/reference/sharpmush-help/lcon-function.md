@@ -31,6 +31,7 @@ sidebar:
 - [CON()](/reference/sharpmush-help/con-function/#con)
 - [NEXT()](/reference/sharpmush-help/next-function/#next)
 - [LVCON()](/reference/sharpmush-help/lvcon-function/#lvcon)
+- [ZLCON()](/reference/sharpmush-help/zlcon-function/#zlcon)
 
 </nav>
 

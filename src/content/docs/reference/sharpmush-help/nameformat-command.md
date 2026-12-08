@@ -37,6 +37,7 @@ The same, reading the arguments by name:
 - [@invformat](/reference/sharpmush-help/invformat-command/#invformat)
 - [@idescformat](/reference/sharpmush-help/idescformat-command/#idescformat)
 - [INAME()](/reference/sharpmush-help/iname-function/#iname)
+- [@moniker](/reference/sharpmush-help/moniker-command/#moniker)
 
 </nav>
 

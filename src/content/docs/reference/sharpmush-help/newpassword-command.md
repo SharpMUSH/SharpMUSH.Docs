@@ -22,6 +22,7 @@ The `<password>` must not contain whitespace, unprintable characters, or '='.
 
 - [@password](/reference/sharpmush-help/password-command/#password)
 - [CHECKPASS()](/reference/sharpmush-help/checkpass-function/#checkpass)
+- [@account](/reference/sharpmush-help/account-command/#account)
 
 </nav>
 

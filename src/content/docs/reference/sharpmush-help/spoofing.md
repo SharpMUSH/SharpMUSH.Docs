@@ -21,6 +21,7 @@ sidebar:
 - [@remit](/reference/sharpmush-help/remit-command/#remit)
 - [@oemit](/reference/sharpmush-help/oemit-command/#oemit)
 - [NOSPOOF](/reference/sharpmush-help/nospoof/#nospoof)
+- [\](/reference/sharpmush-help/emit-command/#emit)
 
 </nav>
 

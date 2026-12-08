@@ -92,6 +92,7 @@ Walker slaps himself around with a trout
 - [@include](/reference/sharpmush-help/include-command/#include)
 - [u()](/reference/sharpmush-help/u-function/#u)
 - [verbs](/reference/sharpmush-help/verbs/#verbs)
+- [TRIGGER()](/reference/sharpmush-help/trigger-function/#trigger)
 
 </nav>
 

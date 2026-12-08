@@ -19,6 +19,9 @@ The COST attribute can be set, but SharpMUSH has no money: "give" with a number 
 - [@payment](/reference/sharpmush-help/apayment-command/#apayment)
 - [MONEY()](/reference/sharpmush-help/money-function/#money)
 - [buy](/reference/sharpmush-help/buy/#buy)
+- [@obuy](/reference/sharpmush-help/buy-command/#buy)
+- [@opayment](/reference/sharpmush-help/apayment-command/#apayment)
+- [@pricelist](/reference/sharpmush-help/pricelist-command/#pricelist)
 
 </nav>
 

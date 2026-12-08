@@ -19,6 +19,7 @@ sidebar:
 - [verbs](/reference/sharpmush-help/verbs/#verbs)
 - [attributes](/reference/sharpmush-help/attributes/#attributes)
 - [@asuccess](/reference/sharpmush-help/asuccess-command/#asuccess)
+- [@osuccess](/reference/sharpmush-help/asuccess-command/#asuccess)
 
 </nav>
 

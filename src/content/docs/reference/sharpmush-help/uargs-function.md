@@ -57,6 +57,7 @@ Output: `1 2 2`
 - [r()](/reference/sharpmush-help/r-function/#r)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
 - [ulocal()](/reference/sharpmush-help/ulocal-function/#ulocal)
+- [stepargs()](/reference/sharpmush-help/stepargs-function/#stepargs)
 
 </nav>
 

@@ -17,12 +17,15 @@ sidebar:
   Marked list separators in `<string>` lose their mark, as with unmark(): see [list separators](/reference/sharpmush-help/list-separators/#list-separators).
 
 
-<nav class="help-see-also help-see-also-names" aria-label="See also">
+<nav class="help-see-also" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [DECOMPOSE()](/reference/sharpmush-help/decompose-function/#decompose)
 - [SECURE()](/reference/sharpmush-help/secure-function/#secure)
 - [UNMARK()](/reference/sharpmush-help/unmark-function/#unmark)
+- []]
+- [escapex()](/reference/sharpmush-help/escapex-function/#escapex)
+- [SECUREX()](/reference/sharpmush-help/securex-function/#securex)
 
 </nav>
 

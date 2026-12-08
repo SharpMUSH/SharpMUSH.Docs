@@ -24,6 +24,8 @@ This single-step export only succeeds when the selection is **self-contained**: 
 <span class="help-see-also-label">See Also</span>
 
 - [@decompile](/reference/sharpmush-help/decompile-command/#decompile)
+- [@plugin](/reference/sharpmush-help/plugin-command/#plugin)
+- [Messages](/reference/sharpmush-help/messages/#messages)
 
 </nav>
 

@@ -24,6 +24,7 @@ sidebar:
 - [LWHO()](/reference/sharpmush-help/lwho-function/#lwho)
 - [PLAYER()](/reference/sharpmush-help/player-function/#player)
 - [Connection functions](/reference/sharpmush-help/connection-functions/#connection-functions)
+- [LOOKUP_SITE()](/reference/sharpmush-help/lookup-site-function/#lookup_site)
 
 </nav>
 

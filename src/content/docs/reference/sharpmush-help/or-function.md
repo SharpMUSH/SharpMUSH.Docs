@@ -25,6 +25,7 @@ sidebar:
 - [FIRSTOF()](/reference/sharpmush-help/firstof-function/#firstof)
 - [ALLOF()](/reference/sharpmush-help/allof-function/#allof)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [ANDBOOL()](/reference/sharpmush-help/andbool-function/#andbool)
 
 </nav>
 

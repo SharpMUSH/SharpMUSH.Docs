@@ -37,6 +37,7 @@ Name set.
 - [@ONAME](/reference/sharpmush-help/oname-command/#oname)
 - [NAME()](/reference/sharpmush-help/name-function/#name)
 - [FULLNAME()](/reference/sharpmush-help/fullname-function/#fullname)
+- [@aname](/reference/sharpmush-help/oname-command/#oname)
 
 </nav>
 

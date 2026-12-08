@@ -26,6 +26,7 @@ think lcmds(me, |, ^)
 - [LATTRCMDS()](/reference/sharpmush-help/lattrcmds-function/#lattrcmds)
 - [LATTR()](/reference/sharpmush-help/lattr-function/#lattr)
 - [user-defined commands](/reference/sharpmush-help/commands/#-commands)
+- [LISTCOMMANDS()](/reference/sharpmush-help/listcommands-function/#listcommands)
 
 </nav>
 

@@ -59,6 +59,8 @@ The CROWN has 1 member, the GUARD 2, the NIGHTWATCH below the GUARD 3, and the C
 - [graph_fold() a value beside the result](/reference/sharpmush-help/graph-fold-function/#a-value-beside-the-result)
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
 - [LNODE()](/reference/sharpmush-help/lnode-function/#lnode)
+- [GRAPH_REACH()](/reference/sharpmush-help/graph-reach-function/#graph_reach)
+- [JSON_GRAPH_FOLD()](/reference/sharpmush-help/json-graph-fold-function/#json_graph_fold)
 
 </nav>
 

@@ -15,6 +15,7 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [@teleport](/reference/sharpmush-help/teleport-command/#teleport)
+- [MOVE()](/reference/sharpmush-help/move-function/#move)
 
 </nav>
 

@@ -15,6 +15,8 @@ sidebar:
 <span class="help-see-also-label">See Also</span>
 
 - [STARTTIME()](/reference/sharpmush-help/starttime-function/#starttime)
+- [RESTARTSECS()](/reference/sharpmush-help/starttime-function/#starttime)
+- [UPTIME()](/reference/sharpmush-help/uptime-function/#uptime)
 
 </nav>
 

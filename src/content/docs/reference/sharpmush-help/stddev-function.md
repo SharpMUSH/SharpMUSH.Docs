@@ -17,6 +17,7 @@ sidebar:
 - [AVG()](/reference/sharpmush-help/avg-function/#avg)
 - [MEDIAN()](/reference/sharpmush-help/median-function/#median)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [MEAN()](/reference/sharpmush-help/avg-function/#avg)
 
 </nav>
 

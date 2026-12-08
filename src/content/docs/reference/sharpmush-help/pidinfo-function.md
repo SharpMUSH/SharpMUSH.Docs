@@ -32,6 +32,7 @@ think pidinfo(lpids(me,semaphore),queue object command,|)
 - [@ps](/reference/sharpmush-help/ps-command/#ps)
 - [LPIDS()](/reference/sharpmush-help/lpids-function/#lpids)
 - [GETPIDS()](/reference/sharpmush-help/getpids-function/#getpids)
+- [PID()](/reference/sharpmush-help/pid-function/#pid)
 
 </nav>
 

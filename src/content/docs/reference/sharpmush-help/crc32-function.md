@@ -22,6 +22,7 @@ think crc32(M, UX)
 <span class="help-see-also-label">See Also</span>
 
 - [DIGEST()](/reference/sharpmush-help/digest-function/#digest)
+- [SHA1()](/reference/sharpmush-help/sha1-function/#sha1)
 
 </nav>
 

@@ -40,6 +40,7 @@ When the CHARGES attribute is present and AUSE is triggered, the value of the CH
 - [use](/reference/sharpmush-help/use/#use)
 - [@ause](/reference/sharpmush-help/ause-command/#ause)
 - [action lists](/reference/sharpmush-help/action-lists/#action-lists)
+- [@ouse](/reference/sharpmush-help/ause-command/#ause)
 
 </nav>
 

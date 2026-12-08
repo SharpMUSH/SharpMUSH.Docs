@@ -56,6 +56,7 @@ nameq() comes from RhostMUSH. RhostMUSH's `nameq()` with an empty first argument
 - [setqm()](/reference/sharpmush-help/setqm-function/#setqm)
 - [r()](/reference/sharpmush-help/r-function/#r)
 - [registers](/reference/sharpmush-help/registers/#registers)
+- [NAMEQM()](/reference/sharpmush-help/nameqm-function/#nameqm)
 
 </nav>
 

@@ -23,6 +23,7 @@ For an explanation of infilter patterns, see the help for "@filter".
 - [@inprefix](/reference/sharpmush-help/inprefix-command/#inprefix)
 - [AUDIBLE](/reference/sharpmush-help/audible/#audible)
 - [listening](/reference/sharpmush-help/listening/#listening)
+- [@lock/infilter](/reference/sharpmush-help/lockfilter-command/#lockfilter)
 
 </nav>
 

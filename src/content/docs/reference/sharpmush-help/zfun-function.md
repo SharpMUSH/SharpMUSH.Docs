@@ -26,6 +26,9 @@ sidebar:
 - [ZWHO()](/reference/sharpmush-help/zwho-function/#zwho)
 - [ZFUN2()](/reference/sharpmush-help/zfun2local-function/#zfun2local)
 - [zones](/reference/sharpmush-help/zones/#zones)
+- [NSZEMIT()](/reference/sharpmush-help/zemit-function/#zemit)
+- [pfun()](/reference/sharpmush-help/pfun-function/#pfun)
+- [ZMWHO()](/reference/sharpmush-help/zwho-function/#zwho)
 
 </nav>
 

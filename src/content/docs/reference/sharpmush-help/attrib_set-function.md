@@ -28,6 +28,9 @@ think attrib_set(account(*Ariel)/XP, 12)[get(account(*Ariel)/XP)]
 - [@set](/reference/sharpmush-help/set-command/#set)
 - [ATTRIB_SET#()](/reference/sharpmush-help/attrib_set-hash-function/#attrib_set)
 - [accounts attributes](/reference/sharpmush-help/accounts/#account-attributes)
+- [@_](/reference/sharpmush-help/attrib_set/#attrib_set)
+- [SETTING-ATTRIBUTES](/reference/sharpmush-help/setting-attributes/#setting-attributes)
+- [WIPE()](/reference/sharpmush-help/wipe-function/#wipe)
 
 </nav>
 

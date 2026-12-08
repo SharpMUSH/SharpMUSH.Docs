@@ -16,6 +16,7 @@ sidebar:
 
 - [LEFT()](/reference/sharpmush-help/left-function/#left)
 - [MID()](/reference/sharpmush-help/mid-function/#mid)
+- [RJUST()](/reference/sharpmush-help/rjust-function/#rjust)
 
 </nav>
 

@@ -55,6 +55,7 @@ PennMUSH has neither: it reads `%|` as a plain `|`, and runs `;|` as `;` followe
 - [command output](/reference/sharpmush-help/command-output/#command-output)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
 - [stripansi()](/reference/sharpmush-help/stripansi-function/#stripansi)
+- [@pipe](/reference/sharpmush-help/pipe-command/#pipe)
 
 </nav>
 

@@ -23,6 +23,7 @@ Players paging me will only see the "I'm idle" message if I've been idle for ove
 
 - [@away](/reference/sharpmush-help/away-command/#away)
 - [@haven](/reference/sharpmush-help/haven-command/#haven)
+- [IDLE](/reference/sharpmush-help/idle/#idle)
 
 </nav>
 

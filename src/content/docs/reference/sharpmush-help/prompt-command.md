@@ -22,6 +22,8 @@ If `<message>` is omitted, an empty prompt is sent.
 - [@nspemit](/reference/sharpmush-help/nspemit-command/#nspemit)
 - [PEMIT()](/reference/sharpmush-help/pemit-function/#pemit)
 - [PROMPT_NEWLINES](/reference/sharpmush-help/prompt_newlines/#prompt_newlines)
+- [@nsprompt](/reference/sharpmush-help/nspemit-command/#nspemit)
+- [NSPROMPT()](/reference/sharpmush-help/pemit-function/#pemit)
 
 </nav>
 

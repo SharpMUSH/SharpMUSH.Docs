@@ -19,6 +19,7 @@ The options are switches; an argument is ignored. With `/connected`, only connec
 <span class="help-see-also-label">See Also</span>
 
 - [@scan](/reference/sharpmush-help/scan-command/#scan)
+- [SCAN()](/reference/sharpmush-help/scan-function/#scan)
 
 </nav>
 

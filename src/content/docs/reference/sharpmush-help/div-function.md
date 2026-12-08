@@ -33,6 +33,7 @@ sidebar:
 
 - [MOD()](/reference/sharpmush-help/mod-function/#mod)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
+- [ladd()](/reference/sharpmush-help/ladd-function/#ladd)
 
 </nav>
 

@@ -45,6 +45,9 @@ Items with the items under them, joined by guide lines. The top-level items sit 
 - [LTREE()](/reference/sharpmush-help/ltree-function/#ltree)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets)
+- [GRAPH FUNCTIONS](/reference/sharpmush-help/graph-functions/#graph-functions)
+- [GRAPH_FOLD()](/reference/sharpmush-help/graph-fold-function/#graph_fold)
 
 </nav>
 

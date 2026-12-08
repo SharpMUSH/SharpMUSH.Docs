@@ -40,6 +40,7 @@ Write *&lt;otherwise&gt;* for the readers who cannot open it: a command that sho
 - [CALLOUT()](/reference/sharpmush-help/callout-function/#callout)
 - [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [TABS()](/reference/sharpmush-help/tabs-function/#tabs)
 
 </nav>
 

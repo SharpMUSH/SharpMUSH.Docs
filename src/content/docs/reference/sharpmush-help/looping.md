@@ -25,6 +25,7 @@ sidebar:
 - [@trigger](/reference/sharpmush-help/trigger-command/#trigger)
 - [@retry](/reference/sharpmush-help/retry-command/#retry)
 - [substitutions](/reference/sharpmush-help/substitutions/#substitutions)
+- [queue](/reference/sharpmush-help/queue/#queue)
 
 </nav>
 

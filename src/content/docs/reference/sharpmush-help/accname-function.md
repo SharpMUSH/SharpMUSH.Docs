@@ -19,6 +19,7 @@ sidebar:
 - [FULLNAME()](/reference/sharpmush-help/fullname-function/#fullname)
 - [INAME()](/reference/sharpmush-help/iname-function/#iname)
 - [accents](/reference/sharpmush-help/accents/#accents)
+- [CNAME()](/reference/sharpmush-help/moniker-function/#moniker)
 
 </nav>
 

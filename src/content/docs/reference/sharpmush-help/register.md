@@ -22,6 +22,7 @@ This is a SharpMUSH command; PennMUSH's `register` mails a password for a new ch
 - [create](/reference/sharpmush-help/create/#create)
 - [play](/reference/sharpmush-help/play/#play)
 - [@account](/reference/sharpmush-help/account-command/#account)
+- [connect](/reference/sharpmush-help/connect/#connect)
 
 </nav>
 

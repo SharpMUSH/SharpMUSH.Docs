@@ -21,6 +21,7 @@ If a PUPPET is also set LISTEN, it will respond to what it hears according to it
 - [@pemit](/reference/sharpmush-help/pemit-command/#pemit)
 - [@remit](/reference/sharpmush-help/remit-command/#remit)
 - [@listen](/reference/sharpmush-help/listen-command/#listen)
+- [Puppets](/reference/sharpmush-help/puppets/#puppets)
 
 </nav>
 

@@ -53,6 +53,7 @@ land(), lor(), lxor(), lnor() and lxnor() come from RhostMUSH and take the same 
 - [NOR()](/reference/sharpmush-help/nor-function/#nor)
 - [LMATH()](/reference/sharpmush-help/lmath-function/#lmath)
 - [ladd()](/reference/sharpmush-help/ladd-function/#ladd)
+- [LBAND()](/reference/sharpmush-help/lband-function/#lband)
 
 </nav>
 

@@ -22,6 +22,7 @@ sidebar:
 - [ZONE()](/reference/sharpmush-help/zone-function/#zone)
 - [@chzone](/reference/sharpmush-help/chzone-command/#chzone)
 - [lsearch()](/reference/sharpmush-help/lsearch-function/#lsearch)
+- [ZCHILDREN()](/reference/sharpmush-help/zchildren-function/#zchildren)
 
 </nav>
 

@@ -27,6 +27,8 @@ My name
 - [STRDELETE()](/reference/sharpmush-help/strdelete-function/#strdelete)
 - [INSERT()](/reference/sharpmush-help/insert-function/#insert)
 - [STRREPLACE()](/reference/sharpmush-help/strreplace-function/#strreplace)
+- [DELETE()](/reference/sharpmush-help/strdelete-function/#strdelete)
+- [LINSERT()](/reference/sharpmush-help/insert-function/#insert)
 
 </nav>
 

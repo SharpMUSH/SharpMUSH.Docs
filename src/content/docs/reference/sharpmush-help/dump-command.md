@@ -24,6 +24,7 @@ setting, rather than PennMUSH's dump_interval.
 
 - [@backup](/reference/sharpmush-help/backup-command/#backup)
 - [@shutdown](/reference/sharpmush-help/shutdown-command/#shutdown)
+- [UPTIME()](/reference/sharpmush-help/uptime-function/#uptime)
 
 </nav>
 

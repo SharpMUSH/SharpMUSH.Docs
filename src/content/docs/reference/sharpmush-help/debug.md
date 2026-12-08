@@ -57,6 +57,8 @@ There's also a DEBUG attribute flag, which only affects a single attribute; see 
 - [PUPPET](/reference/sharpmush-help/puppet/#puppet)
 - [dbg](/reference/sharpmush-help/dbg-command/#dbg)
 - [}](/reference/sharpmush-help/close-brace/)
+- [DEBUGFORWARDLIST](/reference/sharpmush-help/debugforwardlist-command/#debugforwardlist)
+- [TRACE()](/reference/sharpmush-help/trace-function/#trace)
 
 </nav>
 

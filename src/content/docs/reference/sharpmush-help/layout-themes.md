@@ -302,6 +302,9 @@ A theme made once can be used again without making it each time. [THEME()](/refe
 - [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions)
+- [@THEME](/reference/sharpmush-help/theme-command/#theme)
+- [NOTICE()](/reference/sharpmush-help/notice-function/#notice)
+- [TONE()](/reference/sharpmush-help/tone-function/#tone)
 
 </nav>
 
