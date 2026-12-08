@@ -19,6 +19,7 @@ a single line.
 | A player | look someone up | [Reading a profile](#reading-a-profile) |
 | A player | fill in your own | [Filling in your profile](#filling-in-your-profile) |
 | A player | keep a field to yourself | [Hiding a field](#hiding-a-field) |
+| A player | show your picture | [Your picture](#your-picture) |
 | Staff | set a player's field | [Staff](#staff) |
 | Staff | change the fields | [Choosing the fields](#choosing-the-fields) |
 
@@ -178,6 +179,55 @@ shown.
 Each field is an attribute on your character, ``PROFILE`<KEY>``, and hiding it clears the
 attribute's `visual` flag. `` @set me/PROFILE`AGE=!visual `` does the same as `+finger/hide age`.
 
+## Your picture
+
+With the `finger-picture` package installed, your picture shows at the top right of your
+`+finger` and `+oocfinger`, with your fields beside it. It is your portrait: the avatar you choose
+in your gallery on the web portal, or an address you set yourself.
+
+- `&IMAGE me=<address>` sets it: an `https:` address, or one on the game's own site.
+- `` &IMAGE`ALT me=<words> `` says what it shows, for a reader who cannot see it. Your name is used
+  when there is none.
+- `&IMAGE me` clears it.
+
+Choosing an avatar in your gallery sets `IMAGE` and `` IMAGE`ALT `` again, over anything you set by
+hand. While the game locks galleries or has portraits wait for approval, only staff can set them,
+so `&IMAGE` is refused: choose your avatar in the gallery, or ask staff.
+
+```
+> &IMAGE me=https://example.com/wren.png
+Wren/IMAGE - Set.
+> &IMAGE`ALT me=Wren, in a grey travelling cloak
+Wren/IMAGE`ALT - Set.
+```
+
+It shows to readers whose client draws a picture beside text: the web portal, a terminal that
+draws pictures, and an MXP client that draws them. It fits inside an area 14 characters wide and 6
+lines tall and keeps its own shape: it is as large as fits without stretching, so a square picture
+is 6 lines tall and a little narrower than 14 characters, and a tall one is narrower still.
+
+![Wren's +finger in the portal's Play page: the bordered card with Wren's fields, and the portrait at its top right](../../../assets/guide/finger-picture-portal.webp)
+
+Every other reader, in a Pueblo client such as BeipMU, a plain terminal or a screen reader, sees the
+card without it:
+
+```
+> +finger Wren
+===================================< Wren >===================================
+Full Name: Wren Ash-Hollow               Occupation: Ferry pilot
+Species:   Human
+===================================< Quote >==================================
+The river doesn't care who you were.
+==============================================================================
++oocfinger Wren
+==============================================================================
+```
+
+Every character's picture shows, read and drawn with the Finger object's own rights. It shows only
+from sites the game allows (the
+[`image_hosts`](/reference/sharpmush-help/config-cosmetic-command/) option). Staff change its size
+with `` &DATA`PICTURE`SIZE <Finger object>=<width> <lines> ``.
+
 ## Staff
 
 Staff with the `softcode.finger.edit` permission look after profiles. The package gives it to
@@ -224,6 +274,7 @@ installs it from the portal:
 
 1. Open **Packages** in the admin area and choose **Browse**.
 2. Install `finger`. Its `+help` topics and `+config` settings come with it, through the `finger-help` and `finger-config` bridges, wherever `+help` and `+config` are installed.
+3. To show characters' pictures, also install `finger-picture`. See [Your picture](#your-picture).
 
 It adds the commands `+finger` and `+oocfinger` for everyone. They are game commands, which are
 matched before softcode `$`-commands, so a `+finger` your game already has in softcode stops
@@ -328,6 +379,14 @@ with `get()`, never `u()` or `s()`, so nothing a player typed is ever run.
 
 Another package can add fields the same way: it puts its own ``FIELD`` and ``SHOW`` attributes
 on the Finger object, and they go away when that package is uninstalled.
+
+A package can also change the card through two filter points on the Finger object. Each
+attribute is run in name order through [`chain()`](/reference/sharpmush-help/chain-function/),
+with `%1` the player, `%2` the reader and `%3` the view (`IC` or `OOC`), and returns what to show:
+
+- ``FILTER`FIELDS`<NAME>``: `%0` is the fields at the top of the card, laid side by side (empty
+  when there are none). `finger-picture` is one: it sets the picture at their right.
+- ``FILTER`CARD`<NAME>``: `%0` is the whole card.
 
 ### Settings
 
