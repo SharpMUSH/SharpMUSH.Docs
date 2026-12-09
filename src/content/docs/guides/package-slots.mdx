@@ -168,6 +168,93 @@ objects:
 - Filling `scene/card` needs `scene` 1.31.0 or later, the slot's `since`, even where `depends:` does
   not say so. The install is refused if the slot is not there.
 
+## A slot as a registry
+
+A list slot can also collect named entries that the host looks up by name. `+config` works this way:
+plus-config's `plus-config/systems` slot holds one ``SYSTEM`<NAME>`` attribute from each package whose
+settings it shows. The attribute's last name is the entry's name, and its value is the object that
+holds the settings.
+
+The host reads the slot list, then adds any entry that was set on its own object by hand, the same way as
+``FUN`TRANSFORMS``. It finds an entry by matching the last part of its attribute name:
+
+```text
+FUN`SYSTEMS: setunion(v(SLOT`SYSTEMS),iter(lattr(%!/SYSTEM`*),%!/%i0),,keep)
+FUN`SYSTEM`ITEM: first(iter(u(%!/FUN`SYSTEMS),if(strmatch(last(%i0,`),%0),%i0)))
+```
+
+On a running game:
+
+```text
+> think u(#13/FUN`SYSTEM`ITEM,scene)
+#13:1796801494008/SYSTEM`SCENE
+```
+
+`u()` runs the entry it found, so the host gets the object without knowing which package sent it:
+
+```text
+> think u(u(#13/FUN`SYSTEM`ITEM,scene))
+#15:1796801494222
+```
+
+When two entries have the same name, the one that comes first in the slot wins. The admin decides that
+order.
+
+### Several entries from one package
+
+A package can fill a slot only once. When it has several entries, it fills the slot with one
+attribute and puts its entries in leaves under it. chargen-help adds lines to three of chargen's messages:
+
+```yaml
+contributes:
+  - slot: chargen/hints
+    object: message_hints
+    attribute: HINT`CHARGEN-HELP
+objects:
+  - ref: message_hints
+    target: "{{chargen/chargen}}"
+    attributes:
+      HINT`CHARGEN-HELP: |-
+        chargen-help's entries for chargen/hints, one leaf each.
+      HINT`CHARGEN-HELP`COMMANDS: |-
+        +help app lists the commands.
+      HINT`CHARGEN-HELP`FORM: |-
+        +help app form has the rest.
+      HINT`CHARGEN-HELP`OPTIONS: |-
+        +help app form lists them.
+```
+
+The host reads an entry's leaves when it has any, and the entry itself when it has none. chargen's
+``FUN`HINT`` gets a message's name as `%0`, and adds every line that has that name:
+
+```text
+FUN`HINT: iter(setunion(v(SLOT`HINTS),iter(lattr(%!/HINT`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%b[u(%i0,%1,%2)]),%b,),%b,)
+```
+
+### Entries on the package's own object
+
+An entry does not have to be on the host's object. A package that adds `+help` topics to another
+package keeps them on an object of its own. It then fills that package's `<package>/topics` slot with an
+attribute whose value is the object. highlights adds `+help scene highlights` this way:
+
+```yaml
+contributes:
+  - slot: scene/topics
+    object: highlights_help
+    attribute: TOPICS
+objects:
+  - ref: highlights_help
+    type: thing
+    name: "Highlights help"
+    attributes:
+      HELP: |-
+        The +help topics highlights adds to scene's.
+      TOPICS: |-
+        {{highlights_help}}
+      HELP`SCENE`HIGHLIGHTS: |-
+        A pose you liked can be one of your favourites. ...
+```
+
 ## See a slot
 
 `@package/slots` lists every slot and who fills it. `@package/slot <package>/<slot>` shows one:
