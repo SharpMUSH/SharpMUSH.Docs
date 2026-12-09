@@ -20,7 +20,9 @@ categories and the page itself require; see [wiki permissions](/reference/sharpm
 says why.
 
 Asking about another player needs `wiki.admin`. A page you may not read, or a
-draft, returns #-1 NO SUCH WIKI PAGE, as [WIKI()](/reference/sharpmush-help/wiki-function/#wiki) does.
+draft, returns #-1 NO SUCH WIKI PAGE, as [WIKI()](/reference/sharpmush-help/wiki-function/#wiki) does. A listed private page
+you are not a member of, but may otherwise read, returns 0 for `read`: you see its title, never its
+text. See [wiki listed pages](/reference/sharpmush-help/wiki-administration/#listed-private-pages).
 
 ### Example
 

@@ -16,8 +16,9 @@ Returns a space-separated list of page references whose title or content
 contains *&lt;text&gt;* (case-insensitive), in any locale the page has been
 translated into. `*` and `?` in *&lt;text&gt;* are wildcards, matched anywhere in the
 title or content: `wikisearch(home*)` finds what `wikisearch(home)` does. Each page appears once however many of its locales matched.
-Unpublished pages and unpublished translations are never returned. Limited to
-the first 100 matches.
+Unpublished pages and unpublished translations are never returned. A listed
+private page matches by its title only, unless you are one of its members.
+Limited to the first 100 matches.
 
 ### Example
 

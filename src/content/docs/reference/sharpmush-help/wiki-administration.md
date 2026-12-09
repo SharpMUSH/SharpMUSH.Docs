@@ -14,7 +14,8 @@ description: "SharpMUSH documentation for Wiki Administration"
     {"id": "permissions", "heading": "Wiki permissions", "lookup": "wiki permissions", "aliases": ["WIKI-PERMISSIONS"]},
     {"id": "combining", "heading": "How requirements combine", "lookup": "wiki requirements combined"},
     {"id": "requirements", "heading": "Wiki requirements", "lookup": "wiki requirements", "aliases": ["@WIKI/REQUIRE", "@WIKI/ACCESS"]},
-    {"id": "private-pages", "heading": "Private pages", "lookup": "wiki private pages", "aliases": ["@WIKI/MEMBER", "@WIKI/PRIVATE", "@WIKI/PUBLIC", "WIKI-MEMBERS"]}
+    {"id": "private-pages", "heading": "Private pages", "lookup": "wiki private pages", "aliases": ["@WIKI/MEMBER", "@WIKI/PRIVATE", "@WIKI/PUBLIC", "WIKI-MEMBERS"]},
+    {"id": "listed-pages", "heading": "Listed private pages", "lookup": "wiki listed pages", "since": "unreleased", "aliases": ["@WIKI/LISTED"]}
   ],
   "redirects": {"wiki administration commands": "wiki administration"}
 }
@@ -33,6 +34,7 @@ Deleting needs `wiki.delete` and whatever the page requires to edit and delete i
 - [wiki requirements combined](/reference/sharpmush-help/wiki-administration/#how-requirements-combine): how requirements add up
 - [wiki requirements](/reference/sharpmush-help/wiki-administration/#wiki-requirements): setting and checking requirements
 - [wiki private pages](/reference/sharpmush-help/wiki-administration/#private-pages): pages only their members read
+- [wiki listed pages](/reference/sharpmush-help/wiki-administration/#listed-private-pages): private pages whose title everyone sees
 
 ### Revision history
 
@@ -117,7 +119,7 @@ A private page is read only by its members and `wiki.admin` holders; to anyone e
 
 `/create/private` makes you the page's lead. `@wiki/member <page>` lists the members; `=<who>/<level>` lets someone in or changes their level, and `=<who>` takes them out. Only a lead does these, and the page always keeps one character as its lead. Only `wiki.admin` makes a public page private. Someone who may not see a private page is told only that its title is taken.
 
-`@wiki/public <page>` makes a private page public again: every member is taken out at once, and what the page requires to read or edit it stays. A lead of the page or a `wiki.admin` holder does it.
+`@wiki/public <page>` makes a private page public again: every member is taken out at once, and what the page requires to read or edit it stays. A lead of the page or a `wiki.admin` holder does it. A private page can also show its title to everyone; see [wiki listed pages](/reference/sharpmush-help/wiki-administration/#listed-private-pages).
 
 ```sharp
 > @wiki/member Harbour Fire=Ines/contributor
@@ -131,6 +133,40 @@ Output: one line. The `casefiles` package builds its case files on private pages
 
 - [WIKIMEMBERS()](/reference/sharpmush-help/wikimembers-function/#wikimembers)
 - [WIKIMEMBER()](/reference/sharpmush-help/wikimember-function/#wikimember)
+
+</nav>
+
+
+### Listed private pages
+
+<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+
+
+- `@wiki/listed <page>=on`
+- `@wiki/listed <page>=off`
+
+A listed private page shows its title to everyone who can read the wiki, so players know it exists. Only its members and `wiki.admin` holders read it. A private page is unlisted until a lead of the page or a `wiki.admin` holder lists it, and `@wiki/public` unlists it. Listing lifts only the members rule: a reader who lacks what the page's namespace or categories require still sees nothing of it.
+
+Anyone else, signed in or not, sees only the title:
+
+- in `@wiki/list`, `@wiki/category`, title search, and on the web, marked `(locked)` in game and with a lock on the web;
+- in `wikilist()`, `wikicategory()` and `wikisearch()`, which find it by title only, never by its text;
+- as a locked link, not a red one, where another page links to it.
+
+They never get its text, facts, history or revisions, and `wikiaccess(<page>, read)` stays 0. Opening it says it is restricted to its members. `@wiki/member <page>` and `@wiki/access <page>` say whether it is listed. Recent changes, the sitemap and link previews leave it out.
+
+```sharp
+> @wiki/listed Lost Throne=on
+WIKI: 'Lost Throne' is listed: anyone who can read the wiki sees its title, and only its members read it.
+```
+
+Output: one line.
+
+<nav class="help-see-also help-see-also-names" aria-label="See also">
+<span class="help-see-also-label">See Also</span>
+
+- [wiki private pages](/reference/sharpmush-help/wiki-administration/#private-pages)
+- [WIKIACCESS()](/reference/sharpmush-help/wikiaccess-function/#wikiaccess)
 
 </nav>
 

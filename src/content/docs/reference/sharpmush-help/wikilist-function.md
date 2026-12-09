@@ -19,7 +19,8 @@ to one namespace. Main-namespace pages appear as their slug; other pages as
 
 A page reference is its canonical slug, which does not change between locales,
 so this list is the same whatever your `LOCALE` is. Pass a reference from it to
-[WIKI()](/reference/sharpmush-help/wiki-function/#wiki) with a locale to read that page's translation.
+[WIKI()](/reference/sharpmush-help/wiki-function/#wiki) with a locale to read that page's translation. Listed private pages
+are in it too, though only their members read them.
 
 ### Example
 
