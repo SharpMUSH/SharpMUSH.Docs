@@ -78,6 +78,12 @@ PACKAGE: scene/card runs scene-availability, then casefiles-scene, then card-sea
 > think u(#15/FUN`TRANSFORMS,CARD)
 #15:1796801494222/TRANSFORM`CARD`AVAILABILITY #15:1796801494222/TRANSFORM`CARD`CASEFILES #15:1796801494222/TRANSFORM`CARD`STAMP
 ```
+The examples below use the first order again:
+
+```text
+> @package/slot/order scene/card=casefiles-scene
+PACKAGE: scene/card runs casefiles-scene, then scene-availability, then card-seal.
+```
 
 ### Steps set by hand
 
@@ -93,6 +99,13 @@ Scene Logger/TRANSFORM`CARD`NOTE - Set.
 The card body.
 Sealed by the watch.
 Staff note: logs are kept for a year.
+```
+
+Clearing the attribute takes the step out again:
+
+```text
+> &TRANSFORM`CARD`NOTE #15
+Scene Logger/TRANSFORM`CARD`NOTE - Cleared.
 ```
 
 A contribution that sets its attribute on the host also matches ``TRANSFORM`CARD`*``, so `lattr()`

@@ -14,7 +14,8 @@ attributes; uninstalling it removes them, and the point carries on with whatever
 
 <Aside>
 Between packages, declare the point as a [slot](/guides/package-slots/): the package manager then
-checks every package that fills it, keeps them in the order the admin sets, and shows who runs where.
+checks every package that fills it, runs each after the packages it depends on and the rest in the
+order the admin sets, and shows who runs where.
 </Aside>
 
 This page covers:
