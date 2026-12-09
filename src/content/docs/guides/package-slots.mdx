@@ -1,0 +1,182 @@
+---
+title: Package Slots
+description: Declare a slot in your package, fill another package's slot, and run a slot's list in the recommended way.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A **slot** is a named place in one package where other packages' code runs. The package that owns
+the place, the **host**, declares the slot in its `package.yaml`. Other packages **fill** it with
+an attribute of their own. The package manager keeps the list of what fills each slot, in order, in
+an attribute on the host. The host's softcode reads that list and runs it.
+
+A slot is named `<package>/<slot>`, such as `scene/card`.
+
+![The host package's slots: names SLOT`CARD and contributing packages' contributes: names scene/card. Both go to the package manager, which writes SLOT`CARD in order. Host softcode runs the list with chain(). Staff may also set a TRANSFORM`CARD attribute by hand, which runs after the slot's list](../../../assets/guide/package-slots.svg)
+
+The examples on this page are the scene card, from the bundled `scene` package. `+scene/info`
+shows a scene's card, and other packages add to it.
+
+## Declare a slot
+
+The host lists the slot under `slots:` (package format 1.28):
+
+```yaml
+slots:
+  - name: card
+    kind: pipeline
+    since: 1.31.0
+    object: logger
+    attribute: SLOT`CARD
+    description: "The body of a scene's card (+scene <id>). %0 the body so far, %1 the scene; returns the body."
+```
+
+- `kind: pipeline` means each filler gets the result of the one before it.
+- `since` is the host version that added the slot. A package that fills it needs at least that version.
+- `object` and `attribute` say where the package manager keeps the list. Nothing else writes that attribute.
+- `description` is the contract: what each filler gets as `%0`, `%1` and so on, and what it returns.
+
+## Run the slot: the recommended form
+
+The host needs two attributes on the slot's object. Put them in the same `package.yaml`:
+
+```yaml
+FUN`TRANSFORMS: |-
+  setunion(v(SLOT`%0),iter(lattr(%!/TRANSFORM`%0`*),%!/%i0),,keep)
+FUN`FILTER: |-
+  chain(u(%!/FUN`TRANSFORMS,%0),%1,%2,%3)
+```
+
+Then call ``FUN`FILTER`` where the value is built, naming the point and the value:
+
+```text
+@pemit %#=box(u(%!/FUN`FILTER,CARD,<the card body>,<scene>),...)
+```
+
+That is all a host writes. The rest of this section is how it works.
+
+### What the package manager writes
+
+On every install, update, rollback and uninstall, the package manager writes the slot's list into
+``SLOT`CARD``. Each word is `objid/ATTRIBUTE`, the form `chain()` takes:
+
+```text
+> think u(#15/FUN`TRANSFORMS,CARD)
+#15:1796801494222/TRANSFORM`CARD`CASEFILES #15:1796801494222/TRANSFORM`CARD`AVAILABILITY #15:1796801494222/TRANSFORM`CARD`STAMP
+```
+
+The order is decided like this:
+
+- A filler always runs after the fillers it depends on.
+- The admin puts the rest in order with `@package/slot/order` or the Slots tab under Admin → Packages.
+- A new filler goes last.
+- An update or rollback keeps the order.
+
+```text
+> @package/slot/order scene/card=scene-availability
+PACKAGE: scene/card runs scene-availability, then casefiles-scene, then card-seal.
+> think u(#15/FUN`TRANSFORMS,CARD)
+#15:1796801494222/TRANSFORM`CARD`AVAILABILITY #15:1796801494222/TRANSFORM`CARD`CASEFILES #15:1796801494222/TRANSFORM`CARD`STAMP
+```
+
+### Steps set by hand
+
+Not every game's softcode is a package. Staff can set a step on the host by hand, as
+``TRANSFORM`<point>`<name>``. ``FUN`TRANSFORMS`` adds those after the slot's list, in name order:
+
+```text
+> &TRANSFORM`CARD`NOTE #15=%0%rStaff note: logs are kept for a year.
+Scene Logger/TRANSFORM`CARD`NOTE - Set.
+> think u(#15/FUN`TRANSFORMS,CARD)
+#15:1796801494222/TRANSFORM`CARD`CASEFILES #15:1796801494222/TRANSFORM`CARD`AVAILABILITY #15:1796801494222/TRANSFORM`CARD`STAMP #15/TRANSFORM`CARD`NOTE
+> think chain(u(#15/FUN`TRANSFORMS,CARD),The card body.,1)
+The card body.
+Sealed by the watch.
+Staff note: logs are kept for a year.
+```
+
+A contribution that sets its attribute on the host also matches ``TRANSFORM`CARD`*``, so `lattr()`
+lists it a second time. The sort type `keep` handles that:
+
+- `setunion()` keeps each item where it first appears, instead of sorting the list.
+- It also treats a dbref and an objid of the same object as one item, so ``#15/TRANSFORM`CARD`STAMP``
+  matches ``#15:1796801494222/TRANSFORM`CARD`STAMP``.
+
+The slot's list stays first, in the admin's order, and each step runs once.
+
+### An empty slot
+
+With nothing in the slot and nothing set by hand, ``FUN`TRANSFORMS`` is empty, and `chain()` returns
+the value it was given:
+
+```text
+> think chain(u(#15/FUN`TRANSFORMS,NOTHING),Unchanged.,1)
+Unchanged.
+```
+
+### When each filler runs on its own
+
+A pipeline hands each result to the next filler. To run each filler on its own and keep every
+answer, as a list does, use `iter()` and `u()` over the same list:
+
+```text
+> think iter(u(#15/FUN`TRANSFORMS,CARD),u(%i0,X,1),,|)
+X|X|X
+Sealed by the watch.
+```
+
+Each filler got `X`; card-seal's answer has a second line, the one it adds.
+
+## Fill a slot
+
+A contributing package names the slot and the attribute that fills it under `contributes:`, and
+ships that attribute like any other. This one adds a line to the scene card:
+
+```yaml
+format: "1.28"
+depends:
+  - package: scene
+    version: ">=1.31"
+contributes:
+  - slot: scene/card
+    object: stamp
+    attribute: TRANSFORM`CARD`STAMP
+objects:
+  - ref: stamp
+    target: "{{scene/logger}}"
+    attributes:
+      TRANSFORM`CARD`STAMP: |-
+        %0%r[ansi(h,Sealed by the watch.)]
+```
+
+- The attribute does what the slot's `description` says: it gets the card body as `%0` and the scene
+  as `%1`, and returns the body with one line added.
+- `target: "{{scene/logger}}"` puts the attribute on the host's object, so it runs there.
+- Filling `scene/card` needs `scene` 1.31.0 or later, the slot's `since`, even where `depends:` does
+  not say so. The install is refused if the slot is not there.
+
+## See a slot
+
+`@package/slots` lists every slot and who fills it. `@package/slot <package>/<slot>` shows one:
+
+```text
+> @package/slot scene/card
+═╡ scene/card ╞═══════════════════════════════════════════════════════════════
+Kind:    pipeline
+Kept in: #15:1796801494222/SLOT`CARD
+Since:   scene 1.31.0
+About:   The body of a scene's card (+scene <id>). %0 the body so far, %1 the
+         scene; returns the body.
+#  Package                            Runs
+──────────────────────────────────────────────────────────────────────────────
+1  casefiles-scene                    scene_card/TRANSFORM`CARD`CASEFILES
+2  scene-availability                 scene_card/TRANSFORM`CARD`AVAILABILITY
+3  card-seal (needs casefiles-scene)  stamp/TRANSFORM`CARD`STAMP
+══════════════════════════════════════════════════════════════════════════════
+```
+
+<Aside>
+The package manager only writes the slot's attribute. Running the list is the host's own softcode,
+so a host can run it however its slot's kind needs. [Extension Points](/guides/extension-points/)
+covers the same pattern without packages.
+</Aside>

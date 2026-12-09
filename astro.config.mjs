@@ -128,6 +128,7 @@ export default defineConfig({
                       { label: 'Named Arguments', slug: 'guides/named-arguments' },
                       { label: 'Events', slug: 'guides/events' },
                       { label: 'Extension Points', slug: 'guides/extension-points' },
+                      { label: 'Package Slots', slug: 'guides/package-slots' },
                       { label: 'Bridge Packages', slug: 'guides/bridge-packages' },
                       { label: 'Attribute Indexes', slug: 'guides/attribute-indexes' },
                       { label: 'Account Attributes and Attribute Keys', slug: 'guides/account-attributes' },
