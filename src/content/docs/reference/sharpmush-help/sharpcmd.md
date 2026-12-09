@@ -3,7 +3,7 @@ title: "Commands"
 description: "SharpMUSH documentation for Commands"
 ---
 
-Each of these 172 help topics has a page of its own.
+Each of these 171 help topics has a page of its own.
 
 <ul class="help-topic-index">
 <li><a class="help-topic-moved" id="-attributes" href="/reference/sharpmush-help/attributes-command/">@-attributes</a></li>
@@ -91,7 +91,6 @@ Each of these 172 help topics has a page of its own.
 <li><a class="help-topic-moved" id="nspemit" href="/reference/sharpmush-help/nspemit-command/">@nspemit</a> <span class="help-topic-aliases">(also <a class="help-topic-moved" id="nsemit" href="/reference/sharpmush-help/nspemit-command/"><code>@nsemit</code></a>, <a class="help-topic-moved" id="nslemit" href="/reference/sharpmush-help/nspemit-command/"><code>@nslemit</code></a>, <a class="help-topic-moved" id="nsremit" href="/reference/sharpmush-help/nspemit-command/"><code>@nsremit</code></a>, <a class="help-topic-moved" id="nszemit" href="/reference/sharpmush-help/nspemit-command/"><code>@nszemit</code></a>, <a class="help-topic-moved" id="nsoemit" href="/reference/sharpmush-help/nspemit-command/"><code>@nsoemit</code></a>, <a class="help-topic-moved" id="nsprompt" href="/reference/sharpmush-help/nspemit-command/"><code>@nsprompt</code></a>)</span></li>
 <li><a class="help-topic-moved" id="open" href="/reference/sharpmush-help/open-command/">@open</a></li>
 <li><a class="help-topic-moved" id="parent" href="/reference/sharpmush-help/parent-command/">@parent</a></li>
-<li><a class="help-topic-moved" id="package" href="/reference/sharpmush-help/package-command/">@package</a></li>
 <li><a class="help-topic-moved" id="password" href="/reference/sharpmush-help/password-command/">@password</a></li>
 <li><a class="help-topic-moved" id="receive" href="/reference/sharpmush-help/receive-command/">@receive</a> <span class="help-topic-aliases">(also <a class="help-topic-moved" id="oreceive" href="/reference/sharpmush-help/receive-command/"><code>@oreceive</code></a>, <a class="help-topic-moved" id="areceive" href="/reference/sharpmush-help/receive-command/"><code>@areceive</code></a>)</span></li>
 <li><a class="help-topic-moved" id="give" href="/reference/sharpmush-help/give-command/">@give</a> <span class="help-topic-aliases">(also <a class="help-topic-moved" id="ogive" href="/reference/sharpmush-help/give-command/"><code>@ogive</code></a>, <a class="help-topic-moved" id="agive" href="/reference/sharpmush-help/give-command/"><code>@agive</code></a>)</span></li>

@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-08T22:43:47.319Z",
+    "generatedAt": "2026-12-09T00:41:23.620Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -281,6 +281,7 @@
       "oob-command.md",
       "oob-function.md",
       "ooc-command.md",
+      "package-command.md",
       "page-functions.md",
       "page.md",
       "pageformat-command.md",
@@ -781,6 +782,7 @@
     "@OOB": "oob-command",
     "OOB()": "oob-function",
     "OOC": "ooc-command",
+    "@PACKAGE": "package-command",
     "PAGE FUNCTIONS": "page-functions",
     "PAGE": "page",
     "@PAGEFORMAT": "pageformat-command",
@@ -1056,7 +1058,6 @@
     "@NSPROMPT": "sharpcmd",
     "@OPEN": "sharpcmd",
     "@PARENT": "sharpcmd",
-    "@PACKAGE": "sharpcmd",
     "@PASSWORD": "sharpcmd",
     "@RECEIVE": "sharpcmd",
     "@ORECEIVE": "sharpcmd",
@@ -3806,6 +3807,12 @@
         "normalized": "OOC"
       }
     ],
+    "package-command": [
+      {
+        "original": "@package",
+        "normalized": "@PACKAGE"
+      }
+    ],
     "page-functions": [
       {
         "original": "Page Functions",
@@ -5102,10 +5109,6 @@
       {
         "original": "@parent",
         "normalized": "@PARENT"
-      },
-      {
-        "original": "@package",
-        "normalized": "@PACKAGE"
       },
       {
         "original": "@password",
