@@ -14,7 +14,7 @@ and nobody can see how many people did.
 |---|---|---|
 | A player | favourite a pose, or take it back | [Favouriting a pose](#favouriting-a-pose) |
 | A player | read the highlights or your favourites | [Reading the highlights](#reading-the-highlights) |
-| A player | use the website | [On the website](#on-the-website) |
+| A player | use the website, or the star beside a pose | [On the website](#on-the-website) |
 | Staff | install it, change how far back it reaches | [Running Highlights](#running-highlights) |
 
 In the game, `+help scene highlights` has the same commands in short form. Highlights need
@@ -128,6 +128,24 @@ list, the latest first:
 ![Your favourites on the website](../../../assets/guide/highlights-portal-mine.webp)
 
 A visitor who is not signed in can read the highlights from public scenes, with no buttons.
+
+### On a scene's page
+
+On a scene's page and in the story beside the Play terminal, each pose by another player has a
+star by its time. An empty star means the pose is not one of your favourites. Pressing it makes
+the pose one, and the star fills in. Pressing a filled star takes the pose back out:
+
+![A scene's story with a filled star on a favourited pose and an empty star on another](../../../assets/guide/highlights-scene-star.webp)
+
+Your own poses have no star unless staff turn on `own-poses`. A pose that was deleted has no
+star unless it is already one of your favourites, so you can still take it back. When the game
+refuses a press, the star stays as it was and the reason shows above the story:
+
+![The story with "Pose 4 was deleted." above it, after pressing the star on a pose deleted a moment before](../../../assets/guide/highlights-scene-star-refused.webp)
+
+The star comes from the scene package's `scene/pose-actions` slot, which highlights fills. Without
+highlights installed, a scene's poses have no star. See
+[Buttons beside each pose](/guides/package-slots/#buttons-beside-each-pose).
 
 ## Running Highlights
 
