@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="system-ui,sans-serif" font-size="14">
+  <rect width="760" height="300" rx="12" style="fill:var(--dg-canvas)"/>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--dg-muted)"/></marker>
+  </defs>
+  <text x="30" y="36" font-weight="600" style="fill:var(--dg-text)">Who writes each part of a slot</text>
+  <g stroke-width="1.5" style="fill:var(--dg-card);stroke:var(--dg-muted)">
+    <rect x="30" y="60" width="200" height="56" rx="8"/>
+    <rect x="30" y="140" width="200" height="56" rx="8"/>
+    <rect x="290" y="100" width="200" height="56" rx="8"/>
+    <rect x="550" y="100" width="180" height="56" rx="8"/>
+    <rect x="260" y="210" width="260" height="56" rx="8"/>
+  </g>
+  <g text-anchor="middle" style="fill:var(--dg-text)">
+    <text x="130" y="84">Host package</text>
+    <text x="130" y="104" font-size="12">slots: names SLOT`CARD</text>
+    <text x="130" y="164">Contributing packages</text>
+    <text x="130" y="184" font-size="12">contributes: scene/card</text>
+    <text x="390" y="124">Package manager</text>
+    <text x="390" y="144" font-size="12">writes SLOT`CARD, in order</text>
+    <text x="640" y="124">Host softcode</text>
+    <text x="640" y="144" font-size="12">chain() runs the list</text>
+    <text x="390" y="234">Staff (optional)</text>
+    <text x="390" y="254" font-size="12">set TRANSFORM`CARD`&lt;name&gt; by hand</text>
+  </g>
+  <g stroke-width="1.5" fill="none" marker-end="url(#b)" style="stroke:var(--dg-muted)">
+    <path d="M230 92 L286 118"/>
+    <path d="M230 166 L286 140"/>
+    <path d="M490 128 L546 128"/>
+    <path d="M520 236 L600 236 L620 160"/>
+  </g>
+  <text x="560" y="196" font-size="12" style="fill:var(--dg-text)">after the slot's list</text>
+</svg>
