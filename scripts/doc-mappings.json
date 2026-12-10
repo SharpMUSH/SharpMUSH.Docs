@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-10T03:30:19.090Z",
+    "generatedAt": "2026-12-10T06:38:29.337Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -488,7 +488,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1594
+    "totalMappings": 1595
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -783,6 +783,7 @@
     "OOB()": "oob-function",
     "OOC": "ooc-command",
     "@PACKAGE": "package-command",
+    "PACKAGE RUNS": "package-command",
     "PAGE FUNCTIONS": "page-functions",
     "PAGE": "page",
     "@PAGEFORMAT": "pageformat-command",
@@ -3811,6 +3812,10 @@
       {
         "original": "@package",
         "normalized": "@PACKAGE"
+      },
+      {
+        "original": "Package              Runs",
+        "normalized": "PACKAGE RUNS"
       }
     ],
     "page-functions": [
