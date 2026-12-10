@@ -15,19 +15,19 @@ description: "SharpMUSH documentation for @package"
       "id": "package-listing",
       "heading": "Listing installed packages",
       "lookup": "@package list",
-      "since": "unreleased"
+      "since": "1.2.0"
     },
     {
       "id": "package-slots",
       "heading": "Slots",
       "lookup": "@package slots",
-      "since": "unreleased"
+      "since": "1.2.0"
     },
     {
       "id": "package-slot-order",
       "heading": "Slot order",
       "lookup": "@package slot order",
-      "since": "unreleased"
+      "since": "1.2.0"
     },
     {
       "id": "package-export",
@@ -57,7 +57,7 @@ description: "SharpMUSH documentation for @package"
 
 ### Listing installed packages
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.2.0</p>
 
 
 `@package/list`<br>
@@ -75,7 +75,7 @@ A package that names no author or license shows `-` in the list and `not named` 
 
 ### Slots
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.2.0</p>
 
 
 `@package/slots [<package-id>]`<br>
@@ -106,7 +106,7 @@ Kept in: #12:1765200000/SLOT`CARD
 
 ### Slot order
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.2.0</p>
 
 
 `@package/slot/order <package-id>/<slot>=<package-id> [<package-id> ...]`
