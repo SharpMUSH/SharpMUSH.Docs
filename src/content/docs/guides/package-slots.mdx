@@ -255,6 +255,75 @@ objects:
         A pose you liked can be one of your favourites. ...
 ```
 
+## Buttons beside each pose
+
+A slot can also be read by the portal. The scene package's `scene/pose-actions` slot lists the
+buttons other packages put beside each pose of a scene's story, on a scene's page and beside the
+Play terminal. highlights puts its favourite star there. The portal knows no package by name: it
+draws one button for each entry in the slot, in the slot's order, and none when there are no actions.
+
+An entry is an ``ACTION`<KEY>`` attribute holding JSON. highlights fills the slot like this:
+
+```yaml
+contributes:
+  - slot: scene/pose-actions
+    object: favourites
+    attribute: ACTION`FAVOURITE
+objects:
+  - ref: favourites
+    target: "{{scene/logger}}"
+    attributes:
+      ACTION`FAVOURITE: |-
+        {"label":"Favourite this pose","on_label":"Take this pose out of your favourites","icon":"star","off_icon":"star_border","state":"http/highlights/scene","toggle":"http/highlights/toggle"}
+```
+
+| Field | What it does |
+|---|---|
+| `label` | What the button says while the action is off, read out by screen readers and shown as its tooltip. Required |
+| `on_label` | What it says while the action is on; without it, `label` |
+| `icon` | A [Material icon](https://fonts.google.com/icons) name, shown filled while the action is on |
+| `off_icon` | The icon while the action is off; without it, `icon` drawn outlined |
+| `state` | A route on the game's HTTP handler, starting `http/`, that says which poses of a scene the action is on. Required |
+| `toggle` | A route on the game's HTTP handler that turns the action on or off for one pose. Required |
+
+The two routes belong to the package, and the portal calls them as the reader's character. `state`
+gets `?scene=<id>` and answers what the reader may do, whether the button goes on the reader's own
+poses too, and the poses the action is on:
+
+```text
+GET /http/highlights/scene?scene=1
+{"may":true,"own":false,"on":["2"]}
+```
+
+`toggle` gets the pose and whether to turn the action on, and answers whether it did. A refusal
+gives its reason, and the portal shows it over the story:
+
+```text
+POST /http/highlights/toggle   {"pose":"4","on":true}
+{"ok":false,"errors":{"_global":"Pose 4 was deleted."}}
+```
+
+A pose gets the button when `may` is true, the pose is still in the log, and it is not the reader's
+own unless `own` is true. A button that is already on always shows, so it can be turned off.
+
+`GET /api/scenes/pose-actions` lists the actions the portal will draw. An ``ACTION`` attribute that
+does not read is left out and listed under `problems` with the reason:
+
+```json
+{
+  "actions": [
+    {"key": "favourite", "label": "Favourite this pose", "onLabel": "Take this pose out of your favourites",
+     "icon": "star", "offIcon": "star_border", "state": "http/highlights/scene", "toggle": "http/highlights/toggle"}
+  ],
+  "problems": [
+    {"key": "pin", "reason": "state and toggle must be routes on the game's HTTP handler, such as http/highlights/scene"}
+  ]
+}
+```
+
+As with the other slots, an ``ACTION`<KEY>`` set on the Scene Logger by hand is drawn after the slot's
+entries.
+
 ## See a slot
 
 `@package/slots` lists every slot and who fills it. `@package/slot <package>/<slot>` shows one:
