@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import netlify from '@astrojs/netlify';
+import { unified } from '@astrojs/markdown-remark';
 import remarkInlineDiagrams from './scripts/remark-inline-diagrams.js';
 
 // https://astro.build/config
@@ -12,7 +13,7 @@ export default defineConfig({
     '/reference/sharpmush-help/sharppueb': '/reference/sharpmush-help/sharpmedia',
   },
   markdown: {
-      remarkPlugins: [remarkInlineDiagrams],
+      processor: unified({ remarkPlugins: [remarkInlineDiagrams] }),
   },
   integrations: [
       starlight({
@@ -254,7 +255,7 @@ export default defineConfig({
                     {
                       label: 'SharpMUSH Helpfiles',
                       collapsed: true,
-                      autogenerate: { directory: 'reference/sharpmush-help' },
+                      items: [{ autogenerate: { directory: 'reference/sharpmush-help' } }],
                     },
                   ]
               },
