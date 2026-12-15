@@ -1,6 +1,6 @@
 ---
-title: Application, Plugin, UI, Theme and Layout Packages
-description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages, portal layout packages and wiki packages.
+title: Application, Plugin, UI, Theme and Layout Style Packages
+description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages, portal layout style packages and wiki packages.
 ---
 
 Most packages are softcode packages, described in [Package Format](/reference/package-format).
@@ -221,11 +221,11 @@ Some changes wait for an administrator:
 
 [Theme packages](/guides/portal-themes#themes-from-packages) in the themes guide covers writing one.
 
-## Layout packages
+## Layout style packages
 
-A **layout** package (`kind: layout`, format 1.29) installs [portal layout styles](/guides/portal-layout-styles):
+A **layout style** package (`kind: layout_style`, format 1.29) installs [portal layout styles](/guides/portal-layout-styles):
 where the portal puts its menus, pages and game. Like a theme package it owns no objects and changes nothing in the
-game, so it carries `layouts:` and the common keys only; `objects:`, `configure:`, `settings:`, `roles:`,
+game, so it carries `layout_styles:` and the common keys only; `objects:`, `configure:`, `settings:`, `roles:`,
 `permissions:`, `themes:` and the other softcode keys are refused.
 
 ```yaml
@@ -233,10 +233,10 @@ format: "1.29"
 package: layout-gazette
 title: Gazette
 version: 1.0.0
-kind: layout
+kind: layout_style
 category: Themes
 
-layouts:                          # required for kind: layout, 1 to 20 layout styles, not allowed otherwise
+layout_styles:                    # required for kind: layout_style, 1 to 20 layout styles, not allowed otherwise
   - id: gazette                   # required: lower-case letters, digits and hyphens
     name: Gazette                 # required: up to 40 characters
     shell: masthead               # required: rail, masthead, codex or console
@@ -263,7 +263,7 @@ its shell and what applying does to it.
 - A version that drops the game's default layout style is blocked until another one is made the default.
 - Uninstalling is refused while one of the package's layout styles is the game's default. A forced uninstall puts
   Rail back as the default.
-- A layout package has no rollback; apply the version you want instead.
+- A layout style package has no rollback; apply the version you want instead.
 
 ## Wiki packages
 

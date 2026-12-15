@@ -9,7 +9,7 @@ This is the reference for `package.yaml`, the file that describes a SharpMUSH pa
 packages are and how to install them, start with [Softcode Packages](/guides/packages).
 [Package Declarations](/reference/package-declarations) covers the roles, settings, wiki pages,
 attribute entries and other blocks a package brings beside its objects, and
-[Application, Plugin, UI, Theme and Layout Packages](/reference/package-kinds) the other kinds of package.
+[Application, Plugin, UI, Theme and Layout Style Packages](/reference/package-kinds) the other kinds of package.
 
 A package is a folder with a `package.yaml` in it. The file describes **the result you want**, not a
 script: there is no ordering, no `@create` lines, and **no dbrefs**. Objects are named with
@@ -134,7 +134,7 @@ commands:                       # optional (1.24): commands the package adds
 
 The sections below cover the manifest itself. The blocks from `categories:` on, `commands:` among them, are in
 [Package Declarations](/reference/package-declarations), and `kind:`, `application:`, `binaries:` and `themes:` in
-[Application, Plugin, UI, Theme and Layout Packages](/reference/package-kinds).
+[Application, Plugin, UI, Theme and Layout Style Packages](/reference/package-kinds).
 
 ## Format versions
 
@@ -173,7 +173,7 @@ format 1.29.
 | 1.26 | [Wiki packages](/reference/package-kinds#wiki-packages): `kind: wiki` and `pin_order:`; [a page's `private:`](/reference/package-declarations#private-pages-format-126); [`images:`](/reference/package-declarations#pictures-format-126) |
 | 1.27 | A private page's `listed:`, which shows its title to every reader |
 | 1.28 | [`slots:` and `contributes:`](/guides/package-slots); `styles:` and `global_styles:` for a package's portal CSS |
-| 1.29 | [Layout packages](/reference/package-kinds#layout-packages): `kind: layout` and `layouts:` |
+| 1.29 | [Layout style packages](/reference/package-kinds#layout-style-packages): `kind: layout_style` and `layout_styles:` |
 
 Write `"1.10"`, `"1.20"` and `"1.22"` in quotes, so YAML tools don't read them as 1.1 and 1.2.
 
