@@ -140,7 +140,7 @@ The sections below cover the manifest itself. The blocks from `categories:` on, 
 
 `format:` names the version of this format the manifest is written for. A server warns about a newer
 minor version and ignores the keys it doesn't know; it refuses a newer major version. This server reads
-format 1.26.
+format 1.29.
 
 | Format | Adds |
 |---|---|
@@ -171,6 +171,8 @@ format 1.26.
 | 1.24 | [`commands:`](/reference/package-declarations#commands-format-124) |
 | 1.25 | [An object's `privilege:`](#staff-level-format-125) |
 | 1.26 | [Wiki packages](/reference/package-kinds#wiki-packages): `kind: wiki` and `pin_order:`; [a page's `private:`](/reference/package-declarations#private-pages-format-126); [`images:`](/reference/package-declarations#pictures-format-126) |
+| 1.27 | A private page's `listed:`, which shows its title to every reader |
+| 1.28 | [`slots:` and `contributes:`](/guides/package-slots); `styles:` and `global_styles:` for a package's portal CSS |
 | 1.29 | [Layout packages](/reference/package-kinds#layout-packages): `kind: layout` and `layouts:` |
 
 Write `"1.10"`, `"1.20"` and `"1.22"` in quotes, so YAML tools don't read them as 1.1 and 1.2.
