@@ -113,6 +113,7 @@ export default defineConfig({
                       { label: 'Debugging Portal Applications', slug: 'guides/debugging-applications' },
                       { label: 'Character Galleries', slug: 'guides/galleries' },
                       { label: 'Portal Themes', slug: 'guides/portal-themes' },
+                      { label: 'Portal Layout Styles', slug: 'guides/portal-layout-styles' },
                       { label: 'Visual Layouts and Images', slug: 'guides/visual-layouts' },
                       { label: 'Cards, Tabs and Page Forms', slug: 'guides/page-forms' },
                       { label: 'Layout Themes', slug: 'guides/layout-themes' },

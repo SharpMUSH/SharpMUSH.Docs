@@ -1,10 +1,10 @@
 ---
-title: Application, Plugin, UI and Theme Packages
-description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages and wiki packages.
+title: Application, Plugin, UI, Theme and Layout Style Packages
+description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages, portal layout style packages and wiki packages.
 ---
 
 Most packages are softcode packages, described in [Package Format](/reference/package-format).
-`kind:` picks one of the other four described here.
+`kind:` picks one of the others described here.
 
 ## Application packages
 
@@ -220,6 +220,50 @@ Some changes wait for an administrator:
 - A theme package has no rollback; apply the version you want instead.
 
 [Theme packages](/guides/portal-themes#themes-from-packages) in the themes guide covers writing one.
+
+## Layout style packages
+
+A **layout style** package (`kind: layout_style`, format 1.29) installs [portal layout styles](/guides/portal-layout-styles):
+where the portal puts its menus, pages and game. Like a theme package it owns no objects and changes nothing in the
+game, so it carries `layout_styles:` and the common keys only; `objects:`, `configure:`, `settings:`, `roles:`,
+`permissions:`, `themes:` and the other softcode keys are refused.
+
+```yaml
+format: "1.29"
+package: layout-gazette
+title: Gazette
+version: 1.0.0
+kind: layout_style
+category: Themes
+
+layout_styles:                    # required for kind: layout_style, 1 to 20 layout styles, not allowed otherwise
+  - id: gazette                   # required: lower-case letters, digits and hyphens
+    name: Gazette                 # required: up to 40 characters
+    shell: masthead               # required: rail, masthead, codex or console
+    settings:                     # optional; left out: width full, front_page plain, section_menu open, footer off
+      width: wide                 # reading, wide or full
+      front_page: picture         # plain or picture
+      section_menu: open          # open or folded
+      footer: on                  # on or off
+    stylesheet: gazette.css       # optional: CSS used only while this layout style is in use
+```
+
+- **Shell.** A shell this server does not have is refused, naming it.
+- **Stylesheet.** A file in the package, at most 64 KiB of UTF-8, checked as a theme's stylesheet is: nothing may
+  load from another site.
+- **Ids and names.** A layout style's id and name must not be taken by a built-in layout style, the game's own or
+  another package's. The review screen shows each clash.
+
+Applying the package adds its layout styles to **Admin → Portal → Layout styles**, with a **From** tag naming the
+package. They are read-only there: **Duplicate** one to make the game's own copy. Staff choose whether one is the
+default and whether players may choose it. A new version replaces the package's layout styles; a layout style it
+drops is removed, and players who chose it get the game's default. The review screen lists each layout style with
+its shell and what applying does to it.
+
+- A version that drops the game's default layout style is blocked until another one is made the default.
+- Uninstalling is refused while one of the package's layout styles is the game's default. A forced uninstall puts
+  Rail back as the default.
+- A layout style package has no rollback; apply the version you want instead.
 
 ## Wiki packages
 

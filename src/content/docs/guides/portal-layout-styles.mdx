@@ -1,0 +1,96 @@
+---
+title: Portal Layout Styles
+description: Choose where the web portal puts its menus, pages and game, let players pick their own, and make layout styles of your own.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+A layout style decides where the web portal puts things: the site menu, a section's own menu, the page, and the
+game. A [portal theme](/guides/portal-themes) decides how those things look. The two are separate, so every theme
+works with every layout style.
+
+Staff choose the game's layout style at **Admin > Portal > Layout styles** (`/admin/layout-styles`), which needs the
+`layout.admin` permission. Players can pick their own under **Settings > Theme** when staff allow it.
+
+![The four built-in layout styles drawn small: Rail, Masthead, Codex and Console](../../../assets/guide/portal-layout-styles.svg)
+
+## The built-in layout styles
+
+| Layout style | Shell | What it places |
+|---|---|---|
+| **Rail** | Rail | An icon rail down the left, with a section's menu beside it. The page runs the full width. This is the default. |
+| **Masthead** | Masthead | The site menu across the top, like a website. A wide page in the middle and a site footer under it. |
+| **Codex** | Codex | The whole menu down the left, a reading-width page, and **On this page** on the right listing the page's headings. |
+| **Console** | Console | A thin strip across the top with the site menu, and the game docked along the bottom of every page but Play, ready to type into. Visitors, who have no character, see pages without it. Section menus start folded. |
+
+A **shell** is the frame a layout style is built on. There are four: Rail, Masthead, Codex and Console.
+
+Every layout style shows the same menu, arranged as staff set it under **Admin > Portal > Navigation**, with
+**Build & manage**, search, the language and your account beside it. A layout style places that menu; it adds no menu
+buttons of its own.
+Widgets on the dashboard are the same in every layout style too; which widgets show is set under
+**Admin > Portal > Layout**.
+
+## Choose the game's layout style
+
+<Steps>
+
+1. Open **Admin > Portal > Layout styles**.
+2. Press **Try it** on a layout style. The whole portal moves into it for you alone, so you can look at a few pages.
+   Press **Stop**, or leave the page, to go back.
+3. Press **Make default**. Every visitor, and every player who has not chosen their own, now sees it.
+
+</Steps>
+
+## Let players choose
+
+Tick **Players may choose it** on each layout style players may pick. The ticked ones show under
+**Settings > Theme > Layout style**, after **Game default**. A player's choice is kept on their account, so it
+follows them to every device.
+
+With none ticked, everyone gets the default and Settings shows no choice. If staff untick a layout style a player
+chose, that player gets the default and Settings tells them why; ticking it again brings their choice back. Deleting
+a layout style forgets every choice of it.
+
+## Make your own layout style
+
+Built-in layout styles can't be changed. To make your own, open the **⋮** menu on one and choose **Duplicate**.
+Then set:
+
+- **Name.** Up to 40 characters, not used by another layout style.
+- **Shell.** Rail, Masthead, Codex or Console.
+- **Page width.** **Reading** (a narrow column for text), **Wide**, or **Full** (edge to edge).
+- **Front page.** **Plain**, or **Big picture** for the game's picture across the top of the home page.
+- **Section menu.** **Open**, or **Folded** to start each section's menu folded to a strip. A player who folds or
+  opens one keeps their choice.
+- **Site footer.** On or off.
+- **Stylesheet.** Optional CSS, used only while this layout style is in use. It follows the same rules as a
+  [theme's stylesheet](/guides/portal-themes#write-your-own-css): it can't load anything from another site.
+  Colours come from the theme, so use the theme's colour variables rather than colours of your own.
+
+**Try it** shows the whole portal in your draft before you save it. **Save** keeps it.
+
+A layout style's stylesheet is applied with `data-layout` set to its id on the page's `<html>` element, so a rule
+can be limited to it:
+
+```css
+[data-layout="gazette"] .phosphor-masthead { border-bottom-width: 3px; }
+```
+
+<Aside type="caution">
+The default layout style can't be deleted. Make another one the default first.
+</Aside>
+
+## Phones and the multi-character client
+
+On a phone, every layout style uses the same top bar, slide-out menu and tab bar, so the portal stays easy to use
+with a thumb. Console has no tab bar on a phone, since the game is docked at the foot.
+
+The multi-character client (`/client`) always uses Rail, because its rail lists the characters you are playing.
+**Play** always runs the full width, and Console does not dock the game under Play itself.
+
+## Layout styles from packages
+
+A [layout style package](/reference/package-kinds#layout-style-packages) installs layout styles. They carry a **From** tag
+naming the package and are read-only: **Duplicate** one to make your own copy. Staff still choose whether one is the
+default and whether players may choose it.
