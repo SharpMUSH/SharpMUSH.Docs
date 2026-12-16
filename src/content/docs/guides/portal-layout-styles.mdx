@@ -12,7 +12,7 @@ works with every layout style.
 Staff choose the game's layout style at **Admin > Portal > Layout styles** (`/admin/layout-styles`), which needs the
 `layout.admin` permission. Players can pick their own under **Settings > Theme** when staff allow it.
 
-![The four built-in layout styles drawn small: Rail, Masthead, Codex and Console](../../../assets/guide/portal-layout-styles.svg)
+![The eight built-in layout styles drawn small: Rail, Masthead, Codex, Console, Workbench, Tabs, Tiles and Windows](../../../assets/guide/portal-layout-styles.svg)
 
 ## The built-in layout styles
 
@@ -22,8 +22,27 @@ Staff choose the game's layout style at **Admin > Portal > Layout styles** (`/ad
 | **Masthead** | Masthead | The site menu across the top, like a website. A wide page in the middle and a site footer under it. |
 | **Codex** | Codex | The whole menu down the left, a reading-width page, and **On this page** on the right listing the page's headings. |
 | **Console** | Console | A thin strip across the top and the game docked along the bottom of every page but Play, ready to type into; **Open Play** opens the whole Play page. Visitors, who have no character, see pages without it. Section menus start folded. |
+| **Workbench** | Workbench | Like a code editor. An activity bar down the left: its first button lists your open pages in the side panel, and one button per menu group lists that group. Pressing the lit button folds the panel away. Pages you open become tabs over the page. The game sits in a group beside the page, ready to type into, and a status bar along the bottom shows who is connected, the page's name and **Game beside the page**, which shows or hides the game. |
+| **Tabs** | Tabs | Like a browser. Pages you open become tabs in a strip across the top; **×** closes one. The **+** after the tabs opens the launcher: every page in the menu as an app, and the pages you closed lately. Search, the language and your account end the strip. The page takes the rest of the window. Section menus start folded. |
+| **Tiles** | Tiles | A toolbar across the top, with **Menu** at its left edge, and a board of tiles under it: the page, the game, a section's menu and the dashboard's widgets each in a tile. The toolbar's board sets out the game: **Game beside**, **Game under** or **Page only**. Section menus start folded. |
+| **Windows** | Windows | A desktop. The theme's background art is the wallpaper, with a shortcut for each page in the menu. The page and the game each open in a window: drag its title bar to move it, drag its corner to resize it, and use its buttons to minimise or maximise it. The taskbar along the bottom has a button with the game's name, which opens every menu group, a button for each window, search, whether you are connected, the language and your account. A section's menu sits inside the page's window. Section menus start folded. |
 
-A **shell** is the frame a layout style is built on. There are four: Rail, Masthead, Codex and Console.
+A **shell** is the frame a layout style is built on. There are eight: Rail, Masthead, Codex, Console, Workbench,
+Tabs, Tiles and Windows.
+
+### Open pages, the game and windows
+
+The portal shows one page at a time. Workbench and Tabs keep a list of the pages you opened in this browser tab, up to
+twelve: choosing a tab goes back to that page, and the game stays connected whichever page is shown. Closing the tab
+you are on goes to the tab beside it, or to Home after the last one. The launcher remembers the last six pages you
+closed.
+
+Workbench, Tiles and Windows give the game a pane or a window of its own, for a player who is signed in, on every page
+but Play. It takes input like Play does; **Open Play** opens the whole Play page. Hiding it, choosing **Page only**,
+or minimising its window keeps the game connected out of sight.
+
+Whether the game shows, the Tiles board, and where each window sits are kept in your browser, so they stay the same
+in every tab.
 
 Every layout style keeps the same menu, so links staff add under **Admin > Portal > Navigation** show in each one.
 Widgets on the dashboard are the same in every layout style too; which widgets show is set under
@@ -56,7 +75,7 @@ Built-in layout styles can't be changed. To make your own, open the **⋮** menu
 Then set:
 
 - **Name.** Up to 40 characters, not used by another layout style.
-- **Shell.** Rail, Masthead, Codex or Console.
+- **Shell.** Rail, Masthead, Codex, Console, Workbench, Tabs, Tiles or Windows.
 - **Page width.** **Reading** (a narrow column for text), **Wide**, or **Full** (edge to edge).
 - **Front page.** **Plain**, or **Big picture** for the game's picture across the top of the home page.
 - **Section menu.** **Open**, or **Folded** to start each section's menu folded to a strip. A player who folds or
@@ -82,10 +101,11 @@ The default layout style can't be deleted. Make another one the default first.
 ## Phones and the multi-character client
 
 On a phone, every layout style uses the same top bar, slide-out menu and tab bar, so the portal stays easy to use
-with a thumb. Console has no tab bar on a phone, since its strip holds the menu.
+with a thumb. Console has no tab bar on a phone, since its strip holds the menu. Workbench, Tabs, Tiles and Windows
+show one page at a time on a phone, without tabs, panes or windows; the game is on Play.
 
 The multi-character client (`/client`) always uses Rail, because its rail lists the characters you are playing.
-**Play** always runs the full width, and Console does not dock the game under Play itself.
+**Play** always runs the full width, and no layout style docks the game beside Play itself.
 
 ## Layout styles from packages
 
