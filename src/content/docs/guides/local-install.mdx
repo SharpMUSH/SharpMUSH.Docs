@@ -201,7 +201,7 @@ backups and updates.
 
 Each process reads environment variables, or the same settings from its `appsettings.json` (a double
 underscore in a variable name stands for a nested setting, so `ConnectionServer__TelnetPort` is
-`ConnectionServer:TelnetPort`).
+`ConnectionServer:TelnetPort`). The game's `port` and `ssl_port` show the telnet ports set here, and change when the connection server restarts.
 
 | Variable | What it does | Default with `dotnet run` |
 |---|---|---|
@@ -210,6 +210,8 @@ underscore in a variable name stands for a nested setting, so `ConnectionServer_
 | `PENNMUSH_DATABASE_PATH` | A PennMUSH flatfile the game server imports when it starts | none |
 | `ASPNETCORE_URLS` | The game server's addresses | `https://localhost:8081`, `http://localhost:8080` |
 | `ConnectionServer__TelnetPort` | The connection server's telnet port | `4201` |
+| `ConnectionServer__TelnetSslPort` | The connection server's TLS telnet port, which needs a certificate; `0` opens none | `0` |
+| `ConnectionServer__TelnetPublicPort`, `ConnectionServer__TelnetSslPublicPort` | The port players reach each telnet port on, when something in front of the connection server forwards a different one; the game reports it as its `port` or `ssl_port` | `0`, the same port |
 | `ConnectionServer__HttpPort` | The connection server's port for `/ws` | `4202` |
 | `Rendering__SocketPath` | The socket file the connection server and rendering worker share; set both to the same file | `/tmp/sharpmush-render.sock` |
 | `ASPNETCORE_ENVIRONMENT` | `Development` turns on detailed errors and development-only endpoints | `Development` |
