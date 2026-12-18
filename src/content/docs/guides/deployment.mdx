@@ -171,6 +171,13 @@ server settings change that:
 | 9091 | The connection server's metrics (`ConnectionServer:MetricsPort`) | No. Scrape it from inside the Compose network. |
 | 4222 / 8222 | NATS | No. Internal only. |
 
+The game's `port` and `ssl_port` settings are read-only: they show the telnet ports the connection
+server listens on, which the game reports to MUD crawlers (MSSP) and directories. To change a telnet
+port, change `ConnectionServer__TelnetPort` or `ConnectionServer__TelnetSslPort` on the
+`socketserver` service, and its published port to match. If players reach a port through a different
+outside port, such as a proxy that forwards `31457` to `4201`, set `ConnectionServer__TelnetPublicPort`
+(or `ConnectionServer__TelnetSslPublicPort`) to the outside port, so the game reports that one.
+
 If you **don't** use Caddy (for example, a load balancer handles HTTPS), remember that `/ws` lives on
 the connection server (`4202`), not the game server. The terminal connects to `/ws` on the portal's
 own address, so your proxy must send that path to `4202`, as well as publishing `8080`.
@@ -193,8 +200,8 @@ docker compose -f docker-compose.prod.yml -f docker-compose.telnet-tls.yml up -d
 ```
 
 - TLS ends in the connection server itself, so the game still sees each player's real address.
-- Without the overlay nothing listens on `4203` (`ConnectionServer__TelnetSslPort` is `0`). The
-  game's `ssl_port` setting only tells MSSP crawlers the port; it does not open one.
+- Without the overlay nothing listens on `4203` (`ConnectionServer__TelnetSslPort` is `0`), and the
+  game reports no TLS port. With it, the game's read-only `ssl_port` shows `4203`.
 - Port `4201` stays open. Remove that mapping yourself if you don't want plaintext access.
 - The overlay does not get or renew certificates, and doesn't use Caddy's. A new certificate needs a
   connection server restart, which disconnects players.
