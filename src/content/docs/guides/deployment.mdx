@@ -201,7 +201,8 @@ docker compose -f docker-compose.prod.yml -f docker-compose.telnet-tls.yml up -d
 
 - TLS ends in the connection server itself, so the game still sees each player's real address.
 - Without the overlay nothing listens on `4203` (`ConnectionServer__TelnetSslPort` is `0`), and the
-  game reports no TLS port. With it, the game's read-only `ssl_port` shows `4203`.
+  game reports no TLS port. With it, the game's read-only `ssl_port` shows `4203`, or the port in
+  `ConnectionServer__TelnetSslPublicPort` when that is set.
 - Port `4201` stays open. Remove that mapping yourself if you don't want plaintext access.
 - The overlay does not get or renew certificates, and doesn't use Caddy's. A new certificate needs a
   connection server restart, which disconnects players.
