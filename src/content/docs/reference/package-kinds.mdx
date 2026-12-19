@@ -14,8 +14,9 @@ manage attributes. An **application** package (`kind: application`) adds a
 softcode package that provides the HTTP routes the application reads and submits to.
 
 ```yaml
-format: 1.1
+format: "1.31"
 package: chargen-app
+title: Character Application
 kind: application                 # softcode (default) | application
 version: 1.0.0
 depends:
@@ -38,6 +39,7 @@ application:                      # required for kind: application, not allowed 
   minimum_role: "{{?access}}"     # guest|player|builder|royalty|wizard|god, or a {{?configure}} ref
   nav_placement: Play             # optional menu section (pages): Play, World, Build, Manage, or a new name
   nav_url: http/chargen/nav       # optional GET: the app's own sidebar links (pages in a section of their own)
+  unread_url: http/chargen/unread # optional GET: how many things are new for the viewer (pages, format 1.31)
   zones: [MainContent]            # optional layout zones (widgets)
   scope: play                     # optional page a widget belongs to (for example play)
   oob_package: chargen.status     # optional: show the latest push of this OOB package as the widget's data
@@ -66,6 +68,18 @@ and shows its links instead of the app's single link:
 `count` is optional. A link is highlighted when both its path and its query match the current
 address. No groups, or a route that fails, leaves the single link.
 
+`unread_url` (format 1.31) answers how many things are new for the viewer:
+
+```json
+{ "count": 3 }
+```
+
+The portal asks it for the signed-in character when the character changes, when the player opens an
+application, and once a minute, and shows the number beside the app's menu entry. While Play is out
+of sight, a rise in the count also marks the browser tab; players choose which applications count
+there in Game preferences › Play. A route that fails shows no number. Only pages have one; a manifest
+older than 1.31 gets a warning and the key is ignored.
+
 `scope` names the page a widget belongs to: the Play page lists the `play` widgets for its right-hand
 area and sidebar. `oob_package` replaces `data_url` for live data: the widget still loads its
 description from `schema_url`, but shows the latest data the game pushed under that OOB package
@@ -73,7 +87,7 @@ description from `schema_url`, but shows the latest data the game pushed under t
 widget's empty state.
 
 The text fields (`display_name`, `icon`, `schema_url`, `data_url`, `submit_route`, `minimum_role`,
-`nav_placement`, `nav_url`, `scope`, `oob_package`, `permission`, `zones`) accept the same
+`nav_placement`, `nav_url`, `unread_url`, `scope`, `oob_package`, `permission`, `zones`) accept the same
 `{{?configure}}`, `{{$well_known}}` and `{{dependency/ref}}` refs as attribute values, so one published
 application package adapts its role, placement and routes to each game. Applying the package
 registers the application (the same record **Admin → Applications** creates by hand), and
