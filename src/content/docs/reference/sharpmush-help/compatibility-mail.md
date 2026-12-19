@@ -95,7 +95,7 @@ description: "SharpMUSH documentation for Compatibility Mail"
 
 ```sharp unchecked
 > @mail/quick Bob/Plans=Meet at the docks at nine.
-MAIL: You sent your message to Bob.
+[MAIL] Done: You sent your message to Bob.
 > -and bring a lantern
 Huh?  (Type "help" for help.)
 ```

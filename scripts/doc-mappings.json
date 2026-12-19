@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-16T21:21:13.231Z",
+    "generatedAt": "2026-12-19T00:36:10.162Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -103,6 +103,7 @@
       "datacolumns-function.md",
       "datatable-function.md",
       "dateparse-function.md",
+      "dbconfig-command.md",
       "dbg-command.md",
       "debug.md",
       "decompile-command.md",
@@ -488,7 +489,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1595
+    "totalMappings": 1596
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -592,6 +593,7 @@
     "DATACOLUMNS()": "datacolumns-function",
     "DATATABLE()": "datatable-function",
     "DATEPARSE()": "dateparse-function",
+    "@DBCONFIG": "dbconfig-command",
     "DBG": "dbg-command",
     "DEBUG": "debug",
     "@DECOMPILE": "decompile-command",
@@ -2692,6 +2694,12 @@
       {
         "original": "dateparse()",
         "normalized": "DATEPARSE()"
+      }
+    ],
+    "dbconfig-command": [
+      {
+        "original": "@dbconfig",
+        "normalized": "@DBCONFIG"
       }
     ],
     "dbg-command": [

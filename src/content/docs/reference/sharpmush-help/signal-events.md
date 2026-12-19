@@ -15,6 +15,6 @@ If these attributes exist, then SharpMUSH will **NOT** perform what it usually d
 
 To announce a restart to every connected player first, and dump on USR2:
 ```sharp
-&SIGNAL`USR1 #9=@nspemit/list lwho()=GAME: Reboot w/o disconnect from game account, please wait. ; @shutdown/reboot
+&SIGNAL`USR1 #9=@nspemit/list lwho()=[notice(GAME,Reboot w/o disconnect from game account\, please wait.)] ; @shutdown/reboot
 &SIGNAL`USR2 #9=@dump
 ```

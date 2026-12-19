@@ -23,7 +23,7 @@ Admin                              3       17 [-P-A--- js---- ] [Off    ]   0
 
 `@channel/list/quiet` replaces all of that with a single line:
 ```text
-CHAT: Channel list: Public, Admin
+[CHAT] Channel list: Public, Admin
 ```
 which reads `(None)` when nothing matched.
 

@@ -18,6 +18,8 @@ If you have a SPEECHMOD attribute set, it will be evaluated with `<message>` pas
 
 If `<message>` begins with a double-quote and the chat_strip_quote @config option is on, the leading " will be stripped.
 
+Phone keyboards often turn " into a curly double quote. While the smart_quote_say @config option is on (the default), a line that starts with either curly double quote (the opening or the closing one) says the rest too.
+
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>

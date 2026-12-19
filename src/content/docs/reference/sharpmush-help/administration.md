@@ -19,7 +19,7 @@ These topics are for the people who run the game: wizards, royalty and anyone a 
 |           |                               |                    |                  |
 |-----------|-------------------------------|--------------------|------------------|
 | Settings: | [@config](/reference/sharpmush-help/config-command/#config)                     | [@secret](/reference/sharpmush-help/secret-command/#secret)          | [@sitelock](/reference/sharpmush-help/sitelock-command/#sitelock)      |
-|           | [@disable](/reference/sharpmush-help/enable-command/#enable)                    | [@motd](/reference/sharpmush-help/motd-command/#motd)            |                  |
+|           | [@dbconfig](/reference/sharpmush-help/dbconfig-command/#dbconfig)                   | [@disable](/reference/sharpmush-help/enable-command/#enable)         | [@motd](/reference/sharpmush-help/motd-command/#motd)          |
 | Players:  | [@pcreate](/reference/sharpmush-help/pcreate-command/#pcreate)                    | [@newpassword](/reference/sharpmush-help/newpassword-command/#newpassword)     | [@boot](/reference/sharpmush-help/boot-command/#boot)          |
 |           | [@account](/reference/sharpmush-help/account-command/#account)                    | [@quota](/reference/sharpmush-help/quota-command/#quota)           | [accounts staff](/reference/sharpmush-help/accounts/#linking-a-character-for-someone) |
 | Roles:    | [roles](/reference/sharpmush-help/roles/#roles)                       | [@role](/reference/sharpmush-help/role-command/#role)            | [@permission](/reference/sharpmush-help/permission-command/#permission)    |

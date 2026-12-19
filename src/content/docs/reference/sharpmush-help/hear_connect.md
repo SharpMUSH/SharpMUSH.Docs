@@ -9,7 +9,7 @@ sidebar:
 
 **Flag: HEAR_CONNECT (all types)**
 
-A player set HEAR_CONNECT is told whenever a player connects or disconnects, as in `GAME: Walker has connected.` When the player is DARK, only wizards and royalty with HEAR_CONNECT are told.
+A player set HEAR_CONNECT is told whenever a player connects or disconnects, as in `[GAME] Walker has connected.` When the player is DARK, only wizards and royalty with HEAR_CONNECT are told.
 
 Only royalty and wizards can set HEAR_CONNECT.
 

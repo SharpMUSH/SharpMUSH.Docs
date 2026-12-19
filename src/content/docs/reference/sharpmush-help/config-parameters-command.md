@@ -33,3 +33,9 @@ Options which take a *&lt;time&gt;* accept a plain number of seconds, such as `5
 *&lt;dbref&gt;* options can be given with or without the leading '#', so '1' and '#1' are the same.
 
 A few options map names to lists of words, such as `command_aliases`, `command_restrictions`, `sitelock_rules` and `mssp`. `@config <category>` and `@config <option>` show one entry per line, the name followed by its words.
+
+- `ascii_translations`: See [@ascii](/reference/sharpmush-help/ascii-command/#ascii).
+- `banned_names`: See [@sitelock names](/reference/sharpmush-help/sitelock-command/#banned-names).
+- `sitelock_rules`: See [@sitelock rules](/reference/sharpmush-help/sitelock-command/#adding-host-rules).
+- `command_restrictions` and `function_restrictions`: See [restrict](/reference/sharpmush-help/restrict/#restrict).
+- `mssp`: See [MSSP-REQUEST](/reference/sharpmush-help/mssp-request/#mssp-request).
