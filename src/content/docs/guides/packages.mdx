@@ -292,11 +292,40 @@ records, so it needs no network and doesn't change when the repository does:
 A bundled package without a README of its own shows one written from its manifest: its description,
 whether a new game gets it, what it requires and what it creates.
 
-A README is written for the package's folder, so links and pictures that point into that folder
-(`../profile-handler/`, `docs/setup.md`, `screenshot.png`) are not served by the game. The dialog
-shows such a link as plain text and such a picture as its description. Web links (`https://…`),
-links to a heading on the same page (`#usage`) and wiki links (`[[Main:home]]`) still work. Raw HTML
-is removed, as on wiki pages.
+A README is written for the package's folder. Links into that folder (`../profile-handler/`,
+`docs/setup.md`) are not served by the game, so the dialog shows them as plain text. Web links
+(`https://…`), links to a heading on the same page (`#usage`) and wiki links (`[[Main:home]]`) work.
+Raw HTML is removed, as on wiki pages.
+
+### Pictures in a README
+
+A README can show pictures the package carries: name the file by its path in the package folder.
+
+```markdown
+# Sharpie Sounds
+
+A sound pack package: nine sounds of Sharpie, the SharpMUSH cat.
+
+![The Sharpie section of the sound picker](shots/picker.webp)
+```
+
+The game reads each picture with the README, from the same commit, upload or bundled copy, and the
+dialog shows it in place. Browse shows them before you install, and an installed package keeps them
+with its revision, so they show with no network, an upgrade replaces them and a rollback brings
+back the ones that revision had.
+
+![The README dialog for sounds-sharpie under Installed, showing a picture of the Sharpie section of the sound picker below the opening paragraph](../../../assets/guide/package-readme-picture.webp)
+
+A picture can be PNG, JPEG, GIF, WebP, AVIF or SVG, up to 4 MB. One README shows at most 32 pictures
+from the package, 8 MB in all. Each file must be the kind of picture its name says, and an SVG may
+not hold script. A picture that is missing or breaks one of these rules is left out: the review of
+the install names it and says why, the README shows its description in its place, and the package
+still installs.
+
+![The install review for sounds-sharpmush-notifications, with the warning "README picture shots/picker.png is left out: it is not in the package." above the plan](../../../assets/guide/package-readme-picture-warning.webp)
+
+A picture on the web (`![Logo](https://example.com/logo.png)`) is shown from that address, as on a
+wiki page.
 
 For example, this `README.md` in a package folder:
 
