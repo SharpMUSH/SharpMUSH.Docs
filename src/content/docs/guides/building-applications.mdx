@@ -268,6 +268,11 @@ A `field` can also have:
 A section can set `"columns": 2` (or more) to put its elements side by side. On a phone
 they stack in one column.
 
+A section can set a `"note"`, a short line shown with its heading, such as the window a list
+covers: `"note": "Next 24 hours"`. In a panel in Play's sidebar it sits on the heading's line and
+wraps under it when the panel is narrow; elsewhere it sits under the heading. The app builder sets
+it as the section's **Note**.
+
 ### Stat tiles
 
 Each row of a `stats` element is a tile. It has a `label`, a `value`, an optional `caption` under the
