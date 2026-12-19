@@ -140,7 +140,7 @@ The sections below cover the manifest itself. The blocks from `categories:` on, 
 
 `format:` names the version of this format the manifest is written for. A server warns about a newer
 minor version and ignores the keys it doesn't know; it refuses a newer major version. This server reads
-format 1.29.
+format 1.31.
 
 | Format | Adds |
 |---|---|
@@ -174,8 +174,10 @@ format 1.29.
 | 1.27 | A private page's `listed:`, which shows its title to every reader |
 | 1.28 | [`slots:` and `contributes:`](/guides/package-slots); `styles:` and `global_styles:` for a package's portal CSS |
 | 1.29 | [Layout style packages](/reference/package-kinds#layout-style-packages): `kind: layout_style` and `layout_styles:` |
+| 1.30 | Sound packs: `kind: sound_pack` and `sound_packs:`, sounds players can pick for notifications |
+| 1.31 | [An application's `unread_url`](/reference/package-kinds#application-packages), its unread count |
 
-Write `"1.10"`, `"1.20"` and `"1.22"` in quotes, so YAML tools don't read them as 1.1 and 1.2.
+Write `"1.10"`, `"1.20"`, `"1.22"` and `"1.30"` in quotes, so YAML tools don't read them as 1.1 and 1.2.
 
 ## Writing softcode in YAML
 
