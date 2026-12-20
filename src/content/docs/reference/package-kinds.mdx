@@ -1,6 +1,6 @@
 ---
-title: Application, Plugin, UI, Theme, Theme Style and Layout Style Packages
-description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages, theme style packages, portal layout style packages and wiki packages.
+title: Application, Plugin, UI, Theme, Style and Layout Style Packages
+description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages, style packs, portal layout style packages and wiki packages.
 ---
 
 Most packages are softcode packages, described in [Package Format](/reference/package-format).
@@ -235,9 +235,9 @@ Some changes wait for an administrator:
 
 [Theme packages](/guides/portal-themes#themes-from-packages) in the themes guide covers writing one.
 
-## Theme style packages
+## Style packs
 
-A **theme style** package (`kind: theme_style`, format 1.32) adds choices to the style settings in
+A **style pack** (`kind: theme_style`, format 1.32) adds choices to the style settings in
 **Admin → Themes**: a new way to mark the current menu line, a new motion, a new texture. Any theme the game makes can
 then pick them. Like a theme package it owns no objects and changes nothing in the game, so it carries
 `theme_styles:` and the common keys only; `objects:`, `themes:`, `layout_styles:`, `sound_packs:` and the softcode
@@ -245,11 +245,10 @@ keys are refused.
 
 ```yaml
 format: "1.32"
-package: theme-style-wayfinder
-title: Wayfinder Styles
+package: cursor-pack
+title: Cursor Pack
 version: 1.0.0
 kind: theme_style
-category: Themes
 
 theme_styles:                     # required for kind: theme_style, 1 to 20 choices, not allowed otherwise
   - setting: selection            # required: the setting the choice joins
@@ -259,11 +258,7 @@ theme_styles:                     # required for kind: theme_style, 1 to 20 choi
     stylesheet: star.css          # required: a .css file in the package
     images:                       # optional: pictures the stylesheet shows, at most 20
       - images/star.svg
-  - setting: motion
-    name: nudge
-    label: Nudge
-    stylesheet: nudge.css
-  # Wayfinder Styles also adds the Pulse and Glide motions, written the same way.
+  # Cursor Pack adds eight more cursors, written the same way.
 ```
 
 - **Settings.** `corners`, `texture`, `titles`, `imagery`, `selection`, `buttons`, `material`, `meters`, `motion`,
@@ -273,10 +268,11 @@ theme_styles:                     # required for kind: theme_style, 1 to 20 choi
 - **Stylesheet.** Checked as a theme's stylesheet is, at most 64 KiB of UTF-8, and its pictures named by their path
   in the package, as in a [theme package](#theme-packages). It applies only while a theme picks the choice, and only
   to that theme: a preview of another theme on the same page is untouched. Write its rules under `:scope`, and set
-  every variable the setting's own choices set, so nothing is left over from another choice:
+  every variable the setting's own choices set, so nothing is left over from another choice. Motion Pack's
+  `nudge.css`:
 
 ```css
-@keyframes wayfinder-nudge {
+@keyframes nudge {
 	0%, 100% { translate: 0 0; }
 	50% { translate: -2px 0; }
 }
@@ -285,7 +281,7 @@ theme_styles:                     # required for kind: theme_style, 1 to 20 choi
 	--card-enter: theme-rise var(--duration-enter) var(--ease-enter) both;
 	--nav-enter: none;
 	--select-motion: none;
-	--select-mark-motion: wayfinder-nudge 1.8s ease-in-out infinite;
+	--select-mark-motion: nudge 1.8s ease-in-out infinite;
 	--texture-motion: none;
 	--ambient-play: running;
 	--ambient-flow: initial;
@@ -305,10 +301,10 @@ screen lists each choice as added, updated, removed or blocked, and for a remove
 
 - Uninstalling, or a version that drops a choice, turns the themes that used it back to the setting's default, such
   as Calm for motion. The uninstall prompt names those themes.
-- A [theme package](#theme-packages) can pick a choice from a theme style package. Name that package under
+- A [theme package](#theme-packages) can pick a choice from a style pack. Name that package under
   `depends:` and install it first: the review blocks a theme package while a package it depends on is missing, or
   while it picks a choice no installed package adds.
-- A theme style package has no rollback; apply the version you want instead.
+- A style pack has no rollback; apply the version you want instead.
 
 ## Layout style packages
 
