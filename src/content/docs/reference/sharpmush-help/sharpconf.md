@@ -3,7 +3,7 @@ title: "Configuration"
 description: "SharpMUSH documentation for Configuration"
 ---
 
-Each of these 9 help topics has a page of its own.
+Each of these 10 help topics has a page of its own.
 
 <ul class="help-topic-index">
 <li><a class="help-topic-moved" id="config-attribs" href="/reference/sharpmush-help/config-attribs-command/">@config attribs</a></li>
@@ -13,6 +13,7 @@ Each of these 9 help topics has a page of its own.
 <li><a class="help-topic-moved" id="config-db" href="/reference/sharpmush-help/config-db-command/">@config db</a></li>
 <li><a class="help-topic-moved" id="config-dump" href="/reference/sharpmush-help/config-dump-command/">@config dump</a></li>
 <li><a class="help-topic-moved" id="config-flags" href="/reference/sharpmush-help/config-flags-command/">@config flags</a></li>
+<li><a class="help-topic-moved" id="config-player-lock" href="/reference/sharpmush-help/config-player-lock-command/">@config player lock</a></li>
 <li><a class="help-topic-moved" id="config-funcs" href="/reference/sharpmush-help/config-funcs-command/">@config funcs</a></li>
 <li><a class="help-topic-moved" id="config-log" href="/reference/sharpmush-help/config-log-command/">@config log</a></li>
 </ul>

@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-20T18:22:41.810Z",
+    "generatedAt": "2026-12-20T21:21:21.737Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -490,7 +490,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1599
+    "totalMappings": 1600
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -1181,6 +1181,7 @@
     "@CONFIG DB": "sharpconf",
     "@CONFIG DUMP": "sharpconf",
     "@CONFIG FLAGS": "sharpconf",
+    "@CONFIG PLAYER LOCK": "sharpconf",
     "@CONFIG FUNCS": "sharpconf",
     "@CONFIG LOG": "sharpconf",
     "DUMP EVENTS": "sharpevents",
@@ -5608,6 +5609,10 @@
       {
         "original": "@config flags",
         "normalized": "@CONFIG FLAGS"
+      },
+      {
+        "original": "@config player lock",
+        "normalized": "@CONFIG PLAYER LOCK"
       },
       {
         "original": "@config funcs",

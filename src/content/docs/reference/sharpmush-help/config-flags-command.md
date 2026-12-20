@@ -19,12 +19,15 @@ An object set NO_COMMAND is not checked for `$`-commands. Use `@set <object>=!NO
 ones that carry them, or drop the flag from `thing_flags` if your game puts `$`-commands on things
 as a matter of course.
 
+New players also get a basic lock; see [@config player lock](/reference/sharpmush-help/config-player-lock-command/#config-player-lock).
+
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
 
 - [NO_COMMAND](/reference/sharpmush-help/no_command/#no_command)
 - [@set](/reference/sharpmush-help/set-command/#set)
 - [FLAG LIST](/reference/sharpmush-help/flag-list/#flag-list)
+- [@config player lock](/reference/sharpmush-help/config-player-lock-command/#config-player-lock)
 
 </nav>
 
