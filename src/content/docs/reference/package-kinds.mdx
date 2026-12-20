@@ -295,7 +295,9 @@ theme_styles:                     # required for kind: theme_style, 1 to 20 choi
 
 A player's **Reduce motion** stops a package's loops as it stops the built-in ones, so a choice's stylesheet may not
 use `!important`. The animations a stylesheet declares belong to its choice: two choices can both name one
-`@keyframes pulse` without playing each other's.
+`@keyframes pulse` without playing each other's. Beside `@keyframes`, the only at-rules a choice may use are
+`@media`, `@supports`, `@container` and `@starting-style`: the portal loads every installed choice, so an
+`@property` or `@font-face` in one would change every theme.
 
 Applying the package adds its choices to the menus in **Admin → Themes**, marked **· package**, and a theme that
 picks one names the package under its style settings. A new version replaces the package's choices. The review
