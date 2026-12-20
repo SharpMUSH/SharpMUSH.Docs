@@ -263,6 +263,7 @@ theme_styles:                     # required for kind: theme_style, 1 to 20 choi
     name: nudge
     label: Nudge
     stylesheet: nudge.css
+  # Wayfinder Styles also adds the Pulse and Glide motions, written the same way.
 ```
 
 - **Settings.** `corners`, `texture`, `titles`, `imagery`, `selection`, `buttons`, `material`, `meters`, `motion`,
@@ -301,7 +302,8 @@ screen lists each choice as added, updated, removed or blocked, and for a remove
 - Uninstalling, or a version that drops a choice, turns the themes that used it back to the setting's default, such
   as Calm for motion. The uninstall prompt names those themes.
 - A [theme package](#theme-packages) can pick a choice from a theme style package. Name that package under
-  `depends:` so it installs first; a theme package that picks a choice no installed package adds is blocked.
+  `depends:` and install it first: the review blocks a theme package while a package it depends on is missing, or
+  while it picks a choice no installed package adds.
 - A theme style package has no rollback; apply the version you want instead.
 
 ## Layout style packages
