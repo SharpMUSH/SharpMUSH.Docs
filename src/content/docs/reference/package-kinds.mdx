@@ -263,8 +263,9 @@ theme_styles:                     # required for kind: theme_style, 1 to 20 choi
 
 - **Settings.** `corners`, `texture`, `titles`, `imagery`, `selection`, `buttons`, `material`, `meters`, `motion`,
   `atmosphere` or `highlight`.
-- **Names and labels.** A name must not be a built-in choice of its setting or another package's. Two choices of
-  one setting may not share a label. The review screen shows each clash.
+- **Names and labels.** A theme saves a choice with its package in front: `cursor-pack/star`. Another pack may have
+  a `star` of its own, and neither touches the built-in choices. Within one package, two choices of one setting may
+  not share a name or a label.
 - **Stylesheet.** Checked as a theme's stylesheet is, at most 64 KiB of UTF-8, and its pictures named by their path
   in the package, as in a [theme package](#theme-packages). It applies only while a theme picks the choice, and only
   to that theme: a preview of another theme on the same page is untouched. Write its rules under `:scope`, and set
@@ -295,14 +296,15 @@ use `!important`. The animations a stylesheet declares belong to its choice: two
 `@media`, `@supports`, `@container` and `@starting-style`: the portal loads every installed choice, so an
 `@property` or `@font-face` in one would change every theme.
 
-Applying the package adds its choices to the menus in **Admin → Themes**, marked **· package**, and a theme that
-picks one names the package under its style settings. A new version replaces the package's choices. The review
-screen lists each choice as added, updated, removed or blocked, and for a removed choice names the themes that use it.
+Applying the package adds its choices to the menus in **Admin → Themes**, under the package's title after the
+built-in choices, and a theme that picks one names the package under its style settings. A new version replaces the
+package's choices. The review screen lists each choice as added, updated or removed, and for a removed choice names
+the themes that use it.
 
 - Uninstalling, or a version that drops a choice, turns the themes that used it back to the setting's default, such
   as Calm for motion. The uninstall prompt names those themes.
-- A [theme package](#theme-packages) can pick a choice from a style pack. Name that package under
-  `depends:` and install it first: the review blocks a theme package while a package it depends on is missing, or
+- A [theme package](#theme-packages) can pick a choice from a style pack, as `motion: motion-pack/nudge`. Name that
+  package under `depends:` and install it first: the review blocks a theme package while a package it depends on is missing, or
   while it picks a choice no installed package adds.
 - A style pack has no rollback; apply the version you want instead.
 
