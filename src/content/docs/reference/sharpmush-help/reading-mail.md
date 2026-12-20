@@ -25,3 +25,5 @@ sidebar:
 
 `@mail/cstats`
 * Shows how many messages you have, in the same format as the automatic mail check when you connect.
+
+See [MAIL-LINKS](/reference/sharpmush-help/mail-links/#mail-links) for reading mail by clicking.

@@ -39,6 +39,7 @@ A *&lt;player-list&gt;* is a space-separated list of recipients, which may be:
 - [MAIL-SENDING](/reference/sharpmush-help/sending-mail/#sending-mail)
 - [MAIL-REPLYING](/reference/sharpmush-help/replying-to-mail/#replying-to-mail)
 - [MAIL-READING](/reference/sharpmush-help/reading-mail/#reading-mail)
+- [MAIL-LINKS](/reference/sharpmush-help/mail-links/#mail-links)
 - [MAIL-FOLDERS](/reference/sharpmush-help/mail-folders/#mail-folders)
 - [@mail/fwd](/reference/sharpmush-help/sending-mail/#sending-mail)
 - [MAIL-OTHER](/reference/sharpmush-help/mail-other/#other-mail-commands)

@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-20T09:21:35.969Z",
+    "generatedAt": "2026-12-20T12:23:44.195Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -181,6 +181,7 @@
       "http.md",
       "icmd-command.md",
       "if-command.md",
+      "iflink-function.md",
       "ifpicture-function.md",
       "ilev-function.md",
       "image-attributes.md",
@@ -489,7 +490,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1596
+    "totalMappings": 1599
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -671,6 +672,7 @@
     "HTTP": "http",
     "@ICMD": "icmd-command",
     "@IF": "if-command",
+    "IFLINK()": "iflink-function",
     "IFPICTURE()": "ifpicture-function",
     "ILEV()": "ilev-function",
     "IMAGE": "image-attributes",
@@ -1854,6 +1856,8 @@
     "@MAIL/READ": "sharpmail",
     "@MAIL/LIST": "sharpmail",
     "@MAIL/CSTATS": "sharpmail",
+    "MAIL LINKS": "sharpmail",
+    "MAIL-LINKS": "sharpmail",
     "SENDING MAIL": "sharpmail",
     "MAIL-SENDING": "sharpmail",
     "@MAIL/SEND": "sharpmail",
@@ -3162,6 +3166,12 @@
       {
         "original": "@if",
         "normalized": "@IF"
+      }
+    ],
+    "iflink-function": [
+      {
+        "original": "iflink()",
+        "normalized": "IFLINK()"
       }
     ],
     "ifpicture-function": [
@@ -8308,6 +8318,14 @@
       {
         "original": "@mail/cstats",
         "normalized": "@MAIL/CSTATS"
+      },
+      {
+        "original": "Mail Links",
+        "normalized": "MAIL LINKS"
+      },
+      {
+        "original": "Mail-links",
+        "normalized": "MAIL-LINKS"
       },
       {
         "original": "Sending Mail",

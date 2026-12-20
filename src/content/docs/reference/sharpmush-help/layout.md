@@ -97,6 +97,7 @@ The l-prefixed forms take their items as one list instead of an argument each, f
 | [TREE()](/reference/sharpmush-help/tree-function/#tree), [LTREE()](/reference/sharpmush-help/ltree-function/#ltree), [NODE()](/reference/sharpmush-help/node-function/#node) and [LNODE()](/reference/sharpmush-help/lnode-function/#lnode) | items under their parents |
 | [FIGURE()](/reference/sharpmush-help/figure-function/#figure) | a picture, with text art for a terminal |
 | [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture) | a section only clients that draw its pictures there see |
+| [IFLINK()](/reference/sharpmush-help/iflink-function/#iflink) | a section only clients that follow command links see |
 | [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge) | a bar filled to a value |
 | [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets) | a bulleted or numbered list |
 | [GRID()](/reference/sharpmush-help/grid-function/#grid) | short items in as many columns as fit |
@@ -145,6 +146,7 @@ Layouts nest. A `flex()`, `fields()` or `tree()` on a line of its own inside a `
 - [TREE()](/reference/sharpmush-help/tree-function/#tree)
 - [FIGURE()](/reference/sharpmush-help/figure-function/#figure)
 - [IFPICTURE()](/reference/sharpmush-help/ifpicture-function/#ifpicture)
+- [IFLINK()](/reference/sharpmush-help/iflink-function/#iflink)
 - [GAUGE()](/reference/sharpmush-help/gauge-function/#gauge)
 - [BULLETS()](/reference/sharpmush-help/bullets-function/#bullets)
 - [GRID()](/reference/sharpmush-help/grid-function/#grid)

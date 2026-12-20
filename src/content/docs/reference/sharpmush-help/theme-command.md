@@ -215,7 +215,7 @@ Try a theme on one layout with its `"theme"` option, and check its colours with 
 
 The themes a game offers: the built-in ones, less those staff disabled, and those staff added. Every place a theme is named reads this list: [@THEME](/reference/sharpmush-help/theme-command/#theme), the `"theme"` layout option, [THEME()](/reference/sharpmush-help/theme-function/#theme), [SWATCH()](/reference/sharpmush-help/swatch-function/#swatch), [THEMES()](/reference/sharpmush-help/themes-function/#themes) and the `layout_theme` game option.
 
-`/list` shows every theme, built-in and added, and whether it is offered. Anyone may use it.
+`/list` shows every theme, built-in and added, and whether it is offered. Anyone may use it. In a client that shows links, an offered theme's name sets it as yours (`@theme me=<name>`).
 
 `/add` adds a theme (see [@theme/add](/reference/sharpmush-help/theme-command/#adding-a-theme)). `/remove` removes an added theme. `/disable` takes a built-in theme off the list, and `/enable` puts it back.
 

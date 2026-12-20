@@ -12,7 +12,7 @@ sidebar:
 
 Every message belongs to a conversation, called a thread. A message sent to several players is one message in one thread. A reply joins the thread of the message it answers. A new message starts a thread of its own, and so does a forward.
 
-`@mail/thread` lists the thread a message is in: every message in it that you sent or received, with each reply under the message it answers. A number such as `0:13` is the folder and number of your copy. A message without one is mail you sent and do not hold. Replies you were not sent are not shown. The last line gives the thread's id, which [mailthread()](/reference/sharpmush-help/mailthread-function/#mailthread) also returns and `@mail/thread` takes in place of a message number.
+`@mail/thread` lists the thread a message is in: every message in it that you sent or received, with replies indented below what they reply to. Mail you hold shows its folder and number, such as `0:13`. Replies you were not sent are not shown. In a client that shows links, each line opens its message; one you sent and do not hold opens with `@mail/review`. `@mail/thread` also takes the id [mailthread()](/reference/sharpmush-help/mailthread-function/#mailthread) returns.
 
 ### Example
 Ann and Bob reply to each other on their own, then Ann replies to everyone:
@@ -24,6 +24,6 @@ Ann and Bob reply to each other on their own, then Ann replies to everyone:
 |  `- 0:14 Bob to Ann * Sat Nov 28 00:46
 `- Ann to Bob, Cy * Sat Nov 28 00:46
 ===============================================================
-4 messages. Thread 01a21f9d-5ec1-7700-b6a9-ed0b1fdef88b
+4 messages.
 ```
 Cy sees only `0:8 Bob to Ann, Cy` and Ann's reply to everyone under it.

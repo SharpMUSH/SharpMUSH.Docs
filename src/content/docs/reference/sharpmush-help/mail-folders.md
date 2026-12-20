@@ -10,7 +10,7 @@ sidebar:
 The MUSH mail system allows each player 16 folders, numbered from 0 to 15. Mail can only be in 1 folder at a time. Folder 0 is the "inbox" where new mail is received. Most @mail commands operate on only the current folder.
 
 - `@mail/folder`
-* This commands lists all folders which contain mail, telling how many messages are in each, and what the current folder is.
+* This commands lists all folders which contain mail, telling how many messages are in each, and what the current folder is. See [MAIL-LINKS](/reference/sharpmush-help/mail-links/#mail-links) for its links.
 
 - `@mail/folder <folder#|foldername>`
 * This command sets your current folder to *<folder#>*.
