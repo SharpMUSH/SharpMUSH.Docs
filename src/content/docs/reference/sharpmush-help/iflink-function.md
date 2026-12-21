@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for iflink()"
   "corpus": "help",
   "id": "iflink-function",
   "lookup": "iflink()",
-  "since": "unreleased",
+  "since": "1.2.4",
   "aliases": [],
   "sections": [
     {
@@ -26,7 +26,7 @@ description: "SharpMUSH documentation for iflink()"
 -->
 ## iflink()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.2.4</p>
 
 
 `iflink(<content>[, <otherwise>])`

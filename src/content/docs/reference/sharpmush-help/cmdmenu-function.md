@@ -14,7 +14,7 @@ sidebar:
 
 Outputs *&lt;string&gt;* as a menu of commands, each command followed by its label. A command with an empty label, or none at the end, is shown as itself. The web portal shows each choice's command as its tooltip. [lcmdmenu()](/reference/sharpmush-help/lcmdmenu-function/#lcmdmenu) takes the commands and labels as two lists instead.
 
-MXP clients such as Mudlet and MUSHclient run the first command on a click and list them all on a right-click. The web portal lists them all on a click, and runs a menu of one command at once. Pueblo clients, which have no menus, get a link to the first command, as [cmdlink()](/reference/sharpmush-help/cmdlink-function/#cmdlink) makes. Every other client gets *&lt;string&gt;* alone.
+MXP clients such as Mudlet and MUSHclient run the first command on a click and list them all on a right-click. The web portal lists them all on a click or a right-click; a click runs a menu of one command at once. Pueblo clients, which have no menus, get a link to the first command, as [cmdlink()](/reference/sharpmush-help/cmdlink-function/#cmdlink) makes. Every other client gets *&lt;string&gt;* alone.
 
 cmdmenu() is open to everyone, as cmdlink() is: a choice runs as whoever clicks it, as if they typed it. Empty commands are left out, and with none left cmdmenu() returns *&lt;string&gt;*. A command containing a control character is `#-1 INVALID ARGUMENT`, and more than 20 commands is `#-1 TOO MANY CHOICES`.
 
