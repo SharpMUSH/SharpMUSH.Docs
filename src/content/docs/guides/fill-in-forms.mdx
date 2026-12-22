@@ -1,0 +1,286 @@
+---
+title: Forms Players Fill In
+description: Ask a player several questions with form() and formtrigger(), check the answers, and give telnet players the same form one question at a time.
+---
+
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+A form asks a player several questions at once: an application, a sign-up, a report. The web portal
+draws boxes and a button. Every other client is told a command that asks the same questions one at a
+time. The game checks the answers either way, and then runs code you wrote.
+
+This page builds a sign-up form for the Harbour Watch, and the staff list that reads it. Every example
+was run on a SharpMUSH server, and the output shown is what it printed. An older game may not have
+forms: `help form()` on the game says whether it does.
+
+![The portal's sign-up form: boxes for the name, shift, years at sea and reason, a tick box for the rules, and a green Sign up button](../../../assets/guide/fill-in-forms-portal.webp)
+
+## Choose the function
+
+| Function | What happens when it is sent | Use it when |
+| --- | --- | --- |
+| [`formtrigger()`](/reference/sharpmush-help/formtrigger-function/) | An attribute on your object runs, as `@trigger` runs one | Your code stores the answers |
+| [`form()`](/reference/sharpmush-help/form-function/) | A command runs, as if the player typed it | A command that does the job already exists |
+
+Both take the same options and the same fields. In both, `%0` to `%9` are the answers in the order of
+the fields, and `%#` is the player who sent the form.
+
+![A player sends the form from the portal, or answers @fill one question at a time. The game checks the required fields, limits and choices, then runs your own check. An answer that fails goes back to the player with the reason and nothing runs. Answers that pass reach DO`JOIN on the Watch Desk.](../../../assets/guide/fill-in-forms-flow.svg)
+
+## Build the sign-up
+
+Build the desk as a Wizard. Dropped, it answers anyone in the room while you work on it. When the form is
+ready, `@tel Watch Desk=#2` moves it to the Master Room, and its commands work everywhere.
+
+```sharp
+@create Watch Desk
+@set Watch Desk=!no_command
+drop Watch Desk
+&DATA Watch Desk=Applications, one branch per number.
+@set Watch Desk/DATA=no_command
+&CMD`JOIN Watch Desk=$+watch/join:@pemit %#=u(FUN`SCREEN`JOIN)
+```
+
+### The form
+
+```sharp
+&FUN`SCREEN`JOIN Watch Desk=formtrigger({{"title":"Join the Harbour Watch","button":"success"}},me/DO`JOIN,Sign up,u(FUN`FIELD`NAME),u(FUN`FIELD`SHIFT),u(FUN`FIELD`YEARS),u(FUN`FIELD`WHY),u(FUN`FIELD`RULES))
+&FUN`FIELD`NAME Watch Desk=field(text,Name on the roll,{{"required":true,"max":30,"placeholder":"Marrow","check":"me/FUN`CHECK`NAME"}})
+&FUN`FIELD`SHIFT Watch Desk=field(choice,Shift,Dawn|Dusk|Night,{{"required":true,"values":"dawn|dusk|night"}})
+&FUN`FIELD`YEARS Watch Desk=field(number,Years at sea,{{"min":0,"max":60,"width":6}})
+&FUN`FIELD`WHY Watch Desk=field(long,Why the Watch?,{{"max":400,"hint":"A sentence or two is plenty."}})
+&FUN`FIELD`RULES Watch Desk=field(check,I have read the rules,{{"required":true}})
+```
+
+The arguments of `formtrigger()` are the options, the attribute to run, the words on the button, and
+then one to ten fields. Each `field()` is a kind, a label and its own options:
+
+- **Ask with the right kind.** `choice` and `number` cannot be answered wrongly by mistake. Keep `text`
+  for a name or a title, and `long` for several lines.
+- `"required"`, `"min"` and `"max"` are limits the game enforces. On text, `"max"` counts characters.
+- `"values"` is what each choice sends. The player picks `Dusk`, and your code gets `dusk`, so you can
+  reword the choices later without breaking the code.
+- `"hint"` and `"placeholder"` help the reader. A placeholder is only shown in the portal and goes away
+  as the player types, so put anything they must know in the label or the hint.
+
+### Your own check
+
+```sharp
+&FUN`CHECK`NAME Watch Desk=if(filterbool(FUN`IS`TAKEN,lattr(me/DATA`*),%b,%b,%0),That name is already on the roll.)
+&FUN`IS`TAKEN Watch Desk=not(comp(get(me/%0`NAME),%1,I))
+```
+
+`"check"` names an attribute that sees the answer as `%0` and the player as `%1`. An empty result lets
+the answer through. Anything else is shown to the player as the reason, and nothing runs.
+
+### What it runs
+
+```sharp
+&DO`JOIN Watch Desk=@break u(FUN`CHECK`NAME,%0)=@pemit %#=notice(WATCH,u(FUN`CHECK`NAME,%0),error);think setq(id,inc(get(me/DATA`NEXT)));&DATA`NEXT me=%q<id>;@include me/INC`STORE`APPLICATION=%0,%1,%2,%3;@pemit %#=notice(WATCH,Application %q<id> is in: %0 for the %1 shift.,ok)
+&INC`STORE`APPLICATION Watch Desk=&DATA`%q<id>`FROM me=%:;&DATA`%q<id>`NAME me=%0;&DATA`%q<id>`SHIFT me=%1;&DATA`%q<id>`YEARS me=%2;&DATA`%q<id>`WHY me=%3;&DATA`%q<id>`WHEN me=secs()
+```
+
+The attribute is queued after the check, so two forms sent at the same moment can both pass it. The
+`@break` checks again just before anything is stored, and a double click on the button signs nobody up
+twice.
+
+The answers arrive as the player typed them and are not evaluated: a name of `[name(me)]` is stored as
+those characters. Keep it that way. Read them back with `get()`, and never pass them to `u()` or `s()`,
+which would run them as code.
+
+## Try it
+
+A client that draws no forms is sent the questions and a command. `Wren` is an ordinary player:
+
+```text
+> +watch/join
++=========================< Join the Harbour Watch >=========================+
+| * Name on the roll (required)                                              |
+| * Shift: Dawn, Dusk or Night, required                                     |
+| * Years at sea (a number)                                                  |
+| * Why the Watch? (several lines)                                           |
+| * I have read the rules (must be yes)                                      |
+| Type @fill ecd167fe to fill it in.                                         |
++============================================================================+
+```
+
+The code after `@fill` is the form's id. Typing it asks each question in turn:
+
+```text
+> @fill ecd167fe
+Filling in a form. Type .back to go back a question, or @input/cancel to leave.
+Name on the roll (1 of 5, required), at most 30 characters.
+> Wren
+Shift (2 of 5, required). Choose 1 Dawn, 2 Dusk, 3 Night.
+> 2
+Years at sea (3 of 5), a whole number from 0 to 60.
+> four
+Years at sea must be a whole number from 0 to 60.
+Years at sea (3 of 5), a whole number from 0 to 60.
+> 4
+Why the Watch? (4 of 5). Type %r for a new line. A sentence or two is plenty.
+> The lamps on the pier need better care.
+I have read the rules (5 of 5, required). Yes or no?
+> yes
+Name on the roll: Wren
+Shift: Dusk
+Years at sea: 4
+Why the Watch?: The lamps on the pier need better care.
+I have read the rules: yes
+Sign up? Type yes to send it.
+> yes
+[WATCH] Done: Application 1 is in: Wren for the dusk shift.
+```
+
+`four` was refused at once, because the field takes a number. The last `yes` sends the form. The check
+runs then, so a name already on the roll is refused at that point:
+
+```text
+> @fill ecd167fe
+Filling in a form. Type .back to go back a question, or @input/cancel to leave.
+Name on the roll (1 of 5, required), at most 30 characters.
+> wren
+Shift (2 of 5, required). Choose 1 Dawn, 2 Dusk, 3 Night.
+> Night
+Years at sea (3 of 5), a whole number from 0 to 60.
+> 12
+Why the Watch? (4 of 5). Type %r for a new line. A sentence or two is plenty.
+>
+I have read the rules (5 of 5, required). Yes or no?
+> yes
+Name on the roll: wren
+Shift: Night
+Years at sea: 12
+Why the Watch?: (none)
+I have read the rules: yes
+Sign up? Type yes to send it.
+> yes
+That name is already on the roll.
+```
+
+An empty line leaves an answer that is not required empty.
+
+## Show the answers to staff
+
+```sharp
+@permission/define watch.manage=Staff/Read applications to the Harbour Watch
+&CMD`LIST Watch Desk=$+watch/list:@assert permission(%#,watch.manage)=@pemit %#=notice(WATCH,Only the Watch's officers can read the applications.,error);@pemit %#=u(FUN`SCREEN`LIST,u(FUN`LIST`APPLICATIONS))
+&FUN`LIST`APPLICATIONS Watch Desk=iter(sort(filterbool(FUN`IS`APPLICATION,lattr(me/DATA`*))),after(%i0,`))
+&FUN`IS`APPLICATION Watch Desk=isint(after(%0,`))
+&FUN`SCREEN`LIST Watch Desk=box(if(%0,u(FUN`DISPLAY`TABLE,%0),No applications are waiting.),Harbour Watch applications)
+&FUN`DISPLAY`TABLE Watch Desk=ldatatable({{"delim":"%*<|>","nowrap":"1%*<|>3%*<|>4","grow":"%*<|>1","filter":true,"sort":"1"}},>#%*<|>Name%*<|>Shift%*<|>Sent,iter(%0,u(FUN`DISPLAY`ROW,%i0),%b,%*<^>),%*<^>)
+&FUN`DISPLAY`ROW Watch Desk=%0%*<|>[unmark(get(me/DATA`%0`NAME))]%*<|>[get(me/DATA`%0`SHIFT)]%*<|>[when(get(me/DATA`%0`WHEN),,relative)]
+&CMD`READ Watch Desk=$+watch/read *:@assert permission(%#,watch.manage)=@pemit %#=notice(WATCH,Only the Watch's officers can read the applications.,error);@assert cand(isint(%0),hasattr(me,DATA`%0`NAME))=@pemit %#=notice(WATCH,There is no application %0.,warn);@pemit %#=u(FUN`SCREEN`READ,%0)
+&FUN`SCREEN`READ Watch Desk=box(fields(,Name,get(me/DATA`%0`NAME),Shift,get(me/DATA`%0`SHIFT),Years at sea,get(me/DATA`%0`YEARS),Sent,when(get(me/DATA`%0`WHEN)))%r[rule(Why the Watch?)]%r[get(me/DATA`%0`WHY)],Application %0)
+```
+
+```text
+> +watch/list
++=======================< Harbour Watch applications >=======================+
+| #  Name                                                        Shift  Sent |
+| -------------------------------------------------------------------------- |
+| 1  Wren                                                        dusk   now  |
++============================================================================+
+> +watch/read 1
++==============================< Application 1 >=============================+
+| Name:         Wren                                                         |
+| Shift:        dusk                                                         |
+| Years at sea: 4                                                            |
+| Sent:         Tue 22 Dec 2026 19:49 UTC                                    |
++=============================< Why the Watch? >=============================+
+| The lamps on the pier need better care.                                    |
++============================================================================+
+```
+
+- **Split on a marked delimiter.** A player can put a `|` in their name. `%*<|>` splits only where your
+  code marked it, and `unmark()` takes the mark off anything a player typed.
+- `"sort"` and `"filter"` give the portal sort buttons and a search box over the table. Other clients
+  get the plain table, in the order you built it.
+- `when(…,relative)` says how long ago each one was sent.
+
+Wren has no permission to read the list:
+
+```text
+> +watch/list
+[WATCH] Error: Only the Watch's officers can read the applications.
+```
+
+Give the permission to a role, and the role to each officer:
+
+```sharp
+@role/create watch-officer=Staff/Watch officer
+@role/allow watch-officer=watch.manage
+@role/assign *Wren=watch-officer
+```
+
+## A form that edits something
+
+Start a field with what is stored, and the same form serves the first time and every time after. This
+one uses `form()`, because setting an attribute is already a command:
+
+```sharp
+@power Watch Desk=see_all
+&CMD`MOTTO Watch Desk=$+watch/motto:@pemit %#=u(FUN`SCREEN`MOTTO,%:)
+&FUN`SCREEN`MOTTO Watch Desk=form({{"title":"Your motto"}},&MOTTO me=%0,Save,u(FUN`FIELD`MOTTO,get(%0/MOTTO)))
+&FUN`FIELD`MOTTO Watch Desk=field(text,Motto,json(object,value,json(string,%0),max,json(number,60)))
+```
+
+`json()` builds the field's options here, so a quotation mark in the stored motto does not break them.
+The `%0` in `&MOTTO me=%0` is the answer: the command is kept as you wrote it until the form is sent.
+The desk has `see_all` so that it can read the motto of the player who asks.
+
+```text
+> +watch/motto
++===============================< Your motto >===============================+
+| * Motto                                                                    |
+| Type @fill e0225ddd to fill it in.                                         |
++============================================================================+
+```
+
+## Who may send it
+
+Showing a form to one player does not stop another from sending it: anyone who learns the id can type
+`@fill` with it. So:
+
+- Give a form for staff a lock, such as `"lock":"FLAG^WIZARD"`. Anyone else is told
+  `Permission denied. You may not send this form.`
+- Check `%#` in the attribute it runs as well, when the answer depends on what the form is about.
+- Remember that a form can be sent late. The copy on a player's screen still works tomorrow, so check
+  that what it is about still exists.
+
+<Aside type="tip" title="Do not ask twice">
+Leave out what the game knows. In the code the form runs, `%#` is the player's dbref, `%:` their objid,
+`name(%#)` their name and `secs()` the time.
+</Aside>
+
+## When the call is wrong
+
+```text
+> think form(,+apply %0,Apply,Name)
+#-1 FORM FIELDS COME FROM FIELD()
+> think field(colour,Eyes)
+#-1 UNKNOWN FIELD KIND
+> think field(choice,Shift,Dawn|Dusk,{{"values":"dawn"}})
+#-1 VALUES MUST MATCH CHOICES
+```
+
+## Checklist
+
+- As few fields as will do, and never more than ten.
+- `required` only on what the code cannot work without.
+- A `choice` instead of text wherever the answers are known.
+- Each rule in the game as well as in the words: a limit, a `"check"`, a `"lock"`.
+- Answers read with `get()` and shown through `unmark()`, never evaluated.
+- One run of `@fill` from start to finish, since that is the form for most telnet players.
+
+<LinkCard
+  title="Arranging a whole screen"
+  href="/guides/arranging-screens/"
+  description="Named regions for a character sheet or any other screen with several parts."
+/>
+
+<LinkCard
+  title="Chat cards"
+  href="/guides/chat-cards/"
+  description="A panel with commands to click, such as Accept and Decline, and the checks behind them."
+/>

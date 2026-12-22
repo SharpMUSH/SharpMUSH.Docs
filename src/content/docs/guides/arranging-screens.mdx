@@ -1,0 +1,255 @@
+---
+title: Arranging a Whole Screen
+description: Build a character sheet from named regions with areas(), so one template gives every client a screen that fits it.
+---
+
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+A character sheet has several parts that belong together: a name across the top, abilities down one
+side, health and armour beside them. `areas()` puts each part in a named place. You draw the plan once,
+as a few words, and each reader gets a screen that fits their client.
+
+This page builds a `+sheet` command one region at a time. Every example was run on a SharpMUSH server,
+and the output shown is what it printed. An older game may not have `areas()` or `tip()`: `help areas()`
+on the game says whether it does.
+
+## What the reader sees
+
+On a telnet client without UTF-8, 78 columns wide:
+
+```text
+> +sheet
++=< Marrow >=================================================================+
+| Harbour Watch sergeant, level 3                                            |
++======================================+=====================================+
+| Abilities                            | Combat                              |
+| Strength:  2                         | Health [################------] 75% |
+| Dexterity: 4                         | Armour 15 (10 + Dexterity + coat)   |
+| Wits:      3                         | Initiative +4 (Rolled when a fight  |
+|                                      | starts)                             |
++=< Gear >=============================+=====================================+
+| * Storm lantern                                                            |
+| * Oilskin coat                                                             |
+| * Whistle                                                                  |
++============================================================================+
+```
+
+In the web portal the same call is one panel with shared edges:
+
+![The portal's sheet for Marrow: the name across the top, Abilities and Combat side by side under it with a health bar, and Gear across the bottom, with one line between each two regions](../../../assets/guide/arranging-screens-sheet-portal.webp)
+
+## Draw the plan first
+
+![The template head head, side main, gear gear beside the screen it makes: head fills the top row, side and main share the middle row, and gear fills the bottom row](../../../assets/guide/arranging-screens-template.svg)
+
+The plan is the second argument of `areas()`, the **template**:
+
+- `|` ends a row, and a space ends a cell.
+- Each cell is the name of a region. A name used in cells next to each other makes one region
+  that covers them all.
+- Every row has the same number of cells, and every region is a rectangle.
+
+After the template come pairs: a region's name, then what goes in it. The order of the pairs does not
+matter. The template decides the places.
+
+**Put what a reader needs first at the top left.** A screen reader hears the regions in template
+order, and a client too narrow to set them side by side stacks them in that order too.
+
+## Build it
+
+Build the desk as a Wizard. It reads other players' attributes, so it gets the `see_all` power and
+nothing more.
+
+```sharp
+@create Sheet Desk
+@set Sheet Desk=!no_command
+@power Sheet Desk=see_all
+drop Sheet Desk
+&CMD`SHEET Sheet Desk=$+sheet:@pemit %#=u(FUN`SCREEN`SHEET,%:)
+```
+
+A new thing is created `NO_COMMAND`, which stops its commands from being found. The second line clears
+it. Dropped, the desk answers anyone in the room while you work on it. When the sheet is ready,
+`@tel Sheet Desk=#2` moves it to the Master Room, and `+sheet` works everywhere. `%:` is the objid of the
+player who typed the command.
+
+### The screen
+
+```sharp
+&FUN`SCREEN`SHEET Sheet Desk=areas({{"joined":true,"class":"sheet"}},head head|side main|gear gear,head,u(FUN`REGION`HEAD,%0),side,u(FUN`REGION`ABILITIES,%0),main,u(FUN`REGION`COMBAT,%0),gear,u(FUN`REGION`GEAR,%0))
+```
+
+This attribute holds the plan and nothing else. Each region is an attribute of its own, so you can
+change one part of the sheet, or move it, without touching the rest.
+
+- `"joined":true` draws one frame with shared edges. Leave it out, and each region stands alone with a
+  gap between them.
+- `"class":"sheet"` names the block for a portal stylesheet, [below](#restyle-it-in-the-portal).
+- There is no width. The sheet is drawn at the width of whoever reads it.
+
+### The regions
+
+```sharp
+&FUN`REGION`HEAD Sheet Desk=card(get(%0/SHEET`CALLING)%, level [get(%0/SHEET`LEVEL)],name(%0))
+&FUN`REGION`ABILITIES Sheet Desk=card(fields(,Strength,get(%0/SHEET`STR),Dexterity,get(%0/SHEET`DEX),Wits,get(%0/SHEET`WITS)),Abilities)
+&FUN`REGION`COMBAT Sheet Desk=card(gauge(get(%0/SHEET`HP),get(%0/SHEET`MAXHP),Health)%r[tip(Armour [get(%0/SHEET`ARMOUR)],10 + Dexterity + coat)]%r[tip(Initiative +[get(%0/SHEET`INIT)],Rolled when a fight starts)],Combat)
+&FUN`REGION`GEAR Sheet Desk=card(bullets(get(%0/SHEET`GEAR),|),Gear)
+```
+
+- `card(<body>, <title>)` gives its region a title. In a joined frame the card's own sides go. In a
+  terminal the title is written in the line above the region when the region fills its row, as Gear
+  does, and on the region's first line when it shares the row.
+- Use `card()` rather than `box()` here. A box keeps its own border in the portal, inside the frame's.
+- `gauge()` shows one number against its maximum. A screen reader hears `Health: 18 of 24 (75%)`.
+- `tip()` adds a short explanation. The portal shows it when the reader points at the text or tabs to
+  it. Every other client gets it in brackets after the text, so keep it to a few words.
+- `%,` in the first line is a comma that does not end the argument.
+
+### A character to show
+
+The numbers are attributes on the character they belong to:
+
+```sharp
+&SHEET`CALLING me=Harbour Watch sergeant
+&SHEET`LEVEL me=3
+&SHEET`STR me=2
+&SHEET`DEX me=4
+&SHEET`WITS me=3
+&SHEET`HP me=18
+&SHEET`MAXHP me=24
+&SHEET`ARMOUR me=15
+&SHEET`INIT me=4
+&SHEET`GEAR me=Storm lantern|Oilskin coat|Whistle
+```
+
+<Aside type="caution" title="Players can change their own attributes">
+A player can set these to anything. In a real sheet, staff or the character generator sets them, with
+the `wizard` flag on `SHEET`. See
+[attribute flags](/reference/sharpmush-help/attribute-flags/).
+</Aside>
+
+## Check it on a narrow screen
+
+The same command on a client 40 columns wide:
+
+```text
+> +sheet
++=< Marrow >===========================+
+| Harbour Watch sergeant, level 3      |
++===================+==================+
+| Abilities         | Combat           |
+| Strength:         | Health [##-] 75% |
+|   2               | Armour 15 (10 +  |
+| Dexterity:        | Dexterity +      |
+|   4               | coat)            |
+| Wits:             | Initiative +4    |
+|   3               | (Rolled when a   |
+|                   | fight starts)    |
++=< Gear >==========+==================+
+| * Storm lantern                      |
+| * Oilskin coat                       |
+| * Whistle                            |
++======================================+
+```
+
+And 24 columns wide, where two regions no longer fit side by side:
+
+```text
+> +sheet
++=< Marrow >===========+
+| Harbour Watch        |
+| sergeant, level 3    |
++=< Abilities >========+
+| Strength:            |
+|   2                  |
+| Dexterity:           |
+|   4                  |
+| Wits:                |
+|   3                  |
++=< Combat >===========+
+| Health [#####--] 75% |
+| Armour 15 (10 +      |
+| Dexterity + coat)    |
+| Initiative +4        |
+| (Rolled when a fight |
+| starts)              |
++=< Gear >=============+
+| * Storm lantern      |
+| * Oilskin coat       |
+| * Whistle            |
++======================+
+```
+
+A screen reader gets the words alone, region by region:
+
+```text
+> +sheet
+Marrow
+Harbour Watch sergeant, level 3
+Abilities
+Strength: 2
+Dexterity: 4
+Wits: 3
+Combat
+Health: 18 of 24 (75%)
+Armour 15 (10 + Dexterity + coat)
+Initiative +4 (Rolled when a fight starts)
+Gear
+Storm lantern
+Oilskin coat
+Whistle
+```
+
+Nothing in the softcode asks which client is reading.
+
+## Restyle it in the portal
+
+The class `sheet` changes nothing by itself. In the portal it puts `ms-c-sheet` on the block, so a
+Custom portal theme or a package's stylesheet can find it. Each region's name is there too, as a grid
+area. This rule puts Combat above Abilities, for a game whose sheets are mostly read in a fight:
+
+```css
+.ms-c-sheet .ms-areas {
+  grid-template-areas: "head" "main" "side" "gear";
+  grid-template-columns: 1fr;
+}
+```
+
+Start a region's name with a letter, and use only letters, digits, `-` and `_`, so that a
+stylesheet can use it. Telnet clients and screen readers ignore both names.
+
+## When the plan is wrong
+
+```text
+> think areas(,head head|side,head,Marrow,side,Strength 2)
+#-1 INVALID AREA TEMPLATE
+> think areas(,head side|side head,head,Marrow,side,Strength 2)
+#-1 INVALID AREA TEMPLATE
+> think areas(,head|side,head,Marrow,sied,Strength 2)
+#-1 NO SUCH AREA
+```
+
+The first template has rows of different lengths. In the second, neither region is a rectangle. The
+third gives content to a region the template does not name.
+
+## Checklist
+
+- Use `areas()` when the parts have fixed places. For a row of equal parts, use `flex()`. For a list
+  of records, use `ldatatable()`.
+- Keep the template in one attribute and each region in its own.
+- Put the most important region at the top left.
+- Leave the width out, then look at the result at 78, 40 and 24 columns.
+- Turn on screen reader mode with `SOCKSET screenreader=on` and listen for anything that only made
+  sense by its place on the screen.
+
+<LinkCard
+  title="Forms players fill in"
+  href="/guides/fill-in-forms/"
+  description="Ask a player several questions at once, and check the answers."
+/>
+
+<LinkCard
+  title="Times, charts and pictures"
+  href="/guides/times-charts-pictures/"
+  description="Dates in each reader's own time zone, bar charts, galleries, maps and flowcharts."
+/>

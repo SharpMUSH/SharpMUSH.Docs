@@ -1,0 +1,303 @@
+---
+title: Times, Charts and Pictures
+description: Build an event board that shows each reader the time in their own zone, with a countdown, a bar chart, a map, a gallery and a flowchart.
+---
+
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+Some things on a screen are not plain words: a date, an amount, a place, a picture. SharpMUSH has a
+function for each. The web portal draws the real thing, and every other client gets it as characters or
+in words.
+
+| Function | What it is for | Without the portal |
+| --- | --- | --- |
+| [`when()`](/reference/sharpmush-help/when-function/) | A date, a time or a countdown | The same words, in the reader's `TZ` |
+| [`copy()`](/reference/sharpmush-help/copy-function/) | Text to paste somewhere else | The text alone |
+| [`tip()`](/reference/sharpmush-help/tip-function/) | A short explanation of a word | The word, then the explanation in brackets |
+| [`chart()`](/reference/sharpmush-help/chart-function/) | Several numbers to compare | Bars or lines of characters |
+| [`gallery()`](/reference/sharpmush-help/gallery-function/) | Pictures with captions | Pictures where the client draws them, else words |
+| [`graph()`](/reference/sharpmush-help/graph-function/) | What leads to what | Boxes and arrows when they fit, else a line for each |
+| [`video()`](/reference/sharpmush-help/video-function/) | A clip | Its caption and address |
+
+This page builds an event board that uses most of them. Every example was run on a SharpMUSH server, and
+the output shown is what it printed. An older game may lack some of these: `help when()` on the game says
+whether it has `when()`, and the same goes for the rest.
+
+## The desk and its events
+
+```sharp
+@create Event Desk
+@set Event Desk=!no_command
+drop Event Desk
+&DATA Event Desk=Events, one branch per number.
+@set Event Desk/DATA=no_command
+&DATA`1`TITLE Event Desk=Lantern Festival
+&DATA`1`START Event Desk=2026-12-25 02:00
+&DATA`1`PLACE Event Desk=The Pier
+&DATA`1`ABOUT Event Desk=Lanterns are lit along the pier at dusk. Bring one of your own.
+&DATA`1`GOING Event Desk=9
+&DATA`2`TITLE Event Desk=Dock Market
+&DATA`2`START Event Desk=2026-12-26 20:00
+&DATA`2`PLACE Event Desk=Fish Quay
+&DATA`2`GOING Event Desk=4
+&DATA`3`TITLE Event Desk=Night Watch Briefing
+&DATA`3`START Event Desk=2026-12-28 22:00
+&DATA`3`PLACE Event Desk=Watch House
+&DATA`3`GOING Event Desk=6
+&FUN`LIST`EVENTS Event Desk=iter(sort(lattr(me/DATA`*)),after(%i0,`))
+```
+
+Build it as a Wizard. Dropped, the desk answers anyone in the room while you work on it, and
+`@tel Event Desk=#2` moves it to the Master Room when it is ready.
+
+The times are written in UTC. Pick one zone for everything the desk stores and stay with it.
+
+## Times: let when() do the converting
+
+```sharp
+&CMD`EVENTS Event Desk=$+events:@pemit %#=u(FUN`SCREEN`LIST)
+&FUN`SCREEN`LIST Event Desk=box(ldatatable({{"delim":"%*<|>","nowrap":"1%*<|>3","grow":"%*<|>1","sort":"3"}},>#%*<|>Event%*<|>Starts%*<|>Where,iter(u(FUN`LIST`EVENTS),u(FUN`DISPLAY`ROW,%i0),%b,%*<^>),%*<^>),Events)
+&FUN`DISPLAY`ROW Event Desk=%0%*<|>[unmark(get(me/DATA`%0`TITLE))]%*<|>[when(get(me/DATA`%0`START),UTC,,short)]%*<|>[unmark(get(me/DATA`%0`PLACE))]
+```
+
+Marrow has set no time zone, so the table is in UTC:
+
+```text
+> +events
++=================================< Events >=================================+
+| #  Event                                     Starts            Where       |
+| -------------------------------------------------------------------------- |
+| 1  Lantern Festival                          2026-12-25 02:00  The Pier    |
+| 2  Dock Market                               2026-12-26 20:00  Fish Quay   |
+| 3  Night Watch Briefing                      2026-12-28 22:00  Watch House |
++============================================================================+
+```
+
+Wren's `TZ` is `America/Chicago`. The code is the same, and so is the line the game sent:
+
+```text
+> +events
++=================================< Events >=================================+
+| #  Event                                     Starts            Where       |
+| -------------------------------------------------------------------------- |
+| 1  Lantern Festival                          2026-12-24 20:00  The Pier    |
+| 2  Dock Market                               2026-12-26 14:00  Fish Quay   |
+| 3  Night Watch Briefing                      2026-12-28 16:00  Watch House |
++============================================================================+
+```
+
+`when(<time>, <zone>, <style>, <format>, <ahead>, <past>)` marks a moment, and it is written out for each
+reader as it reaches them:
+
+- *zone* is the zone the time is **written** in, and what a reader who set none sees. It is not the
+  reader's.
+- *style* is `both` (the default), `date`, `time`, `relative` or `countdown`.
+- *format* is `short`, `long`, `iso`, `rfc` or a pattern of your own.
+
+<Aside type="caution" title="Do not convert a time for the enactor">
+`timefmt()` with the enactor's zone gives finished text. Sent to a room, it is right for the player who
+typed the command and wrong for everyone else. `when()` is right for all of them.
+</Aside>
+
+A telnet player's `TZ` is read when they connect, so a new one counts from their next connection. The
+portal uses the browser's zone.
+
+The `"sort"` option gives the portal's table sort buttons, starting on column 3. A cell that holds a
+`when()` sorts by the moment, whatever the words look like.
+
+## One event: a countdown, a link to share and a map
+
+The map is a small [world map](/guides/large-maps/):
+
+```sharp
+@create Coast
+@world/create Coast
+@world/paint Coast/0,0:8,2=water
+@world/paint Coast/0,3:8,4=town
+@world/paint Coast/4,1:4,2=pier
+&MAP`LEGEND`WATER`CHAR Coast=~
+&MAP`LEGEND`TOWN`CHAR Coast=#
+&MAP`LEGEND`PIER`CHAR Coast==
+&DATA`1`AT Event Desk=4,2
+&DATA`1`ROUTE Event Desk=The pier runs south from the middle of the town into the harbour.
+think attrib_set(Event Desk/MAP,num(Coast))
+```
+
+The desk keeps the map's dbref in `MAP`, so it can read the map wherever either of them is.
+
+```sharp
+&CMD`EVENT Event Desk=$+event *:@assert cand(isint(%0),hasattr(me,DATA`%0`TITLE))=@pemit %#=notice(EVENTS,There is no event %0.,warn);@pemit %#=u(FUN`SCREEN`EVENT,%0)
+&FUN`SCREEN`EVENT Event Desk=card(u(FUN`DISPLAY`BODY,%0)[if(hasattr(me,DATA`%0`AT),%r%r[u(FUN`DISPLAY`MAP,%0)])],get(me/DATA`%0`TITLE),Tell a friend: [copy(+event %0)])
+&FUN`DISPLAY`BODY Event Desk=when(get(me/DATA`%0`START),UTC)%r[when(get(me/DATA`%0`START),UTC,countdown,,Starts in,Started)]%r%r[get(me/DATA`%0`ABOUT)]
+&FUN`DISPLAY`MAP Event Desk=figure(,get(me/DATA`%0`ROUTE),worlddraw(get(me/MAP),before(get(me/DATA`%0`AT),%,),after(get(me/DATA`%0`AT),%,),0,2,@),left,fields(,Where,get(me/DATA`%0`PLACE),@,You arrive here))
+```
+
+```text
+> +event 1
++============================< Lantern Festival >============================+
+| Fri 25 Dec 2026 02:00 UTC                                                  |
+| Starts in 2 days 6 hours                                                   |
+|                                                                            |
+| Lanterns are lit along the pier at dusk. Bring one of your own.            |
+|                                                                            |
+| #####  Where: The Pier                                                     |
+| #####  @:     You arrive here                                              |
+| ~~@~~                                                                      |
+| ~~=~~                                                                      |
+| ~~~~~                                                                      |
++============================================================================+
+| Tell a friend: +event 1                                                    |
++============================================================================+
+```
+
+![The portal's card for the Lantern Festival: the date, a countdown, the map of the pier with its key beside it, and a copy button after +event 1](../../../assets/guide/times-charts-pictures-event-portal.webp)
+
+- **Give the date and the countdown.** The countdown ticks in the portal. In a terminal it is what was
+  true when the line was sent, so a reader who scrolls back needs the date too.
+- **Name both sides of a countdown.** *ahead* and *past* are the words before each, so the line still
+  reads well after the event has begun.
+- `copy()` puts a copy button after the text in the portal. Give it exactly what should be pasted, with
+  no full stop inside.
+- **A map drawn in characters needs a sentence.** `worlddraw()` draws the places around a point.
+  `figure()` with no address shows that drawing to those who can see it and reads *description* to a
+  screen reader:
+
+```text
+> +event 1
+Lantern Festival
+Fri 25 Dec 2026 02:00 UTC
+Starts in 2 days 6 hours
+
+Lanterns are lit along the pier at dusk. Bring one of your own.
+
+Image: The pier runs south from the middle of the town into the harbour.
+Where: The Pier
+@: You arrive here
+Tell a friend: +event 1
+```
+
+## Amounts: a chart, or one gauge
+
+```sharp
+&CMD`TURNOUT Event Desk=$+events/turnout:@pemit %#=u(FUN`SCREEN`TURNOUT,u(FUN`LIST`EVENTS))
+&FUN`SCREEN`TURNOUT Event Desk=box(chart(bar,iter(%0,default(me/DATA`%i0`GOING,0),%b,%*<|>),iter(%0,unmark(get(me/DATA`%i0`TITLE)),%b,%*<|>),%*<|>),Who is going)
+```
+
+```text
+> +events/turnout
++==============================< Who is going >==============================+
+| Lantern Festival     ################################################### 9 |
+| Dock Market          ####################### 4                             |
+| Night Watch Briefing ################################## 6                  |
++============================================================================+
+```
+
+![The portal's bar chart Who is going: Lantern Festival 9, Dock Market 4 and Night Watch Briefing 6](../../../assets/guide/times-charts-pictures-chart-portal.webp)
+
+`chart()` takes the numbers as one list and their labels as another, split on the same delimiter. Titles
+have spaces in them and may have a `|`, so this one splits on the marked delimiter `%*<|>`.
+
+- Use `bar` to compare things, `line` for something that changes over time, and `spark` for a small
+  trend beside a number.
+- Give `"max"` when the scale has a top, such as 20 for an ability score. Without it the longest bar
+  fills the row, and 9 of 10 looks the same as 9 of 100.
+- One number against its maximum is a `gauge()`, and one number on its own is a `stat()`.
+
+```text
+> think fields(,Players,12 at most,This week,chart(spark,3 5 9 4 7 12 6))
+Players:   12 at most
+This week: ,-+,=#=
+> think chart(bar,15 14 13,Str Dex Con,,{{"width":40,"max":20}})
+Str ######################### 15
+Dex ####################### 14
+Con ##################### 13
+```
+
+Write the number that matters beside a `spark`, as here: the shape alone has no scale. Give it a field, a
+table cell or a line of its own. In the middle of a sentence, a client without UTF-8 gets a row of `#`
+with no shape.
+
+## Pictures: a gallery
+
+```sharp
+&CMD`PLACES Event Desk=$+events/places:@pemit %#=u(FUN`SCREEN`PLACES,The Pier|Fish Quay|Watch House)
+&FUN`SCREEN`PLACES Event Desk=lgallery({{"tile":24}},iter(%0,u(FUN`DISPLAY`TILE,%i0),|,|),|)
+&FUN`DISPLAY`TILE Event Desk=image(https://images.example.org/[edit(lcstr(%0),%b,-)].png,get(me/PICTURE`ALT`[edit(%0,%b,-)]))%0
+&PICTURE`ALT`THE-PIER Event Desk=A long wooden pier with a lit lantern at its end
+&PICTURE`ALT`FISH-QUAY Event Desk=A fishing boat tied up at a stone quay
+&PICTURE`ALT`WATCH-HOUSE Event Desk=A square tower with one lit window
+@power Event Desk=send_image
+```
+
+![The portal's gallery: three pictures side by side, a pier with a lantern, a boat at a quay and a tower, captioned The Pier, Fish Quay and Watch House](../../../assets/guide/times-charts-pictures-gallery-portal.webp)
+
+A terminal that draws no pictures gets each address with its caption, and a screen reader gets the
+caption with the description:
+
+```text
+> +events/places
+The Pier
+Image: A long wooden pier with a lit lantern at its end
+Fish Quay
+Image: A fishing boat tied up at a stone quay
+Watch House
+Image: A square tower with one lit window
+```
+
+- Each item is an `image()` with its caption right after it. `lgallery()` takes them as one list, so
+  one `iter()` builds them all. `gallery()` takes one argument for each.
+- Describe what the picture shows. The caption already says what it is called.
+- Pictures need the `send_image` power, and the game's `image_hosts` setting must allow the address. A
+  refused picture comes back as words, and the gallery answers `#-1 GALLERY ITEMS MUST HOLD A PICTURE`.
+
+A clip works the same way and needs the same power. Always give it a caption, since most clients show
+nothing else:
+
+```text
+> think video(https://images.example.org/festival.mp4,{{"caption":"Last year's festival"}})
+> Last year's festival: https://images.example.org/festival.mp4
+```
+
+## What leads to what: a graph
+
+```sharp
+&ROUTES Event Desk=graph LR; T[Town]-->P[The Pier]; T-->Q[Fish Quay]; P-->|by boat|L[Lighthouse]
+&CMD`ROUTES Event Desk=$+events/routes:@pemit %#=graph({{"syntax":"mermaid"}},get(me/ROUTES))
+```
+
+```text
+> +events/routes
+             +----------+      +------------+
+         +-->| The Pier +----->| Lighthouse |
++------+ |   +----------+      +------------+
+| Town +-+
++------+ |   +-----------+
+         +-->| Fish Quay |
+             +-----------+
+The Pier -> Lighthouse: by boat
+```
+
+`graph()` reads a Mermaid flowchart, or the JSON that `graph_json()` writes. Keep Mermaid text in an
+attribute and read it with `get()`: typed straight into a function, its square brackets would run as
+softcode. Past twelve nodes, or on a narrow screen, a terminal gets a line for each node instead of a
+drawing, so give the nodes names that read well on their own.
+
+## Checklist
+
+- Every time a reader sees goes through `when()`, and none through the enactor's zone.
+- Every picture, clip and drawn map has words that say the same thing.
+- A chart has a title or a caption, and a `"max"` when the scale has one.
+- Text to paste is inside `copy()` and outside any box a terminal draws sides on. The footer of a
+  card is fine for a short command that is as easy to type.
+
+<LinkCard
+  title="Arranging a whole screen"
+  href="/guides/arranging-screens/"
+  description="Named regions for a character sheet or any other screen with several parts."
+/>
+
+<LinkCard
+  title="Large maps"
+  href="/guides/large-maps/"
+  description="World maps: painting places, walls, locks and the functions that read them."
+/>
