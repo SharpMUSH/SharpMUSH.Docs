@@ -53,6 +53,7 @@ A terminal gets the stages on one line, each marked done, current or to come: a 
 Options (the last argument, which may be empty):
 - `"vertical":true` - one stage on each line.
 - `"width":<n>` and `"theme":"<theme>"` - as [BOX()](/reference/sharpmush-help/box-function/#box) takes them.
+- `"class":"<names>"` and `"id":"<name>"` - names the portal's stylesheet can find it by; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names).
 
 ### Example
 ```sharp

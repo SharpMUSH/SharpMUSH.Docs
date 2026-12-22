@@ -53,6 +53,7 @@ Write *&lt;otherwise&gt;* for the readers who cannot open it: a command that sho
 
 Options (the last argument, which may be empty):
 - `"open":true` - the portal shows it open until the reader closes it.
+- `"class":"<names>"` and `"id":"<name>"` - names the portal's stylesheet can find it by; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names).
 
 ### Example
 ```sharp

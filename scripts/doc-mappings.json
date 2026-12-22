@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-22T15:22:45.479Z",
+    "generatedAt": "2026-12-22T18:23:24.527Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -134,8 +134,10 @@
       "fbetween-function.md",
       "feed-command.md",
       "feed-functions.md",
+      "field-function.md",
       "fields-function.md",
       "figure-function.md",
+      "fill-command.md",
       "filter-command.md",
       "flag-command.md",
       "flag-list.md",
@@ -147,11 +149,14 @@
       "folder-command.md",
       "force-command.md",
       "foreach-function.md",
+      "form-function.md",
       "formdecode-function.md",
       "formq-function.md",
+      "formtrigger-function.md",
       "function-command.md",
       "function-list.md",
       "functions.md",
+      "gallery-function.md",
       "gallery.md",
       "gauge-function.md",
       "globalroom-function.md",
@@ -217,6 +222,7 @@
       "layout-borders.md",
       "layout-functions.md",
       "layout-themes.md",
+      "layout-web-functions.md",
       "layout.md",
       "lband-function.md",
       "lcat-function.md",
@@ -490,7 +496,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1600
+    "totalMappings": 1616
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -625,8 +631,10 @@
     "FBETWEEN()": "fbetween-function",
     "@FEED": "feed-command",
     "FEED FUNCTIONS": "feed-functions",
+    "FIELD()": "field-function",
     "FIELDS()": "fields-function",
     "FIGURE()": "figure-function",
+    "@FILL": "fill-command",
     "@FILTER": "filter-command",
     "@FLAG": "flag-command",
     "FLAG LIST": "flag-list",
@@ -638,11 +646,14 @@
     "@FOLDER": "folder-command",
     "@FORCE": "force-command",
     "FOREACH()": "foreach-function",
+    "FORM()": "form-function",
     "FORMDECODE()": "formdecode-function",
     "FORMQ()": "formq-function",
+    "FORMTRIGGER()": "formtrigger-function",
     "@FUNCTION": "function-command",
     "FUNCTION LIST": "function-list",
     "FUNCTIONS": "functions",
+    "GALLERY()": "gallery-function",
     "GALLERY": "gallery",
     "GAUGE()": "gauge-function",
     "GLOBALROOM()": "globalroom-function",
@@ -717,10 +728,21 @@
     "GRID()": "layout-functions",
     "LDATATABLE()": "layout-functions",
     "BADGE()": "layout-functions",
+    "LGALLERY()": "layout-functions",
     "LTIMELINE()": "layout-functions",
     "LCRUMBS()": "layout-functions",
     "LTABS()": "layout-functions",
     "LAYOUT THEMES": "layout-themes",
+    "WHEN()": "layout-web-functions",
+    "TIP()": "layout-web-functions",
+    "COPY()": "layout-web-functions",
+    "CHART()": "layout-web-functions",
+    "GRAPH()": "layout-web-functions",
+    "GRAPH DRAWINGS": "layout-web-functions",
+    "MERMAID_JSON()": "layout-web-functions",
+    "VIDEO()": "layout-web-functions",
+    "AREAS()": "layout-web-functions",
+    "LAYOUT NAMES": "layout-web-functions",
     "LAYOUT FUNCTIONS": "layout",
     "LBAND()": "lband-function",
     "LCAT()": "lcat-function",
@@ -2887,6 +2909,12 @@
         "normalized": "FEED FUNCTIONS"
       }
     ],
+    "field-function": [
+      {
+        "original": "field()",
+        "normalized": "FIELD()"
+      }
+    ],
     "fields-function": [
       {
         "original": "fields()",
@@ -2897,6 +2925,12 @@
       {
         "original": "figure()",
         "normalized": "FIGURE()"
+      }
+    ],
+    "fill-command": [
+      {
+        "original": "@fill",
+        "normalized": "@FILL"
       }
     ],
     "filter-command": [
@@ -2965,6 +2999,12 @@
         "normalized": "FOREACH()"
       }
     ],
+    "form-function": [
+      {
+        "original": "form()",
+        "normalized": "FORM()"
+      }
+    ],
     "formdecode-function": [
       {
         "original": "formdecode()",
@@ -2975,6 +3015,12 @@
       {
         "original": "formq()",
         "normalized": "FORMQ()"
+      }
+    ],
+    "formtrigger-function": [
+      {
+        "original": "formtrigger()",
+        "normalized": "FORMTRIGGER()"
       }
     ],
     "function-command": [
@@ -2993,6 +3039,12 @@
       {
         "original": "Functions",
         "normalized": "FUNCTIONS"
+      }
+    ],
+    "gallery-function": [
+      {
+        "original": "gallery()",
+        "normalized": "GALLERY()"
       }
     ],
     "gallery": [
@@ -3419,6 +3471,10 @@
         "normalized": "BADGE()"
       },
       {
+        "original": "lgallery()",
+        "normalized": "LGALLERY()"
+      },
+      {
         "original": "ltimeline()",
         "normalized": "LTIMELINE()"
       },
@@ -3435,6 +3491,48 @@
       {
         "original": "Layout Themes",
         "normalized": "LAYOUT THEMES"
+      }
+    ],
+    "layout-web-functions": [
+      {
+        "original": "when()",
+        "normalized": "WHEN()"
+      },
+      {
+        "original": "tip()",
+        "normalized": "TIP()"
+      },
+      {
+        "original": "copy()",
+        "normalized": "COPY()"
+      },
+      {
+        "original": "chart()",
+        "normalized": "CHART()"
+      },
+      {
+        "original": "graph()",
+        "normalized": "GRAPH()"
+      },
+      {
+        "original": "Graph Drawings",
+        "normalized": "GRAPH DRAWINGS"
+      },
+      {
+        "original": "mermaid_json()",
+        "normalized": "MERMAID_JSON()"
+      },
+      {
+        "original": "video()",
+        "normalized": "VIDEO()"
+      },
+      {
+        "original": "areas()",
+        "normalized": "AREAS()"
+      },
+      {
+        "original": "Layout Names",
+        "normalized": "LAYOUT NAMES"
       }
     ],
     "layout": [

@@ -10,9 +10,9 @@ sidebar:
 <p class="help-since">Since SharpMUSH 1.1.6</p>
 
 
-`lcrumbs(<list>[, <delimiter>])`
+`lcrumbs(<list>[, <delimiter>[, <options>]])`
 
-[CRUMBS()](/reference/sharpmush-help/crumbs-function/#crumbs) with its items in one list, the last the page the reader is on. *&lt;delimiter&gt;* splits the list; a space by default.
+[CRUMBS()](/reference/sharpmush-help/crumbs-function/#crumbs) with its items in one list, the last the page the reader is on. *&lt;delimiter&gt;* splits the list; a space by default. *&lt;options&gt;* takes `"width"`, `"theme"`, `"class"` and `"id"`; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names).
 
 ### Examples
 ```sharp

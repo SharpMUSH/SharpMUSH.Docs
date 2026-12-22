@@ -34,7 +34,7 @@ description: "SharpMUSH documentation for figure()"
 <p class="help-since">Since SharpMUSH 0.9.0</p>
 
 
-`figure(<address>[, <description>[, <art>[, <float>[, <beside>[, <width>]]]]])`
+`figure(<address>[, <description>[, <art>[, <float>[, <beside>[, <width>[, <options>]]]]]])`
 
 A picture, the text art a terminal shows instead of it, and the text that goes beside it.
 
@@ -60,9 +60,10 @@ A picture, the text art a terminal shows instead of it, and the text that goes b
 - *&lt;address&gt;* - the picture, as for [IMAGE()](/reference/sharpmush-help/image-function/#image).
 - *&lt;description&gt;* - what it shows, for a reader who cannot see it.
 - *&lt;art&gt;* - the text art a telnet client sees; its lines keep their own spacing.
-- *&lt;float&gt;* - `none` (the default: the picture on its own lines, *&lt;beside&gt;* under it), `left` or `right`.
+- *&lt;float&gt;* - `none` (the default: the picture on its own lines, *&lt;beside&gt;* under it), `left` or `right`, the same words [IMAGE()](/reference/sharpmush-help/image-function/#image) floats by.
 - *&lt;beside&gt;* - the text beside the picture. It can be a layout, such as [FIELDS()](/reference/sharpmush-help/fields-function/#fields).
 - *&lt;width&gt;* - the width of the whole figure; see [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions) for leaving it out.
+- *&lt;options&gt;* - `"width"`, `"theme"`, `"class"` and `"id"`; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names). A `"width"` here wins over *&lt;width&gt;*.
 
 Floated, *&lt;beside&gt;* flows down the other side of the art in a telnet client and wraps back to the full width once past it; in the web portal, it flows round the picture.
 

@@ -50,7 +50,7 @@ Draws a frame round *&lt;body&gt;*, with *&lt;title&gt;* set into the top edge. 
 
 *&lt;width&gt;* is the whole box, borders included; see [LAYOUT FUNCTIONS](/reference/sharpmush-help/layout/#layout-functions) for an empty width.
 
-- [box() options](/reference/sharpmush-help/box-function/#options): borders, theme, title placement, more titles and padding
+- [box() options](/reference/sharpmush-help/box-function/#options): borders, theme, title placement, more titles, padding, background and picture
 - [box() examples](/reference/sharpmush-help/box-function/#examples): a centred title, one on the left, and two columns
 - [box() nesting examples](/reference/sharpmush-help/box-function/#layouts-inside-a-box): a centred body, and fields with a divider
 - [box() in a box](/reference/sharpmush-help/box-function/#a-box-in-a-box): a box inside another keeps its width
@@ -75,6 +75,9 @@ Options (the last argument, which may be empty):
 - `"titles":[...]` - more titles in the top edge, written as for [RULE()](/reference/sharpmush-help/rule-function/#rule).
 - `"bottomtitles":[...]` - titles in the bottom edge, written the same way.
 - `"pad":<n>` - spaces between each side and the body, 0 to 10. One by default.
+- `"background":"<tone>"` - a soft tint behind the whole box, as for [CARD()](/reference/sharpmush-help/card-function/#card): the portal and telnet clients with 256 colours or more get it; 16-colour clients and screen readers do not. An unknown name returns `#-1 UNKNOWN TONE`.
+- `"picture":"<address>"` - a picture the portal lays behind the box, as for [CARD()](/reference/sharpmush-help/card-function/#card). Every other client gets the box without it.
+- `"class":"<names>"` and `"id":"<name>"` - names the portal's stylesheet can find it by; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names).
 
 ### Examples
 

@@ -122,13 +122,22 @@ The elements web pages are built from. The portal draws each as its web element;
 
 | Function | Draws |
 |---|---|
-| [CARD()](/reference/sharpmush-help/card-function/#card) | a panel with a title, a footer and an optional tinted background |
+| [CARD()](/reference/sharpmush-help/card-function/#card) | a panel with a title, a footer, and an optional tinted background or picture behind it |
+| [GALLERY()](/reference/sharpmush-help/gallery-function/#gallery) and [LGALLERY()](/reference/sharpmush-help/lgallery-function/#lgallery) | pictures side by side, each with a caption |
+| [FORM()](/reference/sharpmush-help/form-function/#form) and [FORMTRIGGER()](/reference/sharpmush-help/formtrigger-function/#formtrigger) | a form a player fills in and sends, its fields from [FIELD()](/reference/sharpmush-help/field-function/#field) |
 | [STAT()](/reference/sharpmush-help/stat-function/#stat) | one figure with what it counts |
 | [STEPS()](/reference/sharpmush-help/steps-function/#steps) | stages done, under way and to come |
 | [TIMELINE()](/reference/sharpmush-help/timeline-function/#timeline) and [LTIMELINE()](/reference/sharpmush-help/ltimeline-function/#ltimeline) | dated entries along a line |
 | [CRUMBS()](/reference/sharpmush-help/crumbs-function/#crumbs) and [LCRUMBS()](/reference/sharpmush-help/lcrumbs-function/#lcrumbs) | the path to the page a reader is on |
 | [PAGER()](/reference/sharpmush-help/pager-function/#pager) | which page of a listing, between links to the pages either side |
 | [TABS()](/reference/sharpmush-help/tabs-function/#tabs) and [LTABS()](/reference/sharpmush-help/ltabs-function/#ltabs) | panes the portal shows one at a time |
+| [AREAS()](/reference/sharpmush-help/areas-function/#areas) | blocks in the named regions of a sheet |
+| [CHART()](/reference/sharpmush-help/chart-function/#chart) | numbers as a spark, bars or a line |
+| [GRAPH()](/reference/sharpmush-help/graph-function/#graph) and [MERMAID_JSON()](/reference/sharpmush-help/mermaid_json-function/#mermaid_json) | a graph of nodes and links, from JSON or a Mermaid flowchart |
+| [VIDEO()](/reference/sharpmush-help/video-function/#video) | a clip the portal plays |
+| [WHEN()](/reference/sharpmush-help/when-function/#when), [TIP()](/reference/sharpmush-help/tip-function/#tip) and [COPY()](/reference/sharpmush-help/copy-function/#copy) | a moment in the reader's zone, an explanation on hover, a copy button |
+
+Each layout with a JSON options argument takes `"class"` and `"id"` options for a portal stylesheet; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names).
 
 ### Text and nesting
 
@@ -158,7 +167,14 @@ Layouts nest. A `flex()`, `fields()` or `tree()` on a line of its own inside a `
 - [CALLOUT()](/reference/sharpmush-help/callout-function/#callout)
 - [DETAILS()](/reference/sharpmush-help/details-function/#details)
 - [CARD()](/reference/sharpmush-help/card-function/#card)
+- [GALLERY()](/reference/sharpmush-help/gallery-function/#gallery)
+- [FORM()](/reference/sharpmush-help/form-function/#form)
 - [TABS()](/reference/sharpmush-help/tabs-function/#tabs)
+- [AREAS()](/reference/sharpmush-help/areas-function/#areas)
+- [CHART()](/reference/sharpmush-help/chart-function/#chart)
+- [GRAPH()](/reference/sharpmush-help/graph-function/#graph)
+- [WHEN()](/reference/sharpmush-help/when-function/#when)
+- [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names)
 - [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders)
 - [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes)
 - [ALIGN()](/reference/sharpmush-help/align/#align)
@@ -168,7 +184,7 @@ Layouts nest. A `flex()`, `fields()` or `tree()` on a line of its own inside a `
 
 ### Width
 
-Most layout functions take a width, as an argument or a `"width"` option. Leave it empty, or write `auto`, and the layout is drawn at the width of the connection that ran the command (78 if it never said). Each telnet reader is then sent it again at the width their own client reported. A number fixes the width for everyone. `stat()`, `crumbs()`, `pager()` and `callout()` take no width: they are always drawn as an empty width is.
+Most layout functions take a width, as an argument or a `"width"` option. Leave it empty, or write `auto`, and the layout is drawn at the width of the connection that ran the command (78 if it never said). Each telnet reader is then sent it again at the width their own client reported. A number fixes the width for everyone. `crumbs()` takes no width: it is always drawn as an empty width is. Give a trail a width with `lcrumbs()` and its `"width"` option.
 
 ### Readers
 

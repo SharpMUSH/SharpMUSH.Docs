@@ -29,7 +29,7 @@ description: "SharpMUSH documentation for callout()"
 <p class="help-since">Since SharpMUSH 1.1.6</p>
 
 
-`callout(<kind>, <body>[, <title>])`
+`callout(<kind>, <body>[, <title>[, <options>]])`
 
 *&lt;body&gt;* under a title, beside a bar in the kind's colour, for a note a reader should not miss. The title starts with the kind's icon and word, then *&lt;title&gt;* when there is one, so a reader without colour still knows what kind of note it is. *&lt;kind&gt;* is one of:
 
@@ -43,6 +43,8 @@ description: "SharpMUSH documentation for callout()"
 These are the kinds a wiki page's `:::note[Title]` boxes take. *&lt;body&gt;* may hold line breaks and other layouts. An unknown kind returns `#-1 UNKNOWN CALLOUT KIND`.
 
 Keep commands and code a reader should copy outside a callout: the bar is part of each line a terminal is sent.
+
+*&lt;options&gt;* takes `"width"`, `"theme"`, `"class"` and `"id"`, as the other layout functions do; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names). The kind comes first because a callout always needs one; [BADGE()](/reference/sharpmush-help/badge-function/#badge) takes its kind last because it may be left out.
 
 - [callout() readers](/reference/sharpmush-help/callout-function/#what-each-client-sees): the bar, the icon and the colours on each client
 - [callout() examples](/reference/sharpmush-help/callout-function/#examples): a warning, a note without a title

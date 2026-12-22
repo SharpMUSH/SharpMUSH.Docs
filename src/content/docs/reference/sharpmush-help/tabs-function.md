@@ -56,6 +56,7 @@ Options (the first argument, which may be empty):
 - `"selected":<n>` - the pane the portal opens first; 1 by default. Out of range returns `#-1 LAYOUT OPTION SELECTED: ARGUMENT OUT OF RANGE`.
 - `"border":"<style>"` and the border pieces - see [LAYOUT BORDERS](/reference/sharpmush-help/layout-borders/#layout-borders). They set the rules and boxes inside.
 - `"width":<n>` and `"theme":"<theme>"` - as [BOX()](/reference/sharpmush-help/box-function/#box) takes them.
+- `"class":"<names>"` and `"id":"<name>"` - names the portal's stylesheet can find it by; see [LAYOUT NAMES](/reference/sharpmush-help/layout-names/#layout-names).
 
 ### Example
 ```sharp
