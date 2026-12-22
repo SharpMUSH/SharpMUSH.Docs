@@ -180,7 +180,7 @@ Tell a friend: +event 1
 
 ```sharp
 &CMD`TURNOUT Event Desk=$+events/turnout:@pemit %#=u(FUN`SCREEN`TURNOUT,u(FUN`LIST`EVENTS))
-&FUN`SCREEN`TURNOUT Event Desk=box(chart(bar,iter(%0,default(me/DATA`%i0`GOING,0),%b,|),iter(%0,get(me/DATA`%i0`TITLE),%b,|),|),Who is going)
+&FUN`SCREEN`TURNOUT Event Desk=box(chart(bar,iter(%0,default(me/DATA`%i0`GOING,0),%b,%*<|>),iter(%0,unmark(get(me/DATA`%i0`TITLE)),%b,%*<|>),%*<|>),Who is going)
 ```
 
 ```text
@@ -195,7 +195,7 @@ Tell a friend: +event 1
 ![The portal's bar chart Who is going: Lantern Festival 9, Dock Market 4 and Night Watch Briefing 6](../../../assets/guide/times-charts-pictures-chart-portal.webp)
 
 `chart()` takes the numbers as one list and their labels as another, split on the same delimiter. Titles
-have spaces in them, so this one splits on `|`.
+have spaces in them and may have a `|`, so this one splits on the marked delimiter `%*<|>`.
 
 - Use `bar` to compare things, `line` for something that changes over time, and `spark` for a small
   trend beside a number.
