@@ -7,7 +7,7 @@ sidebar:
 
 ## areas()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 `areas(<options>, <template>, <name1>, <block1>[, ... <nameN>, <blockN>])`

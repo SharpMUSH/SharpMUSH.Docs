@@ -13,18 +13,18 @@ description: "SharpMUSH documentation for World Functions"
   "sections": [
     {"id": "worldmap", "heading": "worldmap()", "lookup": "worldmap()", "since": "0.9.0", "aliases": []},
     {"id": "worldcell", "heading": "worldcell()", "lookup": "worldcell()", "since": "0.9.0", "aliases": []},
-    {"id": "place-fields", "heading": "Fields of a place", "lookup": "world fields", "since": "unreleased", "aliases": []},
-    {"id": "world-output", "heading": "Several fields and delimiters", "lookup": "world output", "since": "unreleased", "aliases": []},
-    {"id": "world-json", "heading": "World maps as JSON", "lookup": "world json", "since": "unreleased", "aliases": []},
-    {"id": "worldrow", "heading": "worldrow()", "lookup": "worldrow()", "since": "unreleased", "aliases": []},
-    {"id": "world-layers", "heading": "Levels as layers", "lookup": "world layers", "since": "unreleased", "aliases": ["map layers"]},
+    {"id": "place-fields", "heading": "Fields of a place", "lookup": "world fields", "since": "1.3.0", "aliases": []},
+    {"id": "world-output", "heading": "Several fields and delimiters", "lookup": "world output", "since": "1.3.0", "aliases": []},
+    {"id": "world-json", "heading": "World maps as JSON", "lookup": "world json", "since": "1.3.0", "aliases": []},
+    {"id": "worldrow", "heading": "worldrow()", "lookup": "worldrow()", "since": "1.3.0", "aliases": []},
+    {"id": "world-layers", "heading": "Levels as layers", "lookup": "world layers", "since": "1.3.0", "aliases": ["map layers"]},
     {"id": "worldway", "heading": "worldway()", "lookup": "worldway()", "since": "0.9.0", "aliases": []},
     {"id": "worlddraw", "heading": "worlddraw()", "lookup": "worlddraw()", "since": "0.9.0", "aliases": []},
-    {"id": "worlddraw-fields", "heading": "worlddraw() with fields", "lookup": "worlddraw fields", "since": "unreleased", "aliases": []},
-    {"id": "drawing-maps", "heading": "Drawing maps in depth", "lookup": "drawing maps", "since": "unreleased", "aliases": ["3d maps"]},
-    {"id": "drawing-heights", "heading": "Drawing heights", "lookup": "drawing heights", "since": "unreleased", "aliases": []},
-    {"id": "drawing-blocks", "heading": "Drawing a map as blocks", "lookup": "drawing blocks", "since": "unreleased", "aliases": []},
-    {"id": "drawing-tiles", "heading": "Drawing a map in pictures", "lookup": "drawing tiles", "since": "unreleased", "aliases": []},
+    {"id": "worlddraw-fields", "heading": "worlddraw() with fields", "lookup": "worlddraw fields", "since": "1.3.0", "aliases": []},
+    {"id": "drawing-maps", "heading": "Drawing maps in depth", "lookup": "drawing maps", "since": "1.3.0", "aliases": ["3d maps"]},
+    {"id": "drawing-heights", "heading": "Drawing heights", "lookup": "drawing heights", "since": "1.3.0", "aliases": []},
+    {"id": "drawing-blocks", "heading": "Drawing a map as blocks", "lookup": "drawing blocks", "since": "1.3.0", "aliases": []},
+    {"id": "drawing-tiles", "heading": "Drawing a map in pictures", "lookup": "drawing tiles", "since": "1.3.0", "aliases": []},
     {"id": "worldroom", "heading": "worldroom()", "lookup": "worldroom()", "since": "0.9.0", "aliases": []},
     {"id": "worldplace", "heading": "worldplace()", "lookup": "worldplace()", "since": "0.9.0", "aliases": []}
   ]
@@ -95,7 +95,7 @@ Output: forest/Old Oak
 
 ### Fields of a place
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 [worldcell()](/reference/sharpmush-help/world-functions/#worldcell), [worldrow()](/reference/sharpmush-help/world-functions/#worldrow) and [worlddraw()](/reference/sharpmush-help/world-functions/#worlddraw) take these. Any other is `#-1 BAD FIELD`, as is naming more fields than there are.
@@ -120,7 +120,7 @@ Output: forest/Old Oak
 
 ### Several fields and delimiters
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 [worldmap()](/reference/sharpmush-help/world-functions/#worldmap), [worldcell()](/reference/sharpmush-help/world-functions/#worldcell), [worldrow()](/reference/sharpmush-help/world-functions/#worldrow), [worldway()](/reference/sharpmush-help/world-functions/#worldway), [worlddraw()](/reference/sharpmush-help/world-functions/#worlddraw) and [worldplace()](/reference/sharpmush-help/world-functions/#worldplace) take one field or several, with spaces between. The word `json` among them gives [world json](/reference/sharpmush-help/world-functions/#world-maps-as-json); otherwise these go between the parts:
@@ -145,7 +145,7 @@ n/e/s/w/ne/nw/se/sw/u/d
 
 ### World maps as JSON
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 With the word `json` among its fields, a function of [world output](/reference/sharpmush-help/world-functions/#several-fields-and-delimiters) gives JSON: an object for one thing, an array of places for a row, and an array of rows for a window. `json` alone gives every field, for a place all but `ways`. A field with nothing to say has no key, a place with nothing painted in a row is `null`, and separators are not used. `closed` and `permanent` are true or false, `walls` is an object of side to state, and `box` one of `left`, `bottom`, `right` and `top`.
@@ -165,7 +165,7 @@ wall
 
 ### worldrow()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 `worldrow(<map>, <x>, <y>, <z>, <width>[, <fields>[, <osep>[, <fsep>[, <lsep>]]]])`
@@ -191,7 +191,7 @@ OOO
 
 ### Levels as layers
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 With `<first>..<last>` for `<z>`, [worldrow()](/reference/sharpmush-help/world-functions/#worldrow) and [worlddraw()](/reference/sharpmush-help/world-functions/#worlddraw) read every level from `<first>` to `<last>` on its own, where `<low>:<high>` looks down through them and keeps the highest place. `0..5` gives level 0 first, and `5..0` level 5.
@@ -283,7 +283,7 @@ G   G
 
 ### worlddraw() with fields
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 `worlddraw(<map>, <x>, <y>, <z>, <radius>, <mark>, <fields>[, <osep>[, <rsep>[, <fsep>[, <lsep>]]]])`
@@ -313,7 +313,7 @@ forest:0 forest:0 forest:0/forest:0 forest:0 forest:0/forest:0 forest:0 forest:0
 
 ### Drawing maps in depth
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 A map's levels give it height. On the map Hill, level 0 is grass, and rock is painted over part of it on levels 1 and 2:
@@ -342,7 +342,7 @@ In first person: `walls` says which sides of a place are shut. One `worlddraw()`
 
 ### Drawing heights
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 These draw the map Hill of [drawing maps](/reference/sharpmush-help/world-functions/#drawing-maps-in-depth).
@@ -377,7 +377,7 @@ GGGGGGG
 
 ### Drawing a map as blocks
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 This draws the map Hill of [drawing maps](/reference/sharpmush-help/world-functions/#drawing-maps-in-depth) from the south and above. Each place is its character, raised a line for each level, with `:` for the side of the block under it.
@@ -407,7 +407,7 @@ GGGGGGG
 
 ### Drawing a map in pictures
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 This draws the map Hill of [drawing maps](/reference/sharpmush-help/world-functions/#drawing-maps-in-depth) as a picture for each place, named for its terrain type (`grass.png`, `rock.png`). A client that shows no pictures gets the text map instead.

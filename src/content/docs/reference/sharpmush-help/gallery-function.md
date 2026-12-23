@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for gallery()"
   "corpus": "help",
   "id": "gallery-function",
   "lookup": "gallery()",
-  "since": "unreleased",
+  "since": "1.3.0",
   "aliases": [],
   "sections": [
     {
@@ -26,7 +26,7 @@ description: "SharpMUSH documentation for gallery()"
 -->
 ## gallery()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 `gallery(<options>, <item1>[, ... <itemN>])`

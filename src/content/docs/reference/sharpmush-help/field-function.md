@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for field()"
   "corpus": "help",
   "id": "field-function",
   "lookup": "field()",
-  "since": "unreleased",
+  "since": "1.3.0",
   "aliases": [],
   "sections": [
     {
@@ -26,7 +26,7 @@ description: "SharpMUSH documentation for field()"
 -->
 ## field()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 `field(<kind>, <label>[, <choices>][, <options>])`

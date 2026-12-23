@@ -8,14 +8,14 @@ description: "SharpMUSH documentation for @fill"
   "corpus": "help",
   "id": "fill-command",
   "lookup": "@fill",
-  "since": "unreleased",
+  "since": "1.3.0",
   "aliases": [],
   "sections": []
 }
 -->
 ## @fill
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 `@fill <id>`

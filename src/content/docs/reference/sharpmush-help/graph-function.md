@@ -7,7 +7,7 @@ sidebar:
 
 ## graph()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
 `graph(<options>, <graph>)`
