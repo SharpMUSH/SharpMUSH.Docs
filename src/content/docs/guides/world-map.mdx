@@ -79,17 +79,15 @@ A room covers one cell unless its `` MAP`SIZE`W `` and `` MAP`SIZE`H `` say more
 coordinates name is its south-west corner, so `&MAP`SIZE`W Boatyard=2` makes the Boatyard two cells
 wide, reaching east.
 
-On a compass map an exit says which way the next room is, not how far. Rooms stand one cell apart
-until two would share a cell, or an exit would run through a room; then the exits around them grow
-longer until there is space. A room keeps its place whoever looks at the map, and wherever they stand.
+On a compass map, rooms stand one cell apart. Where two rooms would share a cell, or an exit would run
+through a room, the map makes the exits around them longer. The map looks the same to everyone.
 
-Some exits cannot be drawn the way they lead, such as three exits east in a row that end where they
-began. The map keeps the exits that agree and draws the odd one as a dashed curve. Choose either room
-to see which exit it is.
+An exit that contradicts the others is a dashed curve. An example is three exits east in a row that
+end where they began.
 
 A compass map keeps any coordinates a room does have and places the rest by their exits, so a few
-coordinates can pin down where a large area sits. Pin few: a room with coordinates cannot make space
-for others. Exits named or aliased `n`, `north`, `ne`,
+coordinates can pin down where a large area sits. Store few: a room with coordinates does not
+move to make space for others. Exits named or aliased `n`, `north`, `ne`,
 `northeast` and so on, `u`, `up`, `d` and `down` count; other exits are drawn as lines between
 rooms but do not place them.
 
@@ -272,8 +270,28 @@ from yours, a grid map the rooms whose `` MAP`COORDS `` are near yours on your l
 map each room's `` MAP`POS `` on a grid of 96 pixels a cell. A room the map cannot place has no
 `+map`.
 
-`+map` draws every exit one cell long. When two rooms belong in one cell, it draws the first it
-reaches in braces, `{ }`, and names the others under the map after `Not drawn:`. On a [large map](/guides/large-maps/) the World plugin keeps, `+map` draws its places
+`+map` draws every exit one cell long, so in a crowded town two rooms can need the same cell. It
+draws one of them in braces, `{ }`, and lists the others after `Not drawn:`. This is the middle of a
+town of 40 rooms:
+
+```
+Harbour Town
+    [~]-[H]-[~]-{~}
+     |   |
+    [H]-[~]-{+} {+}
+         |   |   |
+[$]-[H]-[$]-[~]-[H]
+ |   |   |   |
+[~]-[@]-[$]-[~]
+ |       |
+[$]-[+] {$}-[+]
+         |   |
+        [H]-[H]-[~]
+Key: @ you · H House · $ Shop · + Street · ~ Waterside · { } more than one room
+Not drawn: Lantern Row, Weaver Lane, Candle Lane
+```
+
+On a [large map](/guides/large-maps/) the World plugin keeps, `+map` draws its places
 instead, one character each. A client without UTF-8 gets `*` for the `·` in the key.
 
 ## Changing a map in the portal
@@ -320,11 +338,9 @@ While you edit, a room you control can be moved and resized on the map itself:
 - On a picture map a room stays on the picture. A drag stops at the edge, and a place or size you
   type is moved back inside, with a note saying where it went.
 - On a grid or hex map a room cannot go where another room of the level already is.
-- On a compass map, moving a room stores its place, so its exits no longer move it. **Let its exits
-  place it**, in the room's panel, clears that. A room dug beside another, with an exit in that
-  direction, stores no place.
-  If no other room joined to it has a stored place, the nearest one is stored where it stands too:
-  the plan lists both, and the rest of the map keeps to them.
+- On a compass map, moving a room stores its coordinates. If no room joined to it has any, the
+  nearest one's are stored too, and the plan lists both. **Clear place**, in the room's panel, removes
+  them. A room dug next to another stores none.
 - Rooms standing on a place of a world map move with their place; see
   [Large Maps](/guides/large-maps/#changing-a-world-map-in-the-portal).
 
