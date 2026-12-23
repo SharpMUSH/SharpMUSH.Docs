@@ -132,8 +132,7 @@ Lightsail runs its launch script as shell commands, so it takes the same answers
 ```bash
 #!/bin/bash
 export SHARPMUSH_DOMAIN= CLOUDFLARE_API_TOKEN= CLOUDFLARE_TUNNEL_TOKEN=
-curl -fsSL https://raw.githubusercontent.com/SharpMUSH/SharpMUSH/main/deploy/oneclick/install.sh \
-  | bash 2>&1 | tee /var/log/sharpmush-install.log
+curl -fsSL https://get.sharpmush.com | bash 2>&1 | tee /var/log/sharpmush-install.log
 ```
 
 A host with no user data box at all, such as OVHcloud's VPS range, takes the installer over SSH
@@ -144,8 +143,11 @@ Already have a server? Log in over SSH and run the installer directly. Piped lik
 questions and uses `<ip>.sslip.io`; run `sharpmush-configure` afterwards to give it a domain.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SharpMUSH/SharpMUSH/main/deploy/oneclick/install.sh | sudo bash
+curl -fsSL https://get.sharpmush.com | sudo bash
 ```
+
+To read the script before running it, open
+[get.sharpmush.com/install.sh](https://get.sharpmush.com/install.sh).
 
 To answer the questions first instead, download it and run it with `--ask`, as in
 [Launch on Contabo](#launch-on-contabo).
@@ -180,7 +182,7 @@ current price, the discount for a longer term and any setup fee before you order
    so the token stays out of your shell history. Press Enter at a question to skip it.
 
    ```bash
-   ssh -t root@<your-server-ip> 'curl -fsSL https://raw.githubusercontent.com/SharpMUSH/SharpMUSH/main/deploy/oneclick/install.sh -o install.sh && bash install.sh install --ask'
+   ssh -t root@<your-server-ip> 'curl -fsSL https://get.sharpmush.com -o install.sh && bash install.sh install --ask'
    ```
 
    It opens ports 22, 80, 443, 4201 and 4203 in the server's own firewall. When it finishes, it prints your addresses and setup link, and any notes on what is left to
