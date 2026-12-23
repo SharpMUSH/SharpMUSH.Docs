@@ -79,8 +79,17 @@ A room covers one cell unless its `` MAP`SIZE`W `` and `` MAP`SIZE`H `` say more
 coordinates name is its south-west corner, so `&MAP`SIZE`W Boatyard=2` makes the Boatyard two cells
 wide, reaching east.
 
+On a compass map an exit says which way the next room is, not how far. Rooms stand one cell apart
+until two would share a cell, or an exit would run through a room; then the exits around them grow
+longer until there is space. A room keeps its place whoever looks at the map, and wherever they stand.
+
+Some exits cannot be drawn the way they lead, such as three exits east in a row that end where they
+began. The map keeps the exits that agree and draws the odd one as a dashed curve. Choose either room
+to see which exit it is.
+
 A compass map keeps any coordinates a room does have and places the rest by their exits, so a few
-coordinates can pin down where a large area sits. Exits named or aliased `n`, `north`, `ne`,
+coordinates can pin down where a large area sits. Pin few: a room with coordinates cannot make space
+for others. Exits named or aliased `n`, `north`, `ne`,
 `northeast` and so on, `u`, `up`, `d` and `down` count; other exits are drawn as lines between
 rooms but do not place them.
 
@@ -261,7 +270,10 @@ It draws three cells each way, and only the rooms and exits you can see: a `DARK
 someone who controls it or sees everything. A compass map places the rooms its compass exits reach
 from yours, a grid map the rooms whose `` MAP`COORDS `` are near yours on your level, and a picture
 map each room's `` MAP`POS `` on a grid of 96 pixels a cell. A room the map cannot place has no
-`+map`. On a [large map](/guides/large-maps/) the World plugin keeps, `+map` draws its places
+`+map`.
+
+`+map` draws every exit one cell long. When two rooms belong in one cell, it draws the first it
+reaches in braces, `{ }`, and names the others under the map after `Not drawn:`. On a [large map](/guides/large-maps/) the World plugin keeps, `+map` draws its places
 instead, one character each. A client without UTF-8 gets `*` for the `·` in the key.
 
 ## Changing a map in the portal
@@ -308,6 +320,9 @@ While you edit, a room you control can be moved and resized on the map itself:
 - On a picture map a room stays on the picture. A drag stops at the edge, and a place or size you
   type is moved back inside, with a note saying where it went.
 - On a grid or hex map a room cannot go where another room of the level already is.
+- On a compass map, moving a room stores its place, so its exits no longer move it. **Let its exits
+  place it**, in the room's panel, clears that. A room dug beside another, with an exit in that
+  direction, stores no place.
 - Rooms standing on a place of a world map move with their place; see
   [Large Maps](/guides/large-maps/#changing-a-world-map-in-the-portal).
 
