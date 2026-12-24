@@ -10,16 +10,27 @@ terrain types, such as `water` and `forest`; the set draws the waves, the coast,
 
 ![A small pixel art island with a wood, a village and mountains, and a large painted coast with roads and a town.](../../../assets/guide/tile-maps-kinds.webp)
 
-*Left: Overworld Tiles, a pixel set. Right: Painted Land Tiles, a smooth one.*
+*Left: Overworld, a pixel set. Right: Painted Land, a smooth one.*
 
 It works on square maps and both kinds of hex map. Text clients see the map as before.
 
 This page builds a small island and then changes its look. Every command was run on a SharpMUSH server.
 
-## 1. Install a set
+## 1. Pick a set
 
-In the portal, open **Admin → Packages**, find **Overworld Tiles**, review it and apply. The review shows a small picture
-of land drawn with the set.
+Eighteen sets come with the World map, in six packages:
+
+| Package | Sets |
+|---|---|
+| `tiles-fantasy` | `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores` |
+| `tiles-modern` | `city`, `manor-house` |
+| `tiles-scifi` | `star-map`, `station`, `frontier`, `neon-city` |
+| `tiles-horror` | `gothic` |
+| `tiles-historical` | `middle-sea`, `steamworks`, `front-line` |
+| `tiles-adventure` | `lost-jungle`, `wasteland` |
+
+The **README** of each package, under **Admin → Packages → Installed**, shows a picture of every set with the terrain types it
+draws. Other packages can bring more sets: install them on the same page. This page uses `tiles-fantasy/overworld`.
 
 ## 2. Paint an island
 
@@ -38,7 +49,7 @@ Paint the lowest ground first and the rest over it. You can paint in the portal 
 ## 3. Choose the set
 
 ```sharp
-&MAP`TILES Isle=tiles-overworld/overworld
+&MAP`TILES Isle=tiles-fantasy/overworld
 ```
 
 Or in the portal: **Edit map**, then **Show** beside **Map settings**, then a card under **Tile set**. The map changes as
@@ -46,6 +57,7 @@ you choose. Players see nothing until you pick **Review and apply**.
 
 ![The Tile set part of the map settings: cards for Plain, Overworld and Painted Land, the Colours menu set to Blood Moon, New look, and a list of the map's own colours. One of them has a mistake, which is named.](../../../assets/guide/tile-maps-settings.webp)
 
+- The sets for your game's genre come first. The game's genre is the `GENRE` and `SUBGENRE` that it tells MU\* directories.
 - A map without a set takes that of the map it is inside. **Plain** (`none`) draws it without pictures.
 - **New look** puts single trees, houses and flowers in other spots. The land stays as you painted it.
 
@@ -100,11 +112,11 @@ move them.
 - **Change single colours** swaps one colour of a pixel set for another.
 - **Use only a list of colours** turns every colour of a pixel set into the nearest one you list.
 
-The result is kept on the map in `` MAP`PALETTES`<name> ``, so softcode can write one too:
+The result is kept on the map in `` MAP`PALETTE`<name> ``, so softcode can write one too:
 
 ```sharp
-&MAP`PALETTES`BLOOD-MOON Isle={"name":"Blood Moon","from":"night","shadows":"#3a0a1a","highlights":"#ff8a6a","strength":60}
-&MAP`PALETTES`HANDHELD Isle={"name":"Handheld","only":["#0f380f","#306230","#8bac0f","#9bbc0f"]}
+&MAP`PALETTE`BLOOD-MOON Isle={"name":"Blood Moon","from":"night","shadows":"#3a0a1a","highlights":"#ff8a6a","strength":60}
+&MAP`PALETTE`HANDHELD Isle={"name":"Handheld","only":["#0f380f","#306230","#8bac0f","#9bbc0f"]}
 &MAP`PALETTE Isle=blood-moon
 ```
 
@@ -138,12 +150,130 @@ The `light` of a palette lies over the pictures, each part from 0 to 100:
 | `blur` | what is nearest and furthest is out of focus, in the 2.5D view |
 
 ```sharp
-&MAP`PALETTES`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
+&MAP`PALETTE`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
+&MAP`PALETTE Isle=foggy
 ```
 
 Start low: 10 to 25 is enough for clouds and mist.
 
-## 7. Look at it in 3D
+## 7. Add light, weather and sky
+
+An **effect** lies over the pictures, past their edge or behind them, on the places or levels you choose. In the map settings,
+look under **Light, weather and sky**: pick a kind, type a name, and pick **Add effect**.
+
+![The island at dusk with a lit village, fog on the hills and crows, and a cavern with torches, crystals and bats.](../../../assets/guide/tile-maps-effects.webp)
+
+| Kind | What it is |
+|---|---|
+| **Light** | Terrain types or single places that light the ground around them. **Flicker** makes it waver, as a flame does. |
+| **Fog** | Fog on terrain types, places or an area; with none of them, over the whole level. |
+| **Darkness** | A tint over places or a whole level. Light opens it. |
+| **Rain**, **Storm**, **Snow**, **Hail**, **Sand**, **Ash**, **Embers**, **Fireflies**, **Motes** | Weather, with a wind. On terrain types, places or an area; with none of them, over the whole level. |
+| **In the air** | Birds, bats, leaves or snow. The tile set brings the pictures. |
+| **Past the edge** | Ground in every place the map leaves empty, and some places further, to a straight edge. |
+| **Behind the map** | A sky of two colours, or a picture over them. |
+
+![The effect list of a cavern with Mist open: buttons for terrain types, places, an area, a colour, sliders for strength and movement, and levels.](../../../assets/guide/tile-maps-effect-editor.webp)
+
+The map shows each change. Players see it once you pick **Review and apply**.
+
+In the game, each effect is JSON in `` MAP`EFFECT`<name> ``. Dusk on the island, with light from the village, fog on the
+mountains and crows:
+
+```sharp
+&MAP`EFFECT`DUSK Isle={"kind":"dark","strength":45}
+&MAP`EFFECT`HEARTHS Isle={"kind":"light","on":"village","reach":2.5,"flicker":30}
+&MAP`EFFECT`HILLFOG Isle={"kind":"fog","on":"mountain","strength":60}
+&MAP`EFFECT`CROWS Isle={"kind":"sky","sprite":"crow","count":6}
+```
+
+`kind` is `light`, `fog`, `dark`, `sky`, `edge`, `backdrop`, or one of the weathers: `rain`, `storm`, `snow`, `hail`, `sand`,
+`ash`, `embers`, `fireflies` or `motes`.
+
+| Key | For | Holds |
+|---|---|---|
+| `on` | light, fog, dark, weather | a terrain type, or a list |
+| `at` | light, fog, dark, weather | a place, such as `[3,3]`, or a list |
+| `area` | light, fog, dark, weather | a box: `[left,bottom,right,top]` |
+| `colour` | light, fog, dark, weather | such as `"#ffb45a"` |
+| `strength` | light, fog, dark, weather | 0 to 100 |
+| `reach` | light, edge | how many places far: 0.5 to 20 for light, 0 to 20 for an edge |
+| `flicker` | light | 0 to 100 |
+| `drift` | fog | how fast it moves, 0 to 100 |
+| `wind` | weather | -100, hard to the west, to 100, hard to the east |
+| `sprite`, `count` | sky | which picture, and how many are in view at the most |
+| `ground` | edge | a terrain type, or a ground of the tile set |
+| `top`, `bottom` | backdrop | the two colours of the sky |
+| `picture` | backdrop | an address that starts with `https://`, or with `/` for one on the game's own site |
+| `levels` | all | the levels it is on, such as `-1`, `"-3:-1"`, `"0:"` or `":-1"` |
+| `name` | all | what the settings call it |
+
+Packages bring kinds of their own, listed with the others. Those that come with the World map:
+
+| Package | Kinds |
+|---|---|
+| Fantasy Tiles | Petals, Magic motes, Sunbeams |
+| Modern Tiles | City haze, Falling leaves, Dust in the light |
+| Science Fiction Tiles | Neon rain, Spores, Meteors |
+| Horror Tiles | Grave mist, Blood rain |
+| Historical Tiles | Smog, Barrage |
+| Adventure Tiles | Dust storm, Jungle steam |
+
+In JSON a kind is the package's name, a slash and the kind's name:
+
+```sharp
+&MAP`EFFECT`SPRING Isle={"kind":"tiles-fantasy/petals","strength":80}
+```
+
+A kind works over any tile set. Chimneys, camp fires and works smoke without an effect, and the smoke leans with the wind of the
+weather.
+
+### Sea past the edge, sky behind it
+
+A hex map ends in a zigzag, and any map ends where its last place does. An edge of water carries the sea on to a straight
+line, and a sky fills the rest of the view:
+
+```sharp
+&MAP`EFFECT`SEA Isle={"kind":"edge","ground":"water","reach":3}
+&MAP`EFFECT`HEAVEN Isle={"kind":"backdrop","top":"#5f93c4","bottom":"#cfdfe6"}
+```
+
+![A hex map in 3D: an island in a rectangle of sea with straight edges, in light snow, before a blue sky.](../../../assets/guide/tile-maps-edge.webp)
+
+### A cavern under the island
+
+The set `tiles-fantasy/cavern` has torches, lava, mushrooms and crystals that give off light by themselves, and bats. Darkness below
+ground and gulls above it, on one map:
+
+```sharp
+&MAP`EFFECT`DEEP Isle={"kind":"dark","strength":60,"levels":":-1"}
+&MAP`EFFECT`GULLS Isle={"kind":"sky","sprite":"gull","count":4,"levels":"0:"}
+```
+
+A map has one tile set for all its levels. For caves in a set of their own, make them a map of their own.
+
+### Let softcode decide
+
+An effect that does not start with `{` is softcode that gives the JSON. It is evaluated for each player who looks: `%#` is
+that player and `%0` the level. No text, or `none`, is no effect. This fog lifts for a player with a `LANTERN` attribute:
+
+```sharp
+&MAP`EFFECT`SEAFOG Isle=if(hasattr(%#,LANTERN),none,json(object,kind,json(string,fog),strength,85))
+```
+
+Weather can follow an attribute that the rest of the game uses too. Change `WEATHER` and open maps follow within a minute:
+
+```sharp
+&WEATHER Isle=storm
+&MAP`EFFECT`WEATHER Isle=if(strmatch(v(WEATHER),clear),none,json(object,kind,json(string,v(WEATHER))))
+```
+
+A map inside another has the outer map's effects too. **Leave out** in the settings, or `none`, takes one away.
+
+Fog hides the picture and not the place: its name still shows. To keep a place secret, give it
+[`hidden`](/guides/large-maps/).
+
+## 8. Look at it in 3D
 
 **3D** above the map shows the same pictures with trees, houses and mountains standing up. **2.5D** looks from the south at a
 fixed slant, as console role-playing games do; dragging moves the map.
@@ -162,7 +292,8 @@ Any map with a tile set has both. There is nothing to set up.
 | Some places are plain | The set does not know their type | Name a ground in `` MAP`LEGEND`<type>`TILE `` |
 | The colours do not change | `` MAP`PALETTE `` gives a name neither the set nor the map has | Evaluate it as yourself with [`u()`](/reference/sharpmush-help/u-function/) and compare the names |
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
-| Nothing moves | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
+| An effect does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
+| Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
 
 A place hidden from a player is drawn as its terrain only, with no name.
 

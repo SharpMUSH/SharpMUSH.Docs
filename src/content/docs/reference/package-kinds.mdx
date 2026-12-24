@@ -361,7 +361,7 @@ and the common keys only; the softcode keys are refused. [Drawing a Tile Set](/g
 step.
 
 ```yaml
-format: "1.33"
+format: "1.34"
 package: tiles-moor
 title: Moor Tiles
 version: 1.0.0
@@ -373,6 +373,10 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
     name: Moor                    # required: what the map settings call it
     size: 16                      # a tile's side in pixels, 16 to 128 and a multiple of 8; 16 when left out
     style: pixel                  # pixel (the default) or smooth
+    genres: [Fantasy, Horror]     # optional (format 1.34): games of these MSSP genres and subgenres see it listed first
+    sample:                       # optional (format 1.34): the land its card in the map settings shows, north first,
+      - water grass castle castle # as rows of terrain types; at most 24 across and 16 down
+      - water grass castle castle
     light: { clouds: 15 }         # optional: glow, clouds, mist and blur, each 0 to 100
     ground:                       # required, 1 to 60, lowest first
       - id: water
@@ -398,6 +402,8 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
       - { id: autumn, name: Autumn, colours: tiles/autumn.png }
       - { id: dusk, name: Dusk, grade: { brightness: -20, highlights: "#ffb070", strength: 40 } }
       - { id: night, name: Night, night: true, light: { glow: 50, mist: 15 } }
+    sky:                          # optional, up to 24: what a map's effects may put in the air
+      - { id: crow, name: Crows, file: tiles/crow.png, frames: 4, speed: 1.9, height: 2 }
 ```
 
 A place is one tile large. Every picture is a PNG or WebP in the package, at most 512 KB, and all of a package's pictures
@@ -427,6 +433,7 @@ map is zoomed out.
 | `deep`, `foam` | on a liquid: the tiles away from land, and the strip along land |
 | `patch` | patches of other tiles: `tiles`, `size` in tiles across, and `chance`, the share of the ground they cover |
 | `cover` | up to 12 pictures that stand on its places |
+| `light` | light its places give off: `colour`, `reach` in tiles, 0.5 to 20, `strength` and `flicker`, 0 to 100 |
 
 A strip is a picture that repeats along the edge, one row of pixels for each step away from it: at most four tiles wide and
 one tile high. `foam` has one strip under another for each of its liquid's frames.
@@ -439,12 +446,17 @@ first that fits and whose `chance` comes up is drawn.
 | `file` | the picture: its `variants` side by side, and a row for each of its `frames` |
 | `chance` | how likely it is, 0 to 1; 1 when left out |
 | `group` | `true` for one that stands on several places at once: two by two on a square map, three that meet on a hex map |
+| `landmark` | `true` for one that stands on such a group only where it is alone, as a castle does (format 1.34) |
 | `between` | `true` to stand in the gaps between its places as well, on square maps |
+| `stray` | how far from the middle of its places it may stand, in pixels, at most half a tile; 0 when left out |
+| `soft` | how much of its sides melts into what is behind it, 0 to 100, most at its foot: for hills and mountains that overlap |
 | `shadow` | how far its shadow reaches, in pixels |
 | `light` | its lamps at night: `[across, down, reach]` in pixels from its bottom middle, reach at most three tiles |
+| `flame` | makes its `light` burn by day too and light the ground around it: `colour`, `strength` and `flicker`, 0 to 100 |
+| `smoke` | smoke that rises from it: `at`, one `[across, down]` point for all variants, or one for each with `null` for none, in pixels from the bottom middle; `colour`; `strength`, 0 to 100; `size`, 0.1 to 5, and `rise`, 0.2 to 10, in tiles (format 1.34) |
 
 **Ways.** Places drawn as a line to each neighbour of the same types. `over` lists the grounds a way is for, so a second one
-`over: [water]` is a bridge. `joins` lists the grounds it runs into, such as a village. `width` is in pixels, `rim` is its
+`over: [water]` is a bridge. `joins` lists the grounds it runs into, such as a village; past a row of houses it runs along them instead. `width` is in pixels, `rim` is its
 edge, and `turn: true` turns its tile with it, as a bridge's planks do.
 
 **Palettes.** Each needs `colours`, `grade` or `night: true`, and may have all three. The set's own colours are the palette
@@ -457,9 +469,125 @@ edge, and `turn: true` turns its tile with it, as a bridge's planks do.
 | `night` | `true` to darken every colour and light the lamps |
 | `light` | `glow`, `clouds`, `mist` and `blur`, each 0 to 100; when left out, that of the set |
 
+**Sky.** Birds, bats, leaves and snow, drawn heading right. A map shows them through its
+[effects](/guides/tile-maps/#7-add-light-weather-and-sky), which name them by `id`.
+
+| Key | Holds |
+|---|---|
+| `file` | the picture: its `variants` side by side, and a row for each of its `frames` |
+| `motion` | `fly` (the default), `flutter` as bats do, or `fall` for leaves and snow |
+| `speed` | tiles a second, 0.1 to 10 |
+| `height` | how high it is over the ground, in tiles, 0 to 10 |
+
 The review screen shows a small picture of made-up land drawn with each set. A picture that is missing, has the wrong size or
 cannot be read blocks the package, and the review names it. A new version replaces the package's sets. Uninstalling removes
 them, and maps that used one are drawn plain. A tile map package has no rollback; apply the version you want instead.
+
+## Map effects
+
+A World map with tile pictures can have effects over it: light, fog, rain, birds
+([Tile Maps](/guides/tile-maps/#7-add-light-weather-and-sky)). A softcode or tile map package can bring kinds of
+effect of its own in `map_effects:` (format 1.34), and a package may be nothing else.
+
+```yaml
+format: "1.34"
+package: blossom
+title: Cherry Blossom
+version: 1.0.0
+map_effects:
+  - id: petals
+    name: Cherry blossom
+    lies: anywhere
+    fields:
+      - strength
+      - wind
+      - { id: flutter, name: Flutter, type: number, least: 0, most: 2, step: 0.1, default: 0.8 }
+    parts:
+      - draw: tint
+        set: { colour: "#ffd8e6", strength: 18 }
+      - draw: particles
+        picture: { file: art/petal.png, frames: 6, speed: 5 }
+        set: { count: 900, size: 4, fall: 0.9, sway: { from: flutter } }
+```
+
+A builder finds "Cherry blossom" among the kinds in a map's settings, with the
+three fields as its controls. The map keeps it as
+`{"kind":"blossom/petals","wind":40}`.
+
+- **`id`**: lower-case letters, digits and hyphens. On a map it follows the
+  package's name and a slash.
+- **`name`**: what the map settings call it; the id when left out.
+- **`lies`**: where it may be: `anywhere` (the default; the whole level, or the
+  places a builder names), `places` (only places named), or `level` (always the
+  whole level).
+- **`fields`**: at most 16 settings a builder has. One that a part has too, such
+  as `strength`, `colour` or `wind`, is its name alone and is as that part has
+  it. Others give a `type` (`number`, `colour`, `choice`, `switch`, `terrain`,
+  `sprite`, `picture`), a `default`, and `least`, `most` and `step` or `choices`.
+- **`parts`**: one to eight things to draw. `draw` says which, `set` gives its
+  settings: a value, or `{ from: <field> }` for one the builder chooses. A
+  setting that is not in `set` takes the field of its own name when there is
+  one. The effect's `strength` scales the `strength` of each part.
+
+What a part can draw, and what `set` can hold:
+
+| `draw` | What it is | Settings |
+|---|---|---|
+| `glow` | light on the ground around places | `colour`, `strength`, `reach`, `flicker` |
+| `haze` | fog on the ground | `colour`, `strength`, `drift` |
+| `tint` | a colour over the land | `colour`, `strength` |
+| `particles` | many small things in the air | `shape` (`streak`, `grain`, `flake`, `spark`, `shaft`), `colour`, `strength`, `size`, `length`, `fall`, `height`, `sway`, `carry`, `wind`, `count`, `splash` |
+| `plume` | smoke that rises from places | `colour`, `strength`, `size`, `rise`, `from`, `wind` |
+| `flock` | one of the tile set's sky pictures | `sprite`, `count` |
+| `flash` | lightning | `strength` |
+| `backdrop` | what is behind the map | `top`, `bottom`, `picture` |
+| `ground` | ground past the map's edge | `ground`, `reach` |
+
+`size` and `length` are in sixteenths of a tile; `fall` and `height` in tiles.
+A negative `fall` rises.
+
+`particles` can be a picture of the package's own instead of a `shape`:
+`picture:` is the path of a PNG, or a mapping with its `file`, its `frames` (one
+below another, at most 16) and its `speed` in frames a second. A frame is at
+most 128 by 128 pixels and a file 32 KB. A `backdrop` takes a picture too, PNG
+or WebP, of at most 192 KB. All of a package's effect pictures are at most 384 KB.
+
+The files are data and pictures only, never code for the browser. An effect that
+needs a script of its own is a plugin's.
+
+### Effects a package puts on every map
+
+An attribute in the slot `engine/map-effect` puts effects on maps by itself, such
+as one weather for the whole game:
+
+```yaml
+format: "1.34"
+package: map-weather
+title: Map Weather
+version: 1.0.0
+objects:
+  - ref: sky
+    type: thing
+    name: Map Weather
+    attributes:
+      DATA`WEATHER: |-
+        rain
+      LAYER`WEATHER: |-
+        if(gte(%0,0),json(object,kind,json(string,v(DATA`WEATHER)),strength,json(number,80)))
+contributes:
+  - slot: engine/map-effect
+    object: sky
+    attribute: LAYER`WEATHER
+```
+
+It is evaluated for each player who looks at a map with tile pictures, as the
+package's object. `%#` is that player, `%0` the level and `%1` the map. It gives
+one effect as JSON, a JSON list of them, or nothing. Its effects lie under the
+map's own. Anything else it gives is passed over.
+
+A map leaves a package's effects out with an effect of its own that has the
+package's name: ``&MAP`EFFECT`MAP-WEATHER <map>=none``. The map settings list
+the package with a button that does this.
 
 ## Wiki packages
 
