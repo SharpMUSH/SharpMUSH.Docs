@@ -123,12 +123,12 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
         types: [forest, wood]
         on: grass
         cover:
-          - { file: tiles/trees.png, variants: 2, frames: 2, shadow: 6, between: true }
+          - { file: tiles/trees.png, variants: 2, frames: 2, shadow: cast, between: true }
       - id: village
         types: [village]
         on: grass
         cover:
-          - { file: tiles/cottage.png, shadow: 6, light: [[-5, -6, 34], [5, -6, 34]] }
+          - { file: tiles/cottage.png, shadow: cast, depth: 10, light: [[-5, -6, 34], [5, -6, 34]] }
 ```
 
 - `on: grass` borrows the grass, with its bank and rim.
@@ -137,9 +137,26 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
 - For a village that does not look like a grid, give several houses a `chance` each, let a larger one stand on a `group`
   of places, and add `stray: 2` so that each stands a little off the middle.
 - For mountains that run together, add `between: true` and `soft: 60`: their feet melt into the ones behind.
+- `shadow: cast` gives each thing a shadow in its own shape. It starts at the foot and falls to the right and behind. For
+  something that floats, write a number instead, such as `shadow: 18`: a round shadow that many pixels to each side.
+- `depth: 10` makes the cottage ten pixels deep in 2.5D. The top ten rows of the picture, its roof, lie back; the rest is
+  the front wall. Trees and rocks need no depth.
 - `light` places a lamp at each window: across and down from the picture's bottom middle, then how far it reaches.
 
 Draw each picture with its foot at the bottom middle, and leave the rest see-through.
+
+### Buildings with more than one roof
+
+A castle has a gate in front, a yard, and towers behind. Say how deep each part is with a second picture of the same size:
+
+```yaml
+          - { file: tiles/castle.png, shadow: cast, depth: tiles/castle-depth.png }
+```
+
+The depth picture is grey. Black is the front of the building. Each step lighter is one pixel further back, so a grey of 30
+stands 30 pixels behind the front. An upright wall is one shade from top to bottom. A flat roof gets one step lighter with
+each row up. In the 2.5D and 3D views each shade stands on its own spot of the land, and side walls the picture does not show
+are filled down to the ground.
 
 ## Step 4: roads
 
@@ -209,8 +226,8 @@ two by two. Any other number of places gets the next picture in the list. On a h
         types: [castle]
         on: grass
         cover:
-          - { file: tiles/castle.png, landmark: true, shadow: 20 }
-          - { file: tiles/tower.png, shadow: 6 }
+          - { file: tiles/castle.png, landmark: true, shadow: cast, depth: tiles/castle-depth.png }
+          - { file: tiles/tower.png, shadow: cast, depth: 12 }
 ```
 
 `genres` on the set names the kinds of game it suits, in the words MSSP has for genres and subgenres. The map settings of such
@@ -268,7 +285,7 @@ For painted, full-colour land, add two keys to the set and draw larger tiles:
 
 ## Tips for the art
 
-- Light everything from the same side. The shadows fall to the right and down.
+- Light everything from the same side. The shadows fall to the right and behind.
 - Keep the ground calm and its contrast low. Trees, roofs and roads should stand out from it.
 - Give a pixel set few colours: 30 to 60 is plenty, and 120 is the most.
 - Check that a tile matches itself on all four sides before you add detail.

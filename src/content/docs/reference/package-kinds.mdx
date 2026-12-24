@@ -395,7 +395,7 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
         types: [forest]
         on: grass                 # grass's tiles and edges, with trees on them
         cover:
-          - { file: tiles/trees.png, variants: 3, frames: 4, shadow: 7, between: true }
+          - { file: tiles/trees.png, variants: 3, frames: 4, shadow: cast, between: true }
     ways:                         # optional, up to 60: roads, paths and bridges
       - { id: road, types: [road], tiles: tiles/road.png, rim: tiles/road-rim.png, width: 8 }
     palettes:                     # optional, up to 12
@@ -450,7 +450,8 @@ first that fits and whose `chance` comes up is drawn.
 | `between` | `true` to stand in the gaps between its places as well, on square maps |
 | `stray` | how far from the middle of its places it may stand, in pixels, at most half a tile; 0 when left out |
 | `soft` | how much of its sides melts into what is behind it, 0 to 100, most at its foot: for hills and mountains that overlap |
-| `shadow` | how far its shadow reaches, in pixels |
+| `shadow` | `cast` for a shadow in its own shape, from its foot to the right and behind; for what floats, a number: how far a round shadow below it reaches, in pixels |
+| `depth` | how much ground it covers from front to back, for the 2.5D and 3D views: a number of pixels, at most three tiles, or a grey picture of the same size that says how far back each pixel is |
 | `light` | its lamps at night: `[across, down, reach]` in pixels from its bottom middle, reach at most three tiles |
 | `flame` | makes its `light` burn by day too and light the ground around it: `colour`, `strength` and `flicker`, 0 to 100 |
 | `smoke` | smoke that rises from it: `at`, one `[across, down]` point for all variants, or one for each with `null` for none, in pixels from the bottom middle; `colour`; `strength`, 0 to 100; `size`, 0.1 to 5, and `rise`, 0.2 to 10, in tiles (format 1.34) |
