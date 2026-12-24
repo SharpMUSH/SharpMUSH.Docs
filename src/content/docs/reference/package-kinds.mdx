@@ -450,8 +450,9 @@ first that fits and whose `chance` comes up is drawn.
 | `between` | `true` to stand in the gaps between its places as well, on square maps |
 | `stray` | how far from the middle of its places it may stand, in pixels, at most half a tile; 0 when left out |
 | `soft` | how much of its sides melts into what is behind it, 0 to 100, most at its foot: for hills and mountains that overlap |
-| `shadow` | `cast` for a shadow in its own shape, from its foot to the right and behind; for what floats, a number: how far a round shadow below it reaches, in pixels |
-| `depth` | how much ground it covers from front to back, for the 2.5D and 3D views: a number of pixels, at most three tiles, or a grey picture of the same size that says how far back each pixel is |
+| `shadow` | `cast` for a shadow in its own shape, from its foot to the right and behind |
+| `float` | how many tiles up it floats, from the ground to the lowest thing drawn, 0 to 4, such as `1.25`: a round shadow below it on the flat map, and one of its own outline in 2.5D and 3D, further off and softer the higher it is; without `shadow` |
+| `depth` | how much ground it covers from front to back, for the 2.5D and 3D views: a number of tiles, 0 to 3, such as `0.5`, or a grey picture of the same size that says how many pixels back each pixel is |
 | `light` | its lamps at night: `[across, down, reach]` in pixels from its bottom middle, reach at most three tiles |
 | `flame` | makes its `light` burn by day too and light the ground around it: `colour`, `strength` and `flicker`, 0 to 100 |
 | `smoke` | smoke that rises from it: `at`, one `[across, down]` point for all variants, or one for each with `null` for none, in pixels from the bottom middle; `colour`; `strength`, 0 to 100; `size`, 0.1 to 5, and `rise`, 0.2 to 10, in tiles (format 1.34) |

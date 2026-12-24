@@ -128,7 +128,7 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
         types: [village]
         on: grass
         cover:
-          - { file: tiles/cottage.png, shadow: cast, depth: 10, light: [[-5, -6, 34], [5, -6, 34]] }
+          - { file: tiles/cottage.png, shadow: cast, depth: 0.6, light: [[-5, -6, 34], [5, -6, 34]] }
 ```
 
 - `on: grass` borrows the grass, with its bank and rim.
@@ -137,10 +137,12 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
 - For a village that does not look like a grid, give several houses a `chance` each, let a larger one stand on a `group`
   of places, and add `stray: 2` so that each stands a little off the middle.
 - For mountains that run together, add `between: true` and `soft: 60`: their feet melt into the ones behind.
-- `shadow: cast` gives each thing a shadow in its own shape. It starts at the foot and falls to the right and behind. For
-  something that floats, write a number instead, such as `shadow: 18`: a round shadow that many pixels to each side.
-- `depth: 10` makes the cottage ten pixels deep in 2.5D. The top ten rows of the picture, its roof, lie back; the rest is
-  the front wall. Trees and rocks need no depth.
+- `shadow: cast` gives each thing a shadow in its own shape. It starts at the foot and falls to the right and behind.
+- Something that floats takes `float` instead, such as `float: 1.25`: how many tiles up its lowest point is. On the flat
+  map it has a round shadow straight below. In 2.5D and 3D the shadow has its own outline, and the higher it floats, the
+  further off and the softer the shadow.
+- `depth: 0.6` makes the cottage six tenths of a tile deep in 2.5D, ten pixels of its 16. That much of the picture's
+  top, its roof, lies back; the rest is the front wall. Trees and rocks need no depth.
 - `light` places a lamp at each window: across and down from the picture's bottom middle, then how far it reaches.
 
 Draw each picture with its foot at the bottom middle, and leave the rest see-through.
@@ -227,7 +229,7 @@ two by two. Any other number of places gets the next picture in the list. On a h
         on: grass
         cover:
           - { file: tiles/castle.png, landmark: true, shadow: cast, depth: tiles/castle-depth.png }
-          - { file: tiles/tower.png, shadow: cast, depth: 12 }
+          - { file: tiles/tower.png, shadow: cast, depth: 0.75 }
 ```
 
 `genres` on the set names the kinds of game it suits, in the words MSSP has for genres and subgenres. The map settings of such
