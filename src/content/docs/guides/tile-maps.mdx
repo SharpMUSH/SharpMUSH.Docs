@@ -273,7 +273,52 @@ A map inside another has the outer map's effects too. **Leave out** in the setti
 Fog hides the picture and not the place: its name still shows. To keep a place secret, give it
 [`hidden`](/guides/large-maps/).
 
-## 8. Look at it in 3D
+## 8. Put items on the map
+
+An **item** is one picture on one place, from any installed set: a castle, a crashed ship, a portal. The set that draws the
+land does not matter, so one map can mix genres.
+
+![A coast drawn with one set, with a castle, a neon tower, a manor house, a step pyramid, a crashed ark and a balloon on it.](../../../assets/guide/tile-maps-items.webp)
+
+1. Pick **Edit map**, then **Add an item** under **Items**.
+2. Search, or choose a set under **From**. A set's terrain types find its pictures too: `ship` finds a fleet of the star map.
+3. Pick a picture and click the map. **Keep placing** puts one down with each click.
+4. Name it under **Place name**, and choose its **Size**.
+5. Pick **Review and apply**.
+
+![The Items section with ship in the search field, and two pictures found, from Middle Sea and Star Map.](../../../assets/guide/tile-maps-items-search.webp)
+
+The list below has every item on the part of the map you see. Pick one to resize, move or remove it.
+
+In the game, an item is part of the data of its place, which needs a terrain:
+
+```sharp
+@world/data/merge Isle/12,8={"render":{"tile":"tiles-scifi/frontier/wreck","tile_size":1.5}}
+@world/place Isle/12,8=The Fallen Star
+```
+
+`"tile":null` takes it away. An item on a place hidden from a player is hidden too.
+
+### Pictures of your own
+
+**Upload a picture** under **Items** takes a PNG, GIF or WebP. A see-through background looks best. Give it a name and say how
+many places wide it is; the search then lists it first.
+
+It is kept in `` MAP`PICTURES`<name> `` on the map, and its name in commands is `own/<name>`:
+
+```sharp
+@world/data/merge Isle/6,4={"render":{"tile":"own/balloon"}}
+```
+
+### Every place of a type
+
+To draw a whole terrain type with a picture of another set, use **Picture from another set** on the type, under **Legend**, or:
+
+```sharp
+&MAP`LEGEND`VILLAGE`TILE Isle=tiles-adventure/lost-jungle/huts
+```
+
+## 9. Look at it in 3D
 
 **3D** above the map shows the same pictures with trees, houses and mountains standing up. **2.5D** looks from the south at a
 fixed slant, as console role-playing games do; dragging moves the map.
@@ -293,6 +338,7 @@ Any map with a tile set has both. There is nothing to set up.
 | The colours do not change | `` MAP`PALETTE `` gives a name neither the set nor the map has | Evaluate it as yourself with [`u()`](/reference/sharpmush-help/u-function/) and compare the names |
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
 | An effect does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
+| An item does not show | Its package was removed | Install the package again, or give the item another picture |
 | Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
 
 A place hidden from a player is drawn as its terrain only, with no name.
