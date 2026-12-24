@@ -402,7 +402,7 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
       - { id: autumn, name: Autumn, colours: tiles/autumn.png }
       - { id: dusk, name: Dusk, grade: { brightness: -20, highlights: "#ffb070", strength: 40 } }
       - { id: night, name: Night, night: true, light: { glow: 50, mist: 15 } }
-    sky:                          # optional, up to 24: what a map's layers may put in the air
+    sky:                          # optional, up to 24: what a map's effects may put in the air
       - { id: crow, name: Crows, file: tiles/crow.png, frames: 4, speed: 1.9, height: 2 }
 ```
 
@@ -470,7 +470,7 @@ edge, and `turn: true` turns its tile with it, as a bridge's planks do.
 | `light` | `glow`, `clouds`, `mist` and `blur`, each 0 to 100; when left out, that of the set |
 
 **Sky.** Birds, bats, leaves and snow, drawn heading right. A map shows them through its
-[layers](/guides/tile-maps/#7-add-light-weather-and-sky), which name them by `id`.
+[effects](/guides/tile-maps/#7-add-light-weather-and-sky), which name them by `id`.
 
 | Key | Holds |
 |---|---|
@@ -483,18 +483,18 @@ The review screen shows a small picture of made-up land drawn with each set. A p
 cannot be read blocks the package, and the review names it. A new version replaces the package's sets. Uninstalling removes
 them, and maps that used one are drawn plain. A tile map package has no rollback; apply the version you want instead.
 
-## Map layers
+## Map effects
 
-A World map with tile pictures can have layers over it: light, fog, rain, birds
+A World map with tile pictures can have effects over it: light, fog, rain, birds
 ([Tile Maps](/guides/tile-maps/#7-add-light-weather-and-sky)). A softcode or tile map package can bring kinds of
-layer of its own in `map_layers:` (format 1.34), and a package may be nothing else.
+effect of its own in `map_effects:` (format 1.34), and a package may be nothing else.
 
 ```yaml
 format: "1.34"
 package: blossom
 title: Cherry Blossom
 version: 1.0.0
-map_layers:
+map_effects:
   - id: petals
     name: Cherry blossom
     lies: anywhere
@@ -527,7 +527,7 @@ three fields as its controls. The map keeps it as
 - **`parts`**: one to eight things to draw. `draw` says which, `set` gives its
   settings: a value, or `{ from: <field> }` for one the builder chooses. A
   setting that is not in `set` takes the field of its own name when there is
-  one. The layer's `strength` scales the `strength` of each part.
+  one. The effect's `strength` scales the `strength` of each part.
 
 What a part can draw, and what `set` can hold:
 
@@ -550,14 +550,14 @@ A negative `fall` rises.
 `picture:` is the path of a PNG, or a mapping with its `file`, its `frames` (one
 below another, at most 16) and its `speed` in frames a second. A frame is at
 most 128 by 128 pixels and a file 32 KB. A `backdrop` takes a picture too, PNG
-or WebP, of at most 192 KB. All of a package's layer pictures are at most 384 KB.
+or WebP, of at most 192 KB. All of a package's effect pictures are at most 384 KB.
 
 The files are data and pictures only, never code for the browser. An effect that
 needs a script of its own is a plugin's.
 
-### Layers a package puts on every map
+### Effects a package puts on every map
 
-An attribute in the slot `engine/map-layer` puts layers on maps by itself, such
+An attribute in the slot `engine/map-effect` puts effects on maps by itself, such
 as one weather for the whole game:
 
 ```yaml
@@ -575,18 +575,18 @@ objects:
       LAYER`WEATHER: |-
         if(gte(%0,0),json(object,kind,json(string,v(DATA`WEATHER)),strength,json(number,80)))
 contributes:
-  - slot: engine/map-layer
+  - slot: engine/map-effect
     object: sky
     attribute: LAYER`WEATHER
 ```
 
 It is evaluated for each player who looks at a map with tile pictures, as the
 package's object. `%#` is that player, `%0` the level and `%1` the map. It gives
-one layer as JSON, a JSON list of them, or nothing. Its layers lie under the
+one effect as JSON, a JSON list of them, or nothing. Its effects lie under the
 map's own. Anything else it gives is passed over.
 
-A map leaves a package's layers out with a layer of its own that has the
-package's name: ``&MAP`LAYERS`MAP-WEATHER <map>=none``. The map settings list
+A map leaves a package's effects out with an effect of its own that has the
+package's name: ``&MAP`EFFECT`MAP-WEATHER <map>=none``. The map settings list
 the package with a button that does this.
 
 ## Wiki packages

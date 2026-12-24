@@ -112,11 +112,11 @@ move them.
 - **Change single colours** swaps one colour of a pixel set for another.
 - **Use only a list of colours** turns every colour of a pixel set into the nearest one you list.
 
-The result is kept on the map in `` MAP`PALETTES`<name> ``, so softcode can write one too:
+The result is kept on the map in `` MAP`PALETTE`<name> ``, so softcode can write one too:
 
 ```sharp
-&MAP`PALETTES`BLOOD-MOON Isle={"name":"Blood Moon","from":"night","shadows":"#3a0a1a","highlights":"#ff8a6a","strength":60}
-&MAP`PALETTES`HANDHELD Isle={"name":"Handheld","only":["#0f380f","#306230","#8bac0f","#9bbc0f"]}
+&MAP`PALETTE`BLOOD-MOON Isle={"name":"Blood Moon","from":"night","shadows":"#3a0a1a","highlights":"#ff8a6a","strength":60}
+&MAP`PALETTE`HANDHELD Isle={"name":"Handheld","only":["#0f380f","#306230","#8bac0f","#9bbc0f"]}
 &MAP`PALETTE Isle=blood-moon
 ```
 
@@ -150,7 +150,7 @@ The `light` of a palette lies over the pictures, each part from 0 to 100:
 | `blur` | what is nearest and furthest is out of focus, in the 2.5D view |
 
 ```sharp
-&MAP`PALETTES`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
+&MAP`PALETTE`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
 &MAP`PALETTE Isle=foggy
 ```
 
@@ -158,10 +158,10 @@ Start low: 10 to 25 is enough for clouds and mist.
 
 ## 7. Add light, weather and sky
 
-A **layer** lies over the pictures, past their edge or behind them, on the places or levels you choose. In the map settings,
-look under **Light, weather and sky**: pick a kind, type a name, and pick **Add layer**.
+An **effect** lies over the pictures, past their edge or behind them, on the places or levels you choose. In the map settings,
+look under **Light, weather and sky**: pick a kind, type a name, and pick **Add effect**.
 
-![The island at dusk with a lit village, fog on the hills and crows, and a cavern with torches, crystals and bats.](../../../assets/guide/tile-maps-layers.webp)
+![The island at dusk with a lit village, fog on the hills and crows, and a cavern with torches, crystals and bats.](../../../assets/guide/tile-maps-effects.webp)
 
 | Kind | What it is |
 |---|---|
@@ -173,18 +173,18 @@ look under **Light, weather and sky**: pick a kind, type a name, and pick **Add 
 | **Past the edge** | Ground in every place the map leaves empty, and some places further, to a straight edge. |
 | **Behind the map** | A sky of two colours, or a picture over them. |
 
-![The layer list of a cavern with Mist open: buttons for terrain types, places, an area, a colour, sliders for strength and movement, and levels.](../../../assets/guide/tile-maps-layer-editor.webp)
+![The effect list of a cavern with Mist open: buttons for terrain types, places, an area, a colour, sliders for strength and movement, and levels.](../../../assets/guide/tile-maps-effect-editor.webp)
 
 The map shows each change. Players see it once you pick **Review and apply**.
 
-In the game, each layer is JSON in `` MAP`LAYERS`<name> ``. Dusk on the island, with light from the village, fog on the
+In the game, each effect is JSON in `` MAP`EFFECT`<name> ``. Dusk on the island, with light from the village, fog on the
 mountains and crows:
 
 ```sharp
-&MAP`LAYERS`DUSK Isle={"kind":"dark","strength":45}
-&MAP`LAYERS`HEARTHS Isle={"kind":"light","on":"village","reach":2.5,"flicker":30}
-&MAP`LAYERS`HILLFOG Isle={"kind":"fog","on":"mountain","strength":60}
-&MAP`LAYERS`CROWS Isle={"kind":"sky","sprite":"crow","count":6}
+&MAP`EFFECT`DUSK Isle={"kind":"dark","strength":45}
+&MAP`EFFECT`HEARTHS Isle={"kind":"light","on":"village","reach":2.5,"flicker":30}
+&MAP`EFFECT`HILLFOG Isle={"kind":"fog","on":"mountain","strength":60}
+&MAP`EFFECT`CROWS Isle={"kind":"sky","sprite":"crow","count":6}
 ```
 
 `kind` is `light`, `fog`, `dark`, `sky`, `edge`, `backdrop`, or one of the weathers: `rain`, `storm`, `snow`, `hail`, `sand`,
@@ -222,10 +222,10 @@ Packages bring kinds of their own, listed with the others. Those that come with 
 In JSON a kind is the package's name, a slash and the kind's name:
 
 ```sharp
-&MAP`LAYERS`SPRING Isle={"kind":"tiles-fantasy/petals","strength":80}
+&MAP`EFFECT`SPRING Isle={"kind":"tiles-fantasy/petals","strength":80}
 ```
 
-A kind works over any tile set. Chimneys, camp fires and works smoke without a layer, and the smoke leans with the wind of the
+A kind works over any tile set. Chimneys, camp fires and works smoke without an effect, and the smoke leans with the wind of the
 weather.
 
 ### Sea past the edge, sky behind it
@@ -234,8 +234,8 @@ A hex map ends in a zigzag, and any map ends where its last place does. An edge 
 line, and a sky fills the rest of the view:
 
 ```sharp
-&MAP`LAYERS`SEA Isle={"kind":"edge","ground":"water","reach":3}
-&MAP`LAYERS`HEAVEN Isle={"kind":"backdrop","top":"#5f93c4","bottom":"#cfdfe6"}
+&MAP`EFFECT`SEA Isle={"kind":"edge","ground":"water","reach":3}
+&MAP`EFFECT`HEAVEN Isle={"kind":"backdrop","top":"#5f93c4","bottom":"#cfdfe6"}
 ```
 
 ![A hex map in 3D: an island in a rectangle of sea with straight edges, in light snow, before a blue sky.](../../../assets/guide/tile-maps-edge.webp)
@@ -246,29 +246,29 @@ The set `tiles-fantasy/cavern` has torches, lava, mushrooms and crystals that gi
 ground and gulls above it, on one map:
 
 ```sharp
-&MAP`LAYERS`DEEP Isle={"kind":"dark","strength":60,"levels":":-1"}
-&MAP`LAYERS`GULLS Isle={"kind":"sky","sprite":"gull","count":4,"levels":"0:"}
+&MAP`EFFECT`DEEP Isle={"kind":"dark","strength":60,"levels":":-1"}
+&MAP`EFFECT`GULLS Isle={"kind":"sky","sprite":"gull","count":4,"levels":"0:"}
 ```
 
 A map has one tile set for all its levels. For caves in a set of their own, make them a map of their own.
 
 ### Let softcode decide
 
-A layer that does not start with `{` is softcode that gives the JSON. It is evaluated for each player who looks: `%#` is
-that player and `%0` the level. No text, or `none`, is no layer. This fog lifts for a player with a `LANTERN` attribute:
+An effect that does not start with `{` is softcode that gives the JSON. It is evaluated for each player who looks: `%#` is
+that player and `%0` the level. No text, or `none`, is no effect. This fog lifts for a player with a `LANTERN` attribute:
 
 ```sharp
-&MAP`LAYERS`SEAFOG Isle=if(hasattr(%#,LANTERN),none,json(object,kind,json(string,fog),strength,85))
+&MAP`EFFECT`SEAFOG Isle=if(hasattr(%#,LANTERN),none,json(object,kind,json(string,fog),strength,85))
 ```
 
 Weather can follow an attribute that the rest of the game uses too. Change `WEATHER` and open maps follow within a minute:
 
 ```sharp
 &WEATHER Isle=storm
-&MAP`LAYERS`WEATHER Isle=if(strmatch(v(WEATHER),clear),none,json(object,kind,json(string,v(WEATHER))))
+&MAP`EFFECT`WEATHER Isle=if(strmatch(v(WEATHER),clear),none,json(object,kind,json(string,v(WEATHER))))
 ```
 
-A map inside another has the outer map's layers too. **Leave out** in the settings, or `none`, takes one away.
+A map inside another has the outer map's effects too. **Leave out** in the settings, or `none`, takes one away.
 
 Fog hides the picture and not the place: its name still shows. To keep a place secret, give it
 [`hidden`](/guides/large-maps/).
@@ -292,7 +292,7 @@ Any map with a tile set has both. There is nothing to set up.
 | Some places are plain | The set does not know their type | Name a ground in `` MAP`LEGEND`<type>`TILE `` |
 | The colours do not change | `` MAP`PALETTE `` gives a name neither the set nor the map has | Evaluate it as yourself with [`u()`](/reference/sharpmush-help/u-function/) and compare the names |
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
-| A layer does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
+| An effect does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
 | Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
 
 A place hidden from a player is drawn as its terrain only, with no name.
