@@ -1,6 +1,6 @@
 ---
-title: Application, Plugin, UI, Theme, Style and Layout Style Packages
-description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages, style packs, portal layout style packages and wiki packages.
+title: Application, Plugin, UI, Theme, Style, Layout Style and Tile Map Packages
+description: The package.yaml reference for application packages, compiled plugin packages, hosted UI packages, portal theme packages, style packs, portal layout style packages, tile map packages and wiki packages.
 ---
 
 Most packages are softcode packages, described in [Package Format](/reference/package-format).
@@ -352,6 +352,94 @@ its shell and what applying does to it.
 - Uninstalling is refused while one of the package's layout styles is the game's default. A forced uninstall puts
   Rail back as the default.
 - A layout style package has no rollback; apply the version you want instead.
+
+## Tile map packages
+
+A **tile map** package (`kind: tile_map`, format 1.33) installs tile sets: the pictures and rules the portal's World map
+[draws a painted map with](/guides/large-maps/#drawing-a-map-with-tiles). It owns no objects, so it carries `tile_maps:`
+and the common keys only; the softcode keys are refused.
+
+```yaml
+format: "1.33"
+package: tiles-moor
+title: Moor Tiles
+version: 1.0.0
+kind: tile_map
+category: Tile Maps
+
+tile_maps:                        # required for kind: tile_map, 1 to 10 tile sets, not allowed otherwise
+  - id: moor                      # required: a map names it as tiles-moor/moor
+    name: Moor                    # required: what the map settings call it
+    ground:                       # required, 1 to 60, lowest first
+      - id: water
+        types: [water, river]     # the terrain types drawn as it
+        tiles: tiles/water.png
+        frames: 4                 # 1, 2 or 4; one row of tiles for each
+        liquid: true
+        foam: tiles/foam.png
+      - id: grass
+        types: [grass, moor]
+        tiles: tiles/grass.png
+        bank: tiles/bank.png
+        rim: tiles/rim.png
+        patch: { tiles: tiles/heather.png, size: 5, chance: 0.1 }
+      - id: forest
+        types: [forest]
+        on: grass                 # grass's tiles and edges, with trees on them
+        cover:
+          - { file: tiles/trees.png, variants: 3, frames: 4, shadow: 7, between: true }
+    ways:                         # optional, up to 60: roads, paths and bridges
+      - { id: road, types: [road], tiles: tiles/road.png, rim: tiles/road-rim.png, width: 8 }
+    palettes:                     # optional, up to 12
+      - { id: autumn, name: Autumn, colours: tiles/autumn.png }
+      - { id: night, name: Night, night: true }
+```
+
+A tile is 16 by 16 pixels, and a place is one tile large. Every picture is a PNG in the package, and the pictures of one
+set may have 120 colours between them. You draw strips and single pictures; the server puts the edges together, so there
+are no corner tiles to draw.
+
+**Ground.** Where two grounds meet, the later one in the list lies over the earlier, with a ragged edge.
+
+| Key | Holds |
+|---|---|
+| `types` | the terrain types it draws |
+| `on` | an earlier ground whose tiles and edges it has, in place of `tiles` |
+| `tiles` | a row of tiles with no see-through pixels, one picked for each square, and a row for each of its `frames` |
+| `weights` | how often each tile is picked, one number for each |
+| `rim`, `rim_shade` | the strip inside its edge, and another for its right and lower sides |
+| `bank` | the strip below its lower edge where it meets liquid |
+| `cliff` | the strip below its lower edge over any ground |
+| `straight` | `true` for straight sides, as paving has |
+| `liquid` | `true` for water, lava and the like |
+| `deep`, `foam` | on a liquid: the tiles away from land, and the strip along land |
+| `patch` | patches of other tiles: `tiles`, `size` in tiles across, and `chance`, the share of the ground they cover |
+| `cover` | up to 12 pictures that stand on its places |
+
+A strip is a picture that repeats along the edge, one row of pixels for each step away from it, at most 16.
+
+**Cover.** Trees, houses and mountains, each at most 48 by 64 pixels, their bottom middle on the ground. For each place, the
+first that fits and whose `chance` comes up is drawn.
+
+| Key | Holds |
+|---|---|
+| `file` | the picture: its `variants` side by side, and a row for each of its `frames` |
+| `chance` | how likely it is, 0 to 1; 1 when left out |
+| `group` | `true` for one that stands on several places at once: two by two on a square map, three that meet on a hex map |
+| `between` | `true` to stand in the gaps between its places as well, on square maps |
+| `shadow` | how far its shadow reaches, in pixels |
+| `light` | its lamps at night: `[across, down, reach]` in pixels from its bottom middle, reach at most 48 |
+
+**Ways.** Places drawn as a line to each neighbour of the same types. `over` lists the grounds a way is for, so a second one
+`over: [water]` is a bridge. `joins` lists the grounds it runs into, such as a village. `width` is in pixels, `rim` is its
+edge, and `turn: true` turns its tile with it, as a bridge's planks do.
+
+**Palettes.** `colours` is a picture two pixels high: each colour of the top row is shown as the one below it. With `night: true`,
+every other colour is darkened and the lamps are lit. The set's own colours are the palette `day`, so that id is taken.
+
+The review screen shows a small picture of made-up land drawn with each set. A picture that is missing, has the wrong size or
+is not a PNG blocks the package, and the review names it. A new version replaces the package's sets. Uninstalling removes
+them, and maps that used one are drawn plain. A tile map package has no rollback; apply the version you want instead.
 
 ## Wiki packages
 
