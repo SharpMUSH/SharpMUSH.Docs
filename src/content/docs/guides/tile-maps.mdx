@@ -139,11 +139,109 @@ The `light` of a palette lies over the pictures, each part from 0 to 100:
 
 ```sharp
 &MAP`PALETTES`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
+&MAP`PALETTE Isle=foggy
 ```
 
 Start low: 10 to 25 is enough for clouds and mist.
 
-## 7. Look at it in 3D
+## 7. Add light, weather and sky
+
+A **layer** lies over the pictures, past their edge or behind them, on the places or levels you choose. In the map settings,
+look under **Light, weather and sky**: pick a kind, type a name, and pick **Add layer**.
+
+![The island at dusk with a lit village, fog on the hills and crows, and a cavern with torches, crystals and bats.](../../../assets/guide/tile-maps-layers.webp)
+
+| Kind | What it is |
+|---|---|
+| **Light** | Terrain types or single places that light the ground around them. **Flicker** makes it waver, as a flame does. |
+| **Fog** | Fog on terrain types, places or an area; with none of them, over the whole level. |
+| **Darkness** | A tint over places or a whole level. Light opens it. |
+| **Rain**, **Storm**, **Snow**, **Hail**, **Sand**, **Ash**, **Embers**, **Fireflies**, **Motes** | Weather, with a wind. On terrain types, places or an area; with none of them, over the whole level. |
+| **In the air** | Birds, bats, leaves or snow. The tile set brings the pictures. |
+| **Past the edge** | Ground in every place the map leaves empty, and some places further, to a straight edge. |
+| **Behind the map** | A sky of two colours, or a picture over them. |
+
+![The layer list of a cavern with Mist open: buttons for terrain types, places, an area, a colour, sliders for strength and movement, and levels.](../../../assets/guide/tile-maps-layer-editor.webp)
+
+The map shows each change. Players see it once you pick **Review and apply**.
+
+In the game, each layer is JSON in `` MAP`LAYERS`<name> ``. Dusk on the island, with light from the village, fog on the
+mountains and crows:
+
+```sharp
+&MAP`LAYERS`DUSK Isle={"kind":"dark","strength":45}
+&MAP`LAYERS`HEARTHS Isle={"kind":"light","on":"village","reach":2.5,"flicker":30}
+&MAP`LAYERS`HILLFOG Isle={"kind":"fog","on":"mountain","strength":60}
+&MAP`LAYERS`CROWS Isle={"kind":"sky","sprite":"crow","count":6}
+```
+
+`kind` is `light`, `fog`, `dark`, `sky`, `edge`, `backdrop`, or one of the weathers: `rain`, `storm`, `snow`, `hail`, `sand`,
+`ash`, `embers`, `fireflies` or `motes`.
+
+| Key | For | Holds |
+|---|---|---|
+| `on` | light, fog, dark, weather | a terrain type, or a list |
+| `at` | light, fog, dark, weather | a place, such as `[3,3]`, or a list |
+| `area` | light, fog, dark, weather | a box: `[left,bottom,right,top]` |
+| `colour` | light, fog, dark, weather | such as `"#ffb45a"` |
+| `strength` | light, fog, dark, weather | 0 to 100 |
+| `reach` | light, edge | how many places far: 0.5 to 20 for light, 0 to 20 for an edge |
+| `flicker` | light | 0 to 100 |
+| `drift` | fog | how fast it moves, 0 to 100 |
+| `wind` | weather | -100, hard to the west, to 100, hard to the east |
+| `sprite`, `count` | sky | which picture, and how many are in view at the most |
+| `ground` | edge | a terrain type, or a ground of the tile set |
+| `top`, `bottom` | backdrop | the two colours of the sky |
+| `picture` | backdrop | an address that starts with `https://`, or with `/` for one on the game's own site |
+| `levels` | all | the levels it is on, such as `-1`, `"-3:-1"`, `"0:"` or `":-1"` |
+| `name` | all | what the settings call it |
+
+### Sea past the edge, sky behind it
+
+A hex map ends in a zigzag, and any map ends where its last place does. An edge of water carries the sea on to a straight
+line, and a sky fills the rest of the view:
+
+```sharp
+&MAP`LAYERS`SEA Isle={"kind":"edge","ground":"water","reach":3}
+&MAP`LAYERS`HEAVEN Isle={"kind":"backdrop","top":"#5f93c4","bottom":"#cfdfe6"}
+```
+
+![A hex map in 3D: an island in a rectangle of sea with straight edges, in light snow, before a blue sky.](../../../assets/guide/tile-maps-edge.webp)
+
+### A cavern under the island
+
+**Cavern Tiles** has torches, lava, mushrooms and crystals that give off light by themselves, and bats. Darkness below
+ground and gulls above it, on one map:
+
+```sharp
+&MAP`LAYERS`DEEP Isle={"kind":"dark","strength":60,"levels":":-1"}
+&MAP`LAYERS`GULLS Isle={"kind":"sky","sprite":"gull","count":4,"levels":"0:"}
+```
+
+A map has one tile set for all its levels. For caves in a set of their own, make them a map of their own.
+
+### Let softcode decide
+
+A layer that does not start with `{` is softcode that gives the JSON. It is evaluated for each player who looks: `%#` is
+that player and `%0` the level. No text, or `none`, is no layer. This fog lifts for a player with a `LANTERN` attribute:
+
+```sharp
+&MAP`LAYERS`SEAFOG Isle=if(hasattr(%#,LANTERN),none,json(object,kind,json(string,fog),strength,85))
+```
+
+Weather can follow an attribute that the rest of the game uses too. Change `WEATHER` and open maps follow within a minute:
+
+```sharp
+&WEATHER Isle=storm
+&MAP`LAYERS`WEATHER Isle=if(strmatch(v(WEATHER),clear),none,json(object,kind,json(string,v(WEATHER))))
+```
+
+A map inside another has the outer map's layers too. **Leave out** in the settings, or `none`, takes one away.
+
+Fog hides the picture and not the place: its name still shows. To keep a place secret, give it
+[`hidden`](/guides/large-maps/).
+
+## 8. Look at it in 3D
 
 **3D** above the map shows the same pictures with trees, houses and mountains standing up. **2.5D** looks from the south at a
 fixed slant, as console role-playing games do; dragging moves the map.
@@ -162,7 +260,8 @@ Any map with a tile set has both. There is nothing to set up.
 | Some places are plain | The set does not know their type | Name a ground in `` MAP`LEGEND`<type>`TILE `` |
 | The colours do not change | `` MAP`PALETTE `` gives a name neither the set nor the map has | Evaluate it as yourself with [`u()`](/reference/sharpmush-help/u-function/) and compare the names |
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
-| Nothing moves | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
+| A layer does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
+| Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
 
 A place hidden from a player is drawn as its terrain only, with no name.
 

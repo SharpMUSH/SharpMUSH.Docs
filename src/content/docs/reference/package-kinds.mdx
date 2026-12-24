@@ -398,6 +398,8 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
       - { id: autumn, name: Autumn, colours: tiles/autumn.png }
       - { id: dusk, name: Dusk, grade: { brightness: -20, highlights: "#ffb070", strength: 40 } }
       - { id: night, name: Night, night: true, light: { glow: 50, mist: 15 } }
+    sky:                          # optional, up to 24: what a map's layers may put in the air
+      - { id: crow, name: Crows, file: tiles/crow.png, frames: 4, speed: 1.9, height: 2 }
 ```
 
 A place is one tile large. Every picture is a PNG or WebP in the package, at most 512 KB, and all of a package's pictures
@@ -427,6 +429,7 @@ map is zoomed out.
 | `deep`, `foam` | on a liquid: the tiles away from land, and the strip along land |
 | `patch` | patches of other tiles: `tiles`, `size` in tiles across, and `chance`, the share of the ground they cover |
 | `cover` | up to 12 pictures that stand on its places |
+| `light` | light its places give off: `colour`, `reach` in tiles, 0.5 to 20, `strength` and `flicker`, 0 to 100 |
 
 A strip is a picture that repeats along the edge, one row of pixels for each step away from it: at most four tiles wide and
 one tile high. `foam` has one strip under another for each of its liquid's frames.
@@ -440,11 +443,14 @@ first that fits and whose `chance` comes up is drawn.
 | `chance` | how likely it is, 0 to 1; 1 when left out |
 | `group` | `true` for one that stands on several places at once: two by two on a square map, three that meet on a hex map |
 | `between` | `true` to stand in the gaps between its places as well, on square maps |
+| `stray` | how far from the middle of its places it may stand, in pixels, at most half a tile; 0 when left out |
+| `soft` | how much of its sides melts into what is behind it, 0 to 100, most at its foot: for hills and mountains that overlap |
 | `shadow` | how far its shadow reaches, in pixels |
 | `light` | its lamps at night: `[across, down, reach]` in pixels from its bottom middle, reach at most three tiles |
+| `flame` | makes its `light` burn by day too and light the ground around it: `colour`, `strength` and `flicker`, 0 to 100 |
 
 **Ways.** Places drawn as a line to each neighbour of the same types. `over` lists the grounds a way is for, so a second one
-`over: [water]` is a bridge. `joins` lists the grounds it runs into, such as a village. `width` is in pixels, `rim` is its
+`over: [water]` is a bridge. `joins` lists the grounds it runs into, such as a village; past a row of houses it runs along them instead. `width` is in pixels, `rim` is its
 edge, and `turn: true` turns its tile with it, as a bridge's planks do.
 
 **Palettes.** Each needs `colours`, `grade` or `night: true`, and may have all three. The set's own colours are the palette
@@ -456,6 +462,16 @@ edge, and `turn: true` turns its tile with it, as a bridge's planks do.
 | `grade` | changes to every colour: `brightness`, `contrast` and `saturation` from -100 to 100, `hue` from -180 to 180, `shadows` and `highlights`, colours the dark and light parts lean to, and `strength`, how far, 0 to 100 |
 | `night` | `true` to darken every colour and light the lamps |
 | `light` | `glow`, `clouds`, `mist` and `blur`, each 0 to 100; when left out, that of the set |
+
+**Sky.** Birds, bats, leaves and snow, drawn heading right. A map shows them through its
+[layers](/guides/tile-maps/#7-add-light-weather-and-sky), which name them by `id`.
+
+| Key | Holds |
+|---|---|
+| `file` | the picture: its `variants` side by side, and a row for each of its `frames` |
+| `motion` | `fly` (the default), `flutter` as bats do, or `fall` for leaves and snow |
+| `speed` | tiles a second, 0.1 to 10 |
+| `height` | how high it is over the ground, in tiles, 0 to 10 |
 
 The review screen shows a small picture of made-up land drawn with each set. A picture that is missing, has the wrong size or
 cannot be read blocks the package, and the review names it. A new version replaces the package's sets. Uninstalling removes

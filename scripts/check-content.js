@@ -58,7 +58,7 @@ export function validateContent({ root = process.cwd(), requiredRoutes = ['guide
       const target = match[1].split('#', 1)[0];
       if (!target || /^(https?:|mailto:|#)/.test(target)) continue;
       if (target.startsWith('/')) {
-        if (!routeCandidates(docsRoot, target).some(fs.existsSync) && !fs.existsSync(path.join(root, 'public', target))) failures.push(`${path.relative(root, file)} has missing route: ${target}`);
+        if (!routeCandidates(docsRoot, target).some(fs.existsSync) && !fs.statSync(path.join(root, 'public', target), { throwIfNoEntry: false })?.isFile()) failures.push(`${path.relative(root, file)} has missing route: ${target}`);
       } else if (!relativeLinkCandidates(path.dirname(file), target).some(fs.existsSync)) {
         failures.push(`${path.relative(root, file)} has missing link: ${target}`);
       }

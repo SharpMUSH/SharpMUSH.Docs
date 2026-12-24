@@ -89,7 +89,7 @@ The map also has woods, a road and a village. The set does not draw those yet, s
 
 ## Step 2: edges
 
-Three strips finish the coast. A strip is a small picture that repeats along the edge.
+Three strips finish the coast. A strip is a small picture that repeats along the edge. Replace `water` and `grass` from step 1 with these:
 
 ```yaml
       - id: water
@@ -134,6 +134,9 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
 - `on: grass` borrows the grass, with its bank and rim.
 - `trees.png` has two kinds of pine side by side, and a second row where they lean. The trees sway out of step.
 - `between` puts trees in the gaps between places too, so a wood closes up.
+- For a village that does not look like a grid, give several houses a `chance` each, let a larger one stand on a `group`
+  of places, and add `stray: 2` so that each stands a little off the middle.
+- For mountains that run together, add `between: true` and `soft: 60`: their feet melt into the ones behind.
 - `light` places a lamp at each window: across and down from the picture's bottom middle, then how far it reaches.
 
 Draw each picture with its foot at the bottom middle, and leave the rest see-through.
@@ -146,7 +149,7 @@ Draw each picture with its foot at the bottom middle, and leave the rest see-thr
 ```
 
 A way is one tile of paving. The server draws it as a line from each place to its neighbours of the same type, and into
-the grounds in `joins`. For a bridge, add a second way with the same `types`, `over: [water]` and `turn: true`.
+the grounds in `joins`. Beside a row of houses it runs along them as a street. For a bridge, add a second way with the same `types`, `over: [water]` and `turn: true`.
 
 ![The finished moor: foam and an earth bank along the coast, two pine woods, four cottages on a road, and patches of heather.](../../../assets/guide/tile-set-whole.webp)
 
@@ -168,6 +171,27 @@ A palette can change every colour at once instead, with no picture:
 ```yaml
       - { id: dusk, name: Dusk, grade: { brightness: -20, highlights: "#ffb070", strength: 40 } }
 ```
+
+## Step 6: birds and firelight
+
+Pictures for the air go in `sky`. A builder puts them over a map with a [layer](/guides/tile-maps/#7-add-light-weather-and-sky).
+
+```yaml
+    sky:
+      - { id: crow, name: Crows, file: tiles/crow.png, frames: 4, speed: 1.9, height: 2 }
+```
+
+`crow.png` is one crow heading right, with its four wing beats below each other. Its shadow and the flight to the left come
+by themselves. `motion` is `fly`, `flutter` for bats, or `fall` for leaves and snow.
+
+A picture that burns has a `flame` beside its `light`, and lights the ground in the dark:
+
+```yaml
+          - { file: tiles/torch.png, frames: 4, light: [[0, -14, 48]], flame: { colour: "#ffa648", flicker: 60 } }
+```
+
+A ground that glows, such as lava, has `light: { colour: "#ff7a2a", reach: 2.5 }`. **Cavern Tiles** in the official library has
+both.
 
 ## Smooth sets
 
