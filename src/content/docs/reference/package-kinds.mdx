@@ -374,6 +374,9 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
     size: 16                      # a tile's side in pixels, 16 to 128 and a multiple of 8; 16 when left out
     style: pixel                  # pixel (the default) or smooth
     genres: [Fantasy, Horror]     # optional (format 1.34): games of these MSSP genres and subgenres see it listed first
+    sample:                       # optional (format 1.34): the land its card in the map settings shows, north first,
+      - water grass castle castle # as rows of terrain types; at most 24 across and 16 down
+      - water grass castle castle
     light: { clouds: 15 }         # optional: glow, clouds, mist and blur, each 0 to 100
     ground:                       # required, 1 to 60, lowest first
       - id: water
