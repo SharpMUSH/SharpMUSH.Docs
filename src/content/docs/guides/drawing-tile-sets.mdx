@@ -160,6 +160,16 @@ stands 30 pixels behind the front. An upright wall is one shade from top to bott
 each row up. In the 2.5D and 3D views each shade stands on its own spot of the land, and side walls the picture does not show
 are filled down to the ground.
 
+A floating island works the same way, with `float`:
+
+```yaml
+          - { file: tiles/island.png, landmark: true, float: 0.75, depth: tiles/island-depth.png }
+```
+
+Its lowest point hangs over the middle of its place. The top is one step lighter with each row up, the rock below follows its
+own curve, and each tree or house on it has one shade: the one its foot stands on. The top is filled in behind them. Let
+the rock start right at the edge of the top, or the sky shows between them from lower down.
+
 ## Step 4: roads
 
 ```yaml
