@@ -81,6 +81,10 @@ A new game holds guests, and anyone who has not logged in, to a line of 8,192 ch
 minute, 65,536 characters from one function and 50,000 characters a minute to other people. Everyone
 else has only the two size limits, at 5,242,880 characters each.
 
+Both rates hold a minute's worth and refill steadily, so someone who used up 20 lines a minute can send
+another about three seconds later. For `output_rate`, a line to a whole room counts once, and even a short
+message counts as 80 characters.
+
 You can leave it at that. To change a limit, choose who it is for:
 
 - **Everyone, or all guests.** **Configuration**, **Limits** (`/admin/config/limit`), under **Input and
@@ -89,10 +93,11 @@ You can leave it at that. To change a limit, choose who it is for:
 - **One character.** **Input and output limits** on the Moderation page once you have picked them, or
   `@throttle`.
 
-![The input and output limits of a character picked on the Moderation page, with 20 lines a minute set and the other boxes showing the game's values in grey](../../../assets/guide/moderation-limits.webp)
+![The input and output limits of a character picked on the Moderation page, with 20 lines a minute set, two boxes showing the game's values in grey, and one showing 20,000 from the role newcomer](../../../assets/guide/moderation-limits.webp)
 
 A character's own limit comes first, then their roles', then the game's. When several of their roles
-set the same limit, the lowest applies. An empty box sets nothing, and `none` means no limit.
+set the same limit, the lowest applies. An empty box sets nothing, and `none` means no
+limit, though no line or function result can ever be longer than 5,242,880 characters.
 
 The same in the game, for a character called Pip and a role called `newcomer`:
 
