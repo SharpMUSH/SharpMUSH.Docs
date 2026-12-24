@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-24T03:23:36.471Z",
+    "generatedAt": "2026-12-24T06:29:26.402Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -258,6 +258,8 @@
       "mailalias-function.md",
       "malias-command.md",
       "map-function.md",
+      "mapdraw-function.md",
+      "mapinfo-function.md",
       "mapsql-command.md",
       "mapsql-function.md",
       "markdown.md",
@@ -496,7 +498,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1616
+    "totalMappings": 1618
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -777,6 +779,8 @@
     "MAILALIAS()": "mailalias-function",
     "@MALIAS": "malias-command",
     "MAP()": "map-function",
+    "MAPDRAW()": "mapdraw-function",
+    "MAPINFO()": "mapinfo-function",
     "@MAPSQL": "mapsql-command",
     "MAPSQL()": "mapsql-function",
     "MARKDOWN": "markdown",
@@ -3737,6 +3741,18 @@
       {
         "original": "map()",
         "normalized": "MAP()"
+      }
+    ],
+    "mapdraw-function": [
+      {
+        "original": "mapdraw()",
+        "normalized": "MAPDRAW()"
+      }
+    ],
+    "mapinfo-function": [
+      {
+        "original": "mapinfo()",
+        "normalized": "MAPINFO()"
       }
     ],
     "mapsql-command": [
