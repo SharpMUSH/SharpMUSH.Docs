@@ -11,12 +11,21 @@ description: "SharpMUSH documentation for World Tiles"
   "aliases": ["tile pictures", "tile maps", "map`tiles"],
   "listedIn": ["@world"],
   "sections": [
+    {"id": "list", "heading": "Sets that come with the map", "lookup": "world tile list", "aliases": ["tile set list"]},
     {"id": "example", "heading": "A small island", "lookup": "world tiles example", "aliases": ["map`seed"]},
     {"id": "types", "heading": "Terrain types", "lookup": "world tile types"},
     {"id": "palettes", "heading": "Palettes", "lookup": "world palettes", "aliases": ["map`palette"]},
     {"id": "own-palettes", "heading": "Your own palettes", "lookup": "world own palettes", "aliases": ["map`palettes"]},
     {"id": "colours", "heading": "Single colours", "lookup": "world palette colours"},
     {"id": "light", "heading": "Light", "lookup": "world light"},
+    {"id": "effects", "heading": "Effects", "lookup": "world tile effects", "aliases": ["map`effect"]},
+    {"id": "light-effects", "heading": "Light and darkness", "lookup": "world tile light", "aliases": ["world darkness"]},
+    {"id": "fog-effects", "heading": "Fog", "lookup": "world fog"},
+    {"id": "weather-effects", "heading": "Weather", "lookup": "world weather", "aliases": ["world rain", "world snow"]},
+    {"id": "sky-effects", "heading": "Birds, bats and snow", "lookup": "world sky"},
+    {"id": "edge-effects", "heading": "Past the edge", "lookup": "world tile edge", "aliases": ["world backdrop"]},
+    {"id": "code-effects", "heading": "Effects from softcode", "lookup": "world tile effects softcode"},
+    {"id": "package-effects", "heading": "Effects from packages", "lookup": "world tile effects packages"},
     {"id": "views", "heading": "3D and 2.5D", "lookup": "world tiles 3d", "aliases": ["world 3d", "2.5d"]},
     {"id": "sets", "heading": "Kinds of tile set", "lookup": "world tile sets"}
   ]
@@ -26,23 +35,39 @@ description: "SharpMUSH documentation for World Tiles"
 
 A tile set draws the painted places of a square or hex map as pictures on the portal's World map: moving water, coasts, forests, mountains, roads and towns. Text clients see the map without them.
 
-Install a tile map package from the portal's Packages page, then name its set on the map in `` MAP`TILES ``, as `<package>/<set>`. A map without one takes that of the map it is in; `none` draws it plain.
+Sets for many genres come with the World map, and other packages bring more. Name one on the map in `` MAP`TILES ``, as `<package>/<set>`. A map without one takes that of the map it is in; `none` draws it plain.
 
 ```sharp
-> &MAP`TILES Wilds=tiles-overworld/overworld
+> &MAP`TILES Wilds=tiles-fantasy/overworld
 ```
 
 Output: ``Wilds/MAP`TILES - Set.``
 
 In the portal, open the map, pick Edit map, then Map settings. It shows each choice on the map before it is applied.
 
+- [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map): the sets that come with the map
 - [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island): a small island from nothing
 - [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types): which picture a terrain type gets
-- [world palettes](/reference/sharpmush-help/world-tiles/#palettes): seasons, night, and palettes chosen by softcode
-- [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes): colours of your own
+- [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes): seasons, night, your own
 - [world light](/reference/sharpmush-help/world-tiles/#light): glow, clouds, mist and blur
+- [world tile effects](/reference/sharpmush-help/world-tiles/#effects): torches, fog, darkness, weather and birds
 - [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d): the same pictures in the 3D view
 - [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set): pixel and smooth sets, and making one
+
+### Sets that come with the map
+
+- `tiles-fantasy`: `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`
+- `tiles-modern`: `city`, `manor-house`
+- `tiles-scifi`: `star-map`, `station`, `frontier`, `neon-city`
+- `tiles-horror`: `gothic`
+- `tiles-historical`: `middle-sea`, `steamworks`, `front-line`
+- `tiles-adventure`: `lost-jungle`, `wasteland`
+
+Map settings lists the sets that suit the game's `GENRE` and `SUBGENRE` first. Both are MSSP settings.
+
+Each package's page in the portal shows its sets, with the terrain types every one draws. Some types, such as a castle, are one large picture when four places in a square have them and stand alone.
+
+The packages can be removed like any other. A map that uses a set of a removed package is drawn plain.
 
 ### A small island
 
@@ -54,7 +79,7 @@ In the portal, open the map, pick Edit map, then Map settings. It shows each cho
 > @world/paint Isle/5,8:9,11=forest
 > @world/paint Isle/14,8:18,11=mountain
 > @world/paint Isle/8,4:10,6=village
-> &MAP`TILES Isle=tiles-overworld/overworld
+> &MAP`TILES Isle=tiles-fantasy/overworld
 > &MAP`SEED Isle=41
 ```
 
@@ -97,7 +122,7 @@ A name that the set and the map do not have shows the set's own colours. Open ma
 
 ### Your own palettes
 
-A map can define palettes of its own. The portal's Map settings has sliders and colour pickers for them, under Your own colours. Each is kept in `` MAP`PALETTES`<name> `` as a JSON object, so softcode can write one too. A map inside another may use the palettes of the map around it.
+A map can define palettes of its own. The portal's Map settings has sliders and colour pickers for them, under Your own colours. Each is kept in `` MAP`PALETTE`<name> `` as a JSON object, so softcode can write one too. A map inside another may use the palettes of the map around it.
 
 - `name`: what the menu calls it
 - `from`: the set's palette it starts from; left out, the set's own colours
@@ -109,13 +134,13 @@ A map can define palettes of its own. The portal's Map settings has sliders and 
 - `light`: see [world light](/reference/sharpmush-help/world-tiles/#light)
 
 ```sharp
-> &MAP`PALETTES`BLOOD-MOON Isle={"name":"Blood Moon","from":"night","shadows":"#3a0a1a","highlights":"#ff8a6a","strength":60}
+> &MAP`PALETTE`BLOOD-MOON Isle={"name":"Blood Moon","from":"night","shadows":"#3a0a1a","highlights":"#ff8a6a","strength":60}
 > &MAP`PALETTE Isle=blood-moon
 ```
 
 Output:
 ```
-Isle/MAP`PALETTES`BLOOD-MOON - Set.
+Isle/MAP`PALETTE`BLOOD-MOON - Set.
 Isle/MAP`PALETTE - Set.
 ```
 
@@ -129,14 +154,14 @@ Two parts of a palette of your own change colours one by one. They are for pixel
 - `only`: a list of at most 256 colours. Every colour on the map becomes the nearest of them.
 
 ```sharp
-> &MAP`PALETTES`HANDHELD Isle={"name":"Handheld","only":["#0f380f","#306230","#8bac0f","#9bbc0f"]}
-> &MAP`PALETTES`TEAL-SEA Isle={"swap":{"#397bd6":"#2a7a78","#295abd":"#1d5c62"}}
+> &MAP`PALETTE`HANDHELD Isle={"name":"Handheld","only":["#0f380f","#306230","#8bac0f","#9bbc0f"]}
+> &MAP`PALETTE`TEAL-SEA Isle={"swap":{"#397bd6":"#2a7a78","#295abd":"#1d5c62"}}
 ```
 
 Output:
 ```
-Isle/MAP`PALETTES`HANDHELD - Set.
-Isle/MAP`PALETTES`TEAL-SEA - Set.
+Isle/MAP`PALETTE`HANDHELD - Set.
+Isle/MAP`PALETTE`TEAL-SEA - Set.
 ```
 
 Map settings lists the colours of each ground under Change single colours.
@@ -153,12 +178,207 @@ The `light` of a palette adds light over the pictures. Each part is 0, for none,
 A palette with no `light` has that of the palette it starts from. A set may have some of its own.
 
 ```sharp
-> &MAP`PALETTES`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
+> &MAP`PALETTE`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
 ```
 
-Output: ``Isle/MAP`PALETTES`FOGGY - Set.``
+Output: ``Isle/MAP`PALETTE`FOGGY - Set.``
 
 Clouds and mist stand still for a player who has Reduce motion on, as water and trees do.
+
+### Effects
+
+An effect lies over the tile pictures. In the portal, open Map settings and find Light, weather and sky. Each effect is kept in `` MAP`EFFECT`<name> `` as a JSON object with a `kind`:
+
+- `light`: places that give off light, see [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness)
+- `dark`: darkness, over a level or some places, see [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness)
+- `fog`: fog that lies on the ground, see [world fog](/reference/sharpmush-help/world-tiles/#fog)
+- `rain`, `snow`, `sand` and others: the weather, see [world weather](/reference/sharpmush-help/world-tiles/#weather)
+- `sky`: birds, bats, leaves or snow, see [world sky](/reference/sharpmush-help/world-tiles/#birds-bats-and-snow)
+- `edge`, `backdrop`: what lies past the map, see [world tile edge](/reference/sharpmush-help/world-tiles/#past-the-edge)
+- `<package>/<kind>`: a kind that a package brings, see [world tile effects packages](/reference/sharpmush-help/world-tiles/#effects-from-packages)
+
+Each kind may have:
+
+- `name`: what the settings call it
+- `levels`: the levels it is on, such as `-1`, `"-3:-1"`, `"0:"` or `":-1"`; left out, every level
+
+```sharp
+> &MAP`EFFECT`DEEP Isle={"kind":"dark","strength":80,"levels":":-1"}
+```
+
+Output: ``Isle/MAP`EFFECT`DEEP - Set.``
+
+A map has the effects of the map around it too. An effect of its own with the same name takes the place of that one, and `none` takes it away. Text that starts with anything else than `{` is softcode, see [world tile effects softcode](/reference/sharpmush-help/world-tiles/#effects-from-softcode). An effect with a mistake is not drawn, and Map settings says what is wrong.
+
+With Reduce motion on, light and fog stand still and nothing is in the air.
+
+### Light and darkness
+
+A `light` effect lights the ground around places:
+
+- `on`: a terrain type, or a list of them
+- `at`, `area`: the places, as for [world fog](/reference/sharpmush-help/world-tiles/#fog)
+- `colour`: `"#ffb45a"` when left out
+- `strength`: 0 to 100; 70 when left out
+- `reach`: how many places far, 0.5 to 20; 3 when left out
+- `flicker`: how much it wavers, as a flame does, 0 to 100; 0 when left out
+
+A `dark` effect has a `colour` and a `strength`. It lies on the places it names with `on`, `at` or `area`, or on the whole level when it names none. Light opens the darkness where it falls.
+
+```sharp
+> &MAP`EFFECT`DUSK Isle={"kind":"dark","strength":60}
+> &MAP`EFFECT`HEARTHS Isle={"kind":"light","on":"village","reach":2.5,"flicker":30}
+> &MAP`EFFECT`BEACON Isle={"kind":"light","at":[3,3],"colour":"#bfe6ff","reach":6}
+```
+
+Output:
+```
+Isle/MAP`EFFECT`DUSK - Set.
+Isle/MAP`EFFECT`HEARTHS - Set.
+Isle/MAP`EFFECT`BEACON - Set.
+```
+
+A tile set can bring light of its own: torches with a flame, lava, glowing crystals. It can bring smoke too, which leans with the wind of the weather. They need no effect.
+
+### Fog
+
+A `fog` effect lies on the places it names, or on the whole level when it names none:
+
+- `on`: a terrain type, or a list of them
+- `at`: a place as `[x,y]`, or a list of them
+- `area`: a box as `[left,bottom,right,top]`
+- `colour`: `"#d4dde2"` when left out
+- `strength`: how thick, 0 to 100; 70 when left out
+- `drift`: how fast it moves, 0 to 100; 30 when left out
+
+```sharp
+> &MAP`EFFECT`HILLFOG Isle={"kind":"fog","on":"mountain","strength":60}
+> &MAP`EFFECT`SEAFOG Isle={"kind":"fog","area":[0,0,8,4],"colour":"#b8c8d0","drift":60}
+```
+
+Output:
+```
+Isle/MAP`EFFECT`HILLFOG - Set.
+Isle/MAP`EFFECT`SEAFOG - Set.
+```
+
+At most four fogs are drawn on a level. Fog hides the picture, not the place: a player can still select what is under it. To hide a place, give it `hidden`, see [@world data](/reference/sharpmush-help/world-command/#a-places-data).
+
+### Weather
+
+Weather lies on the places it names, or on the whole level when it names none. It has its own kinds:
+
+- `rain`, `storm`: `storm` is heavier, with lightning now and then
+- `snow`, `hail`
+- `sand`, `ash`: carried by the wind, over a tinted land
+- `embers`, `fireflies`, `motes`: small lights, which darkness does not dim
+
+Each takes:
+
+- `on`, `at`, `area`: the places, as for [world fog](/reference/sharpmush-help/world-tiles/#fog)
+- `strength`: how much of it, 0 to 100; 70 when left out
+- `wind`: -100, hard to the west, to 100, hard to the east
+- `colour`: the kind's own when left out
+
+```sharp
+> &MAP`EFFECT`RAIN Isle={"kind":"rain","wind":40}
+> &MAP`EFFECT`PEAKS Isle={"kind":"snow","on":"mountain"}
+```
+
+Output:
+```
+Isle/MAP`EFFECT`RAIN - Set.
+Isle/MAP`EFFECT`PEAKS - Set.
+```
+
+At most four are drawn on a level. Softcode can choose the weather, see [world tile effects softcode](/reference/sharpmush-help/world-tiles/#effects-from-softcode).
+
+### Birds, bats and snow
+
+A `sky` effect puts something in the air. Birds cross the map with their shadow on the ground below them, and snow and leaves come down.
+
+- `sprite`: one of the tile set's sky pictures; Map settings lists them
+- `count`: how many are in view at the most, 1 to 60; 3 when left out
+
+`tiles-fantasy/overworld` has `gull`, `crow`, `leaf` and `snow`, for example, and `tiles-fantasy/cavern` has `bat` and `drop`.
+
+```sharp
+> &MAP`EFFECT`WINTER Isle={"kind":"sky","sprite":"snow","count":40}
+```
+
+Output: ``Isle/MAP`EFFECT`WINTER - Set.``
+
+### Past the edge
+
+An `edge` effect puts ground in every place the map leaves empty, and carries it past the outermost ones to a straight edge, on a hex map too:
+
+- `ground`: a terrain type, or a ground of the tile set
+- `reach`: how many places past the map it goes, 0 to 20; 1 when left out
+
+A `backdrop` effect shows behind the map, where there is no ground:
+
+- `top`, `bottom`: two colours, one going over into the other
+- `picture`: a picture over them, as large as the view, from `https://` or from the game's own `/` addresses
+
+```sharp
+> &MAP`EFFECT`SEA Isle={"kind":"edge","ground":"water","reach":4}
+> &MAP`EFFECT`HEAVEN Isle={"kind":"backdrop","top":"#5f93c4","bottom":"#cfdfe6"}
+```
+
+Output:
+```
+Isle/MAP`EFFECT`SEA - Set.
+Isle/MAP`EFFECT`HEAVEN - Set.
+```
+
+A place the player may not see is filled like an empty one. A level takes one of each: the first by name.
+
+### Effects from softcode
+
+An effect can be softcode that gives the JSON object. It is evaluated for each player who looks: `%#` is that player, `%0` is the level, and the map is the executor. No text, or `none`, is no effect.
+
+Fog that lifts for a player who has a `LANTERN` attribute:
+
+```sharp
+> &MAP`EFFECT`SEAFOG Isle=if(hasattr(%#,LANTERN),none,json(object,kind,json(string,fog),strength,85))
+```
+
+Output: ``Isle/MAP`EFFECT`SEAFOG - Set.``
+
+Weather from an attribute that the rest of the game uses too, `clear` for none:
+
+```sharp
+> &WEATHER Isle=storm
+> &MAP`EFFECT`WEATHER Isle=if(strmatch(v(WEATHER),clear),none,json(object,kind,json(string,v(WEATHER))))
+```
+
+Output:
+```
+Isle/WEATHER - Set.
+Isle/MAP`EFFECT`WEATHER - Set.
+```
+
+Open maps ask again every minute.
+
+### Effects from packages
+
+A package can bring kinds of effect of its own, with settings of their own. Map settings lists them with the others; the packages of [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map) bring petals, sunbeams, falling leaves, neon rain, grave mist, smog, dust storms and more. In JSON a kind is the package's name, a slash and the kind's name. When the package is gone the effect is not drawn, and Map settings says so.
+
+```sharp
+> &MAP`EFFECT`SPRING Isle={"kind":"tiles-fantasy/petals","strength":80}
+```
+
+Output: ``Isle/MAP`EFFECT`SPRING - Set.``
+
+A package can also put effects on every map by itself, such as one weather for the whole game. Map settings lists it as From a package. To leave it out on one map, set an effect with the package's name to `none`. An effect of that name takes its place.
+
+```sharp
+> &MAP`EFFECT`MAP-WEATHER Isle=none
+```
+
+Output: ``Isle/MAP`EFFECT`MAP-WEATHER - Set.``
+
+The package format reference in the SharpMUSH docs says how to write either.
 
 ### 3D and 2.5D
 
