@@ -10,16 +10,27 @@ terrain types, such as `water` and `forest`; the set draws the waves, the coast,
 
 ![A small pixel art island with a wood, a village and mountains, and a large painted coast with roads and a town.](../../../assets/guide/tile-maps-kinds.webp)
 
-*Left: Overworld Tiles, a pixel set. Right: Painted Land Tiles, a smooth one.*
+*Left: Overworld, a pixel set. Right: Painted Land, a smooth one.*
 
 It works on square maps and both kinds of hex map. Text clients see the map as before.
 
 This page builds a small island and then changes its look. Every command was run on a SharpMUSH server.
 
-## 1. Install a set
+## 1. Pick a set
 
-In the portal, open **Admin → Packages**, find **Overworld Tiles**, review it and apply. The review shows a small picture
-of land drawn with the set.
+Eighteen sets come with the World map, in six packages:
+
+| Package | Sets |
+|---|---|
+| `tiles-fantasy` | `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores` |
+| `tiles-modern` | `city`, `manor-house` |
+| `tiles-scifi` | `star-map`, `station`, `frontier`, `neon-city` |
+| `tiles-horror` | `gothic` |
+| `tiles-historical` | `middle-sea`, `steamworks`, `front-line` |
+| `tiles-adventure` | `lost-jungle`, `wasteland` |
+
+The **README** of each package, under **Admin → Packages → Installed**, shows a picture of every set with the terrain types it
+draws. Other packages can bring more sets: install them on the same page. This page uses `tiles-fantasy/overworld`.
 
 ## 2. Paint an island
 
@@ -38,7 +49,7 @@ Paint the lowest ground first and the rest over it. You can paint in the portal 
 ## 3. Choose the set
 
 ```sharp
-&MAP`TILES Isle=tiles-overworld/overworld
+&MAP`TILES Isle=tiles-fantasy/overworld
 ```
 
 Or in the portal: **Edit map**, then **Show** beside **Map settings**, then a card under **Tile set**. The map changes as
@@ -46,6 +57,7 @@ you choose. Players see nothing until you pick **Review and apply**.
 
 ![The Tile set part of the map settings: cards for Plain, Overworld and Painted Land, the Colours menu set to Blood Moon, New look, and a list of the map's own colours. One of them has a mistake, which is named.](../../../assets/guide/tile-maps-settings.webp)
 
+- The sets for your game's genre come first. The game's genre is the `GENRE` and `SUBGENRE` that it tells MU\* directories.
 - A map without a set takes that of the map it is inside. **Plain** (`none`) draws it without pictures.
 - **New look** puts single trees, houses and flowers in other spots. The land stays as you painted it.
 
@@ -196,6 +208,26 @@ mountains and crows:
 | `levels` | all | the levels it is on, such as `-1`, `"-3:-1"`, `"0:"` or `":-1"` |
 | `name` | all | what the settings call it |
 
+Packages bring kinds of their own, listed with the others. Those that come with the World map:
+
+| Package | Kinds |
+|---|---|
+| Fantasy Tiles | Petals, Magic motes, Sunbeams |
+| Modern Tiles | City haze, Falling leaves, Dust in the light |
+| Science Fiction Tiles | Neon rain, Spores, Meteors |
+| Horror Tiles | Grave mist, Blood rain |
+| Historical Tiles | Smog, Barrage |
+| Adventure Tiles | Dust storm, Jungle steam |
+
+In JSON a kind is the package's name, a slash and the kind's name:
+
+```sharp
+&MAP`LAYERS`SPRING Isle={"kind":"tiles-fantasy/petals","strength":80}
+```
+
+A kind works over any tile set. Chimneys, camp fires and works smoke without a layer, and the smoke leans with the wind of the
+weather.
+
 ### Sea past the edge, sky behind it
 
 A hex map ends in a zigzag, and any map ends where its last place does. An edge of water carries the sea on to a straight
@@ -210,7 +242,7 @@ line, and a sky fills the rest of the view:
 
 ### A cavern under the island
 
-**Cavern Tiles** has torches, lava, mushrooms and crystals that give off light by themselves, and bats. Darkness below
+The set `tiles-fantasy/cavern` has torches, lava, mushrooms and crystals that give off light by themselves, and bats. Darkness below
 ground and gulls above it, on one map:
 
 ```sharp

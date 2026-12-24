@@ -190,8 +190,39 @@ A picture that burns has a `flame` beside its `light`, and lights the ground in 
           - { file: tiles/torch.png, frames: 4, light: [[0, -14, 48]], flame: { colour: "#ffa648", flicker: 60 } }
 ```
 
-A ground that glows, such as lava, has `light: { colour: "#ff7a2a", reach: 2.5 }`. **Cavern Tiles** in the official library has
+A ground that glows, such as lava, has `light: { colour: "#ff7a2a", reach: 2.5 }`. The set `tiles-fantasy/cavern` has
 both.
+
+Smoke rises from a chimney with `smoke`. `at` is where it leaves the picture, across and up from the bottom middle:
+
+```yaml
+          - { file: tiles/cottage.png, smoke: { at: [[3, -16]], colour: "#d8d2cc", strength: 45, size: 0.5, rise: 1.3 } }
+```
+
+## Step 7: large landmarks and the games it suits
+
+A cover with `landmark: true` is one large picture for four places in a square that stand alone, such as a castle painted
+two by two. Any other number of places gets the next picture in the list. On a hex map it is three places that meet.
+
+```yaml
+      - id: castle
+        types: [castle]
+        on: grass
+        cover:
+          - { file: tiles/castle.png, landmark: true, shadow: 20 }
+          - { file: tiles/tower.png, shadow: 6 }
+```
+
+`genres` on the set names the kinds of game it suits, in the words MSSP has for genres and subgenres. The map settings of such
+a game list the set first:
+
+```yaml
+  - id: moor
+    name: Moor
+    genres: [Fantasy, Historical, Horror]
+```
+
+`genres`, `landmark` and `smoke` need `format: "1.34"`.
 
 ## Smooth sets
 
@@ -220,7 +251,7 @@ For painted, full-colour land, add two keys to the set and draw larger tiles:
   4 MB.
 - Palettes use `grade` and `night`. `colours` is for pixel sets only.
 
-**Painted Land Tiles** in the official library is a full example.
+`tiles-fantasy/land` is a full example.
 
 ## Tips for the art
 
