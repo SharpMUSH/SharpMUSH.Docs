@@ -21,6 +21,7 @@ This page covers:
 - [Graph maps](#graph-maps)
 - [Drawing a map with tiles](#drawing-a-map-with-tiles)
 - [Changing a world map in the portal](#changing-a-world-map-in-the-portal)
+- [Making land with a form](#making-land-with-a-form)
 - [Reading a map in softcode](#reading-a-map-in-softcode)
 
 ## Setting it up
@@ -462,12 +463,62 @@ as for any map. See [Changing a map in the portal](/guides/world-map/#changing-a
 Rooms standing on a place are reached by the map's own exits, so the review does not warn that
 they have no way in.
 
+## Making land with a form
+
+**Edit map** also has a **Make land** form. It paints the whole map, or one area of it, with sea, rivers, woods,
+mountains, villages and roads, or with a cave. It works on square and hex maps.
+
+![The World map while editing: an island with the wall tools above it, and on the right the Make land form with its area, kind, shape and sliders.](../../../assets/guide/large-maps-make-land.webp)
+
+1. Open the map, select **Edit map**, and select **Show** next to **Make land**.
+2. Choose the area. **Whole map** takes the whole map. To change only a part, select **Click two corners on the map** and
+   click them, or type the position and size. One area can have up to 16,384 places.
+3. Choose the kind: open land or a cave. For open land, also choose its shape: one island, many islands, sea on one side,
+   or no sea at the edges.
+4. Select **Make the land**. The new land shows on the map.
+5. Move the sliders. Each one sets how much there is of one kind of terrain. After each change, the land is made again.
+6. Select **Review and apply**. The review lists how many places of each terrain the land paints. Select **Apply** to change
+   the map. Players see nothing of the new land before that. Afterwards, **Undo the land** puts the old terrain back.
+
+**Another seed** makes different land with the same settings. The same seed and settings always make the same land, so
+write down a seed that you want to use again. The map stores the last settings in `` MAP`SEED`LAND ``.
+
+### Changing a part of a map
+
+New land connects to the land around the area: roads, rivers and coasts continue across its edge.
+
+![An island with a dashed outline around the part that has new land: a lake with a castle beside it.](../../../assets/guide/large-maps-land-area.webp)
+
+Named places, items and permanent rooms keep their terrain. If an item is drawn larger than usual, the ground two places
+around it is kept too. To paint over all of them, clear **Keep named places, items and permanent rooms**.
+
+### Tile sets
+
+The form uses only terrain types that the map's tile set has pictures for. If the tile set has no pictures of open land, or
+none of caves, the form tells you to choose the other kind or another tile set.
+
+### Copying land with softcode
+
+`worldrows()` returns the terrain of a rectangle of places, and `@world/paint/rows` paints many places from that text. This
+copies five by two places from one map to another:
+
+```
+> think worldrows(Wilds, 0, 4, 0, 5, 2)
+g:grass w:water|3g2w/4gw
+> @world/paint/rows Steppe/20,4=[worldrows(Wilds, 0, 4, 0, 5, 2)]
+Painted 10 places.
+```
+
+`g:grass` gives the type grass the letter `g`. `3g2w` is a row of three places of grass and two of water, and `/` starts
+the next row. See `help worldrows()` and `help @world paint rows`.
+
 ## Reading a map in softcode
 
 | Function | Gives |
 |---|---|
 | `worldmap(<map>[, <field>])` | the map's space (`square`, `hex`, `pointy-hex` or `graph`), its sides, the directions `worldway()` takes there (on a graph map, its ways and their names), its levels and its painted box |
 | `worldcell(<map>, <x>, <y>[, <z>[, <field>]])` | a place's terrain, label, name, data, room, its ways on a graph map, and more |
+| `worldrows(<map>, <x>, <y>, <z>, <width>, <height>)` | the terrain of a rectangle of places, as text that `@world/paint/rows` takes |
 | `worldway(<map>, <x>, <y>, <z>, <direction>[, <field>[, <mover>]])` | where a way out of a place leads, and whether it is open, for a mover if one is named; on a graph map, the way is named instead of a direction |
 | `worlddraw(<map>, <x>, <y>[, <z>[, <radius>[, <mark>]]])` | the places around one, drawn as text, as `+map` does |
 | `worldroom(<map>, <x>, <y>[, <z>])` | the room on a place, lending one if it has none |
