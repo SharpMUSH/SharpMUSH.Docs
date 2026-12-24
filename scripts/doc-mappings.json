@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-24T09:22:14.664Z",
+    "generatedAt": "2026-12-24T12:26:01.088Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -185,6 +185,7 @@
       "http-routing.md",
       "http.md",
       "icmd-command.md",
+      "id-sets.md",
       "if-command.md",
       "iflink-function.md",
       "ifpicture-function.md",
@@ -486,6 +487,7 @@
       "wildcards.md",
       "world-command.md",
       "world-functions.md",
+      "world-tiles.md",
       "wrap-function.md",
       "wrapcolumns-function.md",
       "wshtml-function.md",
@@ -498,7 +500,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1618
+    "totalMappings": 1620
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -684,6 +686,7 @@
     "HTTP ROUTING": "http-routing",
     "HTTP": "http",
     "@ICMD": "icmd-command",
+    "ID SETS": "id-sets",
     "@IF": "if-command",
     "IFLINK()": "iflink-function",
     "IFPICTURE()": "ifpicture-function",
@@ -2108,6 +2111,7 @@
     "WILDCARDS": "wildcards",
     "@WORLD": "world-command",
     "WORLD FUNCTIONS": "world-functions",
+    "WORLD TILES": "world-tiles",
     "WRAP()": "wrap-function",
     "WRAPCOLUMNS()": "wrapcolumns-function",
     "WSHTML()": "wshtml-function",
@@ -3217,6 +3221,12 @@
       {
         "original": "@icmd",
         "normalized": "@ICMD"
+      }
+    ],
+    "id-sets": [
+      {
+        "original": "Id Sets",
+        "normalized": "ID SETS"
       }
     ],
     "if-command": [
@@ -9515,6 +9525,12 @@
       {
         "original": "World Functions",
         "normalized": "WORLD FUNCTIONS"
+      }
+    ],
+    "world-tiles": [
+      {
+        "original": "World Tiles",
+        "normalized": "WORLD TILES"
       }
     ],
     "wrap-function": [

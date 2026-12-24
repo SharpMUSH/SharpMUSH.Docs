@@ -109,6 +109,7 @@ The game serves a web portal from the same server: a Play page with a terminal, 
 
 - The game keeps a [wiki](/reference/sharpmush-help/wiki/#wiki), with revision history, categories and facts, that the portal shows and [@wiki](/reference/sharpmush-help/wiki/#wiki) edits. [Wiki functions](/reference/sharpmush-help/wiki-functions/#wiki-functions) read it.
 - A [@feed](/reference/sharpmush-help/feed-command/#feed) is a stream of messages, such as a radio channel or a staff log, that a softcode system builds on. [Feed functions](/reference/sharpmush-help/feed-functions/#feed-functions) read feeds.
+- [Id sets](/reference/sharpmush-help/id-sets/#id-sets) keep which posts a player has read, or which places they have seen, on an object. [ids()](/reference/sharpmush-help/id-sets/#ids-1) and [idscan()](/reference/sharpmush-help/id-sets/#idscan) read and compare them.
 - When the game keeps a page log, `page/recall` and `page/conversations` read a player's own pages. See [page recall](/reference/sharpmush-help/page/#page-recall) and [page functions](/reference/sharpmush-help/page-functions/#page-functions).
 - [@roll](/reference/sharpmush-help/roll-command/#roll) and [roll()](/reference/sharpmush-help/roll-function/#roll) roll [dice](/reference/sharpmush-help/roll-function/#roll) and keep each roll under a number that [rollinfo()](/reference/sharpmush-help/rollinfo-function/#rollinfo) checks later.
 - [@appdraft](/reference/sharpmush-help/application-drafts/#appdraft) keeps a form, such as a job request, as a draft the player fills in a field at a time.

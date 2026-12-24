@@ -38,6 +38,7 @@ A world map keeps its places itself, so a large grid needs no room for each one.
 
 - [@world create](/reference/sharpmush-help/world-command/#making-a-world-map): make an object a world map
 - [@world paint](/reference/sharpmush-help/world-command/#painting-places): paint places with a terrain type, or erase them
+- [world tiles](/reference/sharpmush-help/world-tiles/#world-tiles): draw the places as pictures in the portal
 - [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways): walls, one-way sides and locks
 - [@world lock](/reference/sharpmush-help/world-command/#locks): who passes a locked side
 - [@world link](/reference/sharpmush-help/world-command/#ways-on-a-graph-map): the named ways between a graph map's places
@@ -48,6 +49,8 @@ A world map keeps its places itself, so a large grid needs no room for each one.
 - [@world sweep](/reference/sharpmush-help/world-command/#lent-rooms): the rooms lent to places, and taking them back
 
 The [world functions](/reference/sharpmush-help/world-functions/#world-functions) read the same places.
+
+From plugins: [world tiles](/reference/sharpmush-help/world-tiles/#world-tiles)
 
 ### Making a world map
 
