@@ -1,0 +1,173 @@
+---
+title: Tile Maps
+description: Draw a painted world map as pictures, with moving water, seasons, night, colours of your own, and a 3D view.
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+
+A **tile set** draws the places of a [world map](/guides/large-maps/) as pictures on the portal's World map. You paint
+terrain types, such as `water` and `forest`; the set draws the waves, the coast, the trees and their shadows.
+
+![A small pixel art island with a wood, a village and mountains, and a large painted coast with roads and a town.](../../../assets/guide/tile-maps-kinds.webp)
+
+*Left: Overworld Tiles, a pixel set. Right: Painted Land Tiles, a smooth one.*
+
+It works on square maps and both kinds of hex map. Text clients see the map as before.
+
+This page builds a small island and then changes its look. Every command was run on a SharpMUSH server.
+
+## 1. Install a set
+
+In the portal, open **Admin → Packages**, find **Overworld Tiles**, review it and apply. The review shows a small picture
+of land drawn with the set.
+
+## 2. Paint an island
+
+```sharp
+@create Isle
+@world/create Isle
+@world/paint Isle/0,0:23,15=water
+@world/paint Isle/3,3:20,12=grass
+@world/paint Isle/5,8:9,11=forest
+@world/paint Isle/14,8:18,11=mountain
+@world/paint Isle/8,4:10,6=village
+```
+
+Paint the lowest ground first and the rest over it. You can paint in the portal too: open the map and pick **Edit map**.
+
+## 3. Choose the set
+
+```sharp
+&MAP`TILES Isle=tiles-overworld/overworld
+```
+
+Or in the portal: **Edit map**, then **Show** beside **Map settings**, then a card under **Tile set**. The map changes as
+you choose. Players see nothing until you pick **Review and apply**.
+
+![The Tile set part of the map settings: cards for Plain, Overworld and Painted Land, the Colours menu set to Blood Moon, New look, and a list of the map's own colours. One of them has a mistake, which is named.](../../../assets/guide/tile-maps-settings.webp)
+
+- A map without a set takes that of the map it is inside. **Plain** (`none`) draws it without pictures.
+- **New look** puts single trees, houses and flowers in other spots. The land stays as you painted it.
+
+### A terrain type the set does not know
+
+Each set lists the types it draws. For any other, name the ground to draw it as. Here `orchard` is drawn as forest:
+
+```sharp
+@world/paint Isle/16,4:18,6=orchard
+&MAP`LEGEND`ORCHARD`TILE Isle=forest
+```
+
+In the portal, this is **Drawn as** on the type, under **Legend**. A type the set cannot draw stays plain.
+
+## 4. Change the colours
+
+A set brings palettes, such as `autumn`, `winter` and `night`. Pick one under **Colours**, or name it:
+
+```sharp
+&MAP`PALETTE Isle=autumn
+```
+
+![One painted coast four times: in summer, in autumn, in winter, and at night with lit towns.](../../../assets/guide/tile-maps-seasons.webp)
+
+### Let softcode choose
+
+`` MAP`PALETTE `` is evaluated for each player who looks. `%#` is that player, and the map is the executor. Open maps ask
+again every minute, and the colours fade across.
+
+Night from eight in the evening to six in the morning, by the server's clock:
+
+```sharp
+&MAP`PALETTE Isle=if(or(lt(timefmt($H),6),gte(timefmt($H),20)),night)
+```
+
+Dark for a blinded character, autumn for everyone else:
+
+```sharp
+&MAP`PALETTE Isle=if(hasflag(%#,BLIND),night,autumn)
+```
+
+## 5. Make colours of your own
+
+Under **Your own colours** in the map settings, type a name and pick **Make them**. The sliders change the map as you
+move them.
+
+![The colour controls for Blood Moon: Start from set to Night, sliders for brightness, contrast, strength of colour and hue, tints for dark and light parts, and sliders for glow, cloud shadows, mist and blur.](../../../assets/guide/tile-maps-palette-editor.webp)
+
+- **Start from** is the set's palette to begin with.
+- **Tint dark parts** and **Tint light parts** pull shadows and highlights towards a colour. This does the most for the mood
+  of a map.
+- **Change single colours** swaps one colour of a pixel set for another.
+- **Use only a list of colours** turns every colour of a pixel set into the nearest one you list.
+
+The result is kept on the map in `` MAP`PALETTES`<name> ``, so softcode can write one too:
+
+```sharp
+&MAP`PALETTES`BLOOD-MOON Isle={"name":"Blood Moon","from":"night","shadows":"#3a0a1a","highlights":"#ff8a6a","strength":60}
+&MAP`PALETTES`HANDHELD Isle={"name":"Handheld","only":["#0f380f","#306230","#8bac0f","#9bbc0f"]}
+&MAP`PALETTE Isle=blood-moon
+```
+
+![The island four times: in the set's own colours, at night, under a blood moon, and in four greens.](../../../assets/guide/tile-maps-palettes.webp)
+
+*The set's own colours, `night`, `blood-moon` and `handheld`.*
+
+| Key | Holds |
+|---|---|
+| `name` | what the menu calls it |
+| `from` | the set's palette it starts from; left out, the set's own colours |
+| `brightness`, `contrast`, `saturation` | -100 to 100 |
+| `hue` | turns every hue, -180 to 180 |
+| `shadows`, `highlights` | the colours dark and light parts lean to |
+| `strength` | how far they lean, 0 to 100; 50 when left out |
+| `swap` | single colours and what each becomes, such as `{"#397bd6":"#2a7a78"}` |
+| `only` | at most 256 colours; every other becomes the nearest |
+| `light` | see below |
+
+`swap` and `only` are passed over by a smooth set. A map inside another may use the palettes of the map around it.
+
+## 6. Add light
+
+The `light` of a palette lies over the pictures, each part from 0 to 100:
+
+| Part | What it does |
+|---|---|
+| `glow` | lamps, lit windows and bright spots shine past their edges |
+| `clouds` | shadows of clouds drift over the land |
+| `mist` | mist drifts over the land |
+| `blur` | what is nearest and furthest is out of focus, in the 2.5D view |
+
+```sharp
+&MAP`PALETTES`FOGGY Isle={"from":"night","light":{"glow":70,"mist":60,"blur":40}}
+```
+
+Start low: 10 to 25 is enough for clouds and mist.
+
+## 7. Look at it in 3D
+
+**3D** above the map shows the same pictures with trees, houses and mountains standing up. **2.5D** looks from the south at a
+fixed slant, as console role-playing games do; dragging moves the map.
+
+![The island in 3D, seen from a corner, and in 2.5D at night with the village lit.](../../../assets/guide/tile-maps-3d.webp)
+
+![A painted coast in 2.5D: rows of houses round a paved square, a lake, woods and mountains.](../../../assets/guide/tile-maps-painted-slant.webp)
+
+Any map with a tile set has both. There is nothing to set up.
+
+## When something looks wrong
+
+| What you see | Why | What to do |
+|---|---|---|
+| The map has no pictures | It has no set, or the package was removed | Check `` MAP`TILES `` and that the package is installed |
+| Some places are plain | The set does not know their type | Name a ground in `` MAP`LEGEND`<type>`TILE `` |
+| The colours do not change | `` MAP`PALETTE `` gives a name neither the set nor the map has | Evaluate it as yourself with [`u()`](/reference/sharpmush-help/u-function/) and compare the names |
+| "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
+| Nothing moves | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
+
+A place hidden from a player is drawn as its terrain only, with no name.
+
+<LinkCard
+  title="Drawing a Tile Set"
+  href="/guides/drawing-tile-sets/"
+  description="Make a set of your own, from two pictures to a whole land."
+/>

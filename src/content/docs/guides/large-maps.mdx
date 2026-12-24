@@ -430,45 +430,12 @@ to a place on another level is a short arrow out of its place, named with the le
 ## Drawing a map with tiles
 
 A **tile set** draws the places of a square or hex map as pictures on the portal's World map: moving water, coasts,
-woods, mountains, roads and towns. Graph maps and text clients show the map without it. Sets come in tile map packages,
-such as **Overworld Tiles**, installed from the portal's Packages page.
+woods, mountains, roads and towns. Graph maps and text clients show the map without it.
 
-![The town of Market Cross four times: in the tile set's own colours, in autumn, in winter under snow, and at night with lit windows.](../../../assets/guide/large-maps-tiles.webp)
+![A small pixel art island with a wood, a village and mountains, and a large painted coast with roads and a town.](../../../assets/guide/tile-maps-kinds.webp)
 
-To choose one, open the map, pick **Edit map**, and use the Tile set part of the map's settings. The map shows each
-choice before you apply it.
-
-- **Tile set** takes that of the map it sits inside, **Plain**, or one of the installed sets.
-- **Colours** offers the set's palettes.
-- **New look** puts single trees, houses and flowers in other spots. The land stays as you painted it.
-- **Drawn as**, on each of the legend's types, says which of the set's grounds draws it, for a type the set does not know.
-  A type it cannot draw stays plain.
-
-![The Tile set part of the map settings: a card for Plain and one for Overworld with a small picture of its land, Overworld chosen, then the Colours menu set to Night, and the New look button.](../../../assets/guide/large-maps-tile-settings.webp)
-
-Each choice is an attribute on the map:
-
-| Attribute | Holds |
-|---|---|
-| `` MAP`TILES `` | the set, as `<package>/<set>`, or `none` for plain. Empty takes that of the map it is in |
-| `` MAP`PALETTE `` | the name of a palette. It is evaluated for each player who looks, who is `%#` |
-| `` MAP`SEED `` | the number **New look** changes. The same number always gives the same picture |
-| `` MAP`LEGEND`<type>`TILE `` | the ground in the set that draws this type |
-
-Since the palette is evaluated, it can follow the hour. Here the map is shown at night from eight in the evening to six
-in the morning:
-
-```
-> &MAP`TILES #25=tiles-overworld/overworld
-Wilds/MAP`TILES - Set.
-> &MAP`PALETTE #25=if(or(lt(timefmt($H),6),gte(timefmt($H),20)),night)
-Wilds/MAP`PALETTE - Set.
-```
-
-A player who has **Reduce motion** on sees the pictures without movement. A place hidden from a player is drawn as its
-terrain only, with no name.
-
-To make a set of your own, see [Tile map packages](/reference/package-kinds/#tile-map-packages).
+[Tile Maps](/guides/tile-maps/) shows how to choose a set, change its colours and make night fall.
+[Drawing a Tile Set](/guides/drawing-tile-sets/) shows how to make one.
 
 ## Changing a world map in the portal
 
