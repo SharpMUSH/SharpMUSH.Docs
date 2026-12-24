@@ -448,11 +448,11 @@ first that fits and whose `chance` comes up is drawn.
 | `group` | `true` for one that stands on several places at once: two by two on a square map, three that meet on a hex map |
 | `landmark` | `true` for one that stands on such a group only where it is alone, as a castle does (format 1.34) |
 | `between` | `true` to stand in the gaps between its places as well, on square maps |
-| `stray` | how far from the middle of its places it may stand, in pixels, at most half a tile; 0 when left out |
-| `soft` | how much of its sides melts into what is behind it, 0 to 100, most at its foot: for hills and mountains that overlap |
-| `shadow` | `cast` for a shadow in its own shape, from its foot to the right and behind |
-| `float` | how many tiles up it floats, from the ground to the lowest thing drawn, 0 to 4, such as `1.25`: a round shadow below it on the flat map, and one of its own outline in 2.5D and 3D, further off and softer the higher it is; without `shadow` |
-| `depth` | how much ground it covers from front to back, for the 2.5D and 3D views: a number of tiles, 0 to 3, such as `0.5`, or a grey picture of the same size that says how many pixels back each pixel is |
+| `stray` | how far the picture may be moved from the middle of its place, in pixels, at most half a tile; 0 when left out |
+| `soft` | how much of the picture's sides fades out, 0 to 100, with the most at the bottom, so that hills and mountains that overlap blend together |
+| `shadow` | `cast` draws a shadow in the shape of the picture, to the right and behind it. Not used together with `float` |
+| `float` | how many tiles above the ground the lowest pixel of the picture is, 0 to 4, such as `1.25`. A floating picture always has a shadow: round on the flat map, and in the outline of the picture in 2.5D and 3D |
+| `depth` | how deep the object is in the 2.5D and 3D views: a number of tiles, 0 to 3, such as `0.5`, or a grey picture of the same size whose greys give the distance behind the front in pixels, from black at the front |
 | `light` | its lamps at night: `[across, down, reach]` in pixels from its bottom middle, reach at most three tiles |
 | `flame` | makes its `light` burn by day too and light the ground around it: `colour`, `strength` and `flicker`, 0 to 100 |
 | `smoke` | smoke that rises from it: `at`, one `[across, down]` point for all variants, or one for each with `null` for none, in pixels from the bottom middle; `colour`; `strength`, 0 to 100; `size`, 0.1 to 5, and `rise`, 0.2 to 10, in tiles (format 1.34) |

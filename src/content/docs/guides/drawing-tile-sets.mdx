@@ -131,44 +131,61 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
           - { file: tiles/cottage.png, shadow: cast, depth: 0.6, light: [[-5, -6, 34], [5, -6, 34]] }
 ```
 
-- `on: grass` borrows the grass, with its bank and rim.
-- `trees.png` has two kinds of pine side by side, and a second row where they lean. The trees sway out of step.
-- `between` puts trees in the gaps between places too, so a wood closes up.
-- For a village that does not look like a grid, give several houses a `chance` each, let a larger one stand on a `group`
-  of places, and add `stray: 2` so that each stands a little off the middle.
-- For mountains that run together, add `between: true` and `soft: 60`: their feet melt into the ones behind.
-- `shadow: cast` gives each thing a shadow in its own shape. It starts at the foot and falls to the right and behind.
-- Something that floats takes `float` instead, such as `float: 1.25`: how many tiles up its lowest point is. On the flat
-  map it has a round shadow straight below. In 2.5D and 3D the shadow has its own outline, and the higher it floats, the
-  further off and the softer the shadow.
-- `depth: 0.6` makes the cottage six tenths of a tile deep in 2.5D, ten pixels of its 16. That much of the picture's
-  top, its roof, lies back; the rest is the front wall. Trees and rocks need no depth.
-- `light` places a lamp at each window: across and down from the picture's bottom middle, then how far it reaches.
+- `on: grass` draws grass under the picture, with the grass's bank and rim.
+- `trees.png` has two kinds of pine side by side. Its second row has the same pines leaning, and the map switches between
+  the rows so that the trees sway. Each tree starts at a different moment.
+- `between: true` also draws trees between neighbouring places, so that a wood has no gaps.
+- To make a village look less like a grid, list several houses with a `chance` each, draw a larger one across a `group` of
+  places, and add `stray: 2`, which moves each house up to 2 pixels from the middle of its place.
+- To join mountains into a range, add `between: true` and `soft: 60`. `soft` fades out the lower sides of each mountain, so
+  that it blends into the ones behind it.
+- `shadow: cast` draws a shadow in the shape of the picture. It starts where the picture touches the ground and falls to the
+  right and behind.
+- `depth: 0.6` makes the cottage 0.6 tiles deep in the 2.5D and 3D views. The top of the picture, 0.6 tiles high, is drawn as
+  the roof. The rest is the front wall. Leave `depth` out for trees and rocks: they stay flat pictures.
+- `float: 1.25` draws a picture 1.25 tiles above the ground, measured to its lowest pixel. Use it for a balloon or a floating
+  island, without `shadow`: a floating picture always has a shadow. On the flat map the shadow is round and directly
+  below. In the 2.5D and 3D views it has the outline of the picture. The higher the picture floats, the fainter and softer
+  its shadow is.
+- `light` places a lamp at each window. The three numbers are the distance across and down from the middle of the picture's
+  bottom edge, and how far the light reaches, in pixels.
 
-Draw each picture with its foot at the bottom middle, and leave the rest see-through.
+Draw each object so that it touches the ground at the middle of the picture's bottom edge. Leave the rest of the picture
+transparent.
 
 ### Buildings with more than one roof
 
-A castle has a gate in front, a yard, and towers behind. Say how deep each part is with a second picture of the same size:
+A castle has a gate at the front, a yard, and towers at the back. One number can't describe that. Draw a second picture, the
+depth picture, and name it in `depth`:
 
 ```yaml
           - { file: tiles/castle.png, shadow: cast, depth: tiles/castle-depth.png }
 ```
 
-The depth picture is grey. Black is the front of the building. Each step lighter is one pixel further back, so a grey of 30
-stands 30 pixels behind the front. An upright wall is one shade from top to bottom. A flat roof gets one step lighter with
-each row up. In the 2.5D and 3D views each shade stands on its own spot of the land, and side walls the picture does not show
-are filled down to the ground.
+The depth picture has the same size as the castle picture and uses only greys. The grey of each pixel says how far behind the
+front of the building it is, in pixels. Black (0) is the front. A grey of 30 is 30 pixels behind it.
 
-A floating island works the same way, with `float`:
+- Paint an upright wall in one grey from top to bottom.
+- Paint a flat roof one step lighter with each row up.
+
+The 2.5D and 3D views use the greys to put each part of the castle at its own distance. They also draw the side walls, which
+the picture doesn't show, down to the ground.
+
+### Floating islands
+
+A floating island can have a depth picture too:
 
 ```yaml
           - { file: tiles/island.png, landmark: true, float: 0.75, depth: tiles/island-depth.png }
 ```
 
-Its lowest point hangs over the middle of its place. The top is one step lighter with each row up, the rock below follows its
-own curve, and each tree or house on it has one shade: the one its foot stands on. The top is filled in behind them. Let
-the rock start right at the edge of the top, or the sky shows between them from lower down.
+- Paint the ground on top of the island one step lighter with each row up.
+- Paint each tree and house in one grey: the grey of the ground at its bottom edge.
+- Paint the rock below the island darker where it is nearer the front and lighter where it is further back.
+
+The lowest pixel of the island is drawn directly above the island's place on the map. The views fill in the ground hidden behind
+the trees and houses. Draw the rock so that it touches the edge of the ground all the way round. Otherwise a gap shows between
+them when the 3D view is tilted.
 
 ## Step 4: roads
 
@@ -297,7 +314,7 @@ For painted, full-colour land, add two keys to the set and draw larger tiles:
 
 ## Tips for the art
 
-- Light everything from the same side. The shadows fall to the right and behind.
+- Draw every picture as if the light comes from the left. The server draws the shadows to the right and behind.
 - Keep the ground calm and its contrast low. Trees, roofs and roads should stand out from it.
 - Give a pixel set few colours: 30 to 60 is plenty, and 120 is the most.
 - Check that a tile matches itself on all four sides before you add detail.
