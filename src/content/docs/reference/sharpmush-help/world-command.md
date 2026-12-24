@@ -30,7 +30,7 @@ description: "SharpMUSH documentation for @world"
 <p class="help-since">Since SharpMUSH 0.9.0</p>
 
 
-`@world[/<switch>] <map>[/<x>,<y>[,<z>][/<side or way>]][=<value>]`
+`@world[/<switch>] <map>[/<reality>][/<x>,<y>[,<z>][/<side or way>]][=<value>]`
 
 A world map keeps its places itself, so a large grid needs no room for each one. Any object can be one. Its places are painted with a terrain type, may have walls and one-way or locked sides, and may have a name and data of their own. The World map in the portal draws them, a window at a time.
 
@@ -39,6 +39,7 @@ A world map keeps its places itself, so a large grid needs no room for each one.
 - [@world create](/reference/sharpmush-help/world-command/#making-a-world-map): make an object a world map
 - [@world paint](/reference/sharpmush-help/world-command/#painting-places): paint places with a terrain type, or erase them
 - [world tiles](/reference/sharpmush-help/world-tiles/#world-tiles): draw the places as pictures in the portal
+- [world realities](/reference/sharpmush-help/world-realities/#world-realities): places and settings of one reality alone
 - [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways): walls, one-way sides and locks
 - [@world lock](/reference/sharpmush-help/world-command/#locks): who passes a locked side
 - [@world link](/reference/sharpmush-help/world-command/#ways-on-a-graph-map): the named ways between a graph map's places
@@ -50,7 +51,7 @@ A world map keeps its places itself, so a large grid needs no room for each one.
 
 The [world functions](/reference/sharpmush-help/world-functions/#world-functions) read the same places.
 
-From plugins: [world tiles](/reference/sharpmush-help/world-tiles/#world-tiles)
+From plugins: [world realities](/reference/sharpmush-help/world-realities/#world-realities), [world tiles](/reference/sharpmush-help/world-tiles/#world-tiles)
 
 ### Making a world map
 
@@ -189,7 +190,7 @@ Output: Named 4,4,0 Old Oak.
 
 Keeps a JSON object on a place, taken as typed, at most as long as an attribute value may be. `/merge` merges it into what is there: a key set to `null` is removed, an object is merged into the object under its key. `/clear` removes it all.
 
-Two keys are read by the World map. `render` changes how the place is drawn: `icon`, `tone`, `label`, `badge`, `image`, and `hidden` set to `true`, which draws it as bare terrain for whoever may not examine the map: no name, data, room or walls of its own. `info` is the panel it shows: an object of labels and values, or a list of `{"label": ..., "value": ...}`. Only these two keys show to whoever may not examine the map.
+Two keys are read by the World map. `render` changes how the place is drawn: `icon`, `tone`, `label`, `badge`, `image`, `tile` and `tile_size` (a picture of a tile set, see [world tile items](/reference/sharpmush-help/world-tiles/#items)), and `hidden` set to `true`, which draws it as bare terrain for whoever may not examine the map: no name, data, room or walls of its own. `info` is the panel it shows: an object of labels and values, or a list of `{"label": ..., "value": ...}`. Only these two keys show to whoever may not examine the map.
 
 ```sharp
 > @world/data Wilds/4,4={"render":{"icon":"T"},"info":{"Danger":"Low"}}

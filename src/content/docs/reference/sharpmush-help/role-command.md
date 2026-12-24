@@ -27,6 +27,11 @@ description: "SharpMUSH documentation for @role"
       "lookup": "@role permissions"
     },
     {
+      "id": "role-limits",
+      "heading": "Limiting a role's input and output",
+      "lookup": "@role limits"
+    },
+    {
       "id": "role-assigning",
       "heading": "Assigning roles",
       "lookup": "@role assigning"
@@ -114,6 +119,21 @@ The system roles (`everyone`, `guest`, `player`, `approved`, `builder`, `royalty
 `@role/clear <role>=<permission> [<permission> ...]`
 
 `@role/allow`, `@role/deny` and `@role/clear` set each listed permission on the role to Allow, Deny or neither.
+
+### Limiting a role's input and output
+
+`@role/limit <role>=<limit> <value|none|clear>`
+
+Limits how much each player the role is assigned to may send into the game, or have it produce. `<limit>` is `input_limit`, `input_rate`, `output_limit` or `output_rate`; [@throttle limits](/reference/sharpmush-help/throttle-command/#the-four-limits) says what each counts. `none` is no limit, and `clear` leaves the limit to the player's other roles and the game's options. When several of a player's roles set the same limit, the lowest applies.
+
+`everyone`, `player` and `god` take no limits, since they are never assigned: set the game's own in [@config limits](/reference/sharpmush-help/config-limits-command/#config-limits). The `guest` role takes them.
+
+```sharp
+> @role/limit newcomer=input_rate 60
+Role Newcomer: input_rate is 60 lines a minute.
+```
+
+Output: every newcomer may send 60 lines a minute. `@role newcomer` shows it.
 
 ### Assigning roles
 

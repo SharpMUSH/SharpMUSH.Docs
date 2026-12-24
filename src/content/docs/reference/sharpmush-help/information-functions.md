@@ -33,8 +33,9 @@ sidebar:
 | [PID()](/reference/sharpmush-help/pid-function/#pid)          | [PIDINFO()](/reference/sharpmush-help/pidinfo-function/#pidinfo)      | [PLAYERMEM()](/reference/sharpmush-help/playermem-function/#playermem)    | [PLAYMEM()](/reference/sharpmush-help/playmem-function/#playmem)      |
 | [POLL()](/reference/sharpmush-help/poll-function/#poll)         | [POWERS()](/reference/sharpmush-help/powers-function/#powers)       | [QUOTA()](/reference/sharpmush-help/quota-function/#quota)        | [RESTARTS()](/reference/sharpmush-help/restarts-function/#restarts)     |
 | [ROLES()](/reference/sharpmush-help/roles-function/#roles)        | [RXDESC()](/reference/sharpmush-help/rxdesc-function/#rxdesc)       | [RXLEVEL()](/reference/sharpmush-help/rxlevel-function/#rxlevel)      | [SIZE()](/reference/sharpmush-help/size-function/#size)         |
-| [TAGMATCH()](/reference/sharpmush-help/tagref-function/#tagref)     | [TAGREF()](/reference/sharpmush-help/tagref-function/#tagref)       | [TXLEVEL()](/reference/sharpmush-help/rxlevel-function/#rxlevel)      | [TYPE()](/reference/sharpmush-help/type-function/#type)         |
-| [VATTRCNT()](/reference/sharpmush-help/vattrcnt-function/#vattrcnt)     | [VERSION()](/reference/sharpmush-help/version-function/#version)      | [VISIBLE()](/reference/sharpmush-help/visible-function/#visible)      | [WIZMOTD()](/reference/sharpmush-help/motd-function/#motd)      |
+| [TAGMATCH()](/reference/sharpmush-help/tagref-function/#tagref)     | [TAGREF()](/reference/sharpmush-help/tagref-function/#tagref)       | [THROTTLE()](/reference/sharpmush-help/throttle-function/#throttle)     | [TXLEVEL()](/reference/sharpmush-help/rxlevel-function/#rxlevel)      |
+| [TYPE()](/reference/sharpmush-help/type-function/#type)         | [VATTRCNT()](/reference/sharpmush-help/vattrcnt-function/#vattrcnt)     | [VERSION()](/reference/sharpmush-help/version-function/#version)      | [VISIBLE()](/reference/sharpmush-help/visible-function/#visible)      |
+| [WIZMOTD()](/reference/sharpmush-help/motd-function/#motd)      |                  |                  |                  |
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>

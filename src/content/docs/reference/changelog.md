@@ -16,6 +16,12 @@ Two version numbers matter:
 
 ### Added
 
+- Limits on how much a player may send into the game, or have it produce: characters in a line, lines a minute,
+  characters from one function, and characters a minute sent to other people. They are set for everyone and for guests in
+  `@config`, for a role with `@role/limit`, and for one player with `@throttle`; the portal has them under Configuration,
+  Roles and Moderation. Guests, and connections nobody is logged in on, start with a line of 8,192 characters, 120 lines
+  a minute and 50,000 characters a minute to other people. `@throttle/recent` and the Moderation page list who went over
+  a limit, `throttle()` reads them, and the event ``PLAYER`THROTTLE`` lets softcode act on it. See `help @throttle`.
 - The one-click installer has a short address: `curl -fsSL https://get.sharpmush.com | sudo bash`. Opened in a
   browser it shows the install guide, and `https://get.sharpmush.com/install.sh` is always the script.
 - Id sets keep many whole numbers, or places such as x/y/z, on an object under a name: which posts a player has read,
@@ -23,7 +29,8 @@ Two version numbers matter:
   ranges (`1:5`), boxes (`60:80/30:40/0`), surroundings (`70~10/37~8/0`) and `all`. They are stored apart from attributes.
   `@ids/define` names a set and the object that owns it, and needs the new `ids.admin` permission, which the wizard role
   allows. Whoever controls the owner uses the set on anyone, so a board marks what players have read without being a
-  wizard, and players see nothing of it. World format 5: an older server refuses a world this one has opened.
+  wizard, and players see nothing of it. `@ids` and `@ids/list` show owners with their dbref and flags. World
+  format 5: an older server refuses a world this one has opened.
 - `mapdraw()` draws a map as text for a player, with what they may see and as large as their screen, to use alone or
   inside `card()`, `areas()` and the other layout functions. Clients with UTF-8 get joined lines, others `-` and `|`.
   Rooms have the colours of the map's legend, show their names on the portal when pointed at, and are links where the
@@ -59,6 +66,15 @@ Two version numbers matter:
   kinds of effect, such as petals, sunbeams, neon rain, grave mist, smog and dust storms. A set in any package can name its
   `genres`, give the small land on its card in the map settings (`sample:`), draw four places as one large picture
   (`landmark:`) and let smoke rise from its pictures (`smoke:`), all in package format 1.34. See `help world tile list`.
+- One-off items on World maps: a castle, a wreck, a portal, from any installed tile set, whichever set draws the map. Edit
+  map has a searchable list of every set's pictures; click to place one, then name, size, move or remove it. A map can have
+  uploaded pictures of its own, in ``MAP`PICTURES`<name>``, and a terrain type can take a picture of another set. Items are
+  the `tile` and `tile_size` of a place's `render` data. See `help world tile items` and `help world own pictures`.
+- A World map can differ between realities (`@reality`): places, walls, names and data painted for one alone, and tile
+  sets, colours, effects and legend of its own under ``MAP`REALITY`<reality>``. The World map draws one reality at a time
+  with a switch between those the player sees, outlines places that differ in another, and fades people who are only
+  there. Players walk in the realities they are present in. Map editing says which reality changes go to, `+map` and
+  `mapdraw()` draw the one the player chose, and the world functions take `<map>/<reality>`. See `help world realities`.
 - The World map's 3D view draws tile pictures, with trees, houses and mountains standing on the ground. Its 2.5D button
   looks from the south at a fixed slant.
 
@@ -81,9 +97,18 @@ Two version numbers matter:
 - Bulletin boards (bboards 1.14.0) keep what each reader has read, and what they follow, in id sets instead of an
   attribute per post, so `+bbread`, `+bblist` and `+bbnext` stay quick on boards with hundreds of posts. Updating the
   package moves everyone's marks over in the background, once.
+- The Packages page shows when it is checking for updates: "Check for updates" and the Check button of each package still
+  waiting carry a spinner until the answer is in.
 
 ### Fixed
 
+- A server that has seen more than 1,024 different softcode patterns keeps each new one from its first use, instead of
+  sometimes compiling it again on the next.
+- A character in a reality of their own can talk and use the game's `+` commands: an object perceives whoever set off its
+  code. A command object that did not transmit their reality answered them with nothing.
+- The package queue finds a dependency in the remote it comes from when that remote names no branch, as SharpMUSH Official
+  does not. Updating Materia Epic offers Motion Pack instead of saying it has no available source.
+- A theme and the style pack it uses can be installed in one queue. The theme no longer stays blocked until the pack is in.
 - `+bbscan` puts commas between the numbers of the posts with new comments.
 - The tests of an update of the bulletin boards no longer fail when many players exist: they wait for the move of old read
   marks that the install starts.

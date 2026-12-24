@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-24T18:22:56.695Z",
+    "generatedAt": "2026-12-24T21:22:47.884Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -439,6 +439,8 @@
       "terminfo-function.md",
       "textfile-function.md",
       "theme-command.md",
+      "throttle-command.md",
+      "throttle-function.md",
       "time-function.md",
       "timecalc-function.md",
       "timefmt-function.md",
@@ -487,6 +489,7 @@
       "wildcards.md",
       "world-command.md",
       "world-functions.md",
+      "world-realities.md",
       "world-tiles.md",
       "wrap-function.md",
       "wrapcolumns-function.md",
@@ -500,7 +503,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1620
+    "totalMappings": 1623
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -2063,6 +2066,8 @@
     "TERMINFO()": "terminfo-function",
     "TEXTFILE()": "textfile-function",
     "@THEME": "theme-command",
+    "@THROTTLE": "throttle-command",
+    "THROTTLE()": "throttle-function",
     "TIME()": "time-function",
     "TIMECALC()": "timecalc-function",
     "TIMEFMT()": "timefmt-function",
@@ -2111,6 +2116,7 @@
     "WILDCARDS": "wildcards",
     "@WORLD": "world-command",
     "WORLD FUNCTIONS": "world-functions",
+    "WORLD REALITIES": "world-realities",
     "WORLD TILES": "world-tiles",
     "WRAP()": "wrap-function",
     "WRAPCOLUMNS()": "wrapcolumns-function",
@@ -9239,6 +9245,18 @@
         "normalized": "@THEME"
       }
     ],
+    "throttle-command": [
+      {
+        "original": "@throttle",
+        "normalized": "@THROTTLE"
+      }
+    ],
+    "throttle-function": [
+      {
+        "original": "throttle()",
+        "normalized": "THROTTLE()"
+      }
+    ],
     "time-function": [
       {
         "original": "time()",
@@ -9525,6 +9543,12 @@
       {
         "original": "World Functions",
         "normalized": "WORLD FUNCTIONS"
+      }
+    ],
+    "world-realities": [
+      {
+        "original": "World Realities",
+        "normalized": "WORLD REALITIES"
       }
     ],
     "world-tiles": [
