@@ -79,8 +79,15 @@ A room covers one cell unless its `` MAP`SIZE`W `` and `` MAP`SIZE`H `` say more
 coordinates name is its south-west corner, so `&MAP`SIZE`W Boatyard=2` makes the Boatyard two cells
 wide, reaching east.
 
+On a compass map, rooms stand one cell apart. Where two rooms would share a cell, or an exit would run
+through a room, the map makes the exits around them longer. The map looks the same wherever you stand.
+
+An exit that contradicts the others is a dashed curve, and goes over the rooms in the 3D view. An example is three exits east in a row that
+end where they began.
+
 A compass map keeps any coordinates a room does have and places the rest by their exits, so a few
-coordinates can pin down where a large area sits. Exits named or aliased `n`, `north`, `ne`,
+coordinates can pin down where a large area sits. Store few: a room with coordinates does not
+move to make space for others. Exits named or aliased `n`, `north`, `ne`,
 `northeast` and so on, `u`, `up`, `d` and `down` count; other exits are drawn as lines between
 rooms but do not place them.
 
@@ -240,11 +247,8 @@ double quotes: `walk "Old gate" north`.
 
 ## In the game: +map
 
-`+map` draws the map your room is on, around you, north up, with `@` where you stand. Each room is a
-cell in brackets holding its kind's character: the kind's `` MAP`LEGEND`<kind>`CHAR ``, else its
-icon when that is one or two characters, else the first letter of its label. An exit between two
-rooms side by side is a line, `-`, `|`, `/` or `\`. A key under the map names each kind drawn, and
-the first line names the map and, off level 0, the level.
+`+map` draws the map your room is on, north up, with `@` where you stand. Each room is a cell,
+`[ ]`, holding the character of its kind, and the exits are lines. In the Quay:
 
 ```
 > +map
@@ -257,11 +261,48 @@ Bay
 Key: @ you · L Lighthouse · M Market · ~ Open water
 ```
 
-It draws three cells each way, and only the rooms and exits you can see: a `DARK` room only for
-someone who controls it or sees everything. A compass map places the rooms its compass exits reach
-from yours, a grid map the rooms whose `` MAP`COORDS `` are near yours on your level, and a picture
-map each room's `` MAP`POS `` on a grid of 96 pixels a cell. A room the map cannot place has no
-`+map`. On a [large map](/guides/large-maps/) the World plugin keeps, `+map` draws its places
+The character is the kind's `` MAP`LEGEND`<kind>`CHAR ``, else its icon when that is a character or
+two, else the first letter of its label. The first line names the map and, below or above ground, the
+level.
+
+Rooms stand where the World map has them, so an exit is as long as the way it leads. Exits that cross
+are `+`, or `X` when one slants. This is a whole town of 40 rooms:
+
+```
+Harbour Town
+[H]-[$]-[H]
+         |
+        [~]-[H]-----[~]-[~]
+         |   |       |   |
+        [H]-[~]-[+]  |  [~]             [+]
+             |   |   |   |               |
+             |   |  [+]-[+]     [+]-[~]-[H]
+             |   |       |       |   |
+    [$]-[H]-[$]-[~]-----[H]-[H]-[$]-[~]-[~]
+     |   |   |   |           |
+    [~]-[@]-[$]-[~]         [~]
+     |       |   |
+    [$]------+--[+]-----[~]
+             |   |       |
+            [$]-[+]      |
+             |   |       |
+            [H]-[H]-[~]-[H]
+Key: @ you · H House · $ Shop · + Street · ~ Waterside
+```
+
+The map takes up to 80 characters across and 25 lines, title and key included, or as many characters
+as your window is wide. A larger map is cut around you. To change that, set `` DATA`WIDTH `` and
+`` DATA`HEIGHT `` on the World Map object.
+
+You see only the rooms and exits you may see: a `DARK` one shows only to someone who controls it or
+sees everything. A room the map cannot place, such as one without coordinates on a grid, has no `+map`.
+When a builder stored two rooms on one cell, one of them is drawn in braces, `{ }`, and the others are
+named after `Not drawn:`. On a compass map, up to five exits that contradict the others are named after
+`Exits not drawn:`.
+
+To draw a map in your own softcode, use `mapdraw()`. See `help mapdraw()`.
+
+On a [large map](/guides/large-maps/) the World plugin keeps, `+map` draws its places
 instead, one character each. A client without UTF-8 gets `*` for the `·` in the key.
 
 ## Changing a map in the portal
@@ -308,6 +349,10 @@ While you edit, a room you control can be moved and resized on the map itself:
 - On a picture map a room stays on the picture. A drag stops at the edge, and a place or size you
   type is moved back inside, with a note saying where it went.
 - On a grid or hex map a room cannot go where another room of the level already is.
+- On a compass map, moving a room stores its coordinates. If no room joined to it has any, the
+  nearest one's are stored too, and the plan lists both. **Clear place**, in the room's panel, removes
+  them. A room you dig stores coordinates only when the map would otherwise draw it in another cell
+  than the one you chose.
 - Rooms standing on a place of a world map move with their place; see
   [Large Maps](/guides/large-maps/#changing-a-world-map-in-the-portal).
 
