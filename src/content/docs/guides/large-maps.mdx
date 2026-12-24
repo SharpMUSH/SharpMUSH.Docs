@@ -19,6 +19,7 @@ This page covers:
 - [Locks](#locks)
 - [Hex maps](#hex-maps)
 - [Graph maps](#graph-maps)
+- [Drawing a map with tiles](#drawing-a-map-with-tiles)
 - [Changing a world map in the portal](#changing-a-world-map-in-the-portal)
 - [Reading a map in softcode](#reading-a-map-in-softcode)
 
@@ -425,6 +426,16 @@ The portal's World map draws each place as a box and each way as a line between 
 level shown. A way with a way back is two lines side by side. A way with no way back ends in an
 arrow. A wall is dotted and a lock dashed, and each line has the way's first name beside it. A way
 to a place on another level is a short arrow out of its place, named with the level it leads to.
+
+## Drawing a map with tiles
+
+A **tile set** draws the places of a square or hex map as pictures on the portal's World map: moving water, coasts,
+woods, mountains, roads and towns. Graph maps and text clients show the map without it.
+
+![A small pixel art island with a wood, a village and mountains, and a large painted coast with roads and a town.](../../../assets/guide/tile-maps-kinds.webp)
+
+[Tile Maps](/guides/tile-maps/) shows how to choose a set, change its colours and make night fall.
+[Drawing a Tile Set](/guides/drawing-tile-sets/) shows how to make one.
 
 ## Changing a world map in the portal
 

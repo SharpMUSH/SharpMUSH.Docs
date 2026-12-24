@@ -1,0 +1,224 @@
+---
+title: Drawing a Tile Set
+description: Make a tile set of your own for World maps, from two small pictures to coasts, woods, roads, seasons and night.
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+
+A tile set is a package of small pictures and a list that says what each one is for. You draw a few tiles and strips. The
+server works out where land meets water, which tree stands where, and where roads join, so there are no corner pieces to
+draw.
+
+This page makes **Moor Tiles**, a small set in pixel art. Its pictures and finished `package.yaml` are here to try and to
+change: [tiles-moor.zip](/examples/tiles-moor.zip).
+
+## Set up the package
+
+A package lives in a folder of a git repository:
+
+```
+index.yaml
+tiles-moor/
+  package.yaml
+  tiles/
+    water.png
+    grass.png
+```
+
+`index.yaml` lists the packages:
+
+```yaml
+name: My packages
+description: Tile sets for our game
+packages:
+  - path: tiles-moor/
+    name: Moor Tiles
+    package: tiles-moor
+    version: 1.0.0
+    description: Heather, pines and grey water.
+```
+
+Add the repository to your game under **Admin → Packages → Remotes**. Each time you change the set, raise its `version`, push,
+and apply the package again. Maps that use it show the new pictures.
+
+## Step 1: two grounds
+
+A tile here is 16 by 16 pixels. `water.png` is 32 by 64: two tiles side by side, and under them the same two in three more
+frames, which makes the water move. `grass.png` is 64 by 16: four tiles, and the server picks one for each square.
+
+![The pictures, enlarged: two tiles of water in four frames, four tiles of grass, two pines in two frames, and the strips for foam, bank and rim.](../../../assets/guide/tile-set-pictures.webp)
+
+*From the left: `water.png`, `grass.png`, `trees.png`, and the strips `foam.png`, `bank.png` and `rim.png`.*
+
+```yaml
+format: "1.33"
+package: tiles-moor
+title: Moor Tiles
+version: 1.0.0
+kind: tile_map
+category: Tile Maps
+authors: [Your Name]
+license: MIT
+description: Heather, pines and grey water for painted World maps.
+
+tile_maps:
+  - id: moor
+    name: Moor
+    ground:
+      - id: water
+        types: [water, river, lake]
+        tiles: tiles/water.png
+        frames: 4
+      - id: grass
+        types: [grass, moor]
+        tiles: tiles/grass.png
+```
+
+`types` are the terrain types that a map's builder paints. The list runs from the lowest ground to the highest: where two
+meet, the later one lies over the earlier with a ragged edge.
+
+Install it, then choose it on a painted map:
+
+```sharp
+&MAP`TILES Sallow Moor=tiles-moor/moor
+```
+
+![Blue water around green land with a ragged edge. The woods, the village and the road are blank squares.](../../../assets/guide/tile-set-first.webp)
+
+The map also has woods, a road and a village. The set does not draw those yet, so they stay plain.
+
+## Step 2: edges
+
+Three strips finish the coast. A strip is a small picture that repeats along the edge.
+
+```yaml
+      - id: water
+        types: [water, river, lake]
+        tiles: tiles/water.png
+        frames: 4
+        liquid: true
+        foam: tiles/foam.png
+      - id: grass
+        types: [grass, moor]
+        tiles: tiles/grass.png
+        weights: [6, 3, 3, 1]
+        bank: tiles/bank.png
+        rim: tiles/rim.png
+        patch: { tiles: tiles/heather.png, size: 5, chance: 0.2 }
+```
+
+- `liquid` says that this ground is water, so it gets foam and others get banks beside it.
+- `foam` lies along the shore. It has one strip under another for each frame of the water.
+- `bank` is the earth below the grass's lower edge. Its rows go down from the edge.
+- `rim` is a line inside the grass's edge.
+- `weights` makes the plainest tile the most common. Busy tiles look best when they are rare.
+- `patch` covers a fifth of the grass with heather, in patches about five tiles across.
+
+## Step 3: things that stand
+
+Trees, houses and mountains are **cover**. They stand on a ground and may be larger than a tile.
+
+```yaml
+      - id: forest
+        types: [forest, wood]
+        on: grass
+        cover:
+          - { file: tiles/trees.png, variants: 2, frames: 2, shadow: 6, between: true }
+      - id: village
+        types: [village]
+        on: grass
+        cover:
+          - { file: tiles/cottage.png, shadow: 6, light: [[-5, -6, 34], [5, -6, 34]] }
+```
+
+- `on: grass` borrows the grass, with its bank and rim.
+- `trees.png` has two kinds of pine side by side, and a second row where they lean. The trees sway out of step.
+- `between` puts trees in the gaps between places too, so a wood closes up.
+- `light` places a lamp at each window: across and down from the picture's bottom middle, then how far it reaches.
+
+Draw each picture with its foot at the bottom middle, and leave the rest see-through.
+
+## Step 4: roads
+
+```yaml
+    ways:
+      - { id: road, types: [road], joins: [village], tiles: tiles/road.png, rim: tiles/road-rim.png, width: 8 }
+```
+
+A way is one tile of paving. The server draws it as a line from each place to its neighbours of the same type, and into
+the grounds in `joins`. For a bridge, add a second way with the same `types`, `over: [water]` and `turn: true`.
+
+![The finished moor: foam and an earth bank along the coast, two pine woods, four cottages on a road, and patches of heather.](../../../assets/guide/tile-set-whole.webp)
+
+## Step 5: seasons and night
+
+```yaml
+    palettes:
+      - { id: autumn, name: Autumn, colours: tiles/autumn.png }
+      - { id: night, name: Night, colours: tiles/windows.png, night: true, light: { glow: 50, mist: 15 } }
+```
+
+`autumn.png` is nine pixels wide and two high. The top row holds nine colours of the set, and the row below what each turns
+into. `night: true` darkens everything and lights the lamps; `windows.png` turns the blue of the window panes yellow.
+
+![The moor in autumn with orange pines, and at night with light around the cottages.](../../../assets/guide/tile-set-palettes.webp)
+
+A palette can change every colour at once instead, with no picture:
+
+```yaml
+      - { id: dusk, name: Dusk, grade: { brightness: -20, highlights: "#ffb070", strength: 40 } }
+```
+
+## Smooth sets
+
+For painted, full-colour land, add two keys to the set and draw larger tiles:
+
+```yaml
+  - id: land
+    name: Painted Land
+    style: smooth
+    size: 64
+    ground:
+      - id: grass
+        types: [grass]
+        tiles: tiles/grass.webp
+        texture: true
+        soft: 45
+```
+
+- `size` is a tile's side in pixels: 16 to 128, a multiple of 8. 64 is sharp when a map fills a large screen. Take 128 for
+  land seen close up.
+- `style: smooth` keeps every colour and blends the grounds into each other. `soft` says how wide the blend is, in percent
+  of a tile.
+- `texture: true` lets `tiles` be one large picture, such as 512 by 512, laid out whole. Its left side must match its right,
+  and its top its bottom.
+- Use WebP, which is much smaller than PNG for such pictures. One picture may be 512 KB, and all of a package's together
+  4 MB.
+- Palettes use `grade` and `night`. `colours` is for pixel sets only.
+
+**Painted Land Tiles** in the official library is a full example.
+
+## Tips for the art
+
+- Light everything from the same side. The shadows fall to the right and down.
+- Keep the ground calm and its contrast low. Trees, roofs and roads should stand out from it.
+- Give a pixel set few colours: 30 to 60 is plenty, and 120 is the most.
+- Check that a tile matches itself on all four sides before you add detail.
+- Look at the set on a whole map, zoomed out, at night and in 2.5D. A pattern that repeats shows there first.
+
+## When the package is refused
+
+The review names each mistake and the picture it is in. Nothing is installed until all are gone. Some examples:
+
+| Message | What it means |
+|---|---|
+| `tiles/water.png is 32 by 64; it needs a row of 16 by 16 tiles.` | The picture has four rows but no `frames: 4` |
+| `tiles/road.png is 32 by 16; it needs one tile, 16 by 16.` | A way has a single tile |
+| `The type 'grass' is drawn as two things.` | Two grounds list the same terrain type |
+| `'rock' is not a ground with tiles of its own, listed before this one.` | `on:` names a ground further down the list |
+
+<LinkCard
+  title="Every key"
+  href="/reference/package-kinds/#tile-map-packages"
+  description="The reference for tile map packages."
+/>
