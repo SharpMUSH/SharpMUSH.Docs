@@ -626,6 +626,47 @@ A map leaves a package's effects out with an effect of its own that has the
 package's name: ``&MAP`EFFECT`MAP-WEATHER <map>=none``. The map settings list
 the package with a button that does this.
 
+## Signs on a map's rooms
+
+An attribute in the slot `engine/map-mark` puts [signs](/guides/world-map/#signs) on rooms in the
+portal's maps. This package puts a sign for a travelling fair on the room its ``DATA`ROOM`` names:
+
+```yaml
+format: "1.28"
+package: travelling-fair
+title: Travelling Fair
+version: 1.0.0
+objects:
+  - ref: fair
+    type: thing
+    name: Travelling Fair
+    attributes:
+      DATA`ROOM: |-
+        #120
+      MARKS`FAIR: |-
+        json(object,room,json(string,v(DATA`ROOM)),label,json(string,Travelling fair),icon,json(string,flag),tone,json(string,green))
+contributes:
+  - slot: engine/map-mark
+    object: fair
+    attribute: MARKS`FAIR
+```
+
+It is evaluated for each player who has a map open, every 10 seconds, as the package's object. `%#` is
+that player and `%0` the map. It gives one sign as JSON, a JSON list of them, or nothing. Give only what
+that player may know. The server leaves out signs on rooms the player does not see on the map, and
+checks nothing else.
+
+| Key | What it holds |
+|---|---|
+| `room` | The room's dbref |
+| `label` | The words, up to 80 characters |
+| `icon` | A map icon's name, or one or two characters. Optional |
+| `tone` | A `tone()` colour name. Optional |
+| `link` | The portal page the sign opens, as a path such as `/scenes/4`. Optional |
+
+A sign without a room and a label is left out. So are signs after a package's first 500, and after
+the first four on one room. The room's own sign, from its ``MAP`MARK``, is shown as well.
+
 ## Wiki packages
 
 A **wiki** package (`kind: wiki`, format 1.26) is the game's own wiki, kept in a repository. Its
