@@ -252,7 +252,26 @@ ground and gulls above it, on one map:
 &MAP`EFFECT`GULLS Isle={"kind":"sky","sprite":"gull","count":4,"levels":"0:"}
 ```
 
-A map has one tile set for all its levels. For caves in a set of their own, make them a map of their own.
+### A tile set for one level
+
+Each level can have its own tile set. Here the caves under the island are painted on level -1 and drawn with the Cavern set:
+
+```sharp
+@world/paint Isle/2,2,-1:21,13=rock
+@world/paint Isle/4,4,-1:19,11=cave
+@world/paint Isle/14,8,-1:17,10=lava
+@world/paint Isle/5,5,-1:8,7=water
+&MAP`LEVEL`-1`TILES Isle=tiles-fantasy/cavern
+```
+
+![A painted island in 2.5D, drawn with the Overworld set, and the caves on the level below it, drawn with the Cavern set.](../../../assets/guide/tile-maps-levels.webp)
+
+- In the portal, pick **Edit map** and show the level. On the **Map** tab, open **Tile set and colours**, choose the
+  level under **Tile set for**, and pick a card.
+- A level without a set has the set in `` MAP`TILES ``. `none` draws a level without pictures.
+- The levels of a town drawn from its rooms can have sets too, so a cellar under the town can be a dungeon.
+- `` MAP`PALETTE `` is one setting for all levels. In its softcode, `%0` is the level: `if(eq(%0,0),night)` gives night colours to
+  level 0 only.
 
 ### Let softcode decide
 
