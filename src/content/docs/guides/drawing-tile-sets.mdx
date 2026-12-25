@@ -284,7 +284,7 @@ of its own grounds.
 ## Step 8: help builders find the pictures
 
 Builders look for a picture by category and tags. Give each ground a `category`, and `tags` for whatever else describes it.
-Its pictures have the same ones, unless a picture names its own:
+A picture without a category of its own has those of its ground:
 
 ```yaml
       - id: ruins
@@ -297,7 +297,7 @@ Its pictures have the same ones, unless a picture names its own:
           - { file: tiles/cart.png, category: vehicles, tags: [wooden] }
 ```
 
-The arch is a monument, and the cart is a vehicle. The
+The arch is a monument with the tags `ruined` and `stone`. The cart is a vehicle with only the tag `wooden`. The
 [list of categories](/reference/package-kinds#categories-and-tags) is the same for every set.
 
 `genres`, `sample`, `landmark`, `smoke`, `category` and `tags` need `format: "1.34"`.

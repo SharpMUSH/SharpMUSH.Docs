@@ -461,13 +461,17 @@ first that fits and whose `chance` comes up is drawn.
 | `light` | its lamps at night: `[across, down, reach]` in pixels from its bottom middle, reach at most three tiles |
 | `flame` | makes its `light` burn by day too and light the ground around it: `colour`, `strength` and `flicker`, 0 to 100 |
 | `smoke` | smoke that rises from it: `at`, one `[across, down]` point for all variants, or one for each with `null` for none, in pixels from the bottom middle; `colour`; `strength`, 0 to 100; `size`, 0.1 to 5, and `rise`, 0.2 to 10, in tiles (format 1.34) |
-| `category`, `tags` | what it is found by; those of its ground when it has none (format 1.34) |
+| `category`, `tags` | what it is found by, see [Categories and tags](#categories-and-tags) (format 1.34) |
 
 #### Categories and tags
 
 The lists of pictures in the portal can be narrowed by category and tags. `category` is one of `ground`, `water`, `roads`,
-`plants`, `rocks`, `homes`, `buildings`, `monuments`, `furniture`, `vehicles`, `objects` and `space`. Without one, a ground and its
-pictures are under **Other**.
+`plants`, `rocks`, `homes`, `buildings`, `monuments`, `furniture`, `vehicles`, `objects` and `space`. A ground without one is
+`water` when it is `liquid`, `ground` when it has tiles of its own, and otherwise under **Other**.
+
+A picture with a `category` has only its own `tags`. A picture without one has the category and tags of its ground, and its own
+`tags` as well. If its ground has no category either, or is only land (`ground`, `water` or `roads`), the picture is under
+**Other** with its own `tags`.
 
 `tags` holds up to 12 words, each at most 24 characters of `a` to `z`, digits and hyphens, such as `[ruined, stone]`. The game adds
 `moving` to a picture with more than one frame, `lit` to one with a light, and `large` to one at least 1.75 tiles wide.
