@@ -18,6 +18,9 @@ This page covers:
 - [Moving around a map](#moving-around-a-map)
 - [Levels](#levels)
 - [Kinds of place](#kinds-of-place)
+- [People on the map](#people-on-the-map)
+- [Signs](#signs)
+- [The map on the Play page](#the-map-on-the-play-page)
 - [Several maps](#several-maps)
 - [Regions](#regions)
 - [Picture maps](#picture-maps)
@@ -183,14 +186,74 @@ An icon is one of `water`, `forest`, `park`, `mountain`, `road`, `home`, `shop`,
 one or two characters drawn as text. The legend under the map lists only the kinds its rooms
 use.
 
-Choosing a room also shows its description, and the players there whom you could find with
-`loc()`. A room with players in it shows how many.
+Choosing a room also shows its description and the players there.
 
 ![The Harbour map with a legend: the docks drawn blue with an anchor, the Lighthouse red with a star, the Fish market and Chandlery yellow with a shop sign. Quay is chosen; under the legend its panel shows its description, Here now: God, Wren, and its exits, with Up the hill leading to Room Zero, on no map.](../../../assets/guide/world-map-legend-room.webp)
 
 A new game's starter world has two zones drawn this way, OOC and IC. The arrival room, Room Zero,
 is on the OOC zone, and its **In Character** exit leads to the Commons, the first room in character. That exit lets
 through only approved characters and staff.
+
+## People on the map
+
+Each connected player whom you could find with `loc()` is on the map as their character's picture, in the
+room they are in, with their name under it. When a player moves to another room on the map, their picture
+walks there. With reduced motion, it appears in the new room without walking. The map checks who is where every 10 seconds.
+
+![Harbour Town with five players' pictures on its streets. The Bluebell Inn is chosen: its panel shows two signs, Bluebell Inn: rooms and stew, and Scene: Songs at the Bluebell, then Here now with Finn, its exits, and the way there in five steps.](../../../assets/guide/world-map-people.webp)
+
+A room shows as many pictures as fit, then how many more players there are, such as `+2`. A room too
+small for pictures shows only the number. Point at a room to read the names of everyone in it.
+
+## Signs
+
+A sign on a room says what the room offers, such as a shop or an inn. Point at the room to read its
+signs, or choose the room to list them.
+
+To put a sign on a room you control, choose the room in **Edit map** and open **Sign** on the
+**Selection** tab. Give it words, an icon and a colour, then select **Review and apply**.
+
+![The Sign fields: Text on the sign with Market day, Icon with shop, and Colour with No colour.](../../../assets/guide/world-map-sign.webp)
+
+A sign is three attributes on the room. Standing in the Quay:
+
+```
+> &MAP`MARK here=Bakery
+Quay/MAP`MARK - Set.
+> &MAP`MARK`ICON here=shop
+Quay/MAP`MARK`ICON - Set.
+> &MAP`MARK`TONE here=green
+Quay/MAP`MARK`TONE - Set.
+```
+
+| Attribute | What it holds |
+|---|---|
+| `` MAP`MARK `` | The words, up to 80 characters |
+| `` MAP`MARK`ICON `` | An icon from the list under [Kinds of place](#kinds-of-place), or one or two characters. Without one, the sign is a signpost |
+| `` MAP`MARK`TONE `` | A `tone()` colour name |
+
+A sign needs words or an icon. Clear both to take it down.
+
+Packages can put up signs too, up to four on a room. On a game with the
+[Scene System](/guides/scenes/), each room where a scene is running has a sign with the scene's
+title. Choose the sign in the room's panel to open the scene. A private, invite-only scene has a sign only for the players who may see it. The signs are for the
+50 running scenes with the latest poses, so a very busy game's map may leave some out.
+
+## The map on the Play page
+
+The **Map** card on the right of the Play page draws the rooms around you and moves with you. It is named
+after the map you are on. Drag to look around, and use **+** and **−** to make it larger or smaller.
+The arrows in the card's corner open the World map.
+
+![The Play page. On the right, under Here and Exits, the Harbour Town card shows the streets around Market Square, five other players and two signs.](../../../assets/guide/world-map-play-card.webp)
+
+Choose a room on the card to see its signs, who is there, and **Walk there**. The game's answers to
+the walk appear in the terminal, such as the message of a locked exit.
+
+On a phone, the map is a tab beside **Here** and **Exits**. In a room on no map, the card is hidden and the tab says "You are
+not on a map." Guests have no map, as it needs a character that belongs to an account.
+
+If your game has saved its own layout for the Play page, add **Map** to it in the layout editor.
 
 ## Several maps
 
@@ -330,7 +393,7 @@ instead, one character each. A client without UTF-8 gets `*` for the `·` in the
 If you control a map, the World map shows **Edit map**. While you edit, nothing reaches the game,
 and the map shows what it will look like once your changes run.
 
-- Choose a room you control to open its fields on the **Selection** tab: rename or describe it, set its room type, place or size, dig a room above or
+- Choose a room you control to open its fields on the **Selection** tab: rename or describe it, set its room type, place or size, give it a [sign](#signs), dig a room above or
   below it, or take it off the map. A room you do not control is drawn faded and cannot be changed.
 - A chosen room lists its exits. Rename or destroy one you control, or open a way to another room
   on the map, or to any room by its dbref, which links one map to another. A way to a room off
