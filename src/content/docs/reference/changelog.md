@@ -105,6 +105,22 @@ Two version numbers matter:
   `figure()` and other functions that show pictures. The picture shows only what the player may see. It can use any
   palette of the map, be up to 1024 by 1024 pixels, and be animated. An attribute can change what each place is drawn
   as. See `help mapimage()`.
+- A turning crystal shows where your character is on every map in the portal, flat, in 2.5D and in 3D. You can use another
+  marker: a picture from any installed tile set, or your own PNG, GIF or WebP image, which may be animated. On the World
+  map, open the room you are in and choose Change your marker. Only you see your marker. With reduced motion it stands
+  still. The attributes are ``PREF`PORTAL`MAP`MARKER`` and ``PREF`PORTAL`MAP`MARKER_SIZE``. See `help preferences map`.
+- Tile sets draw compass and coordinates maps too. The rooms and exits become a town with streets, houses and gardens, or
+  the inside of a cave, a manor or a space station. A room is drawn as the type in its `ENVIRONMENT`, and in Edit map a
+  builder can choose another building, ground or picture for it, kept in ``MAP`TILE`` on the room. All eighteen sets that
+  come with the World map can draw rooms, and Overworld has new buildings: an inn, a smithy, shops, a temple, a town hall,
+  a windmill, a lighthouse and others. A tile set says how it draws rooms under `rooms:` (package format 1.34).
+  `mapimage()` draws these maps for softcode. While a builder's planned changes move rooms or change exits, the pictures
+  are hidden until the changes are applied. See `help world tiles rooms`.
+- Pictures and terrain of tile sets have a category, such as Plants, Buildings or Vehicles, and tags such as `ruined` or
+  `snow`. In the portal, the list of pictures can be narrowed by category, tags, tile set and words. It is used for items,
+  your own marker, and what a type of the legend or a room is drawn as. Edit map also has a list of terrain pictures to
+  paint with. Tile sets give both under `category:` and `tags:` (package format 1.34), and uploaded pictures of a map can
+  have them too. See `help world tile items` and `help world own pictures`.
 - The World map's 3D view draws tile pictures, with trees, houses and mountains standing on the ground. Its 2.5D button
   looks from the south at a fixed slant. Tile sets have three new settings for pictures of buildings, trees and other
   objects. `depth:` says how many tiles deep a building is, and the 2.5D and 3D views then draw it with side walls and a

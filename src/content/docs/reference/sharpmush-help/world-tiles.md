@@ -14,6 +14,7 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "list", "heading": "Sets that come with the map", "lookup": "world tile list", "aliases": ["tile set list"]},
     {"id": "example", "heading": "A small island", "lookup": "world tiles example", "aliases": ["map`seed"]},
     {"id": "types", "heading": "Terrain types", "lookup": "world tile types"},
+    {"id": "rooms", "heading": "Maps of rooms", "lookup": "world tiles rooms", "aliases": ["map`tile", "town pictures"]},
     {"id": "items", "heading": "Items", "lookup": "world tile items", "aliases": ["world items", "world landmarks"]},
     {"id": "own-pictures", "heading": "Your own pictures", "lookup": "world own pictures", "aliases": ["map`pictures"]},
     {"id": "palettes", "heading": "Palettes", "lookup": "world palettes", "aliases": ["map`palette"]},
@@ -35,9 +36,9 @@ description: "SharpMUSH documentation for World Tiles"
 -->
 ## World Tiles
 
-A tile set draws the painted places of a square or hex map as pictures on the portal's World map: moving water, coasts, forests, mountains, roads and towns. Text clients see the map without them.
+A tile set draws a map as pictures on the portal's World map: land, water, roads and towns. It can draw a painted square or hex map, and the rooms and exits of a compass or coordinates map.
 
-Sets for many genres come with the World map, and other packages bring more. Name one on the map in `` MAP`TILES ``, as `<package>/<set>`. A map without one takes that of the map it is in; `none` draws it plain.
+Sets for many genres come with the World map, and other packages bring more. Name one on the map in `` MAP`TILES ``, as `<package>/<set>`. A painted map without one takes that of the map it is in; `none` draws it plain.
 
 ```sharp
 > &MAP`TILES Wilds=tiles-fantasy/overworld
@@ -50,11 +51,11 @@ In the portal, open the map, pick Edit map, then Map settings. It shows each cho
 - [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map): the sets that come with the map
 - [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island): a small island from nothing
 - [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types): which picture a terrain type gets
+- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms): a town drawn from its rooms and exits
 - [world tile items](/reference/sharpmush-help/world-tiles/#items), [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures): a castle, a wreck
 - [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world light](/reference/sharpmush-help/world-tiles/#light): colours
 - [world tile effects](/reference/sharpmush-help/world-tiles/#effects): torches, fog, darkness, weather and birds
-- [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d): the same pictures in the 3D view
-- [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set): pixel and smooth sets, and making one
+- [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d), [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set): the 3D view, and making a set
 
 ### Sets that come with the map
 
@@ -106,9 +107,36 @@ Painted 9 places as orchard.
 Isle/MAP`LEGEND`ORCHARD`TILE - Set.
 ```
 
+### Maps of rooms
+
+On a compass or coordinates map with a `` MAP`TILES `` of its own, the tile set draws a town, a cave or a building around the rooms:
+
+- An exit named for its direction, such as `North` or `East;e`, is drawn as a street or a corridor. Other exits stay lines over the picture.
+- A room is drawn as the terrain type in its `` ENVIRONMENT `` attribute, such as `inn` or `temple`. A room without one, or with a type the set does not draw, is a plain street corner or an empty room.
+- The set fills the rest with houses, gardens, trees and lamps, or with rock and walls.
+
+`` MAP`TILE `` on a room chooses what it is drawn as. It holds one of the set's grounds, or the name of a picture of any set, as in [world tile items](/reference/sharpmush-help/world-tiles/#items). In the portal, select the room in Edit map and choose under Picture on the map.
+
+```sharp
+> &MAP`TILES Bellhaven=tiles-fantasy/overworld
+> &ENVIRONMENT here=smithy
+> &MAP`TILE here=tiles-fantasy/overworld/statue
+```
+
+Output:
+```
+Bellhaven/MAP`TILES - Set.
+The Forge/ENVIRONMENT - Set.
+The Forge/MAP`TILE - Set.
+```
+
+`` MAP`SEED `` on the map gives other houses and trees along the same streets.
+
 ### Items
 
-An item is one picture on one place, from any installed tile set: a castle, a crashed ship, a portal. In the portal, Edit map has Items: search the pictures of every set, click the map to place one, then name, size, move or remove it.
+An item is one picture on one place, from any installed tile set: a castle, a crashed ship, a portal. In the portal, Edit map has Items: choose a picture from any set, click the map to place it, then name, size, move or remove it.
+
+Every picture has a category, such as Plants, Buildings or Vehicles, and tags such as `ruined` or `snow`. The portal's list of pictures can be narrowed by category, tags, tile set and words. The game itself adds the tags `moving`, `lit` and `large`. The same list is used to choose terrain for painting, what a type of the legend or a room is drawn as, and the picture of your own marker.
 
 It is kept in the place's data under `render`, see [@world data](/reference/sharpmush-help/world-command/#a-places-data). The place needs a terrain.
 
@@ -132,18 +160,20 @@ A picture whose package is gone is not drawn; the place stays as it was.
 
 ### Your own pictures
 
-A map can bring pictures of its own. In the portal, upload one under Items, This map's own pictures. Each is kept in `` MAP`PICTURES`<name> `` on the map as a JSON object, and an item names it `own/<name>`:
+In the portal, upload one under Items. Each is a JSON object in `` MAP`PICTURES`<name> `` on the map, and an item names it `own/<name>`:
 
 - `picture`: the file in the media library, `/api/wiki-assets/...`
 - `tiles`: how many places wide it is, 0.25 to 6; 1 when left out
 - `name`: what the list calls it
+- `category`: `ground`, `water`, `roads`, `plants`, `rocks`, `homes`, `buildings`, `monuments`, `furniture`, `vehicles`, `objects` or `space`
+- `tags`: a list of up to 12 words to find it by, each at most 24 letters, digits and hyphens
 - `frames`: 2 or 4 when the file has that many pictures under each other, shown in turn
-- `depth`: how many tiles deep it is in the 2.5D and 3D views, from 0 to 3. The default is 0, a flat picture. A picture with a depth has a front wall and a flat roof
-- `depth_picture`: the address of a grey copy of the picture in the media library, for a shape other than a wall and a roof. Black parts are at the front, and white parts are `depth` tiles back, or 1 when `depth` is left out
+- `depth`: how many tiles deep it is in the 2.5D and 3D views, 0 to 3. At 0, the default, it is flat; otherwise it has a front wall and a flat roof
+- `depth_picture`: a grey copy of the picture in the media library, for a shape other than a wall and a roof. Black is at the front, and white is `depth` tiles back, or 1 when `depth` is left out
 - `float`: how many tiles above the ground it is, 0 to 4
 
 ```sharp
-> &MAP`PICTURES`BALLOON Isle={"picture":"/api/wiki-assets/<id>/balloon.png","tiles":2,"name":"Balloon","float":1.25}
+> &MAP`PICTURES`BALLOON Isle={"picture":"/api/wiki-assets/<id>/balloon.png","category":"vehicles","tags":["flying"],"float":1.25}
 > @world/data/merge Isle/6,4={"render":{"tile":"own/balloon"}}
 ```
 
@@ -153,7 +183,7 @@ Isle/MAP`PICTURES`BALLOON - Set.
 Set the data of 6,4,0.
 ```
 
-A PNG, GIF or WebP with a see-through background looks best. A map may have 100.
+Use a PNG, GIF or WebP with a see-through background. A map can have 100.
 
 ### Palettes
 
@@ -444,4 +474,4 @@ There is nothing to set on the map. The buttons are each viewer's own.
 
 A pixel set has small tiles and few colours, with hard edges. A smooth set has full-colour painted pictures, and its grounds blend into each other. Both draw square and hex maps, and are chosen the same way. A tile is 16 to 128 pixels wide, as the set says; larger ones are for maps seen close up. The portal loads smaller pictures when the map is zoomed out.
 
-A set is a package of `kind: tile_map`: PNG or WebP pictures, and a `package.yaml` that says which terrain types each one draws. The package format reference in the SharpMUSH docs lists every key.
+A set is a package of `kind: tile_map`: PNG or WebP pictures, and a `package.yaml` that says which terrain types each one draws, and the category and tags of each. The package format reference in the SharpMUSH docs lists every key.

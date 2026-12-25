@@ -14,7 +14,8 @@ description: "SharpMUSH documentation for Preferences"
     {"id": "softcode", "heading": "Preferences in softcode", "lookup": "preferences softcode"},
     {"id": "json", "heading": "JSON preferences and their version", "lookup": "preferences json"},
     {"id": "play", "heading": "Play's settings", "lookup": "preferences play"},
-    {"id": "notices", "heading": "Pop-up notices", "lookup": "preferences notices"}
+    {"id": "notices", "heading": "Pop-up notices", "lookup": "preferences notices"},
+    {"id": "map", "heading": "The World map", "lookup": "preferences map"}
   ]
 }
 -->
@@ -29,6 +30,7 @@ Players change them on the portal's Game preferences page, which lists each grou
 - [preferences json](/reference/sharpmush-help/preferences/#json-preferences-and-their-version): a JSON value and the version of its shape
 - [preferences play](/reference/sharpmush-help/preferences/#plays-settings): the portal's Play group, `portal.play`
 - [preferences notices](/reference/sharpmush-help/preferences/#pop-up-notices): the portal's pop-up notices, `portal.notices`
+- [preferences map](/reference/sharpmush-help/preferences/#the-world-map): the World map's group, `portal.map`, with the player's own marker
 
 ### Where a preference is kept
 
@@ -106,6 +108,28 @@ Example:
 > think default(account(%#)/PREF`PORTAL`NOTICES`MAIL_FADES, 1)
 ```
 Output: "0" once the player has turned off New mail pop-ups close by themselves.
+
+### The World map
+
+The portal's group `portal.map` is kept on the character. The World map page changes it.
+
+- `reality`: the reality last chosen on a map that has several (see `help world realities`)
+- `marker`: the picture that marks the character's own room on every map. Empty is a turning crystal.
+- `marker_size`: how large the marker is, from 0.5 to 3. 1 is the ordinary size.
+
+A marker is one of these:
+
+- `<package>/<set>/<picture>`: a picture of an installed tile set. `:2` after it takes the second of a picture that has several.
+- `/<path>` or `https://<address>`: a PNG, GIF or WebP image. An animated image plays on the map.
+
+Only the player sees their own marker. To choose it, open the map the character is on, choose You are here, then Change your marker.
+
+Example:
+```sharp
+> &PREF`PORTAL`MAP`MARKER me=tiles-fantasy/overworld/houses:2
+> &PREF`PORTAL`MAP`MARKER_SIZE me=1.5
+```
+Output: maps show a house, half again as large as usual, where the player is.
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
 <span class="help-see-also-label">See Also</span>
