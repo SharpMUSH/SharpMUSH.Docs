@@ -1,0 +1,142 @@
+---
+title: MudForge's Map
+description: Show people, creatures, doors, weather and the time of day on MudForge's graphical map, with the gmcp-mudforge package.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**MudForge** is a MUD client. Its **Graphical RPG mode** draws the game as a tile map that grows as the player walks.
+The `gmcp` package already tells it which room the player is in and where the exits lead. The **gmcp-mudforge**
+package adds what is in those rooms:
+
+- the people and creatures around the player, who move on the map as they move in the game
+- doors that are locked to the player
+- kinds of building, such as an inn or a smithy
+- the time of day and the weather
+- the player's own figure, in their race and class
+
+![On connect and on each move the game sends Room.Info, which draws the rooms. MudForge asks for the rest with MudForge.Map.Range, and the game answers with Terrains, Env and View. After that it sends Update when someone moves or a door locks, and Env when the hour or weather changes, until MudForge sends a Range of 0.](../../../assets/guide/mudforge-map-flow.svg)
+
+## Installing it
+
+1. On the portal's Packages page, open the **bundled** catalogue and install `gmcp` and `gmcp-mudforge`. If the game has
+   `+help` or `+config`, install `gmcp-mudforge-help` and `gmcp-mudforge-config` too.
+2. Give your rooms an environment. `+config gmcp/environment` names the attribute it is read from, `ENVIRONMENT` at first:
+
+   ```
+   > &ENVIRONMENT here=forest
+   ```
+
+Players turn on Graphical RPG mode in MudForge. There is nothing for them to set in the game.
+
+## Ground
+
+MudForge knows words such as `forest`, `city`, `water`, `cave` and `inside`; `+help mudforge terrains` lists them all.
+For other words your game uses, say which ground to draw:
+
+```
+> +config gmcp-mudforge/terrains=docks=water|square=city
+[CONFIG] Done: gmcp-mudforge/terrains is now docks=water, square=city, was none.
+```
+
+A terrain MudForge does not have is refused, and the setting stays as it was:
+
+```
+> +config gmcp-mudforge/terrains=docks=lagoon
+[CONFIG] Warning: gmcp-mudforge/terrains: MudForge has no terrain 'lagoon'. +help mudforge terrains lists them.
+```
+
+## Creatures, shops and buildings
+
+A thing is on the map when it has the attribute ``MUDFORGE`DRAW``. Here a shopkeeper is drawn as a person with a shop
+sign, and the room is drawn as a smithy:
+
+```
+> &MUDFORGE`DRAW Old Nan=humanoid
+Old Nan/MUDFORGE`DRAW - Set.
+> &MUDFORGE`MARKS Old Nan=shop
+Old Nan/MUDFORGE`MARKS - Set.
+> &MUDFORGE`DRAW here=smithy
+Smithy/MUDFORGE`DRAW - Set.
+```
+
+| Attribute | On | Value |
+|---|---|---|
+| ``MUDFORGE`DRAW`` | a thing | a creature, such as `wolf` or `goblin`, or a kind, such as `humanoid`, `animal` or `undead` |
+| | a room | `home`, `inn`, `shop`, `smithy`, `temple`, `library`, `barracks`, `stable`, `kitchen`, `bedroom`, `bath`, `cellar`, `hall`, `generic` or `empty` |
+| | an exit | `open`, `closed`, `locked` or `none` |
+| | a player | their figure, such as `elf/mage` |
+| ``MUDFORGE`MARKS`` | a thing | one or more of `aggressive`, `shop`, `miniboss`, `boss` and `superboss` |
+
+An exit without the attribute is drawn as a locked door when its lock refuses the player. Doors are drawn in the room
+the player is in.
+
+A player's figure comes from the attributes `RACE` and `CLASS`. `+config gmcp-mudforge/race` and
+`+config gmcp-mudforge/class` name others. Another player sees them only when they may read those attributes.
+
+## Time of day and weather
+
+The map is lit by `timeofday()`, which takes the first of these that
+the game has:
+
+1. the room's own `ICTIME`, a time such as `05:30`; a scene sets it for its room with `+scene/room/time`
+2. the in-character time, when the `time` package is installed
+3. the real time, by the server's clock
+
+The weather is the attribute `WEATHER` on the room, or on its zone for every room in it: `clear`, `cloudy`, `rain`,
+`storm`, `hail`, `snow` or `fog`. A number after it is the wind, from 0 to 5:
+
+```
+> &WEATHER here=rain 3
+Harbour Square/WEATHER - Set.
+```
+
+## Who is shown
+
+In their own room, players see everyone they can see in the game. In other rooms they see only people they could find
+with `loc()` and who have not hidden from `WHO`. To show less:
+
+| `+config gmcp-mudforge/people=` | Shows |
+|---|---|
+| `near` | people in the rooms around, as above |
+| `here` | people in the player's own room |
+| `none` | no other players |
+
+`range` says how many exits away people and creatures are shown: 6 at first, 12 at most. A map covers at most 200 rooms
+and 150 people and creatures, the nearest first.
+
+<Aside>
+MudForge can also draw speech bubbles, fights and a group's members. SharpMUSH does not send these.
+</Aside>
+
+## What is sent
+
+Wren, an elven ranger, stands in Harbour Square with Tam. The smithy to the north is locked to Wren, and Old Nan
+keeps shop there. Wren's MudForge opens the map. `>>` is what MudForge sends, `<<` what the game sends:
+
+```
+>> MudForge.Map.Range {"x":9,"y":6}
+<< MudForge.Map.Terrains {"docks":"water","square":"city"}
+<< MudForge.Map.Env {"hour":21,"sky":2,"wind":3}
+<< MudForge.Map.View {"range":[6,6],"ents":[[31,32,32,0,"Tam"],[39,33,9,0,"Old Nan","humanoid"]],"doors":[[32,3]],"kinds":[[33,"smithy"]]}
+```
+
+Each entry in `ents` is a person or creature: its number, its room, its marks (`32` is a player, `9` a creature with a
+shop), its level, its name, and how it is drawn. SharpMUSH always sends 0 as the level. In `doors`, `3` is a locked
+door to the north.
+
+Tam walks east, then quickly back and north into the smithy. Two quick steps can arrive as one change:
+
+```
+<< MudForge.Map.Update {"move":[[31,34,32]]}
+<< MudForge.Map.Update {"move":[[31,33,32]]}
+```
+
+The square gets a time of its own, and the light changes at once:
+
+```
+> &ICTIME here=05:30
+<< MudForge.Map.Env {"hour":5,"sky":2,"wind":3}
+```
+
+Some changes reach an open map within a minute instead of at once: a new lock, a new hour, new weather or a changed setting.

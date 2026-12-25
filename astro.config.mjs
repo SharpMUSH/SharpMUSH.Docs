@@ -235,6 +235,7 @@ export default defineConfig({
                           items: [
                               { label: 'Supporting MUD Clients', slug: 'guides/mud-clients' },
                               { label: 'GMCP Packages', slug: 'guides/mud-kit' },
+                              { label: "MudForge's Map", slug: 'guides/mudforge' },
                               { label: 'Sounds and GMCP Softcode', slug: 'guides/gmcp-softcode' },
                           ],
                       },

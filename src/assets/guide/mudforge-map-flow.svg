@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="t d">
+<title id="t">What the game sends to draw MudForge's map</title>
+<desc id="d">MudForge on the left and the game on the right. On connect and on each move the game sends Room.Info, which draws the rooms. MudForge then asks with MudForge.Map.Range. The game answers with Terrains, Env and View. After that the game sends Update when someone moves, and Env when the hour or weather changes. A Range of 0 ends it.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--dg-muted)"/></marker>
+</defs>
+<rect width="900" height="400" rx="12" style="fill:var(--dg-canvas)"/>
+<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" style="fill:var(--dg-text)">
+  <text x="40" y="38" font-size="16" font-weight="600">MudForge</text>
+  <text x="860" y="38" font-size="16" font-weight="600" text-anchor="end">The game</text>
+  <g style="stroke:var(--dg-muted)" stroke-width="2"><path d="M70 54V380M830 54V380" stroke-dasharray="4 5"/></g>
+  <g style="stroke:var(--dg-muted)" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M822 92H78" marker-end="url(#a)"/><path d="M78 152H822" marker-end="url(#a)"/><path d="M822 212H78" marker-end="url(#a)"/><path d="M822 282H78" marker-end="url(#a)"/><path d="M78 352H822" marker-end="url(#a)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="450" y="82">Room.Info: the player's room and where its exits lead</text>
+    <text x="450" y="142">MudForge.Map.Range: show me what is around</text>
+    <text x="450" y="202">Terrains, Env and View: the game's ground words, the hour and weather, everyone near</text>
+    <text x="450" y="272">Update when someone moves or a door locks, Env when the hour or weather changes</text>
+    <text x="450" y="342">MudForge.Map.Range with 0: the player closed the map</text>
+  </g>
+</g>
+</svg>

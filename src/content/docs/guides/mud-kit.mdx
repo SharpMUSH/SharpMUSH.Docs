@@ -5,7 +5,7 @@ description: Every GMCP message the gmcp package and its Mudlet add-on send a MU
 
 The bundled `gmcp` package tells a MUD client such as Mudlet about the game over GMCP: one package for the
 Room, Comm, Char.Items and Char modules every client reads. `gmcp-mudlet` adds on top of it what is Mudlet's
-own. [Supporting MUD Clients](/guides/mud-clients/) explains how it works and how to install it. This page
+own, and `gmcp-mudforge` adds [MudForge's map](/guides/mudforge/). [Supporting MUD Clients](/guides/mud-clients/) explains how it works and how to install it. This page
 lists each module's messages, their fields, and the `+config` settings that shape them.
 
 Each message below is listed with its fields and when it is sent. The examples are what a client was
@@ -27,7 +27,7 @@ The `modules` setting chooses which modules the game sends at all, `Room Comm It
 | `Room.RemovePlayer` | to the others in the room, when a player leaves, or their last connection closes |
 
 ```
-Room.Info {"num":26,"name":"Garden","area":"Town","environment":"garden","exits":{"south":0},"coords":"3,4,0"}
+Room.Info {"num":26,"name":"Garden","area":"Town","environment":"garden","exits":{"south":2147483647},"coords":"3,4,0"}
 Room.Players [{"name":"Wren","fullname":"Wren of the Marsh"}]
 Room.AddPlayer {"name":"Tam","fullname":"Tam"}
 Room.RemovePlayer "Wren"
@@ -37,7 +37,7 @@ Room.RemovePlayer "Wren"
 
 | Field | Type | What |
 |---|---|---|
-| `num` | number | the room's dbref number. It never changes while the room exists, which is what a mapper wants |
+| `num` | number | the room's dbref number. It never changes while the room exists, which is what a mapper wants. Room Zero is `2147483647`, because a mapper takes no room below 1 |
 | `name` | string | the room's name |
 | `area` | string | the room's `AREA` attribute, or else the name of its zone, or else empty |
 | `environment` | string | the room's `ENVIRONMENT` attribute, such as `garden`, or empty |
