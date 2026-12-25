@@ -65,6 +65,61 @@ Pip, trying to connect while it is disabled, gets `This account is disabled.`
 `@account Pellow` shows an account and its characters, and `@account/list` every account with its
 state.
 
+## Limiting spam
+
+A game limits how much each person can send into it, so nobody can flood the others or tie up the
+server. There are four limits:
+
+| Limit | What it counts |
+|---|---|
+| `input_limit` | Characters in one line they send |
+| `input_rate` | Lines they send in a minute |
+| `output_limit` | Characters one function may produce for them |
+| `output_rate` | Characters a minute they send to other people |
+
+A new game holds guests, and anyone who has not logged in, to a line of 8,192 characters, 120 lines a
+minute, 65,536 characters from one function and 50,000 characters a minute to other people. Everyone
+else has only the two size limits, at 5,242,880 characters each.
+
+Both rates hold a minute's worth and refill steadily, so someone who used up 20 lines a minute can send
+another about three seconds later. For `output_rate`, a line to a whole room counts once, and even a short
+message counts as 80 characters.
+
+You can leave it at that. To change a limit, choose who it is for:
+
+- **Everyone, or all guests.** **Configuration**, **Limits** (`/admin/config/limit`), under **Input and
+  output**.
+- **Everyone with a role.** The role's **Input and output limits** on the Roles page, or `@role/limit`.
+- **One character.** **Input and output limits** on the Moderation page once you have picked them, or
+  `@throttle`.
+
+![The input and output limits of a character picked on the Moderation page, with 20 lines a minute set, two boxes showing the game's values in grey, and one showing 20,000 from the role newcomer](../../../assets/guide/moderation-limits.webp)
+
+A character's own limit comes first, then their roles', then the game's. When several of their roles
+set the same limit, the lowest applies. An empty box sets nothing, and `none` means no
+limit, though no line or function result can ever be longer than 5,242,880 characters.
+
+The same in the game, for a character called Pip and a role called `newcomer`:
+
+```
+> @throttle Pip=input_rate 20
+Pip: input_rate is 20 lines a minute.
+> @role/limit newcomer=output_rate 20000
+Role Newcomer: output_rate is 20,000 characters a minute to other people.
+> @throttle/clear Pip
+Pip has no limits of their own now. Their roles and the game's options decide.
+```
+
+What goes over a limit does not run, or does not reach anyone, and the person is told why:
+
+```
+[GAME] Warning: You may send 20 lines a minute. That was not run. Wait a moment, then send it again.
+```
+
+**Over a limit in the last day** on the Moderation page, and `@throttle/recent` in the game, list who
+that happened to. An event, ``PLAYER`THROTTLE``, lets your own code act on it, such as by posting to a
+staff channel.
+
 ## Blocking names
 
 `@sitelock/name` stops anyone from taking a name, for a new character or by renaming one. `*` and `?` work as wildcards:
@@ -108,4 +163,4 @@ Filter it by action, by who acted, by words in the target or details, or by date
 ## Next steps
 
 - [Staff Roles and Permissions](/guides/roles) to decide who can moderate.
-- `help @sitelock`, `help @account` and `help @boot` in the game.
+- `help @throttle`, `help @sitelock`, `help @account` and `help @boot` in the game.
