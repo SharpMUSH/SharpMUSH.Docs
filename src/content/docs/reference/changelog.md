@@ -75,8 +75,24 @@ Two version numbers matter:
   with a switch between those the player sees, outlines places that differ in another, and fades people who are only
   there. Players walk in the realities they are present in. Map editing says which reality changes go to, `+map` and
   `mapdraw()` draw the one the player chose, and the world functions take `<map>/<reality>`. See `help world realities`.
+- Line of sight on World maps. Terrain types can block the view and have a ground height, and walls block the view by
+  default. `@world/sight` makes a window or a curtain on one side of a place. Each reality can have its own settings.
+  `worldsight()` lists the places that can be seen from a place, and `worldline()` checks whether one place can be seen from
+  another. Edit map has all these settings and can show the view from a place. See `help world sight`.
+- Edit map has a bar of icons over the World map for drawing walls, windows, locked doors, one-way doors and curtains, and for
+  erasing them. They can be drawn along the lines between places, as a rectangle or an ellipse, or around all joined places
+  of one terrain. Walls can be selected by a click or a box, then changed or erased together. Escape stops, Delete erases and
+  Ctrl+Z undoes. Locked doors have a padlock on the map. `@world/wall`, `@world/lock` and `@world/sight` can set the same side
+  of a whole box of places in one command.
+- A server that has seen more than 1,024 different softcode patterns keeps each new one from its first use, instead of
+  sometimes compiling it again on the next.
+- A character in a reality of their own can talk and use the game's `+` commands: an object perceives whoever set off its
+  code. A command object that did not transmit their reality answered them with nothing.
 - The World map's 3D view draws tile pictures, with trees, houses and mountains standing on the ground. Its 2.5D button
-  looks from the south at a fixed slant.
+  looks from the south at a fixed slant. Tile sets have three new settings for pictures of buildings, trees and other
+  objects. `depth:` says how many tiles deep a building is, and the 2.5D and 3D views then draw it with side walls and a
+  roof. `shadow: cast` draws a shadow in the shape of the object, starting where it touches the ground. `float: 1.25`
+  draws the object 1.25 tiles above the ground, with its shadow on the ground below.
 
 ### Changed
 
@@ -102,10 +118,6 @@ Two version numbers matter:
 
 ### Fixed
 
-- A server that has seen more than 1,024 different softcode patterns keeps each new one from its first use, instead of
-  sometimes compiling it again on the next.
-- A character in a reality of their own can talk and use the game's `+` commands: an object perceives whoever set off its
-  code. A command object that did not transmit their reality answered them with nothing.
 - The package queue finds a dependency in the remote it comes from when that remote names no branch, as SharpMUSH Official
   does not. Updating Materia Epic offers Motion Pack instead of saying it has no available source.
 - A theme and the style pack it uses can be installed in one queue. The theme no longer stays blocked until the pack is in.

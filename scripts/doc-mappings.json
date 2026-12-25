@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-24T21:22:47.884Z",
+    "generatedAt": "2026-12-25T00:37:53.234Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -490,6 +490,7 @@
       "world-command.md",
       "world-functions.md",
       "world-realities.md",
+      "world-sight.md",
       "world-tiles.md",
       "wrap-function.md",
       "wrapcolumns-function.md",
@@ -503,7 +504,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1623
+    "totalMappings": 1624
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -2117,6 +2118,7 @@
     "@WORLD": "world-command",
     "WORLD FUNCTIONS": "world-functions",
     "WORLD REALITIES": "world-realities",
+    "WORLD SIGHT": "world-sight",
     "WORLD TILES": "world-tiles",
     "WRAP()": "wrap-function",
     "WRAPCOLUMNS()": "wrapcolumns-function",
@@ -9549,6 +9551,12 @@
       {
         "original": "World Realities",
         "normalized": "WORLD REALITIES"
+      }
+    ],
+    "world-sight": [
+      {
+        "original": "World Sight",
+        "normalized": "WORLD SIGHT"
       }
     ],
     "world-tiles": [
