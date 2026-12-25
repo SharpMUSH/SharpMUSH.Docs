@@ -311,6 +311,16 @@ It is kept in `` MAP`PICTURES`<name> `` on the map, and its name in commands is 
 @world/data/merge Isle/6,4={"render":{"tile":"own/balloon"}}
 ```
 
+The upload form has three more fields for the 2.5D and 3D views:
+
+- **Depth in tiles**: how deep a building is. The picture gets a front wall and a flat roof.
+- **Tiles above the ground**: for a balloon or a floating island. Its shadow is on the ground below it. `1.25` is one and a
+  quarter tiles.
+- **Depth picture (optional)**: a grey copy of the picture, for a shape other than a wall and a roof. Black is the front, and
+  white is the back.
+
+![A map in 2.5D: a floating island above a village, with its shadow on the ground, and a castle beside a lake.](../../../assets/guide/tile-maps-depth.webp)
+
 ### Every place of a type
 
 To draw a whole terrain type with a picture of another set, use **Picture from another set** on the type, under **Legend**, or:
@@ -330,6 +340,41 @@ fixed slant, as console role-playing games do; dragging moves the map.
 
 Any map with a tile set has both. There is nothing to set up.
 
+## 10. Show the map in the game
+
+[`mapimage()`](/reference/sharpmush-help/mapimage-function/) draws part of the map and returns the address of the picture.
+[`image()`](/reference/sharpmush-help/image-function/) shows it. This command shows the land around whoever types it:
+
+```sharp
+@create Spyglass
+&CMD`LAND Spyglass=$+land:@pemit %#=u(FN`LAND)
+&FN`LAND Spyglass=image(mapimage(%#, , 640, 360), The land around you)
+@set Spyglass=!no_command
+@power Spyglass=See_All
+@power Spyglass=Send_Image
+```
+
+A wizard gives the powers: `See_All` lets the object ask what another player sees, and `Send_Image` lets it send pictures.
+
+The picture shows only what that player may see. Clients that do not show pictures get the words `The land around you`. To give
+them the map as text instead, use [`ifpicture()`](/reference/sharpmush-help/ifpicture-function/):
+
+```sharp
+&FN`LAND Spyglass=ifpicture(image(mapimage(%#, , 640, 360), The land around you), mapdraw(%#, , 60, 11))
+```
+
+A JSON object of options chooses a palette, draws a picture in the middle, or makes the water move. Keep it in an attribute:
+
+```sharp
+&OPTIONS Spyglass={"palette":"winter", "moving":true}
+&FN`LAND Spyglass=image(mapimage(%#, , 640, 360, v(OPTIONS)), The land around you)
+```
+
+![An island drawn by mapimage(), in its ordinary colours and with the winter palette.](../../../assets/guide/tile-maps-softcode.webp)
+
+An attribute can also change what each place is drawn as: another terrain, another picture, or nothing. The help of
+[`mapimage()`](/reference/sharpmush-help/mapimage-function/) describes this, every option and every error.
+
 ## When something looks wrong
 
 | What you see | Why | What to do |
@@ -340,6 +385,7 @@ Any map with a tile set has both. There is nothing to set up.
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
 | An effect does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
 | An item does not show | Its package was removed | Install the package again, or give the item another picture |
+| `mapimage()` returns `#-1 NO TILE SET` | The map has no tile set, or its package was removed | Choose a set as in step 3 |
 | Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
 
 A place hidden from a player is drawn as its terrain only, with no name.
