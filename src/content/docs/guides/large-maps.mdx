@@ -424,8 +424,8 @@ A name that ways with different first names share, such as `old` on both `Old Ro
 place, so `old` works from both places. `look` lists ways by their first names, so it does not show
 this exit.
 
-The portal's World map draws each place as a box and each way as a line between two places on the
-level shown. A way with a way back is two lines side by side. A way with no way back ends in an
+The portal's World map draws each place as a box with its name under it, and each way as a line between two places on the
+level shown. Where names would cover each other, some are left out until you zoom in. A way with a way back is two lines side by side. A way with no way back ends in an
 arrow. A wall is dotted and a lock dashed, and each line has the way's first name beside it. A way
 to a place on another level is a short arrow out of its place, named with the level it leads to.
 
@@ -467,9 +467,8 @@ with `=pointy-hex`, and **Make this a graph world map, its places joined by name
   refused player is told, **Hide from players** or **Show to players**, and a room you control
   placed on it by its dbref. A locked side keeps its key; give it one in the game with
   `@world/lock`.
-- A graph map is painted by coordinates only. The chosen place lists its ways, each with **Remove**. Give the x, y and z of the
-  place a new way leads to, its names and, if you like, the names of the way back, and **Add way**.
-  Choose a way under **Ways** to set its passage open, wall or locked.
+- A graph map has tools of its own for adding, joining and moving places: see
+  [Drawing a graph map](#drawing-a-graph-map). Its **Land** tab paints by coordinates.
 - **Open the direction exits**, on the **Map** tab, runs `+map/exits`. It needs the World grid package, and the map must
   be a room.
 
@@ -477,6 +476,56 @@ Each change is the `@world` command you would type. Nothing runs until you revie
 as for any map. See [Changing a map in the portal](/guides/world-map/#changing-a-map-in-the-portal).
 Rooms standing on a place are reached by the map's own exits, so the review does not warn that
 they have no way in.
+
+## Drawing a graph map
+
+On a graph map, five tools stand over the map while you edit:
+
+| Tool | What it does |
+|---|---|
+| **Choose or move places** | Click a place to change it. Drag it to move it. Shift+click chooses several. |
+| **Choose several places** | Drag a box around the places. |
+| **Add places along a line** | Click to add one place, or drag to add several. Each is joined to the one before it. |
+| **Add a block of places** | Drag a box to fill it with places, each joined to those beside it. |
+| **Join places with ways** | Drag from one place to another, or across several, to join each to the next. |
+
+To add a road:
+
+1. Select **Add places along a line** and choose the **Terrain type** of the new places.
+2. Set **Cells apart**, the space between the places, from 1 to 5.
+3. Under **Names**, type a name if you want one. A `#` in it becomes a number, so `King's Road #` makes King's Road 1,
+   King's Road 2 and so on.
+4. Drag from a place over free ground. The number beside the pointer shows how many places you will get. When you let go, the
+   first new place is joined to the one you started from.
+
+![Dragging south from Kingsmoor with the terrain type Road and the name King's Road #. Three new places are marked in a line, and the number 3 stands beside the pointer.](../../../assets/guide/large-maps-graph-path.webp)
+
+The new places are then chosen together. Under **Selection**, **Names** has one name on each line, so you can paste a list.
+A terrain type you choose there goes to every chosen place. **Join neighbours** makes ways between the chosen places, and
+**Remove ways between them** takes those ways out.
+
+![Three places south of Kingsmoor are chosen. The Selection tab has their names, Milestone, Old Gallows and Salt Gate, one on each line, then their terrain type and buttons to join them, move them, hide them and erase them.](../../../assets/guide/large-maps-graph-names.webp)
+
+The tools name each way after its direction, such as East with the way back West. To make ways with no way back, turn on
+the arrow button beside the tools first. For a way with names of your own, choose the place it leaves from. Under
+**Selection**, give the x, y and z of the place it leads to, its names and, if you like, the names of the way back, and select
+**Add way**. The same tab lists the ways out of the place, each with **Remove**. Choose a way under **Ways** to set its passage
+open, wall or locked.
+
+To move places, drag one of them, and all the chosen places move with it. The arrow keys move them one cell, or five with
+Shift. Under **Selection** you can also move them by a number of cells, or to another level. A place keeps its name, its data
+and its ways when it moves, and so does the room standing on it. A place can't move to where another one is: nothing moves,
+and the reason stands under the tools.
+
+**Erase these places** or the Delete key erases the chosen places. As with any map, nothing changes in the game until you
+select **Review and apply** and then **Apply**.
+
+In the game, `@world/move` moves one place:
+
+```
+> @world/move #75/1,3=2,4
+Moved 1,3,0 to 2,4,0.
+```
 
 ## Making land with a form
 
