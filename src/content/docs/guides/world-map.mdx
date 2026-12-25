@@ -73,6 +73,9 @@ Destroying it takes the map away.
 | `compass` | Compass | worked out from its exits: a room north of another is drawn above it |
 | `graph` | Picture | the point its `` MAP`POS`X `` and `` MAP`POS`Y `` name, with no grid |
 
+A tile set can draw a grid or compass map as a town, a cave or the rooms of a building. See
+[Draw rooms as a town](/guides/tile-maps/#11-draw-rooms-as-a-town).
+
 North is up. On a compass map, `up` and `down` exits change the level (see [Levels](#levels)).
 
 A room covers one cell unless its `` MAP`SIZE`W `` and `` MAP`SIZE`H `` say more. The cell its
@@ -119,6 +122,23 @@ map, not editing it, it follows you: when you walk to another room, that room is
 you walk onto another map, that map opens.
 
 ![The OOC map after walking from Room Zero to Room One: Room One is now filled in the accent colour as where you are, and the room panel below shows Room One.](../../../assets/guide/world-map-follow.webp)
+
+### Your own marker
+
+A turning crystal marks your room. To use another picture, choose **You are here**, then **Change your marker** in the room's panel.
+You can pick a picture of any installed tile set, upload a PNG, GIF or WebP file, or type the address of an image. The picture may be
+animated, and you can make it from half to three times the ordinary size. Only you see your marker.
+
+![The marker dialog with an animated yellow pin chosen, and the pin over a room of an island in the 2.5D view.](../../../assets/guide/world-map-marker.webp)
+
+Two attributes on your character hold the choice. An empty marker is the crystal:
+
+```
+> &PREF`PORTAL`MAP`MARKER me=tiles-fantasy/overworld/houses:2
+> &PREF`PORTAL`MAP`MARKER_SIZE me=1.5
+```
+
+A marker whose picture can't be found is drawn as the crystal. With reduced motion, the crystal does not turn.
 
 ## Levels
 

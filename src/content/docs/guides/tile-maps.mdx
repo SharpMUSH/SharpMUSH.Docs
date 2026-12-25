@@ -12,7 +12,8 @@ terrain types, such as `water` and `forest`; the set draws the waves, the coast,
 
 *Left: Overworld, a pixel set. Right: Painted Land, a smooth one.*
 
-It works on square maps and both kinds of hex map. Text clients see the map as before.
+It works on square maps and both kinds of hex map. A set can also draw the rooms and exits of a compass or coordinates map as a
+town or a building: see [step 11](#11-draw-rooms-as-a-town). Text clients see the map as text.
 
 This page builds a small island and then changes its look. Every command was run on a SharpMUSH server.
 
@@ -374,6 +375,60 @@ A JSON object of options chooses a palette, draws a picture in the middle, or ma
 
 An attribute can also change what each place is drawn as: another terrain, another picture, or nothing. The help of
 [`mapimage()`](/reference/sharpmush-help/mapimage-function/) describes this, every option and every error.
+
+## 11. Draw rooms as a town
+
+A tile set can also draw a [compass or coordinates map](/guides/world-map/#how-a-map-is-drawn), whose places are rooms. All
+eighteen sets that come with the World map can. Name the set on the map itself, because such a map does not use the set of the map
+it is in:
+
+```sharp
+&MAP`TILES Old Quarter=tiles-fantasy/overworld
+```
+
+In the portal, open the map, pick **Edit map**, then **Show** beside **Map settings**, and choose under **Tile set**.
+
+![The same six rooms drawn twice: as a small town with a temple, a market, a smithy and an inn beside paved streets, and as the rooms of a manor house with walls and wooden floors.](../../../assets/guide/tile-maps-town.webp)
+
+*The same six rooms with `tiles-fantasy/overworld` and with `tiles-modern/manor-house`. Each circle is a room.*
+
+- An exit named for the direction it leads, such as `North;n`, is a street or a corridor. Other exits are lines over the picture.
+- A room with an `ENVIRONMENT` that the set has a building for gets that building beside it. The README of each tile package
+  lists the types of its sets.
+- The set fills the space between with houses, trees and lamps, or with walls.
+
+This gives four rooms their buildings:
+
+```sharp
+&ENVIRONMENT Temple steps=temple
+&ENVIRONMENT Market square=market
+&ENVIRONMENT Well=well
+&ENVIRONMENT Inn yard=inn
+```
+
+Name the room by its dbref if you are not standing in it.
+
+### Choose the picture of one room
+
+`` MAP`TILE `` on a room decides what it is drawn as, whatever its `ENVIRONMENT` says. It holds one of the set's grounds, or the
+name of a picture of any installed set:
+
+```sharp
+&MAP`TILE Tanners' row=smithy
+&MAP`TILE Town gate=tiles-fantasy/overworld/statue
+```
+
+In the portal, pick **Edit map**, select the room, and choose under **Picture on the map**.
+
+The same rooms always give the same picture. A number in `` MAP`SEED `` on the map gives other houses and trees along the same
+streets:
+
+```sharp
+&MAP`SEED Old Quarter=7
+```
+
+Palettes, effects, the 3D and 2.5D views and `mapimage()` work on these maps too. For them, `mapimage()` runs its attribute once
+for each room. Its [help](/reference/sharpmush-help/mapimage-function/) shows how.
 
 ## When something looks wrong
 
