@@ -130,6 +130,9 @@ Two version numbers matter:
   your own marker, and what a type of the legend or a room is drawn as. Edit map also has a list of terrain pictures to
   paint with. Tile sets give both under `category:` and `tags:` (package format 1.34), and uploaded pictures of a map can
   have them too. See `help world tile items` and `help world own pictures`.
+- In Edit map, **Room type** is a list. It has the types in the map's legend, the types of rooms on the map and the types the
+  map's tile set has pictures for, each with its picture. You can still type a type that is not in the list. The (?) beside the
+  field says what a room's type does.
 - The World map's 3D view draws tile pictures, with trees, houses and mountains standing on the ground. Its 2.5D button
   looks from the south at a fixed slant. Tile sets have three new settings for pictures of buildings, trees and other
   objects. `depth:` says how many tiles deep a building is, and the 2.5D and 3D views then draw it with side walls and a
@@ -175,9 +178,9 @@ Two version numbers matter:
 
 ### Fixed
 
-- The World map page and Edit map address the reader formally in German, Spanish, Romanian, Croatian, Hungarian and
-  Chinese, and in the few Bulgarian and Russian lines that did not. The Polish texts capitalise Ty and Twój there, as the
-  rest of the portal does.
+- The portal addresses the reader formally in German, Spanish, Romanian, Croatian, Hungarian, Chinese, Bulgarian, Russian
+  and French. Some texts, many of them on the World map page and Edit map, used the informal form. The Polish map texts
+  capitalise Ty and Twój, as most of the portal does.
 - Registering an account through the API (`api/auth/account-register`) with an empty email creates the account without one
   instead of answering with a server error. An empty email sent to `api/account/email` removes the account's email.
 - The package queue finds a dependency in the remote it comes from when that remote names no branch, as SharpMUSH Official
