@@ -446,22 +446,30 @@ woods, mountains, roads and towns. Graph maps and text clients show the map with
 
 ## Changing a world map in the portal
 
-On the portal's World map, **Edit map** on a grid map you control shows a World map section. On a
-map that is not a world map yet, **Make this a world map** plans `@world/create`, **Make this a
+On the portal's World map, select **Edit map** on a grid map you control. On a map that is not a world map yet, the
+**Map** tab has a World map section: **Make this a world map** plans `@world/create`, **Make this a
 flat-topped hex world map** plans it with `=hex`, **Make this a pointy-topped hex world map**
 with `=pointy-hex`, and **Make this a graph world map, its places joined by named ways** with
-`=graph`. On a world map:
+`=graph`. On a world map, Edit map has these tabs:
 
-- Click the map to choose a place. The paint box starts on it: give the far corner and a terrain
-  type, or pick one of the legend's types, and **Paint**. An empty type erases.
-- The chosen place takes a name, a side (on a hex map one of its six, or up or down) set open, wall, one way or locked with the reason a
+| Tab | What it is for |
+|---|---|
+| **Selection** | The place you click: its name, sides, room, and whether players see it |
+| **Items** | Putting pictures on single places |
+| **Land** | Painting terrain, and making land with a form |
+| **Explored** | What each character has seen, when the map shows only [explored land](/guides/map-sight/#showing-only-explored-land) |
+| **Map** | Settings of the whole map: its name, tile set, effects, legend and sight |
+
+- To paint, open **Land** and click the map to choose a place. Give the far corner and a terrain type, or select
+  **Choose terrain by its picture**, and then **Paint**. An empty type erases.
+- Under **Selection**, the chosen place takes a name, a side (on a hex map one of its six, or up or down) set open, wall, one way or locked with the reason a
   refused player is told, **Hide from players** or **Show to players**, and a room you control
   placed on it by its dbref. A locked side keeps its key; give it one in the game with
   `@world/lock`.
 - On a graph map, the chosen place lists its ways, each with **Remove**. Give the x, y and z of the
   place a new way leads to, its names and, if you like, the names of the way back, and **Add way**.
-  The way's passage is set open, wall or locked with **Set way**.
-- **Open the direction exits** runs `+map/exits`. It needs the World grid package, and the map must
+  Choose a way under **Ways** to set its passage open, wall or locked.
+- **Open the direction exits**, on the **Map** tab, runs `+map/exits`. It needs the World grid package, and the map must
   be a room.
 
 Each change is the `@world` command you would type. Nothing runs until you review and apply them,
@@ -471,12 +479,12 @@ they have no way in.
 
 ## Making land with a form
 
-**Edit map** also has a **Make land** form. It paints the whole map, or one area of it, with sea, rivers, woods,
+The **Make land** form paints the whole map, or one area of it, with sea, rivers, woods,
 mountains, villages and roads, or with a cave. It works on square and hex maps.
 
-![The World map while editing: an island with the wall tools above it, and on the right the Make land form with its area, kind, shape and sliders.](../../../assets/guide/large-maps-make-land.webp)
+![The World map while editing: an island with the wall tools above it, and on the right the Land tab with the Make land form: its area, kind, shape and sliders.](../../../assets/guide/large-maps-make-land.webp)
 
-1. Open the map, select **Edit map**, and select **Show** next to **Make land**.
+1. Open the map, select **Edit map**, open the **Land** tab, and select **Choose the area and settings**.
 2. Choose the area. **Whole map** takes the whole map. To change only a part, select **Click two corners on the map** and
    click them, or type the position and size. One area can have up to 16,384 places.
 3. Choose the kind: open land or a cave. For open land, also choose its shape: one island, many islands, sea on one side,
