@@ -460,13 +460,14 @@ with `=pointy-hex`, and **Make this a graph world map, its places joined by name
 | **Explored** | What each character has seen, when the map shows only [explored land](/guides/map-sight/#showing-only-explored-land) |
 | **Map** | Settings of the whole map: its name, tile set, effects, legend and sight |
 
-- To paint, open **Land** and click the map to choose a place. Give the far corner and a terrain type, or select
-  **Choose terrain by its picture**, and then **Paint**. An empty type erases.
+- To paint, open **Land** and give a terrain type, or select **Choose terrain by its picture**. Then paint on the map: drag with
+  **Brush**, drag a rectangle with **Box**, or click with **Fill** to paint a place and all the same terrain joined to it. **Erase**
+  takes terrain away. **Paint by coordinates** paints from one corner to another by their numbers.
 - Under **Selection**, the chosen place takes a name, a side (on a hex map one of its six, or up or down) set open, wall, one way or locked with the reason a
   refused player is told, **Hide from players** or **Show to players**, and a room you control
   placed on it by its dbref. A locked side keeps its key; give it one in the game with
   `@world/lock`.
-- On a graph map, the chosen place lists its ways, each with **Remove**. Give the x, y and z of the
+- A graph map is painted by coordinates only. The chosen place lists its ways, each with **Remove**. Give the x, y and z of the
   place a new way leads to, its names and, if you like, the names of the way back, and **Add way**.
   Choose a way under **Ways** to set its passage open, wall or locked.
 - **Open the direction exits**, on the **Map** tab, runs `+map/exits`. It needs the World grid package, and the map must

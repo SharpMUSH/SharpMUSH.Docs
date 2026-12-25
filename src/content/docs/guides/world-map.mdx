@@ -330,7 +330,7 @@ instead, one character each. A client without UTF-8 gets `*` for the `·` in the
 If you control a map, the World map shows **Edit map**. While you edit, nothing reaches the game,
 and the map shows what it will look like once your changes run.
 
-- Choose a room you control to open its fields on the **Selection** tab: rename or describe it, set its place or size, dig a room above or
+- Choose a room you control to open its fields on the **Selection** tab: rename or describe it, set its room type, place or size, dig a room above or
   below it, or take it off the map. A room you do not control is drawn faded and cannot be changed.
 - A chosen room lists its exits. Rename or destroy one you control, or open a way to another room
   on the map, or to any room by its dbref, which links one map to another. A way to a room off
@@ -351,11 +351,50 @@ and the map shows what it will look like once your changes run.
 - On a world map, more tabs paint its places and set their sides, names and rooms.
   See [Large Maps](/guides/large-maps/#changing-a-world-map-in-the-portal).
 
-![The Coast map while editing: a banner says players see nothing until you apply, and the dotted ground reaches well past the six rooms on every side, leaving space to place a room away from them.](../../../assets/guide/world-map-coast-editing.webp)
+![The Harbour map while editing, with the Quay chosen. The bar on top says that players see nothing until you apply, and has Undo, Redo, Leave edit mode and Review and apply. Five tools stand over the map. The Selection tab beside it has the fields of the Quay: name, description, room type, position and size, and its four exits.](../../../assets/guide/world-map-builder-room.webp)
 
-![The Harbour map while editing: a banner says players see nothing until you apply. An empty cell east of the Fish market is chosen, and under the map the Edit panel offers Move Fish market here and a form to dig a room there, named Chandlery, joined from the Fish market by East;e, with West;w as the way back.](../../../assets/guide/world-map-builder-dig.webp)
+**Undo** and **Redo**, beside the number of changes waiting, go back and forth through your changes. Ctrl+Z and Ctrl+Y do the same
+while the map or its tools have the focus.
 
-![The Edit panel for the Lighthouse: its name and description, its place and size, its exits East;e to Lamp store, South;s to Quay and Up;u to Lamp room, each with Rename and Destroy, and Open a way to the Customs house by Southwest;sw, with Northeast;ne back. Below are the rooms to add and the name of level 0, Quayside.](../../../assets/guide/world-map-builder-room.webp)
+### Building many rooms at once
+
+The icons over the map choose what a click or a drag on the map does. They are there on grid, compass and picture maps,
+but not on [world maps](/guides/large-maps/), where rooms are placed on painted land.
+
+| Tool | What it does |
+|---|---|
+| **Choose and move rooms** | Click a room to change it, or drag it to move it. Shift+click chooses several rooms |
+| **Choose several rooms** | Drag a box around the rooms |
+| **Dig rooms along a line** | Drag over empty cells. Each cell gets a room, joined to the one before it. Start on a room to join the new ones to it |
+| **Dig a block of rooms** | Drag a box over empty cells. Each cell gets a room, joined to the rooms beside it |
+| **Join rooms with exits** | Drag from one room to another, or across several, to join each to the next |
+
+To build a street on a grid or compass map:
+
+1. Select **Dig rooms along a line**.
+2. In **Name of new rooms**, type a name such as `Fish Street #`. The `#` becomes a number.
+3. Drag from the room where the street starts over the empty cells. The number beside the pointer is how many rooms you get, up to
+   200.
+4. Let go. The new rooms are chosen together, and the **Selection** tab has their fields.
+5. In **Names**, type one name on each line, or paste a list. The lines follow the rooms from top to bottom and from left to right.
+6. Give all of them a **Room type** or a description if you like.
+7. Select **Review and apply**.
+
+![Four new rooms, Fish Street 1 to 4, in a row east of the Fish market. The Selection tab says that four rooms are chosen and has one name on each line, a room type, a description for all of them and their level.](../../../assets/guide/world-map-builder-dig.webp)
+
+![Dragging a block of three by four rooms with the name Pier #. The cells that will get a room are filled in, and the size stands beside the pointer.](../../../assets/guide/world-map-builder-block.webp)
+
+Exits lead both ways. Turn on **One way only**, the arrow beside the tools, for exits with no way back.
+
+Rooms chosen together can also be moved by dragging one of them, joined to the rooms beside them, or taken off the map. On a
+map with a [tile set](/guides/tile-maps/), they can share a picture. Rooms you do not control stay as they are.
+
+![Joining rooms: a line drawn from the Fish market to Pier 4, across an empty cell.](../../../assets/guide/world-map-builder-join.webp)
+
+A picture map has no cells, so its tool is **Dig a room**. Click a free spot to dig a room joined to the chosen one, or drag from any
+room to a free spot.
+
+![The Coast, a picture map, while a room is dug: a line runs from Old Chapel to a free spot, where the new room will be.](../../../assets/guide/world-map-coast-editing.webp)
 
 ### Moving and resizing rooms
 
@@ -394,17 +433,22 @@ here**, or type its place and size on the **Selection** tab.
 
 Every move and resize is a change in the plan, like any other, until you apply it.
 
-**Review and apply** lists each change as the commands it runs. When your quota limits what you
+### Reviewing and applying
+
+**Review and apply** lists your changes by kind: rooms, exits, land and so on. Click a change to see the commands it runs, or show
+the commands of all of them with the button above the list. The cross at the end of a line drops that change.
+
+When your quota limits what you
 build, the review counts the rooms and exits the changes make, and a plan that needs more than you
 have left cannot be applied. A map is one object, and each room dug with its two exits is three,
 so the starting quota of 20 builds one small map. See
 [Your building quota](/guides/player-building/#your-building-quota) for asking staff for more.
-**Apply** runs the commands as you, with your permissions, one after another, and checks each one.
-The first that fails stops the rest, and the list that follows says which changes ran.
 
-![The review of one change, Open a way from Lighthouse to Customs house, with its command @open Southwest;sw=#36,Northeast;ne,#28. The new exit is already drawn between the two rooms.](../../../assets/guide/world-map-builder-join.webp)
+**Apply** runs the commands as you, with your permissions, one after another, and checks each one. The page counts the changes
+as they run, and **Stop** ends it. The first command that fails stops the rest, and the page shows the reason. The
+changes that did not run stay in the plan, so you can correct what was wrong and apply again.
 
-![The review of one change, Dig Chandlery: the commands @dig Chandlery, @chzone, the two coordinates and @open, with the new room shown by its name in angle brackets until it exists. The Chandlery is already drawn east of the Fish market.](../../../assets/guide/world-map-builder-review.webp)
+![The review of four new rooms. The commands of Dig Fish Street are open: @dig, @chzone, the coordinates, the room type, @open and @describe. The other three changes are closed, each with its number of commands and a cross to drop it.](../../../assets/guide/world-map-builder-review.webp)
 
 On the Isle, digging a Tar shed at a spot joined to the Ford runs:
 
