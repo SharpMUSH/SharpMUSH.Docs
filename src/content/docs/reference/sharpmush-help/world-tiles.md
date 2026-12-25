@@ -15,6 +15,7 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "example", "heading": "A small island", "lookup": "world tiles example", "aliases": ["map`seed"]},
     {"id": "types", "heading": "Terrain types", "lookup": "world tile types"},
     {"id": "rooms", "heading": "Maps of rooms", "lookup": "world tiles rooms", "aliases": ["map`tile", "town pictures"]},
+    {"id": "levels", "heading": "A tile set for one level", "lookup": "world tiles levels", "aliases": ["level tile set"]},
     {"id": "items", "heading": "Items", "lookup": "world tile items", "aliases": ["world items", "world landmarks"]},
     {"id": "own-pictures", "heading": "Your own pictures", "lookup": "world own pictures", "aliases": ["map`pictures"]},
     {"id": "palettes", "heading": "Palettes", "lookup": "world palettes", "aliases": ["map`palette"]},
@@ -46,12 +47,12 @@ Sets for many genres come with the World map, and other packages bring more. Nam
 
 Output: ``Wilds/MAP`TILES - Set.``
 
-In the portal, open the map, pick Edit map, then Map settings. It shows each choice on the map before it is applied.
+In the portal, choose a set in Edit map, on the Map tab. You see it at once.
 
 - [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map): the sets that come with the map
 - [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island): a small island from nothing
 - [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types): which picture a terrain type gets
-- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms): a town drawn from its rooms and exits
+- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level): towns, and a set for one level
 - [world tile items](/reference/sharpmush-help/world-tiles/#items), [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures): a castle, a wreck
 - [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world light](/reference/sharpmush-help/world-tiles/#light): colours
 - [world tile effects](/reference/sharpmush-help/world-tiles/#effects): torches, fog, darkness, weather and birds
@@ -66,7 +67,7 @@ In the portal, open the map, pick Edit map, then Map settings. It shows each cho
 - `tiles-historical`: `middle-sea`, `steamworks`, `front-line`
 - `tiles-adventure`: `lost-jungle`, `wasteland`
 
-Map settings lists the sets that suit the game's `GENRE` and `SUBGENRE` first. Both are MSSP settings.
+The Map tab lists the sets that suit the game's `GENRE` and `SUBGENRE` first. Both are MSSP settings.
 
 Each package's page in the portal shows its sets, with the terrain types every one draws. Some types, such as a castle, are one large picture when four places in a square have them and stand alone.
 
@@ -132,9 +133,28 @@ The Forge/MAP`TILE - Set.
 
 `` MAP`SEED `` on the map gives other houses and trees along the same streets.
 
+### A tile set for one level
+
+`` MAP`LEVEL`<level>`TILES `` on the map chooses the tile set of one level, such as a cellar under a town. It works on painted maps and on maps of rooms. The other levels keep the set in `` MAP`TILES ``, and `none` draws the level plain.
+
+```sharp
+> &MAP`TILES Bellhaven=tiles-fantasy/overworld
+> &MAP`LEVEL`-1`TILES Bellhaven=tiles-fantasy/dungeon
+```
+
+Output:
+```
+Bellhaven/MAP`TILES - Set.
+Bellhaven/MAP`LEVEL`-1`TILES - Set.
+```
+
+In the portal, show the level, choose Edit map and its Map tab, and open Tile set and colours. Under Tile set for, choose the level, then its set.
+
+A map inside another map takes the set in the other map's `` MAP`TILES ``, never the set of one of its levels. `` MAP`PALETTE `` is the palette of every level. A level whose set has no palette of that name shows the set's own colours.
+
 ### Items
 
-An item is one picture on one place, from any installed tile set: a castle, a crashed ship, a portal. In the portal, Edit map has Items: choose a picture from any set, click the map to place it, then name, size, move or remove it.
+An item is one picture on one place, from any installed tile set: a castle, a crashed ship, a portal. In the portal, Edit map has an Items tab: choose a picture from any set, click the map to place it, then name, size, move or remove it.
 
 Every picture has a category, such as Plants, Buildings or Vehicles, and tags such as `ruined` or `snow`. The portal's list of pictures can be narrowed by category, tags, tile set and words. The game itself adds the tags `moving`, `lit` and `large`. The same list is used to choose terrain for painting, what a type of the legend or a room is drawn as, and the picture of your own marker.
 
@@ -189,7 +209,7 @@ Use a PNG, GIF or WebP with a see-through background. A map can have 100.
 
 A palette shows the same pictures in other colours. Each set brings some, such as `autumn` and `night`. `` MAP`PALETTE `` holds the name of the one to use; empty is the set's own colours.
 
-It is evaluated for each player who looks, who is `%#`, as the map. It can follow the hour, the season, or what a player is.
+It is evaluated for each player who looks, who is `%#`, as the map. `%0` is the level. It can follow the hour, the season, or what a player is.
 
 ```sharp
 > &MAP`PALETTE Isle=night
@@ -203,7 +223,7 @@ A name that the set and the map do not have shows the set's own colours. Open ma
 
 ### Your own palettes
 
-A map can define palettes of its own. The portal's Map settings has sliders and colour pickers for them, under Your own colours. Each is kept in `` MAP`PALETTE`<name> `` as a JSON object, so softcode can write one too. A map inside another may use the palettes of the map around it.
+A map can define palettes of its own. The Map tab of Edit map has sliders and colour pickers for them, under Tile set and colours. Each is kept in `` MAP`PALETTE`<name> `` as a JSON object, so softcode can write one too. A map inside another may use the palettes of the map around it.
 
 - `name`: what the menu calls it
 - `from`: the set's palette it starts from; left out, the set's own colours
@@ -225,7 +245,7 @@ Isle/MAP`PALETTE`BLOOD-MOON - Set.
 Isle/MAP`PALETTE - Set.
 ```
 
-A palette with a mistake in it is not used. Map settings says what is wrong with it.
+A palette with a mistake in it is not used. The Map tab says what is wrong with it.
 
 ### Single colours
 
@@ -245,7 +265,7 @@ Isle/MAP`PALETTE`HANDHELD - Set.
 Isle/MAP`PALETTE`TEAL-SEA - Set.
 ```
 
-Map settings lists the colours of each ground under Change single colours.
+The Map tab lists the colours of each ground under Change single colours.
 
 ### Light
 
@@ -268,7 +288,7 @@ Clouds and mist stand still for a player who has Reduce motion on, as water and 
 
 ### Effects
 
-An effect lies over the tile pictures. In the portal, open Map settings and find Light, weather and sky. Each effect is kept in `` MAP`EFFECT`<name> `` as a JSON object with a `kind`:
+An effect lies over the tile pictures. In the portal, pick Edit map, then the Map tab, and open Light, weather and sky. Each effect is kept in `` MAP`EFFECT`<name> `` as a JSON object with a `kind`:
 
 - `light`: places that give off light, see [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness)
 - `dark`: darkness, over a level or some places, see [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness)
@@ -289,7 +309,7 @@ Each kind may have:
 
 Output: ``Isle/MAP`EFFECT`DEEP - Set.``
 
-A map has the effects of the map around it too. An effect of its own with the same name takes the place of that one, and `none` takes it away. Text that starts with anything else than `{` is softcode, see [world tile effects softcode](/reference/sharpmush-help/world-tiles/#effects-from-softcode). An effect with a mistake is not drawn, and Map settings says what is wrong.
+A map has the effects of the map around it too. An effect of its own with the same name takes the place of that one, and `none` takes it away. Text that starts with anything else than `{` is softcode, see [world tile effects softcode](/reference/sharpmush-help/world-tiles/#effects-from-softcode). An effect with a mistake is not drawn, and the Map tab says what is wrong.
 
 With Reduce motion on, light and fog stand still and nothing is in the air.
 
@@ -378,7 +398,7 @@ At most four are drawn on a level. Softcode can choose the weather, see [world t
 
 A `sky` effect puts something in the air. Birds cross the map with their shadow on the ground below them, and snow and leaves come down.
 
-- `sprite`: one of the tile set's sky pictures; Map settings lists them
+- `sprite`: one of the tile set's sky pictures; the Map tab lists them
 - `count`: how many are in view at the most, 1 to 60; 3 when left out
 
 `tiles-fantasy/overworld` has `gull`, `crow`, `leaf` and `snow`, for example, and `tiles-fantasy/cavern` has `bat` and `drop`.
@@ -443,7 +463,7 @@ Open maps ask again every minute.
 
 ### Effects from packages
 
-A package can bring kinds of effect of its own, with settings of their own. Map settings lists them with the others; the packages of [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map) bring petals, sunbeams, falling leaves, neon rain, grave mist, smog, dust storms and more. In JSON a kind is the package's name, a slash and the kind's name. When the package is gone the effect is not drawn, and Map settings says so.
+A package can bring kinds of effect of its own, with settings of their own. The Map tab lists them with the others; the packages of [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map) bring petals, sunbeams, falling leaves, neon rain, grave mist, smog, dust storms and more. In JSON a kind is the package's name, a slash and the kind's name. When the package is gone the effect is not drawn, and the Map tab says so.
 
 ```sharp
 > &MAP`EFFECT`SPRING Isle={"kind":"tiles-fantasy/petals","strength":80}
@@ -451,7 +471,7 @@ A package can bring kinds of effect of its own, with settings of their own. Map 
 
 Output: ``Isle/MAP`EFFECT`SPRING - Set.``
 
-A package can also put effects on every map by itself, such as one weather for the whole game. Map settings lists it as From a package. To leave it out on one map, set an effect with the package's name to `none`. An effect of that name takes its place.
+A package can also put effects on every map by itself, such as one weather for the whole game. The Map tab lists it as From a package. To leave it out on one map, set an effect with the package's name to `none`. An effect of that name takes its place.
 
 ```sharp
 > &MAP`EFFECT`MAP-WEATHER Isle=none

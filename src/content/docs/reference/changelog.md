@@ -116,6 +116,9 @@ Two version numbers matter:
   a windmill, a lighthouse and others. A tile set says how it draws rooms under `rooms:` (package format 1.34).
   `mapimage()` draws these maps for softcode. While a builder's planned changes move rooms or change exits, the pictures
   are hidden until the changes are applied. See `help world tiles rooms`.
+- Each level of a map can have its own tile set, on painted maps and on maps of rooms: houses and streets above, a cave
+  below. In Edit map, choose the level under Tile set for. It is stored in ``MAP`LEVEL`<level>`TILES`` on the map. See
+  `help world tiles levels`.
 - Pictures and terrain of tile sets have a category, such as Plants, Buildings or Vehicles, and tags such as `ruined` or
   `snow`. In the portal, the list of pictures can be narrowed by category, tags, tile set and words. It is used for items,
   your own marker, and what a type of the legend or a room is drawn as. Edit map also has a list of terrain pictures to
@@ -129,6 +132,13 @@ Two version numbers matter:
 
 ### Changed
 
+- The World map page gives the map more room. The details of a room or place open over the map, on the side away from what
+  you chose, and close with a button or Escape. On a phone they are under the map. The zoom buttons are on the map.
+- Edit map has one bar with the number of changes waiting, **Discard changes** and **Review and apply**. It stays in view as
+  the page scrolls. The controls beside the map are in tabs: Selection, Items, Land, Explored and Map. A name, a position, a
+  size or a side joins the plan when you leave its field, without a button for each one. The Map tab has the map's settings
+  in sections that open and close, the rooms you can add, and what the checks found.
+- On a painted map drawn with pictures, a room is an outline, so the picture of its place stays visible.
 - The World map fits a hex map to the land painted on it, and zooms out far enough to show a large map whole on a phone.
 - The World map's 3D view is easier to read. What is chosen has a clean outline and a soft glow in the theme's accent,
   its name is marked and always shown, and what is under the pointer has a thin outline. Walls are lighter than an
