@@ -89,11 +89,13 @@ A set brings palettes, such as `autumn`, `winter` and `night`. Pick one under **
 `` MAP`PALETTE `` is evaluated for each player who looks. `%#` is that player, and the map is the executor. Open maps ask
 again every minute, and the colours fade across.
 
-Night from eight in the evening to six in the morning, by the server's clock:
+Winter colours from December to February, by the server's date:
 
 ```sharp
-&MAP`PALETTE Isle=if(or(lt(timefmt($H),6),gte(timefmt($H),20)),night)
+&MAP`PALETTE Isle=if(match(12 01 02,timefmt($m)),winter)
 ```
+
+You do not need softcode for night: maps [get dark by themselves](#day-and-night).
 
 Dark for a blinded character, autumn for everyone else:
 
@@ -170,6 +172,7 @@ open **Light, weather and sky**: pick a kind, type a name, and pick **Add effect
 | **Light** | Terrain types or single places that light the ground around them. **Flicker** makes it waver, as a flame does. |
 | **Fog** | Fog on terrain types, places or an area; with none of them, over the whole level. |
 | **Darkness** | A tint over places or a whole level. Light opens it. |
+| **Night** | The level in the tile set's night colours, or part of the way there, with windows and lamps lit. |
 | **Rain**, **Storm**, **Snow**, **Hail**, **Sand**, **Ash**, **Embers**, **Fireflies**, **Motes** | Weather, with a wind. On terrain types, places or an area; with none of them, over the whole level. |
 | **In the air** | Birds, bats, leaves or snow. The tile set brings the pictures. |
 | **Past the edge** | Ground in every place the map leaves empty, and some places further, to a straight edge. |
@@ -189,7 +192,7 @@ mountains and crows:
 &MAP`EFFECT`CROWS Isle={"kind":"sky","sprite":"crow","count":6}
 ```
 
-`kind` is `light`, `fog`, `dark`, `sky`, `edge`, `backdrop`, or one of the weathers: `rain`, `storm`, `snow`, `hail`, `sand`,
+`kind` is `light`, `fog`, `dark`, `night`, `sky`, `edge`, `backdrop`, or one of the weathers: `rain`, `storm`, `snow`, `hail`, `sand`,
 `ash`, `embers`, `fireflies` or `motes`.
 
 | Key | For | Holds |
@@ -198,7 +201,8 @@ mountains and crows:
 | `at` | light, fog, dark, weather | a place, such as `[3,3]`, or a list |
 | `area` | light, fog, dark, weather | a box: `[left,bottom,right,top]` |
 | `colour` | light, fog, dark, weather | such as `"#ffb45a"` |
-| `strength` | light, fog, dark, weather | 0 to 100 |
+| `strength` | light, fog, dark, night, weather | 0 to 100 |
+| `warmth` | night | how orange the light is, as at sunset, 0 to 100 |
 | `reach` | light, edge | how many places far: 0.5 to 20 for light, 0 to 20 for an edge |
 | `flicker` | light | 0 to 100 |
 | `drift` | fog | how fast it moves, 0 to 100 |
@@ -229,6 +233,47 @@ In JSON a kind is the package's name, a slash and the kind's name:
 
 A kind works over any tile set. Chimneys, camp fires and works smoke without an effect, and the smoke leans with the wind of the
 weather.
+
+### Day and night
+
+Every map gets dark at night by itself. The light turns orange around sunset, then the map takes the tile set's `night` colours,
+with its windows and lamps lit. The change starts an hour before sunset and takes two hours. Around sunrise it goes the other way.
+
+![One town four times: at noon, orange at 19:50, dark with lit windows at 20:35, and in night colours at 23:00.](../../../assets/guide/tile-maps-day-night.webp)
+
+*12:00, 19:50, 20:35 and 23:00, with sunset at 20:00.*
+
+A map without a tile set, a tile set without a `night` palette, and levels below 0 do not change.
+
+Each player sees the light of the time of day in the room they are in. That time is the first of these:
+
+1. The room's own `ICTIME`, or its parent's: `&ICTIME here=22:30`. The time stays at 22:30 until someone changes it.
+2. The IC time that `+time` shows, when the [`time` package](/guides/time/) is installed. A package of yours can
+   [give another time](/reference/package-kinds/#the-time-of-day).
+3. The real time, in the server's time zone.
+
+[`timeofday()`](/reference/sharpmush-help/timeofday-function/) returns it. In a scene's room copy, the scene's owner sets it with
+[`+scene/room/time`](/guides/scenes/#in-a-copy-of-the-room).
+
+Staff with the `config.admin` permission set the hours of sunrise and sunset, which are 06:00 and 20:00 at first:
+
+```sharp
++config world-map/sunrise=07:30
++config world-map/sunset=18:45
+```
+
+`+config world-map/daylight=no` draws every map by day. To do that for one map, open **Light, weather and sky** and pick
+**Leave out here** beside the World map's light, or type:
+
+```sharp
+&MAP`EFFECT`WORLD-MAP Isle=none
+```
+
+For a map where it is always evening, leave the World map's light out and add an effect of the kind **Night**:
+
+```sharp
+&MAP`EFFECT`EVENING Isle={"kind":"night","strength":40,"warmth":70}
+```
 
 ### Sea past the edge, sky behind it
 
@@ -464,6 +509,7 @@ for each room. Its [help](/reference/sharpmush-help/mapimage-function/) shows ho
 | The colours do not change | `` MAP`PALETTE `` gives a name neither the set nor the map has | Evaluate it as yourself with [`u()`](/reference/sharpmush-help/u-function/) and compare the names |
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
 | An effect does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
+| The map stays bright at night | The tile set has no `night` palette, the level is below 0, or the light is turned off | Check `+config world-map` and `` MAP`EFFECT`WORLD-MAP ``, and compare `think timeofday(room(%#))` with the hours of sunrise and sunset |
 | An item does not show | Its package was removed | Install the package again, or give the item another picture |
 | `mapimage()` returns `#-1 NO TILE SET` | The map has no tile set, or its package was removed | Choose a set as in step 3 |
 | Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |

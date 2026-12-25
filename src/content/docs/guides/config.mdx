@@ -135,12 +135,14 @@ installed.
 | | `statuses` | The statuses a player may choose, a [table](#tables): what each means, its tag, how long it lasts, and whether logging off ends it. | `lfrp`, `rp_ok` |
 | `time` | `zone` | The game's time zone. | `UTC` |
 | | `format` | How a time is written, in `timefmt()`'s codes. | `$a $d $b $Y, $H:$M` |
-| | `ic-anchor`, `ic-ratio`, `ic-days`, `ic-years` | Where the IC clock starts, how fast it runs, and days and years added. | `1767225600`, `1`, `0`, `0` |
+| | `ic-anchor`, `ic-ratio`, `ic-days`, `ic-hours`, `ic-years` | Where the IC clock starts, how fast it runs, and days, hours and years added. | `1767225600`, `1`, `0`, `0`, `0` |
 | | `ic-months`, `ic-weekdays` | The IC month and weekday names, split by `\|`; all of them or none. | the real ones |
 | | `ic-show` | Whether `+time` shows the IC date. | `yes` |
 | | `detect`, `detect-ip` | For a player who set no zone: `set` fills it in from what their client reports (`detect`) or from where they connect (`detect-ip`), `offer` tells them at login, `off` does nothing. | `set`, `off` |
 | | `ip-service`, `ip-field` | The https address that answers with an address's zone, and where the zone is in its JSON reply. Used only when `detect-ip` is not `off`. | `https://ipinfo.io/<ip>/json`, `timezone` |
 | | `match-zones` | The zones `+timezone/match` offers, in order. | a list of common zones |
+| `world-map` | `daylight` | Whether [World maps get dark at night](/guides/tile-maps#day-and-night). | `yes` |
+| | `sunrise`, `sunset` | When the sun rises and sets on them, as `HH:MM`. | `06:00`, `20:00` |
 | `scene` | `default-status` | What `+scene/create` makes: `active` logs at once, `new` or `scheduled` waits for `+scene/start`. | `active` |
 | | `open-details` | Whether an owner may set scene details the game does not list. | `yes` |
 | | `recall-rounds` | How many rounds of poses a bare `+scene/recall` shows, 1 to 20. | `2` |
