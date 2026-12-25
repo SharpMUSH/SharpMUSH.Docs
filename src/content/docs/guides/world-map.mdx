@@ -387,7 +387,8 @@ To build a street on a grid or compass map:
 Exits lead both ways. Turn on **One way only**, the arrow beside the tools, for exits with no way back.
 
 Rooms chosen together can also be moved by dragging one of them, joined to the rooms beside them, or taken off the map. On a
-map with a [tile set](/guides/tile-maps/), they can share a picture. Rooms you do not control stay as they are.
+map with a [tile set](/guides/tile-maps/), they can share a picture. To give new rooms one, apply them first, then choose them
+again. Rooms you do not control stay as they are.
 
 ![Joining rooms: a line drawn from the Fish market to Pier 4, across an empty cell.](../../../assets/guide/world-map-builder-join.webp)
 
@@ -446,7 +447,11 @@ so the starting quota of 20 builds one small map. See
 
 **Apply** runs the commands as you, with your permissions, one after another, and checks each one. The page counts the changes
 as they run, and **Stop** ends it. The first command that fails stops the rest, and the page shows the reason. The
-changes that did not run stay in the plan, so you can correct what was wrong and apply again.
+changes that have done nothing yet stay in the plan, so you can correct what was wrong and apply again.
+
+A change can stop partway, for example when a room was dug but its exit was refused. What it did stays done, and the change
+leaves the plan so that the room is not dug twice. Choose the room on the map and add what is missing, such as its exit or
+description. If the room is not on the map yet, add it by its number on the **Map** tab.
 
 ![The review of four new rooms. The commands of Dig Fish Street are open: @dig, @chzone, the coordinates, the room type, @open and @describe. The other three changes are closed, each with its number of commands and a cross to drop it.](../../../assets/guide/world-map-builder-review.webp)
 
