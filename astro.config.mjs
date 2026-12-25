@@ -81,6 +81,7 @@ export default defineConfig({
                       { label: 'Mapping Your Rooms', slug: 'guides/builder-graph' },
                       { label: 'The World Map', slug: 'guides/world-map' },
                       { label: 'Large Maps', slug: 'guides/large-maps' },
+                      { label: 'Sight and Explored Land', slug: 'guides/map-sight' },
                       { label: 'Tile Maps', slug: 'guides/tile-maps' },
                       { label: 'Drawing a Tile Set', slug: 'guides/drawing-tile-sets' },
                   ],

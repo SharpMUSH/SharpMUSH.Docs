@@ -1,0 +1,235 @@
+---
+title: Sight and Explored Land
+description: A World map can work out which places can be seen from where, and can show each character only the land they have seen. Builders choose what blocks the view, and staff can show or hide land for a character.
+---
+
+On a square or hex [world map](/guides/large-maps/), the server can work out which places can be seen from any place.
+Walls, woods and hills can block the view. You can use this in two ways:
+
+- **Explored land**: the map shows each character only the places they have seen, and fills in as they walk.
+- **Softcode**: your own commands can ask who can see a signal fire, or whether an archer has a clear shot.
+
+This page covers:
+
+- [What blocks the view](#what-blocks-the-view)
+- [Checking the view from a place](#checking-the-view-from-a-place)
+- [Showing only explored land](#showing-only-explored-land)
+- [Changing what a character has seen](#changing-what-a-character-has-seen)
+- [Different settings for one reality](#different-settings-for-one-reality)
+- [Using sight in softcode](#using-sight-in-softcode)
+
+The examples use a map called Thornfield, `#116`. It is a meadow with a wood, a hill and a walled garden. You need
+control of a map to change its settings.
+
+## What blocks the view
+
+By default, walls and locked sides block the view, and terrain does not. People can see across a lake
+even if they cannot walk onto it.
+
+`worldline()` tells whether two places can see each other: 1 if they can, 0 if not. It works both ways, so if Ash can
+see Mira, Mira can see Ash. People see only places on their own level of the map.
+
+### Woods and buildings
+
+`` MAP`LEGEND`<type>`SIGHT `` on the map sets how a terrain type affects the view:
+
+| Value | Effect | Use it for |
+|---|---|---|
+| `clear` | It does not block the view. This is the default. | meadows, water |
+| `near` | People can see it, but not what is behind it. | woods |
+| `blocked` | People cannot see it or what is behind it. Someone standing in it sees only their own place. | buildings, thick fog |
+
+Thornfield's wood lies between 3,5 and 8,5:
+
+```
+> think worldline(#116,3 5,8 5)
+1
+> &MAP`LEGEND`FOREST`SIGHT #116=near
+Thornfield/MAP`LEGEND`FOREST`SIGHT - Set.
+> think worldline(#116,3 5,8 5)/[worldline(#116,3 5,8 5,stop)]
+0/5,5,0
+```
+
+`stop` gives the first place that blocks the view, here the edge of the wood.
+
+### High ground
+
+`` MAP`LEGEND`<type>`HEIGHT `` sets how high a terrain type's ground is, from -1000 to 1000. The default is 0. People on
+high ground can see over lower woods and hills. Here 2,7 is on the hill and 1,5 is in the meadow below it:
+
+```
+> think worldline(#116,2 7,8 7)/[worldline(#116,1 5,8 7)]
+0/0
+> &MAP`LEGEND`MOUNTAIN`HEIGHT #116=3
+Thornfield/MAP`LEGEND`MOUNTAIN`HEIGHT - Set.
+> think worldline(#116,2 7,8 7)/[worldline(#116,1 5,8 7)]
+1/0
+```
+
+People's eyes are 1 above the ground they stand on. Ground that is 1 higher than yours does not block your view, and
+ground that is 2 higher does. Walls block the view however high you stand.
+
+### Walls, windows and curtains
+
+`@world/sight` sets whether people can see through one side of a place. `clear` on a wall makes a window. `blocked` on
+an open side makes a curtain, which people can walk through but not see through. The garden wall stands between 8,4 and 9,4:
+
+```
+> think worldline(#116,7 4,10 4)
+0
+> @world/sight #116/9,4/w=clear
+People can now see through the west side of 9,4,0.
+> think worldline(#116,7 4,10 4)
+1
+```
+
+With nothing after the `=`, `@world/sight` removes the setting from that side.
+
+To let people see through every wall of a map, for example because its walls are fences, set `` MAP`SIGHT`WALL `` to
+`clear`. `` MAP`SIGHT`LOCK `` does the same for locked sides.
+
+In the portal, the icons over the map in **Edit map** draw walls, windows, locked doors, one-way doors and curtains. Choose
+what to draw, then drag along a line, or drag a rectangle or an ellipse. **Map settings** has the settings for terrain types,
+walls and locked sides.
+
+## Checking the view from a place
+
+1. On the portal's World map, select **Edit map**.
+2. Click a place.
+3. Tick **Shade what cannot be seen from here**, and set how many places far to look.
+
+![Thornfield in Edit map. The place 3,4 has a dashed outline. The wood's near edge is bright, and most of the land behind the wood is shaded, including the walled garden, which has a blue window in its west wall and a padlock on its gate. On the right, Shade what cannot be seen from here is ticked.](../../../assets/guide/map-sight-view.webp)
+
+The shading includes changes to walls, windows, curtains and terrain types that you have not applied yet, so you can try a
+window before players see it. It does not include terrain that you have painted but not applied.
+
+## Showing only explored land
+
+To show each character only the places they have seen, set `` MAP`EXPLORE `` to how many places far a character can see,
+from 1 to 20:
+
+```
+> &MAP`EXPLORE #116=4
+Thornfield/MAP`EXPLORE - Set.
+```
+
+In the portal, this is **How far characters see** in the map's settings.
+
+When a character arrives at a place or leaves it, every place they can see from there is marked as seen by them. This is
+Thornfield for Ash, who walked from 3,3 to 8,3:
+
+![Thornfield as Ash sees it. Ash stands beside the garden. The land in view is bright. The hill and the meadow Ash walked away from are pale. The top row, the right edge and most of the garden are blank. The map's key has Never seen, and Seen before, not in view.](../../../assets/guide/map-sight-explored.webp)
+
+- **Bright**: Ash can see it now. Through the window, three places in the garden are in view.
+- **Pale**: Ash has seen it before, but cannot see it from here. The map shows its terrain and name as they are today. It
+  does not show who is there.
+- **Blank**: Ash has never seen it. The server does not send its terrain, name, walls, data or room.
+
+`+map`, the 3D view and the world functions leave out the same places.
+
+Everyone can still see how large the map is and what its levels are called, so do not put a secret in a level's name.
+Whoever may examine the map sees all of it.
+
+On a [graph map](/guides/large-maps/#graph-maps), a character sees the places they can reach in that many moves.
+
+To show everyone the whole map again, clear the attribute with `` &MAP`EXPLORE #116 ``. The marks are kept, so if you set
+it again, characters still have the places they had seen.
+
+## Changing what a character has seen
+
+Staff can mark places as seen, for example when a character buys a chart, or as not seen.
+
+### In the portal
+
+In **Edit map**, go to **Explored land** and type the character's name. Tick **Shade the places Ash has not seen** to
+check what is blank for Ash.
+
+![Thornfield in Edit map with the name Ash typed in the Explored land section. The places Ash has not seen are shaded: the top row, the right edge and most of the garden.](../../../assets/guide/map-sight-staff.webp)
+
+- Choose **The whole map** or **A box of places on this level**, then **Mark as seen** or **Mark as not seen**.
+- To give Ash everything another character has seen, type that character's name in **Copy from** and select **Copy**.
+- To show places to everyone, leave **Character** empty. This includes characters made later.
+
+Nothing changes until you select **Review and apply**, and then **Apply**.
+
+### With commands
+
+`@world/reveal` marks places as seen, by the characters you name or by everyone:
+
+```
+> @world/reveal #116/9,3:11,5=Mira
+Marked 9 places on Thornfield as seen by Mira.
+> @world/reveal #116/0,0:13,0
+Marked 14 places on Thornfield as seen by everyone.
+```
+
+`@world/share` marks every place the first character has seen as seen by the others:
+
+```
+> @world/share #116=Ash,Mira,Tomas
+Marked the places Ash has seen on Thornfield as seen by Mira, Tomas.
+```
+
+`@world/forget` marks places as not seen. A character sees them again the next time they come near. Without a character, it
+undoes a `@world/reveal` for everyone:
+
+```
+> @world/forget #116=Mira
+Marked all of Thornfield as not seen by Mira.
+> @world/forget #116/0,0:13,0
+Stopped showing 14 places on Thornfield to everyone. Characters still see the places they have seen themselves.
+```
+
+For all three, leave out the places to use the whole map.
+
+## Different settings for one reality
+
+On a game that uses realities, each setting on this page can be different in one reality. This puts
+Thornfield in a reality called `umbra` as well as the ordinary one, and lets people see through its walls there:
+
+```
+> @reality/tx #116=normal umbra
+Reality settings updated for #116:1798166659000.
+> &MAP`REALITY`UMBRA`SIGHT`WALL #116=clear
+Thornfield/MAP`REALITY`UMBRA`SIGHT`WALL - Set.
+> think worldline(#116,7 5,10 5)/[worldline(#116/umbra,7 5,10 5)]
+0/1
+```
+
+In the commands, name the reality after the map, as in `@world/sight #116/umbra/9,4/n=blocked`. Characters have separate
+marks for the places they have seen in each reality. See `help world realities`.
+
+## Using sight in softcode
+
+| Function | Gives |
+|---|---|
+| `worldline(<map>, <from>, <to>[, <fields>])` | whether two places can see each other; also the places between them, what blocks the view, and how far apart they are |
+| `worldsight(<map>, <place>[, <radius>[, <fields>]])` | the places that can be seen from a place, up to 20 places away |
+| `worldexplored(<map>, <character>, <place>)` | whether a character has seen a place |
+| `worldexplored(<map>, <character>, <fields>)` | how many places a character has seen, how many the map has, and the percentage |
+
+`places` in `worldline()` lists what a line crosses, such as the places a beam of fire hits:
+
+```
+> think worldline(#116,3 5,8 5,places)
+4,5,0 5,5,0 6,5,0 7,5,0 8,5,0
+```
+
+This finds the players who can see a signal fire at 4,2. It looks up to 10 places away. Ash is at 8,3:
+
+```
+> &FUN`WATCHERS #116=squish(iter(worldsight(%0,%1,10,room,%b),lvplayers(%i0)))
+Thornfield/FUN`WATCHERS - Set.
+> think iter(u(#116/FUN`WATCHERS,#116,4 2),name(%i0))
+Ash
+```
+
+This shows how much of the map Ash has seen, for example to reward an explorer:
+
+```
+> think worldexplored(#116,*Ash,count total percent)
+83|126|65
+```
+
+To ask about another character, you must be able to examine the map. `help world sight` and `help world explored` list every
+field and option.
