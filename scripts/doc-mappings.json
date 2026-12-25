@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-25T00:37:53.234Z",
+    "generatedAt": "2026-12-25T03:24:03.329Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -260,6 +260,7 @@
       "malias-command.md",
       "map-function.md",
       "mapdraw-function.md",
+      "mapimage-function.md",
       "mapinfo-function.md",
       "mapsql-command.md",
       "mapsql-function.md",
@@ -488,6 +489,7 @@
       "wiki.md",
       "wildcards.md",
       "world-command.md",
+      "world-explored.md",
       "world-functions.md",
       "world-realities.md",
       "world-sight.md",
@@ -504,7 +506,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1624
+    "totalMappings": 1626
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -787,6 +789,7 @@
     "@MALIAS": "malias-command",
     "MAP()": "map-function",
     "MAPDRAW()": "mapdraw-function",
+    "MAPIMAGE()": "mapimage-function",
     "MAPINFO()": "mapinfo-function",
     "@MAPSQL": "mapsql-command",
     "MAPSQL()": "mapsql-function",
@@ -2116,6 +2119,7 @@
     "WIKI": "wiki",
     "WILDCARDS": "wildcards",
     "@WORLD": "world-command",
+    "WORLD EXPLORED": "world-explored",
     "WORLD FUNCTIONS": "world-functions",
     "WORLD REALITIES": "world-realities",
     "WORLD SIGHT": "world-sight",
@@ -3765,6 +3769,12 @@
       {
         "original": "mapdraw()",
         "normalized": "MAPDRAW()"
+      }
+    ],
+    "mapimage-function": [
+      {
+        "original": "mapimage()",
+        "normalized": "MAPIMAGE()"
       }
     ],
     "mapinfo-function": [
@@ -9539,6 +9549,12 @@
       {
         "original": "@world",
         "normalized": "@WORLD"
+      }
+    ],
+    "world-explored": [
+      {
+        "original": "World Explored",
+        "normalized": "WORLD EXPLORED"
       }
     ],
     "world-functions": [

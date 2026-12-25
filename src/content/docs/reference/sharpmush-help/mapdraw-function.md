@@ -72,6 +72,7 @@ mapdraw() draws a map as text, north up, with what `<target>` may see. `mapdraw(
 <span class="help-see-also-label">See Also</span>
 
 - [mapinfo()](/reference/sharpmush-help/mapinfo-function/#mapinfo)
+- [mapimage()](/reference/sharpmush-help/mapimage-function/#mapimage)
 - [mapdraw() drawing](/reference/sharpmush-help/mapdraw-function/#reading-the-drawing)
 - [mapdraw() clients](/reference/sharpmush-help/mapdraw-function/#what-each-client-gets)
 - [mapdraw() layouts](/reference/sharpmush-help/mapdraw-function/#in-a-layout)

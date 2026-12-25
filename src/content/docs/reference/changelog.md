@@ -70,11 +70,17 @@ Two version numbers matter:
   map has a searchable list of every set's pictures; click to place one, then name, size, move or remove it. A map can have
   uploaded pictures of its own, in ``MAP`PICTURES`<name>``, and a terrain type can take a picture of another set. Items are
   the `tile` and `tile_size` of a place's `render` data. See `help world tile items` and `help world own pictures`.
+  An uploaded picture can have a depth, for walls and a roof in the 2.5D and 3D views, a depth picture for another shape,
+  and a height above the ground.
 - A World map can differ between realities (`@reality`): places, walls, names and data painted for one alone, and tile
   sets, colours, effects and legend of its own under ``MAP`REALITY`<reality>``. The World map draws one reality at a time
   with a switch between those the player sees, outlines places that differ in another, and fades people who are only
   there. Players walk in the realities they are present in. Map editing says which reality changes go to, `+map` and
   `mapdraw()` draw the one the player chose, and the world functions take `<map>/<reality>`. See `help world realities`.
+- Explored land on World maps. With ``MAP`EXPLORE`` set on it, a map shows each character only the places they have seen, in
+  the portal and in the world functions. Places are marked as seen as characters walk. `@world/reveal`, `@world/forget` and
+  `@world/share` change the marks, for characters or for everyone, and `worldexplored()` tells what a character has seen. Edit
+  map has all of this too. See `help world explored`.
 - Line of sight on World maps. Terrain types can block the view and have a ground height, and walls block the view by
   default. `@world/sight` makes a window or a curtain on one side of a place. Each reality can have its own settings.
   `worldsight()` lists the places that can be seen from a place, and `worldline()` checks whether one place can be seen from
@@ -88,6 +94,17 @@ Two version numbers matter:
   sometimes compiling it again on the next.
 - A character in a reality of their own can talk and use the game's `+` commands: an object perceives whoever set off its
   code. A command object that did not transmit their reality answered them with nothing.
+- Edit map has a form that makes land. It paints the whole map, or an area you choose, with sea, rivers, woods, mountains,
+  villages and roads, or with a cave. You set how much there is of each and see the result on the map before you apply
+  it. Another seed gives different land. New land connects to the land around the area, and named places, items and
+  permanent rooms are kept. After you apply it, you can undo it. The map stores the settings in ``MAP`SEED`LAND``.
+- On a wide screen, the controls of Edit map are beside the map, so the map stays in view while you use them.
+- `@world/paint/rows` paints many places with different terrain types in one step, and `worldrows()` returns the terrain
+  of a rectangle of places in the same form. See `help @world paint rows` and `help worldrows()`.
+- `mapimage()` draws part of a World map with the map's tile set and returns the address of the picture, for `image()`,
+  `figure()` and other functions that show pictures. The picture shows only what the player may see. It can use any
+  palette of the map, be up to 1024 by 1024 pixels, and be animated. An attribute can change what each place is drawn
+  as. See `help mapimage()`.
 - The World map's 3D view draws tile pictures, with trees, houses and mountains standing on the ground. Its 2.5D button
   looks from the south at a fixed slant. Tile sets have three new settings for pictures of buildings, trees and other
   objects. `depth:` says how many tiles deep a building is, and the 2.5D and 3D views then draw it with side walls and a
@@ -118,6 +135,8 @@ Two version numbers matter:
 
 ### Fixed
 
+- Registering an account through the API (`api/auth/account-register`) with an empty email creates the account without one
+  instead of answering with a server error. An empty email sent to `api/account/email` removes the account's email.
 - The package queue finds a dependency in the remote it comes from when that remote names no branch, as SharpMUSH Official
   does not. Updating Materia Epic offers Motion Pack instead of saying it has no available source.
 - A theme and the style pack it uses can be installed in one queue. The theme no longer stays blocked until the pack is in.
