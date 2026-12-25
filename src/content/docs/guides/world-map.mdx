@@ -330,7 +330,7 @@ instead, one character each. A client without UTF-8 gets `*` for the `·` in the
 If you control a map, the World map shows **Edit map**. While you edit, nothing reaches the game,
 and the map shows what it will look like once your changes run.
 
-- Choose a room you control to rename or describe it, set its place or size, dig a room above or
+- Choose a room you control to open its fields on the **Selection** tab: rename or describe it, set its place or size, dig a room above or
   below it, or take it off the map. A room you do not control is drawn faded and cannot be changed.
 - A chosen room lists its exits. Rename or destroy one you control, or open a way to another room
   on the map, or to any room by its dbref, which links one map to another. A way to a room off
@@ -341,14 +341,14 @@ and the map shows what it will look like once your changes run.
   spot in, so a room can be placed or moved well away from the others. It is joined to the room straight beside it by an exit and, if you like,
   an exit back; on a grid the names follow the direction, such as `East;e` there and `West;w` back.
   `in` and `i` are refused as exit names, as `i` is the inventory.
-- Add a room you control that this map's exits lead to and that is on no map, or a room by its
+- On the **Map** tab, add a room you control that this map's exits lead to and that is on no map, or a room by its
   dbref.
-- On a grid, name the level on show.
-- **Map settings** changes the map itself: its name, the map it sits inside, the level it opens
+- On a grid, name the level on show, under **Level name** on the **Map** tab.
+- The **Map** tab changes the map itself: its name, the map it sits inside, the level it opens
   on, its legend's types with a colour and an icon each, and on a picture map the picture and its
   size. Pick the picture from the media library or upload one; its size is read from the picture.
 - **Go there** on a room or a place takes you there, so you can look at what you built.
-- On a world map, the World map section paints its places and sets their sides, names and rooms.
+- On a world map, more tabs paint its places and set their sides, names and rooms.
   See [Large Maps](/guides/large-maps/#changing-a-world-map-in-the-portal).
 
 ![The Coast map while editing: a banner says players see nothing until you apply, and the dotted ground reaches well past the six rooms on every side, leaving space to place a room away from them.](../../../assets/guide/world-map-coast-editing.webp)
@@ -370,7 +370,7 @@ While you edit, a room you control can be moved and resized on the map itself:
   type is moved back inside, with a note saying where it went.
 - On a grid or hex map a room cannot go where another room of the level already is.
 - On a compass map, moving a room stores its coordinates. If no room joined to it has any, the
-  nearest one's are stored too, and the plan lists both. **Clear place**, in the room's panel, removes
+  nearest one's are stored too, and the plan lists both. **Clear place**, on the **Selection** tab, removes
   them. A room you dig stores coordinates only when the map would otherwise draw it in another cell
   than the one you chose.
 - Rooms standing on a place of a world map move with their place; see
@@ -390,7 +390,7 @@ Up and Down step north-east and south-west.
 
 Each move or resize is read out by a screen reader, for example "Old Mill moved to 1525, 346. The
 picture's edge stopped it." Without dragging, choose a room, then an empty cell or spot and **Move
-here**, or type its place and size in the Edit panel.
+here**, or type its place and size on the **Selection** tab.
 
 Every move and resize is a change in the plan, like any other, until you apply it.
 

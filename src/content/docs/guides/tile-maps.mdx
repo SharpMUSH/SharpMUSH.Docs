@@ -45,8 +45,8 @@ draws. Other packages can bring more sets: install them on the same page. This p
 @world/paint Isle/8,4:10,6=village
 ```
 
-Paint the lowest ground first and the rest over it. You can paint in the portal too: open the map and pick **Edit map**.
-**Edit map** also has a form that makes land for you. See [Making land with a form](/guides/large-maps/#making-land-with-a-form).
+Paint the lowest ground first and the rest over it. You can paint in the portal too: open the map, pick **Edit map**,
+and open the **Land** tab. It also has a form that makes land for you. See [Making land with a form](/guides/large-maps/#making-land-with-a-form).
 
 ## 3. Choose the set
 
@@ -54,7 +54,7 @@ Paint the lowest ground first and the rest over it. You can paint in the portal 
 &MAP`TILES Isle=tiles-fantasy/overworld
 ```
 
-Or in the portal: **Edit map**, then **Show** beside **Map settings**, then a card under **Tile set**. The map changes as
+Or in the portal: pick **Edit map**, open the **Map** tab, then **Tile set and colours**, and pick a card. The map changes as
 you choose. Players see nothing until you pick **Review and apply**.
 
 ![The Tile set part of the map settings: cards for Plain, Overworld and Painted Land, the Colours menu set to Blood Moon, New look, and a list of the map's own colours. One of them has a mistake, which is named.](../../../assets/guide/tile-maps-settings.webp)
@@ -72,7 +72,7 @@ Each set lists the types it draws. For any other, name the ground to draw it as.
 &MAP`LEGEND`ORCHARD`TILE Isle=forest
 ```
 
-In the portal, this is **Drawn as** on the type, under **Legend**. A type the set cannot draw stays plain.
+In the portal, this is **Drawn as** on the type: open **Legend** on the **Map** tab. A type the set cannot draw stays plain.
 
 ## 4. Change the colours
 
@@ -103,7 +103,7 @@ Dark for a blinded character, autumn for everyone else:
 
 ## 5. Make colours of your own
 
-Under **Your own colours** in the map settings, type a name and pick **Make them**. The sliders change the map as you
+Under **Your own colours**, below the tile sets, type a name and pick **Make them**. The sliders change the map as you
 move them.
 
 ![The colour controls for Blood Moon: Start from set to Night, sliders for brightness, contrast, strength of colour and hue, tints for dark and light parts, and sliders for glow, cloud shadows, mist and blur.](../../../assets/guide/tile-maps-palette-editor.webp)
@@ -160,8 +160,8 @@ Start low: 10 to 25 is enough for clouds and mist.
 
 ## 7. Add light, weather and sky
 
-An **effect** lies over the pictures, past their edge or behind them, on the places or levels you choose. In the map settings,
-look under **Light, weather and sky**: pick a kind, type a name, and pick **Add effect**.
+An **effect** lies over the pictures, past their edge or behind them, on the places or levels you choose. On the **Map** tab,
+open **Light, weather and sky**: pick a kind, type a name, and pick **Add effect**.
 
 ![The island at dusk with a lit village, fog on the hills and crows, and a cavern with torches, crystals and bats.](../../../assets/guide/tile-maps-effects.webp)
 
@@ -288,7 +288,7 @@ Weather can follow an attribute that the rest of the game uses too. Change `WEAT
 &MAP`EFFECT`WEATHER Isle=if(strmatch(v(WEATHER),clear),none,json(object,kind,json(string,v(WEATHER))))
 ```
 
-A map inside another has the outer map's effects too. **Leave out** in the settings, or `none`, takes one away.
+A map inside another has the outer map's effects too. **Leave out here**, in the list of effects, or `none`, takes one away.
 
 Fog hides the picture and not the place: its name still shows. To keep a place secret, give it
 [`hidden`](/guides/large-maps/).
@@ -407,7 +407,7 @@ it is in:
 &MAP`TILES Old Quarter=tiles-fantasy/overworld
 ```
 
-In the portal, open the map, pick **Edit map**, then **Show** beside **Map settings**, and choose under **Tile set**.
+In the portal, open the map, pick **Edit map**, open the **Map** tab, then **Tile set and colours**, and pick a card.
 
 ![The same six rooms drawn twice: as a small town with a temple, a market, a smithy and an inn beside paved streets, and as the rooms of a manor house with walls and wooden floors.](../../../assets/guide/tile-maps-town.webp)
 
