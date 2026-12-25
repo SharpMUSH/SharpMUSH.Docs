@@ -283,12 +283,15 @@ land does not matter, so one map can mix genres.
 ![A coast drawn with one set, with a castle, a neon tower, a manor house, a step pyramid, a crashed ark and a balloon on it.](../../../assets/guide/tile-maps-items.webp)
 
 1. Pick **Edit map**, then **Add an item** under **Items**.
-2. Search, or choose a set under **From**. A set's terrain types find its pictures too: `ship` finds a fleet of the star map.
+2. Find a picture: choose a category such as **Monuments**, then one or more tags such as **ruined**. You can also search by
+   words, or choose a set under **From**. **Clear filters** shows every picture again.
 3. Pick a picture and click the map. **Keep placing** puts one down with each click.
 4. Name it under **Place name**, and choose its **Size**.
 5. Pick **Review and apply**.
 
-![The Items section with ship in the search field, and two pictures found, from Middle Sea and Star Map.](../../../assets/guide/tile-maps-items-search.webp)
+![The list of pictures with the category Monuments and the tag ruined chosen. Five pictures are left, and stairs, ruins and a bunker are in view.](../../../assets/guide/tile-maps-items-filter.webp)
+
+The search looks at a picture's name, set, category, tags and terrain types: `ship` finds a fleet of the star map.
 
 The list below has every item on the part of the map you see. Pick one to resize, move or remove it.
 
@@ -304,7 +307,7 @@ In the game, an item is part of the data of its place, which needs a terrain:
 ### Pictures of your own
 
 **Upload a picture** under **Items** takes a PNG, GIF or WebP. A see-through background looks best. Give it a name and say how
-many places wide it is; the search then lists it first.
+many places wide it is. With a category and tags, separated by commas, the filters find it too. The list shows it first.
 
 It is kept in `` MAP`PICTURES`<name> `` on the map, and its name in commands is `own/<name>`:
 
@@ -324,7 +327,7 @@ The upload form has three more fields for the 2.5D and 3D views:
 
 ### Every place of a type
 
-To draw a whole terrain type with a picture of another set, use **Picture from another set** on the type, under **Legend**, or:
+To draw a whole terrain type with a picture of any set, open the type under **Legend** and pick **Choose a picture**, or:
 
 ```sharp
 &MAP`LEGEND`VILLAGE`TILE Isle=tiles-adventure/lost-jungle/huts
@@ -420,7 +423,8 @@ name of a picture of any installed set:
 &MAP`TILE Town gate=tiles-fantasy/overworld/statue
 ```
 
-In the portal, pick **Edit map**, select the room, and choose under **Picture on the map**.
+In the portal, pick **Edit map**, select the room, and pick **Choose a picture**. The grounds of the map's own set are first in the
+list.
 
 The same rooms always give the same picture. A number in `` MAP`SEED `` on the map gives other houses and trees along the same
 streets:
