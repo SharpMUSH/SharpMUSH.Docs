@@ -281,7 +281,26 @@ every row has as many as the first:
 A sample is at most 24 types across and 16 rows down. Ten by six fills the card. A set without one shows bands
 of its own grounds.
 
-`genres`, `sample`, `landmark` and `smoke` need `format: "1.34"`.
+## Step 8: help builders find the pictures
+
+Builders look for a picture by category and tags. Give each ground a `category`, and `tags` for whatever else describes it.
+Its pictures have the same ones, unless a picture names its own:
+
+```yaml
+      - id: ruins
+        types: [ruins]
+        on: grass
+        category: monuments
+        tags: [ruined, stone]
+        cover:
+          - { file: tiles/arch.png }
+          - { file: tiles/cart.png, category: vehicles, tags: [wooden] }
+```
+
+The arch is a monument, and the cart is a vehicle. The
+[list of categories](/reference/package-kinds#categories-and-tags) is the same for every set.
+
+`genres`, `sample`, `landmark`, `smoke`, `category` and `tags` need `format: "1.34"`.
 
 ## Smooth sets
 
