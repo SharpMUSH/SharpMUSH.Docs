@@ -492,8 +492,11 @@ flat-topped hex to flat-topped hex, and so on.
 ![A farm of twelve places with a wall around it. To the right of it the map shows where a copy, turned a quarter to the right, will go, with its walls.](../../../assets/guide/large-maps-paste.webp)
 
 The copy replaces the places under it. It brings their terrain, names, items, walls, doors and windows, with the reason a
-refused player is told. On a graph map it brings the places, their names and the ways between them, and you can paste only
-where there are no places yet. When you turn or flip a copy, a way named for a direction, such as East, gets the name of
+refused player is told. Along the outer edge of the copy, a wall or door that is already on the map stays if the copy has none
+there.
+
+On a graph map a copy brings the places, their names and the ways between them, and you can paste only where there are no
+places yet. When you turn or flip a copy, a way named for a direction, such as East, gets the name of
 the direction it then leads in.
 
 These stay behind:
@@ -503,10 +506,13 @@ These stay behind:
 - data that only softcode sets, such as with `@world/data`
 - doors and walls up or down, to another level
 - whether a place is hidden from players
+- on another map, items whose picture belongs to the first map: the pasted place has no item
 
-If you choose one place, a button such as **Paste at 4,7** stands with the tools, so you can paste without a pointer. To erase
-the chosen places without copying them, press Delete. While your changes are for one reality only, places of a square or hex
-map can't be cut or erased.
+If you choose one place, a button such as **Paste at 4,7** stands with the tools, so you can paste without a pointer. On a
+graph map the button shows only when there is no place at the chosen spot.
+
+To erase the chosen places without copying them, press Delete. While your changes are for one reality only, places of a square
+or hex map can't be cut or erased.
 
 ## Drawing a graph map
 
