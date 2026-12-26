@@ -416,7 +416,7 @@ A place is one tile large. Every picture is a PNG or WebP in the package, at mos
 together at most 4 MB. You draw strips and single pictures; the server puts the edges together, so there are no corner tiles
 to draw.
 
-**Style.** The pictures of a `pixel` set may have 120 colours between them, and its edges are hard. A `smooth` set may have any
+**Style.** The pictures of a `pixel` set may have 127 colours between them, and its edges are hard. A `smooth` set may have any
 number of colours and half see-through pixels, and its grounds blend into each other. Its water melts from one frame into
 the next. A larger `size` is for maps seen close up: the portal loads the pictures at half the size, or half again, when the
 map is zoomed out.
@@ -442,6 +442,7 @@ map is zoomed out.
 | `diagonal` | on a liquid: `true` joins two of its places that touch only at a corner, on square maps (format 1.34) |
 | `deep`, `foam` | on a liquid: the tiles away from land, and the strip along land |
 | `patch` | patches of other tiles: `tiles`, `size` in tiles across, and `chance`, the share of the ground they cover |
+| `scatter` | up to 12 pictures of small things that lie on its places, such as flowers; see below. A ground that is `on` another has that one's when it has no `scatter` of its own (format 1.34) |
 | `cover` | up to 12 pictures that stand on its places |
 | `light` | light its places give off: `colour`, `reach` in tiles, 0.5 to 20, `strength` and `flicker`, 0 to 100 |
 | `category`, `tags` | what it is found by, see [Categories and tags](#categories-and-tags) (format 1.34) |
@@ -456,6 +457,8 @@ first that fits and whose `chance` comes up is drawn.
 |---|---|
 | `file` | the picture: its `variants` side by side, and a row for each of its `frames` |
 | `chance` | how likely it is, 0 to 1; 1 when left out |
+| `kinds` | how many kinds of thing the `variants` show, the same number of variants for each, one kind after the other. Places near each other mostly get the same kind (format 1.34) |
+| `clump` | draws it only in groups: `size`, how many tiles across a group is, 1 to 32, 4 when left out, and `chance`, the share of the ground that has groups, 0.3 when left out (format 1.34) |
 | `group` | `true` for one that stands on several places at once: two by two on a square map, three that meet on a hex map |
 | `landmark` | `true` for one that stands on such a group only where it is alone, as a castle does (format 1.34) |
 | `between` | `true` to stand in the gaps between its places as well, on square maps |
@@ -468,6 +471,17 @@ first that fits and whose `chance` comes up is drawn.
 | `flame` | makes its `light` burn by day too and light the ground around it: `colour`, `strength` and `flicker`, 0 to 100 |
 | `smoke` | smoke that rises from it: `at`, one `[across, down]` point for all variants, or one for each with `null` for none, in pixels from the bottom middle; `colour`; `strength`, 0 to 100; `size`, 0.1 to 5, and `rise`, 0.2 to 10, in tiles (format 1.34) |
 | `category`, `tags` | what it is found by, see [Categories and tags](#categories-and-tags) (format 1.34) |
+
+**Scatter.** Flowers, mushrooms, pebbles and other small things that lie flat on a ground, clear of roads and of the ground's
+edge. Each picture is at most one tile wide and high. Every entry of the list is drawn, not only the first that fits.
+
+| Key | Holds |
+|---|---|
+| `file` | the picture: its `variants` side by side |
+| `kinds`, `chance`, `clump` | as for a cover |
+| `count` | the most there are on one place, 1 to 16; 4 when left out. A place has at least half as many |
+| `spread` | how much of the place they spread over, 10 to 100 percent; 100 when left out |
+| `ring` | `true` to set them out in a ring, all of one kind |
 
 #### Categories and tags
 
