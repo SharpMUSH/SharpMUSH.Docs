@@ -147,6 +147,8 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
   right and behind.
 - `depth: 0.6` makes the cottage 0.6 tiles deep in the 2.5D and 3D views. The top of the picture, 0.6 tiles high, is drawn as
   the roof. The rest is the front wall. Leave `depth` out for trees and rocks: they stay flat pictures.
+- `roof: 1.5` in place of `depth` gives a house a sloping roof. The front wall is 1.5 tiles high. The rest of the picture is the
+  roof, with its ridge along the middle, and anything above the roof is a chimney.
 - `float: 1.25` draws a picture 1.25 tiles above the ground, measured to its lowest pixel. Use it for a balloon or a floating
   island, without `shadow`: a floating picture always has a shadow. On the flat map the shadow is round and directly
   below. In the 2.5D and 3D views it has the outline of the picture. The higher the picture floats, the fainter and softer
@@ -423,15 +425,16 @@ picture of the set, without its ending. From the front to the back of a building
 | `front` | the front wall, with the lowest row of the roof above it |
 | `door`, `window` | the front wall with a door where an exit leads out, and with a window at every other place |
 | `roof` | a row of the roof in front of the ridge |
-| `ridge` | the top of the roof |
-| `chimney` | the ridge with a chimney, once on each roof at least four tiles wide |
+| `ridge` | the top of the roof, with the ridge along the middle of the picture |
+| `chimney` | the ridge with a chimney, once on each roof at least four tiles wide. The foot of the chimney is on the ridge |
 | `behind` | a row of the roof behind the ridge |
 | `back` | the last row of the roof |
 
 - `front`, `roof`, `ridge`, `behind` and `back` are required and need at least three `variants`: the left end, the right end, and one
   or more to go between.
 - `door`, `window` and `chimney` can be left out. All their variants go between the ends.
-- Give the roof pieces `float`, so that they lie on top of the wall in the 2.5D and 3D views.
+- Give the roof pieces `float`, the height of the front wall in tiles. The 2.5D and 3D views then build the house from the pieces: the
+  roof slopes up from the front and the back to the ridge, and the walls at the sides and the back look like the front.
 - A building with a room of one of the `types` gets that entry. Any other building gets one of the entries without `types`.
 - `inside` names a set with `layout: indoors` in the same package, or `package/set` in another one.
   It has the same `style` as this set, and its `size` is the same or larger. Otherwise the roofs stay on.
