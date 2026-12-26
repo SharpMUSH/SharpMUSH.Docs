@@ -29,41 +29,53 @@ package adds what is in those rooms:
 
 Players turn on Graphical RPG mode in MudForge. There is nothing for them to set in the game.
 
-## Ground
+## Types of room
 
-MudForge knows words such as `forest`, `city`, `water`, `cave` and `inside`; `+help mudforge terrains` lists them all.
+A room has a terrain, its attribute `ENVIRONMENT`, and may have a landmark, its attribute ``MAP`LANDMARK``. They are the same
+two that draw it on a [tile map](/guides/tile-maps/). MudForge draws the
+[standard types](/guides/tile-maps/#types-every-set-can-draw): the terrain as the ground, and the landmark as a building on it.
+It has no building for the landmarks `building`, `harbour`, `prison` and `tower`, so a room with one of those shows its ground
+only.
+
+```
+> &ENVIRONMENT here=tundra
+Forge/ENVIRONMENT - Set.
+> &MAP`LANDMARK here=smithy
+Forge/MAP`LANDMARK - Set.
+```
+
 For other words your game uses, say which ground to draw:
 
 ```
-> +config gmcp-mudforge/terrains=docks=water|square=city
-[CONFIG] Done: gmcp-mudforge/terrains is now docks=water, square=city, was none.
+> +config gmcp-mudforge/terrains=canal=water|old road=field
+[CONFIG] Done: gmcp-mudforge/terrains is now canal=water, old road=field, was none.
 ```
 
 A terrain MudForge does not have is refused, and the setting stays as it was:
 
 ```
-> +config gmcp-mudforge/terrains=docks=lagoon
+> +config gmcp-mudforge/terrains=canal=lagoon
 [CONFIG] Warning: gmcp-mudforge/terrains: MudForge has no terrain 'lagoon'. +help mudforge terrains lists them.
 ```
 
-## Creatures, shops and buildings
+## Creatures and shops
 
 A thing is on the map when it has the attribute ``MUDFORGE`DRAW``. Here a shopkeeper is drawn as a person with a shop
-sign, and the room is drawn as a smithy:
+sign, and a room of the type `inside` as a kitchen:
 
 ```
 > &MUDFORGE`DRAW Old Nan=humanoid
 Old Nan/MUDFORGE`DRAW - Set.
 > &MUDFORGE`MARKS Old Nan=shop
 Old Nan/MUDFORGE`MARKS - Set.
-> &MUDFORGE`DRAW here=smithy
-Smithy/MUDFORGE`DRAW - Set.
+> &MUDFORGE`DRAW here=kitchen
+Nan's Room/MUDFORGE`DRAW - Set.
 ```
 
 | Attribute | On | Value |
 |---|---|---|
 | ``MUDFORGE`DRAW`` | a thing | a creature, such as `wolf` or `goblin`, or a kind, such as `humanoid`, `animal` or `undead` |
-| | a room | `home`, `inn`, `shop`, `smithy`, `temple`, `library`, `barracks`, `stable`, `kitchen`, `bedroom`, `bath`, `cellar`, `hall`, `generic` or `empty` |
+| | a room | `home`, `inn`, `shop`, `smithy`, `temple`, `library`, `barracks`, `stable`, `kitchen`, `bedroom`, `bath`, `cellar`, `hall`, `generic` or `empty`, in place of what its type says |
 | | an exit | `open`, `closed`, `locked` or `none` |
 | | a player | their figure, such as `elf/mage` |
 | ``MUDFORGE`MARKS`` | a thing | one or more of `aggressive`, `shop`, `miniboss`, `boss` and `superboss` |
@@ -116,7 +128,7 @@ keeps shop there. Wren's MudForge opens the map. `>>` is what MudForge sends, `<
 
 ```
 >> MudForge.Map.Range {"x":9,"y":6}
-<< MudForge.Map.Terrains {"docks":"water","square":"city"}
+<< MudForge.Map.Terrains {"grass":"field","woods":"forest","docks":"water","canal":"water", ...}
 << MudForge.Map.Env {"hour":21,"sky":2,"wind":3}
 << MudForge.Map.View {"range":[6,6],"ents":[[31,32,32,0,"Tam"],[39,33,9,0,"Old Nan","humanoid"]],"doors":[[32,3]],"kinds":[[33,"smithy"]]}
 ```
