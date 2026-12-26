@@ -468,6 +468,7 @@ first that fits and whose `chance` comes up is drawn.
 | `chance` | how likely it is, 0 to 1; 1 when left out |
 | `kinds` | how many kinds of thing the `variants` show, the same number of variants for each, one kind after the other. Places near each other mostly get the same kind (format 1.34) |
 | `clump` | draws it only in groups: `size`, how many tiles across a group is, 1 to 32, 4 when left out, and `chance`, the share of the ground that has groups, 0.3 when left out (format 1.34) |
+| `stands` | which places of its ground it stands on. `wall`: those at the back of a room, with no door or stairs beside them. `apart`: those away from the walls, with a free place or more between two pieces. On a map made of rooms, either one gives a room two pieces at most. Left out: any place. Not for a `group` or `landmark` (format 1.34) |
 | `group` | `true` for one that stands on several places at once: two by two on a square map, three that meet on a hex map |
 | `landmark` | `true` for one that stands on such a group only where it is alone, as a castle does (format 1.34) |
 | `between` | `true` to stand in the gaps between its places as well, on square maps |
@@ -527,11 +528,12 @@ are rooms (format 1.34). The World map's settings list a set for such a map only
 |---|---|
 | `layout` | `streets` for a town, or `indoors` for rooms with walls between them |
 | `room` | the terrain type of a room that has no type, or one that is not in the set |
-| `exit` | the terrain type of a street or corridor |
+| `exit` | the terrain type of a street or corridor. An exit whose `ENVIRONMENT` is a type of another entry in `ways`, such as `alley`, is drawn as that one |
 | `around` | one or two terrain types that fill the rest of the map; the second lies in patches on the first |
 | `buildings` | grounds, by `id`, whose picture stands beside the room, such as `inn`. List every home here, or it stands in the middle of the street. The picture of any other ground stands on the room itself |
 | `land` | grounds, by `id`, that also fill the land near the room, such as `hills` |
 | `houses` | pictures of plain houses for the free places along the streets |
+| `facing` | for a picture in `houses`, the grounds, by `id`, that show it from another side: `cottages: { north: cottages-north, east: cottages-east, west: cottages-west }`. The picture itself is the one seen from the south. List these grounds under `buildings` too |
 | `gardens` | pictures that stand behind the houses at the edge of the town |
 | `corners` | small pictures for some street corners, such as a lamp |
 | `afloat` | pictures that float beside a room on water, such as a boat |
