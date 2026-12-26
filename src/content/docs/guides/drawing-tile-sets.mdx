@@ -64,6 +64,7 @@ description: Heather, pines and grey water for painted World maps.
 tile_maps:
   - id: moor
     name: Moor
+    scale: overworld
     ground:
       - id: water
         types: [water, river, lake]
@@ -73,6 +74,9 @@ tile_maps:
         types: [grass, moor]
         tiles: tiles/grass.png
 ```
+
+`scale` is required. It says how much ground one place covers: `galactic`, `planetary`, `overworld`, `district` or `room`. One place
+of Moor is a whole village or wood, so its scale is `overworld`. See [the scale of a set](/guides/tile-maps/#the-scale-of-a-set).
 
 `types` are the terrain types that a map's builder paints. The list runs from the lowest ground to the highest: where two
 meet, the later one lies over the earlier with a ragged edge.
@@ -356,6 +360,7 @@ a game list the set first:
 ```yaml
   - id: moor
     name: Moor
+    scale: overworld
     genres: [Fantasy, Historical, Horror]
 ```
 
@@ -391,7 +396,47 @@ A picture without a category of its own has those of its ground:
 The arch is a monument with the tags `ruined` and `stone`. The cart is a vehicle with only the tag `wooden`. The
 [list of categories](/reference/package-kinds#categories-and-tags) is the same for every set.
 
-`genres`, `sample`, `landmark`, `smoke`, `category` and `tags` need `format: "1.34"`.
+`scale`, `genres`, `sample`, `landmark`, `smoke`, `category` and `tags` need `format: "1.34"`.
+
+## Buildings that open
+
+A set for a town of rooms can put roofs over the rooms indoors, and take them off when a player walks in. It needs two things under
+`rooms:`, the pieces of the buildings and the name of an indoor set:
+
+```yaml
+    rooms:
+      layout: streets
+      room: plaza
+      exit: road
+      around: [grass, forest]
+      inside: moor-rooms
+      building:
+        - { front: thatch-front, door: thatch-door, window: thatch-window, roof: thatch-roof, ridge: thatch-ridge, chimney: thatch-chimney, behind: thatch-behind, back: thatch-back }
+        - { types: [temple, smithy], front: slate-front, roof: slate-roof, ridge: slate-ridge, behind: slate-behind, back: slate-back }
+```
+
+The server puts each building together from these pieces, in any size. Every piece is one tile wide and is the name of a `cover`
+picture of the set, without its ending. From the front to the back of a building they are:
+
+| Piece | What it is |
+|---|---|
+| `front` | the front wall, with the lowest row of the roof above it |
+| `door`, `window` | the front wall with a door where an exit leads out, and with a window at every other place |
+| `roof` | a row of the roof in front of the ridge |
+| `ridge` | the top of the roof |
+| `chimney` | the ridge with a chimney, once on each roof at least four tiles wide |
+| `behind` | a row of the roof behind the ridge |
+| `back` | the last row of the roof |
+
+- `front`, `roof`, `ridge`, `behind` and `back` are required and need at least three `variants`: the left end, the right end, and one
+  or more to go between.
+- `door`, `window` and `chimney` can be left out. All their variants go between the ends.
+- Give the roof pieces `float`, so that they lie on top of the wall in the 2.5D and 3D views.
+- A building with a room of one of the `types` gets that entry. Any other building gets one of the entries without `types`.
+- `inside` names a set with `layout: indoors` in the same package, or `package/set` in another one.
+  It has the same `style` as this set, and its `size` is the same or larger. Otherwise the roofs stay on.
+
+`tiles-fantasy/oak-and-thatch` and `oak-and-thatch-rooms` are a full example.
 
 ## Smooth sets
 
@@ -400,6 +445,7 @@ For painted, full-colour land, add two keys to the set and draw larger tiles:
 ```yaml
   - id: land
     name: Painted Land
+    scale: overworld
     style: smooth
     size: 64
     ground:
@@ -438,6 +484,7 @@ The review names each mistake and the picture it is in. Nothing is installed unt
 |---|---|
 | `tiles/water.png is 32 by 64; it needs a row of 16 by 16 tiles.` | The picture has four rows but no `frames: 4` |
 | `tiles/road.png is 32 by 16; it needs one tile, 16 by 16.` | A way has a single tile |
+| `'scale' is required: how much ground one tile covers, one of galactic, planetary, overworld, district, room.` | The set has no `scale`, or a word that is not one of the five |
 | `The type 'grass' is drawn as two things.` | Two grounds list the same terrain type |
 | `'rock' is not a ground with tiles of its own, listed before this one.` | `on:` names a ground further down the list |
 | `'river' is not a ground of this set with tiles of its own.` | The `on:` of a way names a terrain type or a ground that is not in the set. It needs the ground's `id` |

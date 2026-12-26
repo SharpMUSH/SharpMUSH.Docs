@@ -13,22 +13,22 @@ terrain types, such as `water` and `forest`; the set draws the waves, the coast,
 *Left: Overworld, a pixel set. Right: Painted Land, a smooth one.*
 
 It works on square maps and both kinds of hex map. A set can also draw the rooms and exits of a compass or coordinates map as a
-town or a building: see [step 11](#11-draw-rooms-as-a-town). Text clients see the map as text.
+town, a building, or a town whose buildings open: see [step 11](#11-draw-rooms-as-a-town). Text clients see the map as text.
 
 This page builds a small island and then changes its look. Every command was run on a SharpMUSH server.
 
 ## 1. Pick a set
 
-Eighteen sets come with the World map, in six packages:
+Twenty-six sets come with the World map, in six packages:
 
 | Package | Sets |
 |---|---|
-| `tiles-fantasy` | `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores` |
-| `tiles-modern` | `city`, `manor-house` |
-| `tiles-scifi` | `star-map`, `station`, `frontier`, `neon-city` |
-| `tiles-horror` | `gothic` |
-| `tiles-historical` | `middle-sea`, `steamworks`, `front-line` |
-| `tiles-adventure` | `lost-jungle`, `wasteland` |
+| `tiles-fantasy` | `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms` |
+| `tiles-modern` | `city`, `manor-house`, `skyline` |
+| `tiles-scifi` | `star-map`, `station`, `frontier`, `neon-city`, `cloud-colony` |
+| `tiles-horror` | `gothic`, `storm-sky` |
+| `tiles-historical` | `middle-sea`, `steamworks`, `front-line`, `air-age` |
+| `tiles-adventure` | `lost-jungle`, `wasteland`, `sky-isles` |
 
 The **README** of each package, under **Admin → Packages → Installed**, shows a picture of every set with the terrain types it
 draws. Other packages can bring more sets: install them on the same page. This page uses `tiles-fantasy/overworld`.
@@ -57,11 +57,29 @@ and open the **Land** tab. It also has a form that makes land for you. See [Maki
 Or in the portal: pick **Edit map**, open the **Map** tab, then **Tile set and colours**, and pick a card. The map changes as
 you choose. Players see nothing until you pick **Review and apply**.
 
-![The Tile set part of the map settings: cards for Plain, Overworld and Painted Land, the Colours menu set to Blood Moon, New look, and a list of the map's own colours. One of them has a mistake, which is named.](../../../assets/guide/tile-maps-settings.webp)
+![The tile set part of the map settings, twice. With Any scale chosen it has a card for every set, and with Room scale only those for rooms, such as Cavern, Dungeon, and Oak and Thatch.](../../../assets/guide/tile-maps-settings.webp)
+
+*Left: every set. Right: the sets at Room scale.*
 
 - The sets for your game's genre come first. The game's genre is the `GENRE` and `SUBGENRE` that it tells MU\* directories.
 - A map without a set takes that of the map it is inside. **Plain** (`none`) draws it without pictures.
 - **New look** puts single trees, houses and flowers in other spots. The land stays as you painted it.
+
+### The scale of a set
+
+A set's **scale** is how much ground one place covers. Each card names it, and the scale buttons above the cards list the sets of
+one scale. The list of pictures in **Edit map** can be narrowed by scale too.
+
+| Scale | One place is |
+|---|---|
+| **Galactic** | a star system |
+| **Planetary** | a country |
+| **Overworld** | a whole town or forest |
+| **District** | a building with its plot |
+| **Room** | a room, a stretch of street or a clearing |
+
+Streets, woods, houses and caves can all be drawn at Room scale. The scale helps you choose a set. It changes nothing on the map.
+No bundled set is drawn at Planetary scale, so there is no button for it.
 
 ### Types every set can draw
 
@@ -505,7 +523,7 @@ An attribute can also change what each place is drawn as: another terrain, anoth
 ## 11. Draw rooms as a town
 
 A tile set can also draw a [compass or coordinates map](/guides/world-map/#how-a-map-is-drawn), whose places are rooms. All
-eighteen sets that come with the World map can. Name the set on the map itself, because such a map does not use the set of the map
+the sets that come with the World map can. Name the set on the map itself, because such a map does not use the set of the map
 it is in:
 
 ```sharp
@@ -538,6 +556,38 @@ This gives four rooms their buildings:
 ```
 
 Name the room by its dbref if you are not standing in it.
+
+### Buildings that open
+
+Some sets put roofs on the rooms that are indoors, so that streets and the insides of buildings share one map.
+`tiles-fantasy/oak-and-thatch` does. The roof comes off the building a player is in.
+
+![A town map twice. On the left the inn a player stands in has no roof, and its rooms are furnished. On the right the player has clicked a shop as well. Its roof is off, and a panel lists its exits and the way there.](../../../assets/guide/tile-maps-buildings.webp)
+
+*Left: the player is in the inn. Right: the player clicked a shop to look inside.*
+
+Choose the set, give each room of the building an indoor terrain, and join the rooms with exits named for their directions:
+
+```sharp
+&MAP`TILES Bellhaven=tiles-fantasy/oak-and-thatch
+&ENVIRONMENT Taproom=inside
+&MAP`LANDMARK Taproom=inn
+&ENVIRONMENT Inn kitchen=inside
+&MAP`LANDMARK Inn kitchen=kitchen
+```
+
+In the portal, pick **Edit map**, select the room, and set **Terrain** to `inside`. The **Landmark** furnishes the room. Edit map
+shows every building open.
+
+- Indoor rooms that exits join are one building. With a street between them, they are two.
+- A landmark on any of the rooms can choose the roof. In Oak and Thatch an inn has red tiles and a smithy has slate.
+- The front has a door where an exit leads out to the south.
+- While its roof is on, a building shows only its entrance as a place, with the number of characters in the whole building.
+- An open building shows only the rooms the player may see.
+- A room outdoors with the landmark `inn` is a street with an inn beside it. That inn has no rooms and doesn't open.
+
+`oak-and-thatch` draws the rooms with `oak-and-thatch-rooms`. If the set for the rooms comes from another package and that package
+is not installed, the roofs stay on.
 
 ### Choose the picture of one room
 
@@ -572,6 +622,8 @@ for each room. Its [help](/reference/sharpmush-help/mapimage-function/) shows ho
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
 | An effect does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
 | The map stays bright at night | The tile set has no `night` palette, the level is below 0, or the light is turned off | Check `+config world-map` and `` MAP`EFFECT`WORLD-MAP ``, and compare `think timeofday(room(%#))` with the hours of sunrise and sunset |
+| A building keeps its roof on | The set for its rooms is not installed, or the player is not in the building and has not clicked it | Install the package the README of the set names |
+| Rooms indoors have no roof over them | The set draws no buildings, or the terrain of the rooms is not an indoor one | Choose `tiles-fantasy/oak-and-thatch`, and set the terrain to `inside` |
 | An item does not show | Its package was removed | Install the package again, or give the item another picture |
 | `mapimage()` returns `#-1 NO TILE SET` | The map has no tile set, or its package was removed | Choose a set as in step 3 |
 | Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
