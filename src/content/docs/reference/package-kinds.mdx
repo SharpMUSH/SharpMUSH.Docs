@@ -475,7 +475,7 @@ sides on which the wall goes on.
 | Key | Holds |
 |---|---|
 | `file` | 16 pictures side by side, one for each way the wall can go on. Give each side a number, north 1, east 2, south 4 and west 8, and add up those on which it goes on. The sum is the picture's place in the row, counted from 0: a wall from west to east is 10, a corner to the south and east is 6 |
-| `looks` | how many such rows of 16 are in the picture, one after the other, 1 to 4. Each place gets one of them |
+| `looks` | up to three more pictures like `file`, so that the wall does not look the same all along. Each holds `file`, `depth` and `light`, and each place gets one of the looks |
 | `tower` | towers, 16 pictures in the same order. One stands where the wall turns, ends or branches. `every` also puts one on straight parts, that many places apart, 0 to 32 |
 | `gate` | two pictures: a gate in a wall from west to east, and one in a wall from north to south. It is drawn where a road at most two places wide crosses the wall |
 | `hex`, `pointy` | 11 pictures for hex maps with flat and with pointed tops: a tower, a gate, the wall from the middle to each of the six sides, and the wall straight across from each of the first three sides. The sides go round to the left, from the northeast on flat tops and from the east on pointed ones. Without them, a hex map has a tower on each place |
