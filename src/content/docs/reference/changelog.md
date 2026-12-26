@@ -74,6 +74,13 @@ Two version numbers matter:
   kinds of effect, such as petals, sunbeams, neon rain, grave mist, smog and dust storms. A set in any package can name its
   `genres`, give the small land on its card in the map settings (`sample:`), draw four places as one large picture
   (`landmark:`) and let smoke rise from its pictures (`smoke:`), all in package format 1.34. See `help world tile list`.
+- The tile sets that come with the World map have new mountains, hills and grass, deserts with cactuses, bones and rocks, and
+  ruins of many pieces. What stands on wild land no longer stands in rows, large mountains included, and the edge of a
+  `patch:` in a pixel set bends within a tile, as it does in a smooth one.
+- The tile sets that come with the World map have more kinds of tree, bush, flower, mushroom and house, and houses face
+  different ways. Trees of one kind stand together, bushes grow in thickets, flowers in beds and mushrooms in clusters and rings.
+  Most outdoor sets draw two more terrain types, `flowers` and `bushes`. A tile set of your own can do the same with
+  `kinds:`, `clump:` and `scatter:`, and a pixel set can have 127 colours instead of 120 (package format 1.34).
 - Tile maps draw water under bridges, roads several places wide, and rivers that turn at a corner. Edit map has **Ground
   under it** for a place with a road, a bridge or a picture; it is the `ground` of the place's `render` data. A tile set
   can say which grounds meet without an edge between them (`joins:`), which edge a ground has towards another (`edges:`),
@@ -142,6 +149,11 @@ Two version numbers matter:
   a windmill, a lighthouse and others. A tile set says how it draws rooms under `rooms:` (package format 1.34).
   A home or another building joined to the streets of a town belongs to the town, unless its room names a terrain. Every
   house of the town stands on its paving, and old paving (`worn: true` on a tile set's ground) has an uneven edge.
+  Grass grows between its stones along the edge, moss lies on it in places, and some of it is lighter or darker than the rest.
+  A tile set lists such pictures for a ground under `overlay:`.
+  Manor House draws a door for each exit, windows to the garden, and garden paths that lead to the doors, level with its hallways.
+  Its rooms have each piece of furniture once, clear of the middle of the room and the ways out. Other sets of
+  rooms can have doors and windows too, with `door`, `side_door`, `front_door` and `windows` under `rooms:`.
   `mapimage()` draws these maps for softcode. While a builder's planned changes move rooms or change exits, the pictures
   are hidden until the changes are applied. See `help world tiles rooms`.
 - Each level of a map can have its own tile set, on painted maps and on maps of rooms: houses and streets above, a cave
