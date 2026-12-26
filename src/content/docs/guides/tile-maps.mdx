@@ -65,19 +65,35 @@ you choose. Players see nothing until you pick **Review and apply**.
 
 ### Types every set can draw
 
-Every set can draw the standard types, so a map keeps its pictures when you change its set:
+A place on a map has a **terrain**, the ground there. A room can also have a **landmark**, what stands on it. Every set can draw
+these standard types, so a map keeps its pictures when you change its set:
 
-| Group | Types |
-|---|---|
-| Ground | `field`, `farmland`, `forest`, `jungle`, `swamp`, `hills`, `mountain`, `rock`, `beach`, `desert`, `wasteland`, `tundra`, `ice`, `lava`, `water`, `cave`, `underground`, `crystal`, `ruins`, `air` |
-| Town | `city`, `town`, `home`, `building`, `shop`, `inn`, `smithy`, `temple`, `library`, `hall`, `castle`, `barracks`, `tower`, `stable`, `harbour` |
-| Indoors | `inside`, `corridor`, `kitchen`, `bedroom`, `bath`, `cellar`, `prison` |
+| | Group | Types |
+|---|---|---|
+| Terrain | Ground | `field`, `farmland`, `forest`, `jungle`, `swamp`, `hills`, `mountain`, `rock`, `beach`, `desert`, `wasteland`, `tundra`, `ice`, `lava`, `water`, `cave`, `underground`, `crystal`, `ruins`, `air` |
+| Terrain | Town | `city`, `town` |
+| Terrain | Indoors | `inside`, `corridor` |
+| Landmark | Town | `home`, `building`, `shop`, `inn`, `smithy`, `temple`, `library`, `hall`, `castle`, `barracks`, `tower`, `stable`, `harbour` |
+| Landmark | Indoors | `kitchen`, `bedroom`, `bath`, `cellar`, `prison` |
 
-- A set without a picture for a type uses the nearest it has. `smithy` is drawn as a shop, and `tundra` as rock.
-- Other words for a type work too: `grass` is a field, `village` a town, and `tavern` an inn. **Edit map** lists them beside each type.
+- A set without a picture for a type uses the nearest it has. `smithy` is drawn as a shop, and `tundra` as rock. The lists in
+  **Edit map** say so beside the type.
+- Other words for a type work too: `grass` is a field, `village` a town, and `tavern` an inn.
 - The client MudForge draws the same types on its own map. See [MudForge's Map](/guides/mudforge/).
 
 Most sets have more types of their own, such as `reactor` on the space station. Another set may not know those.
+
+### An inn in the snow
+
+In **Edit map**, choose the room and pick a **Terrain** and a **Landmark**. In the game, the terrain is the room's attribute
+`ENVIRONMENT` and the landmark is `` MAP`LANDMARK ``:
+
+```sharp
+&ENVIRONMENT here=tundra
+&MAP`LANDMARK here=inn
+```
+
+The inn stands on that ground. Without a terrain, it stands on the ground its picture comes with, such as the paving of a town.
 
 ### A type of your own
 

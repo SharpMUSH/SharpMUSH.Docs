@@ -31,13 +31,15 @@ Players turn on Graphical RPG mode in MudForge. There is nothing for them to set
 
 ## Types of room
 
-A room's type is its attribute `ENVIRONMENT`, the same one that picks its picture on a [tile map](/guides/tile-maps/). MudForge
-draws every [standard type](/guides/tile-maps/#types-every-set-can-draw): a `forest` or `grass` room as ground, and a `smithy` as
-a building.
+A room has a terrain, its attribute `ENVIRONMENT`, and may have a landmark, its attribute ``MAP`LANDMARK``. They are the same
+two that draw it on a [tile map](/guides/tile-maps/). MudForge draws every
+[standard type](/guides/tile-maps/#types-every-set-can-draw): the terrain as the ground, and the landmark as a building on it.
 
 ```
-> &ENVIRONMENT here=smithy
+> &ENVIRONMENT here=tundra
 Forge/ENVIRONMENT - Set.
+> &MAP`LANDMARK here=smithy
+Forge/MAP`LANDMARK - Set.
 ```
 
 For other words your game uses, say which ground to draw:
