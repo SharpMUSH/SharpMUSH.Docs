@@ -408,6 +408,7 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
       - { id: autumn, name: Autumn, colours: tiles/autumn.png }
       - { id: dusk, name: Dusk, grade: { brightness: -20, highlights: "#ffb070", strength: 40 } }
       - { id: night, name: Night, night: true, light: { glow: 50, mist: 15 } }
+    beyond: "#12101a"             # optional (format 1.34): the colour behind a slanted map, for caves or space; a sky when left out
     sky:                          # optional, up to 24: what a map's effects may put in the air
       - { id: crow, name: Crows, file: tiles/crow.png, frames: 4, speed: 1.9, height: 2 }
 ```
@@ -538,6 +539,7 @@ are rooms (format 1.34). The World map's settings list a set for such a map only
 | `side_door` | only `indoors`: the picture of a door seen from its side, for exits to the east and west |
 | `front_door` | only `indoors`: the picture of a door in the south wall of the house, seen from the garden; `door` when left out |
 | `windows` | only `indoors`: pictures of windows for the walls that have the garden behind them |
+| `merge` | terrain types whose rooms become one large room when an exit joins two of them, or share one building in a town. List a hall, a library or water, and leave out rooms that belong to somebody, such as bedrooms and shops. Without an exit between them, two rooms stay apart |
 
 **Palettes.** Each needs `colours`, `grade` or `night: true`, and may have all three. The set's own colours are the palette
 `day`, so that id is taken.
