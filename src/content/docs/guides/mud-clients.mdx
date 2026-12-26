@@ -15,12 +15,14 @@ their own. The game tells it these things over **GMCP**, beside the text.
 SharpMUSH handles GMCP itself: it agrees to it with each client, remembers what the client asked for,
 and plays sounds. What the game tells a client about its rooms, channels and characters comes from
 softcode packages, because only the game knows what a room's area or a character's health is. The
-**gmcp** package is those softcode packages' work in one install, and **gmcp-mudlet** adds what is Mudlet's own.
+**gmcp** package is those softcode packages' work in one install. **gmcp-mudlet** adds what is Mudlet's own,
+and **gmcp-mudforge** what is MudForge's.
 
 | You want to | Read |
 |---|---|
 | see how the pieces fit | [How it works](#how-it-works) |
 | know what each client asks for | [What GMCP is](#what-gmcp-is) |
+| show the game on MudForge's tile map | [MudForge's Map](/guides/mudforge/) |
 | set a game up for Mudlet | [Installing the gmcp package](#installing-the-gmcp-package) |
 | look up a GMCP message field by field | [GMCP Packages](/guides/mud-kit/) |
 | draw health gauges | [Char](/guides/mud-kit/#char-name-gauges-and-status) and [Watched attributes](#watched-attributes) |
@@ -53,7 +55,7 @@ GMCP is a telnet option. When a client connects, the game offers it and the clie
 either side can send a **message**: a package name, such as `Room.Info`, and a body in JSON.
 
 ```
-Room.Info {"num":26,"name":"Garden","area":"Town","environment":"garden","exits":{"south":0},"coords":"3,4,0"}
+Room.Info {"num":26,"name":"Garden","area":"Town","environment":"garden","exits":{"south":2147483647},"coords":"3,4,0"}
 ```
 
 A client can say which modules it wants with `Core.Supports.Set`, a list of module names each with a
@@ -66,6 +68,7 @@ What each client sends:
 |---|---|---|
 | **Mudlet** | `Char 1`, `Char.Skills 1`, `Char.Items 1`, `Room 1`, `IRE.Rift 1`, `IRE.Composer 1`, `External.Discord 1`, `Client.Media 1` | Room, Char, Char.Items, External.Discord, Client.Media, and Client.GUI and Client.Map. Not Comm, which Mudlet does not list: see [below](#when-mudlet-does-not-list-a-module) |
 | **Blightmud**, **TinTin++**, **MUSHclient** | none, unless a script sends one | everything |
+| **MudForge** | `Char 1`, `Room 1`, `Comm 1`, `Group 1`, `Client.Media 1`, `Client.Package 1` | Room, Char, Char.Items, Comm, Client.Media, and [its map](/guides/mudforge/), which it asks for with `MudForge.Map.Range` |
 | **The web portal** | not used | everything sent with `oob()` |
 
 An empty list means the client **never said**, not that it wants nothing, so a client that lists
@@ -105,6 +108,7 @@ portal's Packages page, from the **bundled** catalogue:
 |---|---|
 | `gmcp` | Room: `Room.Info`, `Room.Players`, `Room.AddPlayer`, `Room.RemovePlayer`. Comm: `Comm.Channel.Text`, `Comm.Channel.List`. Items: `Char.Items.List`, `Char.Items.Add`, `Char.Items.Remove`. Char: `Char.Name`, `Char.Vitals`, `Char.Status` |
 | `gmcp-mudlet` | an add-on for Mudlet, needing `gmcp`: `Client.GUI`, `Client.Map`, `External.Discord.Info`, `External.Discord.Status`, and `+gui` |
+| `gmcp-mudforge` | an add-on for [MudForge](/guides/mudforge/), needing `gmcp`: `MudForge.Map.*` and `Char.Base` |
 
 A game whose players do not use Mudlet installs `gmcp` alone. The `modules` setting turns off any module
 the game does not want. The `+help` topics and `+config` settings come with each package through its
@@ -175,7 +179,7 @@ Garden in the area `Town`, with terrain `garden` and coordinates 3, 4, 0.
    << Char.Status {"name":"Wren","fullname":"Wren of the Marsh","level":3}
    << Char.Items.List {"location":"inv","items":[]}
    << Char.Items.List {"location":"room","items":[]}
-   << Room.Info {"num":0,"name":"Room Zero","area":"","environment":"","exits":{"north":26}}
+   << Room.Info {"num":2147483647,"name":"Room Zero","area":"","environment":"","exits":{"north":26}}
    << Room.Players [{"name":"Wren","fullname":"Wren of the Marsh"}]
    << Client.GUI {"version":"1.0","url":"https://example.org/game.mpackage"}
    << External.Discord.Status {"game":"SharpMUSH","details":"Playing Wren","starttime":1792059570}
@@ -229,20 +233,9 @@ Garden in the area `Town`, with terrain `garden` and coordinates 3, 4, 0.
    Wren << External.Discord.Info {"inviteurl":"https://discord.gg/example"}
    Wren << External.Discord.Status {"game":"SharpMUSH","details":"Playing Wren","starttime":1792059569}
    Wren << Char.Items.List {"location":"room","items":[]}
-   Wren << Room.Info {"num":26,"name":"Garden","area":"Town","environment":"garden","exits":{"south":0},"coords":"3,4,0"}
+   Wren << Room.Info {"num":26,"name":"Garden","area":"Town","environment":"garden","exits":{"south":2147483647},"coords":"3,4,0"}
    Wren << Room.Players [{"name":"Wren","fullname":"Wren of the Marsh"}]
    Tam  << Room.RemovePlayer "Wren"
    ```
 
 </Steps>
-
-The whole session, as the two clients saw it:
-
-![Transcript of the session: God's setup commands, Wren's stock Mudlet connecting and listing its modules, gmcpsupports(), exitmap() and oob() with and without supported, a channel line sent to the chat window only after Comm is added, Tam's client that lists nothing being sent every package, Char.Vitals and Char.Status after HP and LEVEL change, Client.Media.Play and Stop for Wren but not Tam, Client.Media.Default sent again when media_base_url changes, and Room.Info for the Garden with its area and coordinates](../../../assets/guide/mud-clients-session.webp)
-
-A second session, two Mudlet clients whose scripts added `Comm` and `Client` to their lists: Alice and Bob connect, join a
-channel, talk, page, and Alice is handed a lantern, drops it and walks north. Only the gmcp packages' messages
-are shown:
-
-![Transcript of the gmcp packages' GMCP messages for Alice and Bob: Client.Map on Core.Hello, Char, Char.Items, Room, Client.GUI and External.Discord.Status on connect, Room.AddPlayer when Bob arrives, Comm.Channel.List on joining a channel, Comm.Channel.Text for a channel line and a page, Char.Vitals as HP is set, Char.Items.Add and Remove for the lantern, and Room.Info and Room.RemovePlayer as Alice walks north](../../../assets/guide/mud-clients-kit-frames.webp)
-
