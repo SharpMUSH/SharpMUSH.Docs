@@ -79,7 +79,7 @@ these standard types, so a map keeps its pictures when you change its set:
 - A set without a picture for a type uses the nearest it has. `smithy` is drawn as a shop, and `tundra` as rock. The lists in
   **Edit map** say so beside the type.
 - Other words for a type work too: `grass` is a field, `village` a town, and `tavern` an inn.
-- The client MudForge draws the same types on its own map. See [MudForge's Map](/guides/mudforge/).
+- The client MudForge draws nearly all of these types on its own map. See [MudForge's Map](/guides/mudforge/).
 
 Most sets have more types of their own, such as `reactor` on the space station. Another set may not know those.
 
@@ -93,7 +93,8 @@ In **Edit map**, choose the room and pick a **Terrain** and a **Landmark**. In t
 &MAP`LANDMARK here=inn
 ```
 
-The inn stands on that ground. Without a terrain, it stands on the ground its picture comes with, such as the paving of a town.
+The inn stands on that ground. Without a terrain, or when the terrain is water, it stands on the ground its picture comes
+with, such as the paving of a town.
 
 ### A type of your own
 
@@ -454,6 +455,7 @@ In the portal, open the map, pick **Edit map**, open the **Map** tab, then **Til
 - The set fills the space between with houses, trees and lamps, or with walls.
 - A home or another building next to a town's streets belongs to the town and stands on its paving. Three or more side by side
   are a town too. A room with both a terrain and a landmark keeps its terrain, so a stable can stand in a field.
+  Water is the exception: a building there stands on its own ground.
 
 This gives four rooms their buildings:
 
