@@ -443,14 +443,17 @@ map is zoomed out.
 | `deep`, `foam` | on a liquid: the tiles away from land, and the strip along land |
 | `patch` | patches of other tiles: `tiles`, `size` in tiles across, and `chance`, the share of the ground they cover |
 | `scatter` | up to 12 pictures of small things that lie on its places, such as flowers; see below. A ground that is `on` another has that one's when it has no `scatter` of its own (format 1.34) |
-| `overlay` | up to 8 pictures laid over its tiles in places, such as moss or worn stone, each over the one before: `tiles`, a picture the size of one frame of the ground's own, `size` in tiles across (1 to 32, normally 4), `chance`, the share of the ground they cover (normally 0.2), and `edge`. Not for liquids (format 1.34) |
+| `overlay` | up to 8 pictures laid over its tiles in places, such as moss or worn stone, each over the one before: `tiles`, a picture the size of one frame of the ground's own, `size` in tiles across (1 to 32, normally 4), `chance`, the share of the ground they cover (normally 0.2), and `edge`; see below. Not for liquids. A ground that is `on` another has that one's and can't have its own (format 1.34) |
 | `cover` | up to 12 pictures that stand on its places |
 | `light` | light its places give off: `colour`, `reach` in tiles, 0.5 to 20, `strength` and `flicker`, 0 to 100 |
 | `category`, `tags` | what it is found by, see [Categories and tags](#categories-and-tags) (format 1.34) |
 
-Each tile of an overlay's picture goes over the tile in
-the same place there. See-through parts show the ground, so grass drawn along the joints of a paving grows between its
-stones. `edge` is 0 to 1 tile: with it, the overlay lies only that close to the ground's edge and thins out further in.
+**Overlays.** Each tile of an overlay's picture goes over the tile in the same place of the ground's own picture. See-through
+parts show the ground, so grass drawn along the joints of a paving grows between its stones.
+
+Without `edge`, or with 0, an overlay can lie anywhere on its ground. With an `edge` up to 1 tile it lies only that close to other
+dry land. `chance` is then how much it covers right at that edge, and it covers less further in. A shore does not count as an
+edge.
 
 A strip is a picture that repeats along the edge, one row of pixels for each step away from it: at most four tiles wide and
 one tile high. `foam` has one strip under another for each of its liquid's frames.
