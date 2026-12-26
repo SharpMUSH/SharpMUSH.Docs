@@ -81,7 +81,7 @@ A tile set can draw a grid or compass map as a town, a cave or the rooms of a bu
 
 North is up. On a compass map, `up` and `down` exits change the level (see [Levels](#levels)).
 
-A room covers one cell unless its `` MAP`SIZE`W `` and `` MAP`SIZE`H `` say more. The cell its
+A room covers one cell unless its `` MAP`SIZE`W `` and `` MAP`SIZE`H `` say otherwise. The cell its
 coordinates name is its south-west corner, so `&MAP`SIZE`W Boatyard=2` makes the Boatyard two cells
 wide, reaching east.
 
@@ -463,10 +463,11 @@ room to a free spot.
 ### Copying rooms
 
 On a grid, compass or picture map, choose one or more rooms, select **Copy** over the map, then **Paste**, and click where the
-copies should go. Pasting digs new rooms with the same names, room types, landmarks, signs, sizes and tile pictures,
-and with the exits between them. The characters `=`, `[`, `]`, `%` and `\` are left out of the names, so `Red [Hall]` becomes
-`Red Hall`. A tile picture that belongs to the map itself is not copied to another map. The rooms' descriptions, contents and
-other attributes are not copied, and neither are exits that lead to rooms you did not choose.
+copies should go. Pasting digs new rooms with the same names, room types, landmarks, signs, sizes, tile pictures and
+[bends](/guides/tile-maps/#streets-that-bend), and with the exits between them. The characters `=`, `[`, `]`, `%` and `\` are
+left out of the names, so `Red [Hall]` becomes `Red Hall`. A tile picture that belongs to the map itself is not copied to another
+map. The rooms' descriptions, contents and other attributes are not copied, and neither are exits that lead to rooms you did not
+choose. A copied exit is drawn as an ordinary street.
 
 ![Four rooms of a town are chosen. To the left of the town the map shows where their copies will go, flipped left to right.](../../../assets/guide/world-map-builder-paste.webp)
 

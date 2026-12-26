@@ -528,11 +528,12 @@ are rooms (format 1.34). The World map's settings list a set for such a map only
 |---|---|
 | `layout` | `streets` for a town, or `indoors` for rooms with walls between them |
 | `room` | the terrain type of a room that has no type, or one that is not in the set |
-| `exit` | the terrain type of a street or corridor |
+| `exit` | the terrain type of a street or corridor. An exit whose `ENVIRONMENT` is a type of another entry in `ways`, such as `alley`, is drawn as that one |
 | `around` | one or two terrain types that fill the rest of the map; the second lies in patches on the first |
 | `buildings` | grounds, by `id`, whose picture stands beside the room, such as `inn`. List every home here, or it stands in the middle of the street. The picture of any other ground stands on the room itself |
 | `land` | grounds, by `id`, that also fill the land near the room, such as `hills` |
 | `houses` | pictures of plain houses for the free places along the streets |
+| `facing` | for a picture in `houses`, the grounds, by `id`, that show it from another side: `cottages: { north: cottages-north, east: cottages-east, west: cottages-west }`. The picture itself is the one seen from the south. List these grounds under `buildings` too |
 | `gardens` | pictures that stand behind the houses at the edge of the town |
 | `corners` | small pictures for some street corners, such as a lamp |
 | `afloat` | pictures that float beside a room on water, such as a boat |
