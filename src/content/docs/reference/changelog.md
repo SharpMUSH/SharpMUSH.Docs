@@ -74,6 +74,12 @@ Two version numbers matter:
   kinds of effect, such as petals, sunbeams, neon rain, grave mist, smog and dust storms. A set in any package can name its
   `genres`, give the small land on its card in the map settings (`sample:`), draw four places as one large picture
   (`landmark:`) and let smoke rise from its pictures (`smoke:`), all in package format 1.34. See `help world tile list`.
+- Tile maps draw water under bridges, roads several places wide, and rivers that turn at a corner. Edit map has **Ground
+  under it** for a place with a road, a bridge or a picture; it is the `ground` of the place's `render` data. A tile set
+  can say which grounds meet without an edge between them (`joins:`), which edge a ground has towards another (`edges:`),
+  that a liquid joins at corners (`diagonal:`), and for ways which ground lies under them (`on:`) and that they fill the
+  space between neighbours (`wide:`), all in package format 1.34. The tile sets that come with the World map use them. See
+  `help world tile bridges`.
 - One-off items on World maps: a castle, a wreck, a portal, from any installed tile set, whichever set draws the map. Edit
   map has a searchable list of every set's pictures; click to place one, then name, size, move or remove it. A map can have
   uploaded pictures of its own, in ``MAP`PICTURES`<name>``, and a terrain type can take a picture of another set. Items are
@@ -134,6 +140,8 @@ Two version numbers matter:
   builder can choose another building, ground or picture for it, kept in ``MAP`TILE`` on the room. All the sets that
   come with the World map can draw rooms, and Overworld has new buildings: an inn, a smithy, shops, a temple, a town hall,
   a windmill, a lighthouse and others. A tile set says how it draws rooms under `rooms:` (package format 1.34).
+  A home or another building joined to the streets of a town belongs to the town, unless its room names a terrain. Every
+  house of the town stands on its paving, and old paving (`worn: true` on a tile set's ground) has an uneven edge.
   `mapimage()` draws these maps for softcode. While a builder's planned changes move rooms or change exits, the pictures
   are hidden until the changes are applied. See `help world tiles rooms`.
 - Each level of a map can have its own tile set, on painted maps and on maps of rooms: houses and streets above, a cave
@@ -163,6 +171,13 @@ Two version numbers matter:
   room copy the scene's owner sets it with `+scene/room/time 10:30pm`. A package gives the game a time of day in place of the
   real one by filling the new slot `engine/time-of-day`, as `time` does with its IC time. `+config time/ic-hours` sets how far
   the IC time is ahead of or behind UTC.
+- A room on a World map has a terrain, such as `forest`, `snow` or `city`, and may have a landmark on it, such as `inn`,
+  `smithy` or `kitchen`. The terrain is the room's `ENVIRONMENT`, and the landmark is the new attribute ``MAP`LANDMARK``. Tile
+  sets draw the landmark on the terrain, and the `gmcp-mudforge` package sends both to MudForge. Edit map has a list for each.
+- World maps have 42 standard words for terrains and landmarks: those the MUD client MudForge draws, and six more. A tile set
+  without a picture for one uses the nearest it has, so a smithy stays a shop when the map's tile set changes. Edit map lists
+  them first, then the words of the map's own tile set, and says what a word is drawn as when the set has no picture for it.
+  See `help world standard types`.
 
 ### Changed
 
@@ -224,6 +239,8 @@ Two version numbers matter:
   marks that the install starts.
 - The test of which idle connections `@boot/me` closes no longer fails now and then in CI: it checks fixed idle times
   instead of the real clock.
+- The tests of the terminal's highlight rules no longer fail now and then in CI: they give a rule more time than the
+  10 ms the portal does, which a busy machine can use up before the rule has run.
 
 ## [1.3.0] - 2026-12-22
 

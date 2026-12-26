@@ -14,6 +14,8 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "list", "heading": "Sets that come with the map", "lookup": "world tile list", "aliases": ["tile set list"]},
     {"id": "example", "heading": "A small island", "lookup": "world tiles example", "aliases": ["map`seed"]},
     {"id": "types", "heading": "Terrain types", "lookup": "world tile types"},
+    {"id": "standard", "heading": "Standard types", "lookup": "world standard types", "aliases": ["room types", "terrain types"]},
+    {"id": "bridges", "heading": "Bridges, roads and rivers", "lookup": "world tile bridges", "aliases": ["world bridges", "world tile roads", "world tile rivers"]},
     {"id": "rooms", "heading": "Maps of rooms", "lookup": "world tiles rooms", "aliases": ["map`tile", "town pictures"]},
     {"id": "levels", "heading": "A tile set for one level", "lookup": "world tiles levels", "aliases": ["level tile set"]},
     {"id": "items", "heading": "Items", "lookup": "world tile items", "aliases": ["world items", "world landmarks"]},
@@ -52,8 +54,8 @@ Output: ``Wilds/MAP`TILES - Set.``
 In the portal, choose a set in Edit map, on the Map tab. You see it at once.
 
 - [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map): the sets that come with the map
-- [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island): a small island from nothing
-- [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types): which picture a terrain type gets
+- [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island), [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers): an island, and roads
+- [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types), [world standard types](/reference/sharpmush-help/world-tiles/#standard-types): which picture a type gets
 - [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level): towns, and a set per level
 - [world tile items](/reference/sharpmush-help/world-tiles/#items), [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures): a castle, a wreck
 - [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world light](/reference/sharpmush-help/world-tiles/#light): colours
@@ -100,7 +102,7 @@ Paint the lowest ground first and the rest over it. The set draws the coast, the
 
 ### Terrain types
 
-Each set lists the terrain types it draws, such as `water`, `sea` and `river` for its water. For a type the set does not know, name one that it does in `` MAP`LEGEND`<type>`TILE ``. A picture of another set can stand there too, by its name in [world tile items](/reference/sharpmush-help/world-tiles/#items). A type it cannot draw stays plain.
+Every tile set can draw the types in [world standard types](/reference/sharpmush-help/world-tiles/#standard-types). Most sets have more types of their own, such as `reactor` or `torii`. Each package's page in the portal lists them. For a type the set does not know, name one that it does in `` MAP`LEGEND`<type>`TILE ``. A picture of another set can stand there too, by its name in [world tile items](/reference/sharpmush-help/world-tiles/#items). A type it cannot draw stays plain.
 
 ```sharp
 > @world/paint Isle/16,4:18,6=orchard
@@ -113,26 +115,75 @@ Painted 9 places as orchard.
 Isle/MAP`LEGEND`ORCHARD`TILE - Set.
 ```
 
+### Standard types
+
+A room has a terrain and may have a landmark. The terrain is the ground there, in the attribute `` ENVIRONMENT ``. The landmark is what stands on it, or what a room indoors is for, in `` MAP`LANDMARK ``. This is an inn in the snow:
+
+```sharp
+> &ENVIRONMENT here=snow
+> &MAP`LANDMARK here=inn
+```
+
+Output:
+```
+Frost Gate/ENVIRONMENT - Set.
+Frost Gate/MAP`LANDMARK - Set.
+```
+
+These are the standard words, those the MUD client MudForge draws and a few more. All tile sets know them:
+
+- Terrain: `field farmland forest jungle swamp hills mountain rock beach desert wasteland tundra ice lava water cave underground crystal ruins air city town inside corridor`
+- Landmark: `home building shop inn smithy temple library hall castle barracks tower stable harbour kitchen bedroom bath cellar prison`
+
+Other words for these work too, such as `grass` for `field`, `snow` for `tundra` and `tavern` for `inn`. Edit map lists them beside each type.
+
+A set with no picture for a word uses the nearest it has: a `smithy` is drawn as a `shop`, and `tundra` as `rock`. When it has nothing near a landmark, it draws the terrain alone. Edit map says so in the list, as `Drawn as shop` or `No picture in Overworld`.
+
+### Bridges, roads and rivers
+
+A road painted across water is drawn as a bridge if the set has one. The water goes on under the bridge.
+
+- A road can be several places wide. All of it is paved, and so is a bridge as wide as the road.
+- A river may turn at a corner: water places that touch only at their corners are joined on a square map, in the sets that come with the map.
+
+A place with a road, a bridge or an item has the ground of the places around it. To choose the ground yourself, write a terrain type under `ground` in the place's `render` data, see [@world data](/reference/sharpmush-help/world-command/#a-places-data). In the portal, open Edit map, click the place and choose **Ground under it**. The terrain type of the place stays the same, and so do walking and the text maps.
+
+- `ground`: a terrain type that the set draws, such as `water`, or the `id` of one of the set's grounds. `null` removes it
+
+```sharp
+> @world/data/merge Isle/12,8={"render":{"ground":"water"}}
+> @world/data/merge Isle/12,8={"render":{"ground":null}}
+```
+
+Output:
+```
+Set the data of 12,8,0.
+Set the data of 12,8,0.
+```
+
+A ground that the set does not draw changes nothing.
+
 ### Maps of rooms
 
 On a compass or coordinates map with a `` MAP`TILES `` of its own, the tile set draws a town, a cave or a building around the rooms:
 
 - An exit named for its direction, such as `North` or `East;e`, is drawn as a street or a corridor. Other exits stay lines over the picture.
-- A room is drawn as the terrain type in its `` ENVIRONMENT `` attribute, such as `inn` or `temple`. A room without one, or with a type the set does not draw, is a plain street corner or an empty room.
+- A room is drawn as its terrain with its landmark on it: see [world standard types](/reference/sharpmush-help/world-tiles/#standard-types). A building stands beside the street, on the town's paving unless the room names a terrain. A landmark in `` ENVIRONMENT `` is drawn too, on the ground the set has for it.
+- A room with neither, or with words that are not standard ones and that the set does not list, is a plain street corner or an empty room.
 - The set fills the rest with houses, gardens, trees and lamps, or with rock and walls.
 
 `` MAP`TILE `` on a room chooses what it is drawn as. It holds one of the set's grounds, or the name of a picture of any set, as in [world tile items](/reference/sharpmush-help/world-tiles/#items). In the portal, select the room in Edit map and choose under Picture on the map.
 
 ```sharp
 > &MAP`TILES Bellhaven=tiles-fantasy/overworld
-> &ENVIRONMENT here=smithy
+> &MAP`LANDMARK here=smithy
 > &MAP`TILE here=tiles-fantasy/overworld/statue
 ```
 
 Output:
 ```
 Bellhaven/MAP`TILES - Set.
-The Forge/ENVIRONMENT - Set.
+The Forge/MAP`LANDMARK - Set.
 The Forge/MAP`TILE - Set.
 ```
 
