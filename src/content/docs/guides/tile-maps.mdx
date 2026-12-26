@@ -505,7 +505,7 @@ An attribute can also change what each place is drawn as: another terrain, anoth
 ## 11. Draw rooms as a town
 
 A tile set can also draw a [compass or coordinates map](/guides/world-map/#how-a-map-is-drawn), whose places are rooms. All
-eighteen sets that come with the World map can. Name the set on the map itself, because such a map does not use the set of the map
+the sets that come with the World map can. Name the set on the map itself, because such a map does not use the set of the map
 it is in:
 
 ```sharp
@@ -519,7 +519,7 @@ In the portal, open the map, pick **Edit map**, open the **Map** tab, then **Til
 *The same six rooms with `tiles-fantasy/overworld` and with `tiles-modern/manor-house`. Each circle is a room.*
 
 - An exit named for the compass direction it leads in, such as `North;n`, is a street or a corridor when both rooms are on the same
-  level. Other exits between them are lines over the picture. A room with an exit up or down shows an arrow instead.
+  level. Other exits between them are lines over the picture. A room with an exit to another level has [stairs](#stairs-and-floors).
 - While you move rooms or change exits in **Edit map**, the pictures are hidden. They come back when you apply the changes.
 - A room whose landmark or terrain the set has a building for gets that building beside it. The README of each tile package
   lists the types of its sets, and every set has a picture for the [standard types](#types-every-set-can-draw).
@@ -538,6 +538,32 @@ This gives four rooms their buildings:
 ```
 
 Name the room by its dbref if you are not standing in it.
+
+### Stairs and floors
+
+A room with an exit to a room on another level has a picture of stairs, going up or down. The exit may have any name. This
+puts a landing, #107, over the foyer of a house at 0, 0 and joins the two. You stand in the foyer:
+
+```sharp
+&MAP`COORDS`X #107=0
+&MAP`COORDS`Y #107=0
+&MAP`COORDS`Z #107=1
+@open Up;u=#107,Down;d
+```
+
+![The four floors of a manor house: an attic with roofs around it, a first floor with the roof of the ground floor behind it, the ground floor in a flower garden, and a cellar in solid rock.](../../../assets/guide/tile-maps-floors.webp)
+
+*Thornfield Manor, drawn with `tiles-modern/manor-house`. The arrows are buttons.*
+
+- The button on the stairs shows the other floor and selects the room there. Your character stays where they are.
+- `star-map` has no picture of stairs. There the button is in the corner of the room, as it is in a room without space for
+  stairs.
+- The ground floor is level 0, or the lowest level when that is above 0. If a level under 0 has an outdoor room, such as a
+  garden, that level is the ground floor.
+- With the sets for indoor rooms, `manor-house`, `station`, `cavern` and `dungeon`, rooms under the ground floor are in solid
+  rock or wall. From an upper floor, `manor-house` and `station` show the roofs of the lower ones.
+
+A level can have a name in `` MAP`LEVEL`<level> ``, such as `Cellar`, and [a tile set of its own](#a-tile-set-for-one-level).
 
 ### Choose the picture of one room
 
