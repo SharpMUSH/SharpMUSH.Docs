@@ -51,7 +51,7 @@ frames, which makes the water move. `grass.png` is 64 by 16: four tiles, and the
 *From the left: `water.png`, `grass.png`, `trees.png`, and the strips `foam.png`, `bank.png` and `rim.png`.*
 
 ```yaml
-format: "1.33"
+format: "1.34"
 package: tiles-moor
 title: Moor Tiles
 version: 1.0.0
@@ -195,9 +195,75 @@ them when the 3D view is tilted.
 ```
 
 A way is one tile of paving. The server draws it as a line from each place to its neighbours of the same type, and into
-the grounds in `joins`. Beside a row of houses it runs along them as a street. For a bridge, add a second way with the same `types`, `over: [water]` and `turn: true`.
+the grounds in `joins`. Beside a row of houses it runs along them as a street.
 
 ![The finished moor: foam and an earth bank along the coast, two pine woods, four cottages on a road, and patches of heather.](../../../assets/guide/tile-set-whole.webp)
+
+### A bridge
+
+A bridge is a second way with the same `types`, for the places where the road crosses water:
+
+```yaml
+      - { id: bridge, types: [road], over: [water], tiles: tiles/bridge.png, rim: tiles/bridge-rim.png, width: 8, turn: true }
+```
+
+- `over: [water]` draws the bridge where a painted road has water on both sides. The water goes on under it.
+- `turn: true` turns the planks with the road. Draw them for a road that runs from left to right.
+- Give the road and the bridge the same `width`, so that their edges line up.
+
+Where the river bends at the road, the server can't tell that it passes under. The builder then chooses the
+[ground under the road](/guides/tile-maps/#the-ground-under-a-road-or-a-bridge).
+
+### Wide roads and winding rivers
+
+A builder may paint a road two or three places wide. Add `wide: true` to the road and to the bridge, and all of it is paved:
+
+```yaml
+      - { id: road, types: [road], joins: [village], tiles: tiles/road.png, rim: tiles/road-rim.png, width: 10, wide: true }
+      - { id: bridge, types: [road], over: [water], tiles: tiles/bridge.png, rim: tiles/bridge-rim.png, width: 10, wide: true, turn: true }
+```
+
+A river often goes on at the corner of a place, not at its side. Add `diagonal: true` to the water, and the two places are
+joined. This is for square maps:
+
+```yaml
+      - id: water
+        types: [water, river, lake]
+        tiles: tiles/water.png
+        frames: 4
+        liquid: true
+        foam: tiles/foam.png
+        diagonal: true
+```
+
+![A river winds from corner to corner across the moor. It passes under a plank bridge on a road two places wide.](../../../assets/guide/tile-set-bridge.webp)
+
+### A bridge that builders paint
+
+A set can also have a terrain type `bridge`. This way always has water under it, whatever is around it:
+
+```yaml
+      - { id: road, types: [road], joins: [village, bridge], tiles: tiles/road.png, rim: tiles/road-rim.png, width: 10, wide: true }
+      - id: bridge
+        types: [bridge]
+        on: water
+        joins: [road]
+        edges:
+          - { to: [road], rim: tiles/sill.png }
+        tiles: tiles/bridge.png
+        rim: tiles/bridge-rim.png
+        width: 10
+        wide: true
+        turn: true
+```
+
+- `on` names the ground under it. A way has `on` or `over`, not both.
+- `joins` lets the road and the bridge run into each other.
+- `edges` draws another strip where the bridge meets the road, here a sill. Leave it out for no line between them.
+
+Grounds can have `joins` and `edges` too. Two grounds that join, such as a street and a square, meet along a clean line without a rim.
+
+`on` for a way, `wide`, `diagonal`, `edges`, and `joins` between ways or grounds need `format: "1.34"`.
 
 ## Step 5: seasons and night
 
@@ -349,6 +415,8 @@ The review names each mistake and the picture it is in. Nothing is installed unt
 | `tiles/road.png is 32 by 16; it needs one tile, 16 by 16.` | A way has a single tile |
 | `The type 'grass' is drawn as two things.` | Two grounds list the same terrain type |
 | `'rock' is not a ground with tiles of its own, listed before this one.` | `on:` names a ground further down the list |
+| `'river' is not a ground of this set with tiles of its own.` | The `on:` of a way names a terrain type or a ground that is not in the set. It needs the ground's `id` |
+| `'diagonal' is for ground that is 'liquid'.` | `diagonal: true` is on land |
 
 <LinkCard
   title="Every key"
