@@ -139,6 +139,9 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
   places, and add `stray: 2`, which moves each house up to 2 pixels from the middle of its place.
 - To join mountains into a range, add `between: true` and `soft: 60`. `soft` fades out the lower sides of each mountain, so
   that it blends into the ones behind it.
+- Furniture that stands on every place of a room leaves no floor for people. `stands: wall` puts it along the back wall
+  only, and never beside a door. Use `stands: apart` for tables: they stay away from the walls and from each
+  other.
 - `shadow: cast` draws a shadow in the shape of the picture. It starts where the picture touches the ground and falls to the
   right and behind.
 - `depth: 0.6` makes the cottage 0.6 tiles deep in the 2.5D and 3D views. The top of the picture, 0.6 tiles high, is drawn as
