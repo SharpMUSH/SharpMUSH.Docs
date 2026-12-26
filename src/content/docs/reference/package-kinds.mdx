@@ -667,6 +667,37 @@ checks nothing else.
 A sign without a room and a label is left out. So are signs after a package's first 500, and after
 the first four on one room. The room's own sign, from its ``MAP`MARK``, is shown as well.
 
+## The time of day
+
+[`timeofday(<room>)`](/reference/sharpmush-help/timeofday-function/) returns the time of day in a room, and
+[World maps](/guides/tile-maps#day-and-night) are drawn in its light. A package that reads it needs no dependency
+for it. A package with a calendar or clock of its own can give the game its time, by filling the slot
+`engine/time-of-day`. One package can fill it at a time, and the bundled `time` package does so with its IC time:
+
+```yaml
+format: "1.28"
+package: long-days
+title: Long Days
+version: 1.0.0
+objects:
+  - ref: clock
+    type: thing
+    name: Long Days
+    attributes:
+      SLOT`TIME:
+        value: |-
+          timefmt($H:$M,div(%1,2),UTC)
+        flags: [funsyntax]
+contributes:
+  - slot: engine/time-of-day
+    object: clock
+    attribute: SLOT`TIME
+```
+
+In this example a day takes two real days. The attribute runs as its object. `%0` is the room and `%1` the
+moment, in seconds since 1970. It gives a time from `00:00` to `23:59`. When it gives anything else, `timeofday()`
+returns the real time. A room with an `ICTIME` has that time, and the slot is not asked.
+
 ## Wiki packages
 
 A **wiki** package (`kind: wiki`, format 1.26) is the game's own wiki, kept in a repository. Its

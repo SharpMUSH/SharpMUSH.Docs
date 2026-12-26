@@ -462,6 +462,7 @@ The IC date comes from these settings:
 | `ic-anchor` | A moment, in seconds since 1970, when the IC clock reads the same as the real one. | `1767225600`, 1 January 2026 at midnight UTC |
 | `ic-ratio` | How many IC seconds pass each real second. `2` makes an IC day pass in twelve real hours. | `1` |
 | `ic-days` | Days added to the IC date; below 0 goes back. | `0` |
+| `ic-hours` | Hours added to the IC time; below 0 goes back. `-5` has it five hours behind UTC. | `0` |
 | `ic-years` | Years added to the year shown. | `0` |
 | `ic-months` | Twelve month names, January's first, split by `\|`. | the real ones |
 | `ic-weekdays` | Seven weekday names, Sunday's first, split by `\|`. | the real ones |
@@ -507,7 +508,30 @@ still has May's 31 days. A calendar of its own, with other month lengths, is a g
 in ``FORMAT`IC``, which is given the real calendar's parts to work from.
 </Aside>
 
+### The time in one room
+
+A room can have an IC time of day of its own, such as a cave where it is always midnight. Set `ICTIME` on
+the room:
+
+```
+> &ICTIME here=23:30
+The Docks/ICTIME - Set.
+```
+
+`+time` shows 23:30 to everyone in that room, until you change it. Rooms take `ICTIME` from their parent, so
+one parent sets the time for a whole district. `&ICTIME here` clears it. In a scene's room copy, the scene's
+owner uses [`+scene/room/time`](/guides/scenes#in-a-copy-of-the-room).
+
+[World maps](/guides/tile-maps#day-and-night) are drawn in the light of this time.
+
 ## For coders
+
+### The time of day in a room
+
+`timeofday(<room>)` returns the time of day as `HH:MM`: the room's `ICTIME`, else the game's IC time. With
+`ic-show` set to `no` it is the real time in the game's zone. It works without this package too, and then
+returns the real time in the server's zone. ``WATCH`ICTIME`<name>`` on the
+[event handler](/guides/events) runs when a room's `ICTIME` changes: `%0` is the room and `%3` the new time.
 
 Other code reads the time through functions on the Clock, with `u()`. The Clock is a plain
 VISUAL object, so any object may call them, a player's included.
