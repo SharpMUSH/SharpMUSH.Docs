@@ -385,6 +385,7 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
         frames: 4                 # 1, 2 or 4; one row of tiles for each
         liquid: true
         foam: tiles/foam.png
+        diagonal: true            # optional (format 1.34): joins places that touch at a corner
       - id: grass
         types: [grass, moor]
         tiles: tiles/grass.png
@@ -399,7 +400,8 @@ tile_maps:                        # required for kind: tile_map, 1 to 10 tile se
         cover:
           - { file: tiles/trees.png, variants: 3, frames: 4, shadow: cast, between: true }
     ways:                         # optional, up to 60: roads, paths and bridges
-      - { id: road, types: [road], tiles: tiles/road.png, rim: tiles/road-rim.png, width: 8 }
+      - { id: road, types: [road], tiles: tiles/road.png, rim: tiles/road-rim.png, width: 10, wide: true }
+      - { id: bridge, types: [road], over: [water], tiles: tiles/bridge.png, width: 10, wide: true, turn: true }
     rooms:                        # optional (format 1.34): how a map of rooms is drawn
       { layout: streets, room: grass, exit: road, around: [grass, forest] }
     palettes:                     # optional, up to 12
@@ -434,7 +436,10 @@ map is zoomed out.
 | `cliff` | the strip below its lower edge over any ground |
 | `straight` | `true` for straight sides, as paving has |
 | `worn` | `true` with `straight`: old paving, whose edge lies uneven from stone to stone. Maps of hexes keep the straight edge (format 1.34) |
+| `joins` | other grounds, by `id`, that it meets along a clean line with no rim. One of the two names the other. Not for liquids (format 1.34) |
+| `edges` | up to 16 rims of its own towards some grounds: `to`, their ids, with `rim` and `rim_shade`. Not for liquids (format 1.34) |
 | `liquid` | `true` for water, lava and the like |
+| `diagonal` | on a liquid: `true` joins two of its places that touch only at a corner, on square maps (format 1.34) |
 | `deep`, `foam` | on a liquid: the tiles away from land, and the strip along land |
 | `patch` | patches of other tiles: `tiles`, `size` in tiles across, and `chance`, the share of the ground they cover |
 | `cover` | up to 12 pictures that stand on its places |
@@ -477,9 +482,20 @@ A picture with a `category` has only its own `tags`. A picture without one has t
 `tags` holds up to 12 words, each at most 24 characters of `a` to `z`, digits and hyphens, such as `[ruined, stone]`. The game adds
 `moving` to a picture with more than one frame, `lit` to one with a light, and `large` to one at least 1.75 tiles wide.
 
-**Ways.** Places drawn as a line to each neighbour of the same types. `over` lists the grounds a way is for, so a second one
-`over: [water]` is a bridge. `joins` lists the grounds it runs into, such as a village; past a row of houses it runs along them instead. `width` is in pixels, `rim` is its
-edge, and `turn: true` turns its tile with it, as a bridge's planks do.
+**Ways.** Roads, paths and bridges: places drawn as a line to each neighbour of the same types.
+
+| Key | Holds |
+|---|---|
+| `types` | the terrain types it draws |
+| `tiles` | one tile of paving |
+| `width` | how wide the line is, in pixels |
+| `rim` | the strip along its edge |
+| `over` | the grounds it is for. A second way with the same `types` and `over: [water]` is the bridge |
+| `on` | the ground, by `id`, that is always under it, as `water` is under a bridge. Not together with `over` (format 1.34) |
+| `joins` | the grounds it runs into, such as a village; past a row of houses it runs along them instead. From format 1.34 on, also other ways |
+| `edges` | up to 16 rims of its own towards the ground it lies on and the ways it runs into: `to`, their ids, with `rim` and `rim_shade` (format 1.34) |
+| `turn` | `true` to turn its tile with it, as the planks of a bridge do |
+| `wide` | `true` to fill places side by side as one broad way (format 1.34) |
 
 **Rooms.** With `rooms`, a set can draw [compass and coordinates maps](/guides/tile-maps/#11-draw-rooms-as-a-town), whose places
 are rooms (format 1.34). The World map's settings list a set for such a map only if it has this key.

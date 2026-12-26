@@ -107,6 +107,28 @@ Name the ground to draw it as. Here `orchard` is drawn as forest:
 
 In the portal, this is **Drawn as** on the type: open **Legend** on the **Map** tab. Without it, a type of your own stays plain.
 
+### The ground under a road or a bridge
+
+Where a road crosses water that goes on at both sides, the map shows a bridge. A road may be several places wide, and a river
+may turn at a corner.
+
+Where the map can't tell that the river passes under the road, choose it: pick **Edit map**, click the road, and choose
+**Water** under **Ground under it**. On a wide road, do this for each place the river passes under.
+
+![Edit map with a place of the road selected. Ground under it is Water, and the map shows a bridge.](../../../assets/guide/tile-maps-ground-under.webp)
+
+The same in the game:
+
+```sharp
+@world/data/merge Isle/12,8={"render":{"ground":"water"}}
+```
+
+- The ground is a terrain type, such as `water`, or the `id` of one of the set's grounds. One that the set does not draw changes
+  nothing.
+- **Same as around it**, or `null` in the command, lets the map choose again.
+- It also works under a picture on a place, such as a shrine that stands on sand.
+- The place stays a road. Walking and text maps do not change.
+
 ## 4. Change the colours
 
 A set brings palettes, such as `autumn`, `winter` and `night`. Pick one under **Colours**, or name it:
