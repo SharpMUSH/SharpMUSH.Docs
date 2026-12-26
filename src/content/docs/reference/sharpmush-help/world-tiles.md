@@ -24,6 +24,8 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "light", "heading": "Light", "lookup": "world light"},
     {"id": "effects", "heading": "Effects", "lookup": "world tile effects", "aliases": ["map`effect"]},
     {"id": "light-effects", "heading": "Light and darkness", "lookup": "world tile light", "aliases": ["world darkness"]},
+    {"id": "night-effects", "heading": "Night", "lookup": "world tile night", "aliases": ["world night", "world daylight"]},
+    {"id": "time-light", "heading": "Light by the time of day", "lookup": "world tile time", "aliases": ["world time"]},
     {"id": "fog-effects", "heading": "Fog", "lookup": "world fog"},
     {"id": "weather-effects", "heading": "Weather", "lookup": "world weather", "aliases": ["world rain", "world snow"]},
     {"id": "sky-effects", "heading": "Birds, bats and snow", "lookup": "world sky"},
@@ -52,20 +54,23 @@ In the portal, choose a set in Edit map, on the Map tab. You see it at once.
 - [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map): the sets that come with the map
 - [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island): a small island from nothing
 - [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types): which picture a terrain type gets
-- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level): towns, and a set for one level
+- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level): towns, and a set per level
 - [world tile items](/reference/sharpmush-help/world-tiles/#items), [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures): a castle, a wreck
 - [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world light](/reference/sharpmush-help/world-tiles/#light): colours
 - [world tile effects](/reference/sharpmush-help/world-tiles/#effects): torches, fog, darkness, weather and birds
+- [world tile night](/reference/sharpmush-help/world-tiles/#night), [world tile time](/reference/sharpmush-help/world-tiles/#light-by-the-time-of-day): night and daylight
 - [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d), [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set): the 3D view, and making a set
 
 ### Sets that come with the map
 
-- `tiles-fantasy`: `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`
-- `tiles-modern`: `city`, `manor-house`
-- `tiles-scifi`: `star-map`, `station`, `frontier`, `neon-city`
-- `tiles-horror`: `gothic`
-- `tiles-historical`: `middle-sea`, `steamworks`, `front-line`
-- `tiles-adventure`: `lost-jungle`, `wasteland`
+- `tiles-fantasy`: `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`
+- `tiles-modern`: `city`, `manor-house`, `skyline`
+- `tiles-scifi`: `star-map`, `station`, `frontier`, `neon-city`, `cloud-colony`
+- `tiles-horror`: `gothic`, `storm-sky`
+- `tiles-historical`: `middle-sea`, `steamworks`, `front-line`, `air-age`
+- `tiles-adventure`: `lost-jungle`, `wasteland`, `sky-isles`
+
+The last set of each package is for a map in the sky. In those sets `sky` is open air and `cloud` is a bank of cloud. Any land you paint over them hangs in the air, and a `road` across the air is a bridge.
 
 The Map tab lists the sets that suit the game's `GENRE` and `SUBGENRE` first. Both are MSSP settings.
 
@@ -291,7 +296,7 @@ Clouds and mist stand still for a player who has Reduce motion on, as water and 
 An effect lies over the tile pictures. In the portal, pick Edit map, then the Map tab, and open Light, weather and sky. Each effect is kept in `` MAP`EFFECT`<name> `` as a JSON object with a `kind`:
 
 - `light`: places that give off light, see [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness)
-- `dark`: darkness, over a level or some places, see [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness)
+- `dark`, `night`: see [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness) and [world tile night](/reference/sharpmush-help/world-tiles/#night)
 - `fog`: fog that lies on the ground, see [world fog](/reference/sharpmush-help/world-tiles/#fog)
 - `rain`, `snow`, `sand` and others: the weather, see [world weather](/reference/sharpmush-help/world-tiles/#weather)
 - `sky`: birds, bats, leaves or snow, see [world sky](/reference/sharpmush-help/world-tiles/#birds-bats-and-snow)
@@ -340,6 +345,40 @@ Isle/MAP`EFFECT`BEACON - Set.
 ```
 
 A tile set can bring light of its own: torches with a flame, lava, glowing crystals. It can bring smoke too, which leans with the wind of the weather. They need no effect.
+
+### Night
+
+A `night` effect changes a level's colours towards the tile set's `night` palette, in which windows and street lamps are lit:
+
+- `strength`: 0 leaves the colours as they are, and 100 is night; 100 when left out
+- `warmth`: how orange the light is, as at sunset, 0 to 100; 0 when left out
+
+```sharp
+> &MAP`EFFECT`EVENING Isle={"kind":"night","strength":40,"warmth":70}
+```
+
+Output: ``Isle/MAP`EFFECT`EVENING - Set.``
+
+A tile set without a palette called `night`, such as a cavern, does not change. A level with several night effects is drawn with the last one. The effect also works when the map has another palette, such as `autumn`.
+
+### Light by the time of day
+
+With the `world-map` package installed, every map has this effect by itself. A map turns orange at sunset, dark at night, and bright after sunrise. A map page that is already open changes within a minute. Levels below 0 do not change.
+
+Each player sees the light of the time of day in the room they are in, see [timeofday()](/reference/sharpmush-help/timeofday-function/#timeofday). It is the real time, unless a package such as `time` gives the game an IC time. `` ICTIME `` on a room gives that room a time of its own. In a scene's room copy the scene's owner sets it with `+scene/room/time`.
+
+```sharp
+> &ICTIME here=22:30
+> &MAP`EFFECT`WORLD-MAP Isle=none
+```
+
+Output:
+```
+The Docks/ICTIME - Set.
+Isle/MAP`EFFECT`WORLD-MAP - Set.
+```
+
+The second command turns the effect off on one map. `+config world-map/daylight=no` turns it off on every map, and `+config world-map/sunrise` and `+config world-map/sunset` set when the sun rises and sets.
 
 ### Fog
 

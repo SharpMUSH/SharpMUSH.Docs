@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-25T21:21:10.596Z",
+    "generatedAt": "2026-12-26T00:37:40.373Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -446,6 +446,7 @@
       "timecalc-function.md",
       "timefmt-function.md",
       "timeline-function.md",
+      "timeofday-function.md",
       "timezones.md",
       "tinymux-forms.md",
       "tobin-function.md",
@@ -506,7 +507,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1626
+    "totalMappings": 1627
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -2076,6 +2077,7 @@
     "TIMECALC()": "timecalc-function",
     "TIMEFMT()": "timefmt-function",
     "TIMELINE()": "timeline-function",
+    "TIMEOFDAY()": "timeofday-function",
     "TIMEZONES": "timezones",
     "TINYMUX FORMS": "tinymux-forms",
     "TOBIN()": "tobin-function",
@@ -9291,6 +9293,12 @@
       {
         "original": "timeline()",
         "normalized": "TIMELINE()"
+      }
+    ],
+    "timeofday-function": [
+      {
+        "original": "timeofday()",
+        "normalized": "TIMEOFDAY()"
       }
     ],
     "timezones": [

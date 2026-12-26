@@ -31,6 +31,12 @@ Two version numbers matter:
   allows. Whoever controls the owner uses the set on anyone, so a board marks what players have read without being a
   wizard, and players see nothing of it. `@ids` and `@ids/list` show owners with their dbref and flags. World
   format 5: an older server refuses a world this one has opened.
+- MudForge's graphical map shows the game around a player: the people and creatures in the rooms near them, walking as
+  they walk, doors that are locked to them, kinds of building, and the hour and weather where they are. It is the new
+  bundled package `gmcp-mudforge`, which staff install and set up with `+config gmcp-mudforge`. Someone in another room
+  is shown only to those who could find them. Day and night follow the server's clock, or
+  the in-character time when the `time` package is installed.
+  See `+help mudforge`.
 - `mapdraw()` draws a map as text for a player, with what they may see and as large as their screen, to use alone or
   inside `card()`, `areas()` and the other layout functions. Clients with UTF-8 get joined lines, others `-` and `|`.
   Rooms have the colours of the map's legend, show their names on the portal when pointed at, and are links where the
@@ -59,10 +65,12 @@ Two version numbers matter:
   slot `engine/map-effect` puts effects on every map, for each player. A plugin draws with a script of its own through
   `engine/map-effect-kind`. Map settings offers all of them, and a map can leave a package's effects out. See
   `help world tile effects packages`.
-- Eighteen tile sets come with the World map, in six packages: Fantasy (Overworld, Painted Land, Cavern, Dungeon, Blossom,
-  Far Shores), Modern (City, Manor House), Science Fiction (Star Map, Station, Frontier, Neon City), Horror (Gothic),
-  Historical (Middle Sea, Steamworks, Front Line) and Adventure (Lost Jungle, Wasteland). Together they cover every MSSP
-  genre and subgenre, and a map's settings list the sets for the game's own genre first. The packages also bring fifteen
+- Twenty-four tile sets come with the World map, in six packages: Fantasy (Overworld, Painted Land, Cavern, Dungeon,
+  Blossom, Far Shores, Skylands), Modern (City, Manor House, Skyline), Science Fiction (Star Map, Station, Frontier, Neon
+  City, Cloud Colony), Horror (Gothic, Storm Sky), Historical (Middle Sea, Steamworks, Front Line, Air Age) and Adventure
+  (Lost Jungle, Wasteland, Sky Isles). The last set of each package is for maps in the sky: the types `sky` and `cloud`
+  are open air and cloud, land painted over them hangs in the air, and roads across the air are bridges. Together they
+  cover every MSSP genre and subgenre, and a map's settings list the sets for the game's own genre first. The packages also bring fifteen
   kinds of effect, such as petals, sunbeams, neon rain, grave mist, smog and dust storms. A set in any package can name its
   `genres`, give the small land on its card in the map settings (`sample:`), draw four places as one large picture
   (`landmark:`) and let smoke rise from its pictures (`smoke:`), all in package format 1.34. See `help world tile list`.
@@ -77,6 +85,12 @@ Two version numbers matter:
   with a switch between those the player sees, outlines places that differ in another, and fades people who are only
   there. Players walk in the realities they are present in. Map editing says which reality changes go to, `+map` and
   `mapdraw()` draw the one the player chose, and the world functions take `<map>/<reality>`. See `help world realities`.
+- The portal's maps show the connected players you may locate as their character's picture, and a picture walks when its
+  character moves to another room. Rooms can have a sign that says what they offer: ``MAP`MARK``, with ``MAP`MARK`ICON``
+  and ``MAP`MARK`TONE``, set in Edit map or by command. Packages put up signs through the slot `engine/map-mark`, and the
+  new `scene-map` package puts one on each room with a running scene, linked to it. A Map card on the Play page draws the
+  rooms around the character. A game that saved a Play layout of its own adds the card in the layout editor. See
+  `+help map people` and `+help map signs`.
 - Explored land on World maps. With ``MAP`EXPLORE`` set on it, a map shows each character only the places they have seen, in
   the portal and in the world functions. Places are marked as seen as characters walk. `@world/reveal`, `@world/forget` and
   `@world/share` change the marks, for characters or for everyone, and `worldexplored()` tells what a character has seen. Edit
@@ -117,7 +131,7 @@ Two version numbers matter:
   still. The attributes are ``PREF`PORTAL`MAP`MARKER`` and ``PREF`PORTAL`MAP`MARKER_SIZE``. See `help preferences map`.
 - Tile sets draw compass and coordinates maps too. The rooms and exits become a town with streets, houses and gardens, or
   the inside of a cave, a manor or a space station. A room is drawn as the type in its `ENVIRONMENT`, and in Edit map a
-  builder can choose another building, ground or picture for it, kept in ``MAP`TILE`` on the room. All eighteen sets that
+  builder can choose another building, ground or picture for it, kept in ``MAP`TILE`` on the room. All the sets that
   come with the World map can draw rooms, and Overworld has new buildings: an inn, a smithy, shops, a temple, a town hall,
   a windmill, a lighthouse and others. A tile set says how it draws rooms under `rooms:` (package format 1.34).
   `mapimage()` draws these maps for softcode. While a builder's planned changes move rooms or change exits, the pictures
@@ -137,7 +151,18 @@ Two version numbers matter:
   looks from the south at a fixed slant. Tile sets have three new settings for pictures of buildings, trees and other
   objects. `depth:` says how many tiles deep a building is, and the 2.5D and 3D views then draw it with side walls and a
   roof. `shadow: cast` draws a shadow in the shape of the object, starting where it touches the ground. `float: 1.25`
-  draws the object 1.25 tiles above the ground, with its shadow on the ground below.
+  draws the object 1.25 tiles above the ground, with its shadow on the ground below. The 2.5D view names the places you
+  can see: a place under the level on view is not named, and a "You are here" mark under it is not shown.
+- The World map follows the time of day: orange at sunset, dark at night with windows and lamps lit, and bright after
+  sunrise. This works for every map drawn with a tile set that has night colours, on the portal's flat and 3D maps and in
+  `mapimage()`. The time is the real one, or the IC time that `+time` shows when the `time` package is installed. A map can
+  leave it out, and the new `+config world-map` settings hold the hours of sunrise and sunset and turn it off. Builders can
+  also add the new effect, Night, to a map by hand. See `help world tile time` and `help world tile night`.
+- `timeofday()` returns the time of day in a room, such as `22:30`. A room can have a time of its own in the new standard
+  attribute `ICTIME`, which is watched, so ``WATCH`ICTIME`<name>`` on the event handler runs when it changes. In a scene's
+  room copy the scene's owner sets it with `+scene/room/time 10:30pm`. A package gives the game a time of day in place of the
+  real one by filling the new slot `engine/time-of-day`, as `time` does with its IC time. `+config time/ic-hours` sets how far
+  the IC time is ahead of or behind UTC.
 
 ### Changed
 
@@ -155,6 +180,12 @@ Two version numbers matter:
 - **Review and apply** in Edit map lists changes by kind, with the commands of each in a section that opens. It sends
   many commands in one request, shows how far it is, and can be stopped. When a command fails, the changes that did not run
   stay in the plan.
+- Edit map answers a press sooner on large maps. It drew the whole map again after every press, and now draws only the
+  parts that changed. On a map of 14,400 places, choosing a drawing tool takes about a sixth of the time it took.
+- Zooming a large World map takes less than half the time it took. Places with the same look are now drawn as one shape,
+  where each place used to be a shape of its own.
+- Editing a map of hundreds of rooms is quicker. Renaming a room or undoing a change draws only the rooms it touches,
+  not the whole map.
 - On a painted map drawn with pictures, a room is an outline, so the picture of its place stays visible.
 - The World map fits a hex map to the land painted on it, and zooms out far enough to show a large map whole on a phone.
 - The World map's 3D view is easier to read. What is chosen has a clean outline and a soft glow in the theme's accent,
@@ -178,6 +209,8 @@ Two version numbers matter:
 
 ### Fixed
 
+- A MUD client's mapper, such as Mudlet's, can draw Room Zero. GMCP sent it as room 0, which a mapper refuses; the `gmcp`
+  package now sends 2147483647, as a room and as the room an exit leads to.
 - The portal addresses the reader formally in German, Spanish, Romanian, Croatian, Hungarian, Chinese, Bulgarian, Russian
   and French. Some texts, many of them on the World map page and Edit map, used the informal form. The Polish map texts
   capitalise Ty and Twój, as most of the portal does.
