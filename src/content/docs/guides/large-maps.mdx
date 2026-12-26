@@ -477,6 +477,37 @@ as for any map. See [Changing a map in the portal](/guides/world-map/#changing-a
 Rooms standing on a place are reached by the map's own exits, so the review does not warn that
 they have no way in.
 
+### Copying and pasting places
+
+You can copy part of a world map and paste it elsewhere on the map, or on another map of the same kind: square to square,
+flat-topped hex to flat-topped hex, and so on.
+
+1. Select **Choose several places** over the map and drag a box around the places. Hold Shift to add more. To choose by
+   numbers instead, open **Land**, fill in the corners under **Paint by coordinates** and select **Choose these places**.
+2. Select **Copy**, or press Ctrl+C. **Cut**, or Ctrl+X, copies the places and also erases them.
+3. Select **Paste**, or press Ctrl+V. The map shows the copy under the pointer.
+4. To turn the copy, press R or select **Turn right**. H flips it left to right, and V top to bottom.
+5. Click the map to paste. Click again to paste another copy. Escape stops.
+
+![A farm of twelve places with a wall around it. To the right of it the map shows where a copy, turned a quarter to the right, will go, with its walls.](../../../assets/guide/large-maps-paste.webp)
+
+The copy replaces the places under it. It brings their terrain, names, items, walls, doors and windows, with the reason a
+refused player is told. On a graph map it brings the places, their names and the ways between them, and you can paste only
+where there are no places yet. When you turn or flip a copy, a way named for a direction, such as East, gets the name of
+the direction it then leads in.
+
+These stay behind:
+
+- the rooms standing on the places
+- the keys of locked sides: the pasted side is locked, and you give it a key with `@world/lock`
+- data that only softcode sets, such as with `@world/data`
+- doors and walls up or down, to another level
+- whether a place is hidden from players
+
+If you choose one place, a button such as **Paste at 4,7** stands with the tools, so you can paste without a pointer. To erase
+the chosen places without copying them, press Delete. While your changes are for one reality only, places of a square or hex
+map can't be cut or erased.
+
 ## Drawing a graph map
 
 On a graph map, five tools stand over the map while you edit:
