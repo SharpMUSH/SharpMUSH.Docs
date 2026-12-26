@@ -551,7 +551,7 @@ puts a landing, #107, over the foyer of a house at 0, 0 and joins the two. You s
 @open Up;u=#107,Down;d
 ```
 
-![The four floors of a manor house: an attic with roofs around it, a first floor with the roof of the ground floor behind it, the ground floor in a flower garden, and a cellar in solid rock.](../../../assets/guide/tile-maps-floors.webp)
+![The four floors of a manor house: an attic and a first floor with the darker floors under them showing around their rooms, the ground floor in a flower garden, and a cellar in solid rock.](../../../assets/guide/tile-maps-floors.webp)
 
 *Thornfield Manor, drawn with `tiles-modern/manor-house`. The arrows are buttons.*
 
@@ -560,8 +560,11 @@ puts a landing, #107, over the foyer of a house at 0, 0 and joins the two. You s
   stairs.
 - The ground floor is level 0, or the lowest level when that is above 0. If a level under 0 has an outdoor room, such as a
   garden, that level is the ground floor.
+- An upper floor is transparent where it has no rooms. The flat map, the Map card and `mapimage()` show the floor under it
+  there, darker, and the 3D view shows every level below. On a painted map, a level above 0 is transparent where nothing is
+  painted.
 - With the sets for indoor rooms, `manor-house`, `station`, `cavern` and `dungeon`, rooms under the ground floor are in solid
-  rock or wall. From an upper floor, `manor-house` and `station` show the roofs of the lower ones.
+  rock or wall.
 
 A level can have a name in `` MAP`LEVEL`<level> ``, such as `Cellar`, and [a tile set of its own](#a-tile-set-for-one-level).
 
