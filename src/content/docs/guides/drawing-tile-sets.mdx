@@ -265,6 +265,31 @@ Grounds can have `joins` and `edges` too. Two grounds that join, such as a stree
 
 `on` for a way, `wide`, `diagonal`, `edges`, and `joins` between ways or grounds need `format: "1.34"`.
 
+### Flowers and clumps of trees
+
+Open grass looks better with a few things on it. Add two lists to `grass`:
+
+```yaml
+        scatter:
+          - { file: tiles/flowers.png, variants: 9, kinds: 3, count: 5, clump: { size: 3, chance: 0.2 } }
+          - { file: tiles/toadstools.png, variants: 3, count: 6, chance: 0.02, spread: 90, ring: true }
+        cover:
+          - { file: tiles/trees.png, variants: 2, kinds: 2, frames: 2, chance: 0.5, clump: { size: 4, chance: 0.1 }, shadow: cast, stray: 4 }
+```
+
+- `scatter` is for small things that lie on the ground: flowers, mushrooms, pebbles, tufts of grass. Each place gets several.
+  They stay off roads and water.
+- `count` is the most there are on one place. A place gets between half that number and all of it.
+- `kinds: 3` says that the nine flowers in the picture are three kinds with three shapes each, one kind after the other. Places
+  near each other mostly get the same kind, so the flowers form beds.
+- `clump` draws them only in groups. These groups are about three tiles across and cover a fifth of the grass.
+- `ring: true` sets the toadstools out in a ring, and `spread: 90` makes the ring almost as wide as the place.
+- `kinds` and `clump` work for `cover` too. Here they make small clumps of pines, each mostly of one kind.
+
+A ground that is `on: grass` has the same flowers. To leave them out, give it `scatter: []`.
+
+![A moor with beds of white, yellow and violet flowers, rings of red toadstools and small clumps of pines between a wood, a road and the sea.](../../../assets/guide/tile-set-flowers.webp)
+
 ## Step 5: seasons and night
 
 ```yaml
@@ -401,7 +426,7 @@ For painted, full-colour land, add two keys to the set and draw larger tiles:
 
 - Draw every picture as if the light comes from the left. The server draws the shadows to the right and behind.
 - Keep the ground calm and its contrast low. Trees, roofs and roads should stand out from it.
-- Give a pixel set few colours: 30 to 60 is plenty, and 120 is the most.
+- Give a pixel set few colours: 30 to 60 is plenty, and 127 is the most.
 - Check that a tile matches itself on all four sides before you add detail.
 - Look at the set on a whole map, zoomed out, at night and in 2.5D. A pattern that repeats shows there first.
 
