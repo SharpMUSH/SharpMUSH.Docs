@@ -133,6 +133,32 @@ The same in the game:
 - It also works under a picture on a place, such as a shrine that stands on sand.
 - The place stays a road. Walking and text maps do not change.
 
+### Hills
+
+Where two places have different heights, the set draws a cliff between them. The 2.5D and 3D views raise the high ground.
+Roads slope from one height to the next.
+
+![One map drawn flat and in 3D: roads from every side climb a hill with cliffs around it.](../../../assets/guide/tile-maps-hills.webp)
+
+This makes a hill in the east of the island, with a road that climbs it:
+
+```sharp
+@world/paint Isle/13,3:18,6=hilltop
+&MAP`LEGEND`HILLTOP`TILE Isle=grass
+&MAP`LEGEND`HILLTOP`HEIGHT Isle=2
+@world/paint Isle/11,4:15,4=road
+@world/data/merge Isle/14,4={"render":{"height":1}}
+@world/data/merge Isle/15,4={"render":{"height":2}}
+```
+
+- `` MAP`LEGEND`<type>`HEIGHT `` is the height of every place of a type, from -1000 to 1000. The default is 0. In the portal,
+  this is **Ground height** on the type, under **Legend** on the **Map** tab.
+- `height` in the `render` data of a place is the height of that place only. In the portal, click the place and fill in
+  **Ground height** under **Selection**.
+- A road is a type of its own. Give each place of the road on the hill the height of the hill, or the road is drawn as a trench.
+- Heights also decide [what people can see](/guides/map-sight/#high-ground). They do not stop anyone from walking.
+- Maps of rooms are drawn level.
+
 ## 4. Change the colours
 
 A set brings palettes, such as `autumn`, `winter` and `night`. Pick one under **Colours**, or name it:
