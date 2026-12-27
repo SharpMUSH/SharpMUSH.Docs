@@ -22,6 +22,20 @@ Two version numbers matter:
   Rooms. In the 2.5D and 3D views the roofs slope up to a ridge and the chimneys stand upright. The walls stay up when a
   roof comes off. In a tile set package, `roof:` gives a building drawn in one picture a sloping roof too. See
   `help world tile buildings`.
+- Main Street, a tile set for present-day towns at Room scale, in Modern Tiles. It has houses, shops, offices, workshops
+  and public buildings along paved streets with cars and lamps. Their roofs open, and Main Street Rooms draws the insides:
+  28 kinds of room, such as a diner, a hospital ward, a classroom and a garage. A building in a tile set can have a level
+  roof: write `flat: true` in its entry under `building:`.
+- From Orbit, a tile set for whole planets, in Science Fiction Tiles. It is the first at Planetary scale. One place is
+  about a country: seas, 19 kinds of land, cities, spaceports, a space elevator, volcanoes and storms. The
+  cities light up at night, and four more palettes make a red, a frozen or a poisoned world, or a tactical display.
+- Neon Row, a tile set for the streets of a neon city at Room scale, in Science Fiction Tiles. It has stacked homes, noodle
+  bars, towers, clinics and workshops along wet streets with hover cars. Their roofs open, and Neon Row Rooms draws the
+  insides with furniture of its own, such as sleeping capsules, healing pods and hoverbikes on a stand.
+- Tin Town, a tile set for a town built from scrap after the world ended, in Adventure Tiles. It has shacks, buses,
+  containers and old concrete buildings along cracked streets, and a wall of scrap for a town with a gate. Their
+  roofs open, and Tin Town Rooms draws the insides with furniture of its own, such as car seats, stoves made of drums and a
+  bar behind the front of a car.
 - Buildings can be solid in the 2.5D and 3D views of the World map: turn the map and you see their sides and backs. A tile
   set turns it on: `solid: true` on one picture or on the whole set makes solid buildings of pictures that
   have a depth, with no new art. Trees, people and signs stay flat pictures that face you, and so do hills and houses drawn
@@ -146,6 +160,9 @@ Two version numbers matter:
   height to the next, with a gap in the cliff, on square and hex maps. A place can have a height of its own, for a road on
   a hill or a single rock: set Ground height under Selection in Edit map, or `height` in the `render` data of the place.
   Copy and paste in Edit map keep it. It also counts for what people can see. See `help world tile heights`.
+- A river that comes to a cliff on a World map falls down it, and a road over a valley at least 2 lower than the road runs on
+  a high bridge, with the land, a river or another road under it. Every tile set draws both, on the flat map and in the
+  2.5D and 3D views, from the heights of the places. See `help world tile high bridges` and `help world tile waterfalls`.
 - Line of sight on World maps. Terrain types can block the view and have a ground height, and walls block the view by
   default. `@world/sight` makes a window or a curtain on one side of a place. Each reality can have its own settings.
   `worldsight()` lists the places that can be seen from a place, and `worldline()` checks whether one place can be seen from

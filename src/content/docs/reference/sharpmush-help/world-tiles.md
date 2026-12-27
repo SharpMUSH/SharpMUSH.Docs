@@ -22,6 +22,8 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "gatehouse", "heading": "Walled towns", "lookup": "world tile gatehouse", "aliases": ["gatehouse", "world gates"]},
     {"id": "high-ground", "heading": "High ground", "lookup": "world tile heights", "aliases": ["world cliffs", "world hills"]},
     {"id": "high-ground-roads", "heading": "Roads on hills", "lookup": "world tile heights roads", "aliases": ["world slopes", "world ramps"]},
+    {"id": "high-bridges", "heading": "High bridges", "lookup": "world tile high bridges", "aliases": ["world high bridges", "world viaducts"]},
+    {"id": "waterfalls", "heading": "Waterfalls", "lookup": "world tile waterfalls", "aliases": ["world waterfalls"]},
     {"id": "high-ground-example", "heading": "A hill with a road", "lookup": "world tile heights example"},
     {"id": "rooms", "heading": "Maps of rooms", "lookup": "world tiles rooms", "aliases": ["map`tile", "town pictures"]},
     {"id": "buildings", "heading": "Buildings with roofs", "lookup": "world tile buildings", "aliases": ["world roofs"]},
@@ -71,6 +73,7 @@ Output: ``Wilds/MAP`TILES - Set.``
 - [world tile scale](/reference/sharpmush-help/world-tiles/#scale), [world tile inner maps](/reference/sharpmush-help/world-tiles/#a-map-inside-a-map): scale, maps in maps
 - [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island), [world tile heights example](/reference/sharpmush-help/world-tiles/#a-hill-with-a-road): an island, a hill
 - [world tile heights roads](/reference/sharpmush-help/world-tiles/#roads-on-hills), [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers): roads and bridges
+- [world tile high bridges](/reference/sharpmush-help/world-tiles/#high-bridges), [world tile waterfalls](/reference/sharpmush-help/world-tiles/#waterfalls): over valleys, cliffs
 - [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types), [world standard types](/reference/sharpmush-help/world-tiles/#standard-types), [world tile items](/reference/sharpmush-help/world-tiles/#items)
 - [world standard landmarks](/reference/sharpmush-help/world-tiles/#standard-landmarks), [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town): buildings
 - [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tile buildings](/reference/sharpmush-help/world-tiles/#buildings-with-roofs), [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings): houses
@@ -87,11 +90,11 @@ Output: ``Wilds/MAP`TILES - Set.``
 ### Sets that come with the map
 
 - `tiles-fantasy`: `overworld`, `land` (smooth), `walled-city` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms`
-- `tiles-modern`: `long-highway`, `city`, `manor-house`, `skyline`
-- `tiles-scifi`: `star-map`, `station`, `frontier`, `neon-city`, `cloud-colony`
+- `tiles-modern`: `long-highway`, `city`, `main-street`, `main-street-rooms`, `manor-house`, `skyline`
+- `tiles-scifi`: `star-map`, `from-orbit`, `station`, `frontier`, `neon-city`, `neon-row`, `neon-row-rooms`, `cloud-colony`
 - `tiles-horror`: `gothic`, `storm-sky`
 - `tiles-historical`: `middle-sea`, `steamworks`, `front-line`, `air-age`
-- `tiles-adventure`: `lost-jungle`, `wasteland`, `sky-isles`
+- `tiles-adventure`: `lost-jungle`, `wasteland`, `tin-town`, `tin-town-rooms`, `sky-isles`
 
 `skylands`, `skyline`, `cloud-colony`, `storm-sky`, `air-age` and `sky-isles` are for a map in the sky. In those sets `sky` is open air and `cloud` is a bank of cloud. Any land you paint over them hangs in the air, and a `road` across the air is a bridge.
 
@@ -288,6 +291,46 @@ A road slopes where it goes from a place of one height to a place of another. Th
 
 For an example, see [world tile heights example](/reference/sharpmush-help/world-tiles/#a-hill-with-a-road).
 
+### High bridges
+
+A road over a valley is a high bridge where the ground on both sides of it is at least 2 lower than the road. There is nothing to set: give the places of the road the height of the hills it joins. The ground of the valley goes on under the bridge, and so does a river or another road that crosses there.
+
+This makes a road from one hill to another, over a valley with a river:
+
+```sharp
+> @create Gorge
+> @world/create Gorge
+> &MAP`TILES Gorge=tiles-fantasy/overworld
+> &MAP`LEGEND`HILLTOP`TILE Gorge=grass
+> &MAP`LEGEND`HILLTOP`HEIGHT Gorge=4
+> &MAP`LEGEND`ROAD`HEIGHT Gorge=4
+> @world/paint Gorge/0,0:6,6=hilltop
+> @world/paint Gorge/2,0:4,4=grass
+> @world/paint Gorge/3,0:3,4=water
+> @world/paint Gorge/0,2:6,2=road
+> think iter(0 1 2 3 4 5 6, worldcell(Gorge, ##, 2, 0, height)) - [worldcell(Gorge, 3, 1, 0, height)]
+```
+
+Output of the last line: 4 4 4 4 4 4 4 - 0
+
+- Over ground only 1 lower, the road has banks of earth
+- On a square map a bridge can be up to four places wide. A single road can also turn on a bridge, or meet another bridge of the same height
+- A road that changes height, or runs from corner to corner, stands on solid ground there, and so does the last place before a village
+
+### Waterfalls
+
+Where water comes to lower water, it falls down the cliff between them. There is nothing to set but the heights, for example with a type of its own for the upper part of the river:
+
+```sharp
+> @world/paint Gorge/3,5:3,6=highwater
+> &MAP`LEGEND`HIGHWATER`TILE Gorge=water
+> &MAP`LEGEND`HIGHWATER`HEIGHT Gorge=4
+```
+
+- Lava and other liquids fall in the same way, and so does the edge of an island in the sky where the water meets open air
+- Water over dry land keeps the cliff, so let the river go on at the foot of it
+- The higher the cliff, the higher the fall
+
 ### A hill with a road
 
 This makes a hill on the island of [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island), with a road that climbs it. `hilltop` is a type of the map's own, which the set draws as grass:
@@ -333,7 +376,7 @@ The Forge/MAP`TILE - Set.
 
 ### Buildings with roofs
 
-Some sets put roofs on the rooms indoors, so that streets and the insides of houses are on one map. `tiles-fantasy/oak-and-thatch` does. Give each room indoors an indoor terrain, and join the rooms with exits named for their directions:
+`tiles-fantasy/oak-and-thatch`, `tiles-modern/main-street`, `tiles-scifi/neon-row` and `tiles-adventure/tin-town` put roofs on the rooms indoors, so streets and the insides of houses are on one map. Give each room indoors an indoor terrain, and join the rooms with exits named for their directions:
 
 ```sharp
 > &MAP`TILES Bellhaven=tiles-fantasy/oak-and-thatch
@@ -350,7 +393,7 @@ The Taproom/MAP`LANDMARK - Set.
 
 - The indoor terrains are `inside`, `corridor`, `kitchen`, `bedroom`, `bath`, `cellar` and `prison`, and the other words for them.
 - Indoor rooms that exits join are one building. A street between two of them makes two buildings.
-- A landmark on any of the rooms can choose the roof: an inn has tiles, a smithy slate.
+- A landmark on any of the rooms can choose the roof. In `main-street` a `shop` has a level roof and a `home` a sloping one.
 - The front has a door where an exit leads out to the south.
 
 A player in one of the rooms sees the inside of that building and the roofs of the others. In the 2.5D and 3D views its walls stay up. In the portal, click a building to look inside. A building with its roof on shows only the entrance as a place, with the number of everyone in the building. Edit map shows every building open.
