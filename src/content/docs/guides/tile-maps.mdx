@@ -677,6 +677,34 @@ puts a landing, #107, over the foyer of a house at 0, 0 and joins the two. You s
 
 A level can have a name in `` MAP`LEVEL`<level> ``, such as `Cellar`, and [a tile set of its own](#a-tile-set-for-one-level).
 
+### A map inside a map
+
+A town on an island can have a [map of its own](/guides/world-map/#regions). On the island's map it is a picture with its name. A
+click on the picture opens the town's map. When a character walks into the town, the page changes to the town's map by itself.
+
+![On the left an island with a small house named Bellhaven and a castle named Hollow Keep beside a road. On the right the map of Bellhaven, a town of streets and houses.](../../../assets/guide/tile-maps-inside.webp)
+
+*Left: the player is on the road outside Bellhaven. Right: the player has walked into the town.*
+
+1. Open the town's map in the portal. Pick **Edit map**, open the **Map** tab, and set **Inside map** to the island. Pick **Review
+   and apply**, then **Apply**.
+2. Open the island's map and pick **Edit map**. The town waits below the map. Drag it to its place.
+3. Pick a **Landmark**, such as `castle`, or pick **Choose a picture**. Without either it is drawn as a town. Clear **Show a
+   picture** to leave only an outline.
+4. Pick **Review and apply**, then **Apply**.
+5. Open exits between a room on the island and a room of the town, so that characters can walk in and out.
+
+In the game, these commands do the same as steps 1 to 4:
+
+```sharp
+@chzone Hollow Keep=Orla Isle
+&MAP`COORDS`X Hollow Keep=17
+&MAP`COORDS`Y Hollow Keep=6
+&MAP`LANDMARK Hollow Keep=castle
+```
+
+`` MAP`TILE `` on the inner map names a picture of any installed set, or `none` for only an outline.
+
 ### Choose the picture of one room
 
 `` MAP`TILE `` on a room decides what it is drawn as, whatever its terrain and landmark are. It holds one of the set's grounds, or the
@@ -782,6 +810,7 @@ for each room. Its [help](/reference/sharpmush-help/mapimage-function/) shows ho
 | The map stays bright at night | The tile set has no `night` palette, the level is below 0, or the light is turned off | Check `+config world-map` and `` MAP`EFFECT`WORLD-MAP ``, and compare `think timeofday(room(%#))` with the hours of sunrise and sunset |
 | A building keeps its roof on | The set for its rooms is not installed, or the player is not in the building and has not clicked it | Install the package the README of the set names |
 | Rooms indoors have no roof over them | The set draws no buildings, or the terrain of the rooms is not an indoor one | Choose `tiles-fantasy/oak-and-thatch`, and set the terrain to `inside` |
+| A map inside another is only an outline | It is larger than one place, the set with its picture is not installed, or the outer map draws indoor rooms | Choose a landmark or another picture in **Edit map** |
 | An item does not show | Its package was removed | Install the package again, or give the item another picture |
 | `mapimage()` returns `#-1 NO TILE SET` | The map has no tile set, or its package was removed | Choose a set as in step 3 |
 | Nothing moves, and no rain falls | The player has **Reduce motion** on | Nothing: the first frame stands still for them |
