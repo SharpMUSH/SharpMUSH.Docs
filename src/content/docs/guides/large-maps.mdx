@@ -456,13 +456,15 @@ with `=pointy-hex`, and **Make this a graph world map, its places joined by name
 |---|---|
 | **Selection** | The place you click: its name, sides, room, and whether players see it |
 | **Items** | Putting pictures on single places |
-| **Land** | Painting terrain, and making land with a form |
+| **Land** | Painting terrain, heights, pictures and decoration, and making land with a form |
 | **Explored** | What each character has seen, when the map shows only [explored land](/guides/map-sight/#showing-only-explored-land) |
 | **Map** | Settings of the whole map: its name, tile set, effects, legend and sight |
 
 - To paint, open **Land** and give a terrain type, or select **Choose terrain by its picture**. Then paint on the map: drag with
   **Brush**, drag a rectangle with **Box**, or click with **Fill** to paint a place and all the same terrain joined to it. **Erase**
   takes terrain away. **Paint by coordinates** paints from one corner to another by their numbers.
+- **Height**, **Pictures** and **Decoration** under **Paint** change those and leave the terrain as it is: see
+  [Paint heights, pictures and decoration](/guides/tile-maps/#paint-heights-pictures-and-decoration).
 - Under **Selection**, the chosen place takes a name, a side (on a hex map one of its six, or up or down) set open, wall, one way or locked with the reason a
   refused player is told, **Hide from players** or **Show to players**, and a room you control
   placed on it by its dbref. A locked side keeps its key; give it one in the game with
@@ -491,7 +493,7 @@ flat-topped hex to flat-topped hex, and so on.
 
 ![A farm of twelve places with a wall around it. To the right of it the map shows where a copy, turned a quarter to the right, will go, with its walls.](../../../assets/guide/large-maps-paste.webp)
 
-The copy replaces the places under it. It brings their terrain, names, items, walls, doors and windows, with the reason a
+The copy replaces the places under it. It brings their terrain, heights, decoration, names, items, walls, doors and windows, with the reason a
 refused player is told. Along the outer edge of the copy, a wall or door that is already on the map stays if the copy has none
 there.
 
@@ -614,13 +616,22 @@ Painted 10 places.
 `g:grass` gives the type grass the letter `g`. `3g2w` is a row of three places of grass and two of water, and `/` starts
 the next row. See `help worldrows()` and `help @world paint rows`.
 
+Name a detail last to copy `height`, `tile`, `ground` or `decor` in the same way. `-` stands for a place without the setting:
+
+```
+> think worldrows(Wilds, 0, 4, 0, 5, 2, height)
+a:2|3a2-/3a2-
+> @world/paint/height/rows Steppe/20,4=[worldrows(Wilds, 0, 4, 0, 5, 2, height)]
+Set the height of 10 places.
+```
+
 ## Reading a map in softcode
 
 | Function | Gives |
 |---|---|
 | `worldmap(<map>[, <field>])` | the map's space (`square`, `hex`, `pointy-hex` or `graph`), its sides, the directions `worldway()` takes there (on a graph map, its ways and their names), its levels and its painted box |
 | `worldcell(<map>, <x>, <y>[, <z>[, <field>]])` | a place's terrain, label, name, data, room, its ways on a graph map, and more |
-| `worldrows(<map>, <x>, <y>, <z>, <width>, <height>)` | the terrain of a rectangle of places, as text that `@world/paint/rows` takes |
+| `worldrows(<map>, <x>, <y>, <z>, <width>, <height>[, <detail>])` | the terrain of a rectangle of places, or their `height`, `tile`, `ground` or `decor`, as text that `@world/paint/rows` takes |
 | `worldway(<map>, <x>, <y>, <z>, <direction>[, <field>[, <mover>]])` | where a way out of a place leads, and whether it is open, for a mover if one is named; on a graph map, the way is named instead of a direction |
 | `worlddraw(<map>, <x>, <y>[, <z>[, <radius>[, <mark>]]])` | the places around one, drawn as text, as `+map` does |
 | `worldroom(<map>, <x>, <y>[, <z>])` | the room on a place, lending one if it has none |
