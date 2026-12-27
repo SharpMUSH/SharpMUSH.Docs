@@ -17,10 +17,15 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "standard", "heading": "Standard types", "lookup": "world standard types", "aliases": ["room types", "terrain types"]},
     {"id": "standard-landmarks", "heading": "Standard landmarks", "lookup": "world standard landmarks", "aliases": ["landmark types"]},
     {"id": "bridges", "heading": "Bridges, roads and rivers", "lookup": "world tile bridges", "aliases": ["world bridges", "world tile roads", "world tile rivers"]},
+    {"id": "walls", "heading": "Town walls", "lookup": "world tile walls", "aliases": ["world walls", "town walls", "city walls"]},
+    {"id": "gatehouse", "heading": "Walled towns", "lookup": "world tile gatehouse", "aliases": ["gatehouse", "world gates"]},
     {"id": "high-ground", "heading": "High ground", "lookup": "world tile heights", "aliases": ["world cliffs", "world hills"]},
     {"id": "high-ground-roads", "heading": "Roads on hills", "lookup": "world tile heights roads", "aliases": ["world slopes", "world ramps"]},
     {"id": "high-ground-example", "heading": "A hill with a road", "lookup": "world tile heights example"},
     {"id": "rooms", "heading": "Maps of rooms", "lookup": "world tiles rooms", "aliases": ["map`tile", "town pictures"]},
+    {"id": "buildings", "heading": "Buildings with roofs", "lookup": "world tile buildings", "aliases": ["world roofs"]},
+    {"id": "scale", "heading": "Scale", "lookup": "world tile scale", "aliases": ["world scale", "map scale"]},
+    {"id": "inner", "heading": "A map inside a map", "lookup": "world tile inner maps", "aliases": ["world inner maps", "linked maps", "world map links"]},
     {"id": "streets", "heading": "Streets and paths", "lookup": "world tiles streets", "aliases": ["world tile streets", "alley", "avenue"]},
     {"id": "bends", "heading": "Bends in streets and paths", "lookup": "world tiles bends", "aliases": ["map`streets", "bending streets"]},
     {"id": "sizes", "heading": "Distance and size of rooms", "lookup": "world tiles sizes", "aliases": ["map`spacing", "room sizes"]},
@@ -31,6 +36,7 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "levels", "heading": "A tile set for one level", "lookup": "world tiles levels", "aliases": ["level tile set"]},
     {"id": "items", "heading": "Items", "lookup": "world tile items", "aliases": ["world items", "world landmarks"]},
     {"id": "own-pictures", "heading": "Your own pictures", "lookup": "world own pictures", "aliases": ["map`pictures"]},
+    {"id": "picture-shapes", "heading": "Shapes of your own pictures", "lookup": "world picture shapes"},
     {"id": "palettes", "heading": "Palettes", "lookup": "world palettes", "aliases": ["map`palette"]},
     {"id": "own-palettes", "heading": "Your own palettes", "lookup": "world own palettes"},
     {"id": "colours", "heading": "Single colours", "lookup": "world palette colours"},
@@ -52,9 +58,7 @@ description: "SharpMUSH documentation for World Tiles"
 -->
 ## World Tiles
 
-A tile set draws a map as pictures on the portal's World map: land, water, roads and towns. It draws painted square and hex maps, and maps of rooms.
-
-Sets for many genres come with the World map, and other packages bring more. Name one on the map in `` MAP`TILES ``, as `<package>/<set>`. A painted map without one takes that of the map it is in; `none` draws it plain. In the portal, choose a set in Edit map, on the Map tab.
+A tile set draws the World map as pictures, for a painted map or one of rooms. Choose one in the portal, in Edit map on the Map tab, or name it on the map. A painted map without one takes that of the map it is in; `none` draws it plain.
 
 ```sharp
 > &MAP`TILES Wilds=tiles-fantasy/overworld
@@ -62,29 +66,34 @@ Sets for many genres come with the World map, and other packages bring more. Nam
 
 Output: ``Wilds/MAP`TILES - Set.``
 
-- [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map), [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set): the sets and their kinds
-- [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island), [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers): an island, and roads
-- [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types), [world standard types](/reference/sharpmush-help/world-tiles/#standard-types): terrain
-- [world standard landmarks](/reference/sharpmush-help/world-tiles/#standard-landmarks), [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town): buildings
-- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tiles streets](/reference/sharpmush-help/world-tiles/#streets-and-paths), [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings): towns
-- [world tiles bends](/reference/sharpmush-help/world-tiles/#bends-in-streets-and-paths), [world tiles sizes](/reference/sharpmush-help/world-tiles/#distance-and-size-of-rooms): shape and distance
-- [world tiles stairs](/reference/sharpmush-help/world-tiles/#stairs), [world tiles floors](/reference/sharpmush-help/world-tiles/#floors): stairs and floors
-- [world tile items](/reference/sharpmush-help/world-tiles/#items), [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures): a castle, a wreck
+- [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map), [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island): the sets, and an island
+- [world tile heights](/reference/sharpmush-help/world-tiles/#high-ground), [world tile scale](/reference/sharpmush-help/world-tiles/#scale): hills, and how close up
+- [world tile heights example](/reference/sharpmush-help/world-tiles/#a-hill-with-a-road), [world tile heights roads](/reference/sharpmush-help/world-tiles/#roads-on-hills): a hill, its road
+- [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers), [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types): roads, and terrain
+- [world standard types](/reference/sharpmush-help/world-tiles/#standard-types), [world standard landmarks](/reference/sharpmush-help/world-tiles/#standard-landmarks): types to use
+- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tile buildings](/reference/sharpmush-help/world-tiles/#buildings-with-roofs): rooms, and houses
+- [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings), [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town): towns
+- [world tile inner maps](/reference/sharpmush-help/world-tiles/#a-map-inside-a-map), [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set): maps in maps, sets
+- [world tiles streets](/reference/sharpmush-help/world-tiles/#streets-and-paths), [world tiles bends](/reference/sharpmush-help/world-tiles/#bends-in-streets-and-paths), [world tiles sizes](/reference/sharpmush-help/world-tiles/#distance-and-size-of-rooms): streets
+- [world tiles stairs](/reference/sharpmush-help/world-tiles/#stairs), [world tiles floors](/reference/sharpmush-help/world-tiles/#floors), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level): floors
+- [world tile walls](/reference/sharpmush-help/world-tiles/#town-walls), [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns), [world tile items](/reference/sharpmush-help/world-tiles/#items): walls, a castle
+- [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures), [world picture shapes](/reference/sharpmush-help/world-tiles/#shapes-of-your-own-pictures): your own
 - [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world light](/reference/sharpmush-help/world-tiles/#light): colours
-- [world tile effects](/reference/sharpmush-help/world-tiles/#effects), [world tile night](/reference/sharpmush-help/world-tiles/#night), [world tile time](/reference/sharpmush-help/world-tiles/#light-by-the-time-of-day): light
+- [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d), [world tile effects](/reference/sharpmush-help/world-tiles/#effects), [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness): views
 - [world fog](/reference/sharpmush-help/world-tiles/#fog), [world weather](/reference/sharpmush-help/world-tiles/#weather), [world sky](/reference/sharpmush-help/world-tiles/#birds-bats-and-snow): the air
-- [world tile heights](/reference/sharpmush-help/world-tiles/#high-ground), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level), [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d): more
+- [world tile night](/reference/sharpmush-help/world-tiles/#night), [world tile time](/reference/sharpmush-help/world-tiles/#light-by-the-time-of-day), [world tile edge](/reference/sharpmush-help/world-tiles/#past-the-edge): night, edges
+- [world tile effects softcode](/reference/sharpmush-help/world-tiles/#effects-from-softcode), [world tile effects packages](/reference/sharpmush-help/world-tiles/#effects-from-packages)
 
 ### Sets that come with the map
 
-- `tiles-fantasy`: `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`
-- `tiles-modern`: `city`, `manor-house`, `skyline`
+- `tiles-fantasy`: `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms`
+- `tiles-modern`: `long-highway`, `city`, `manor-house`, `skyline`
 - `tiles-scifi`: `star-map`, `station`, `frontier`, `neon-city`, `cloud-colony`
 - `tiles-horror`: `gothic`, `storm-sky`
 - `tiles-historical`: `middle-sea`, `steamworks`, `front-line`, `air-age`
 - `tiles-adventure`: `lost-jungle`, `wasteland`, `sky-isles`
 
-The last set of each package is for a map in the sky. In those sets `sky` is open air and `cloud` is a bank of cloud. Any land you paint over them hangs in the air, and a `road` across the air is a bridge.
+`skylands`, `skyline`, `cloud-colony`, `storm-sky`, `air-age` and `sky-isles` are for a map in the sky. In those sets `sky` is open air and `cloud` is a bank of cloud. Any land you paint over them hangs in the air, and a `road` across the air is a bridge.
 
 The Map tab lists the sets that suit the game's `GENRE` and `SUBGENRE` first. Both are MSSP settings.
 
@@ -183,6 +192,51 @@ Set the data of 12,8,0.
 
 A ground that the set does not draw changes nothing.
 
+### Town walls
+
+Places painted `wall` join into one wall, with a tower at each corner and end. Where a road crosses the wall, there is a gate. This is a walled village with a road through it:
+
+```sharp
+> @world/paint Isle/7,3:17,7=wall
+> @world/paint Isle/8,4:16,6=village
+> @world/paint Isle/12,2:12,12=road
+> @world/paint Isle/7,5=wall-tower
+```
+
+Output:
+```
+Painted 55 places as wall.
+Painted 27 places as village.
+Painted 11 places as road.
+Painted 1 place as wall-tower.
+```
+
+- `wall`: a part of the wall
+- `wall-tower`: a tower in the wall
+- `gatehouse`: a gate, also where no road goes through
+
+A gate is at most two places wide. A wider road leaves a gap in the wall. A road beside a wall has no gate.
+
+All the sets for land and towns in [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map) draw such walls, except `long-highway`, `skyline` and `oak-and-thatch`. A wall is a picture and stops nobody. To close the way between two places, see [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways).
+
+On a map of rooms, see [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns).
+
+### Walled towns
+
+On a map of rooms, set `` ENVIRONMENT `` to `gatehouse` on the room at the edge of the town:
+
+```sharp
+> &ENVIRONMENT East Gate=gatehouse
+```
+
+Output: `East Gate/ENVIRONMENT - Set.`
+
+The town then has a wall around it, with a gate at that room and wherever another street leaves the town. Several rooms may be gates. Without one, a town has no wall.
+
+In the portal, select the room in Edit map and choose `gatehouse` under Landmark.
+
+The sets in [world tile walls](/reference/sharpmush-help/world-tiles/#town-walls) draw this. In `cavern`, `dungeon`, `station` and `manor-house`, `wall` is the wall between rooms.
+
 ### High ground
 
 Where two places have different heights, the tile set draws a cliff between them, and high ground throws a shadow to its right. The larger the difference, the taller the cliff. A map whose places are all of one height is drawn with no cliffs.
@@ -235,6 +289,7 @@ On a compass or coordinates map with a `` MAP`TILES `` of its own, the tile set 
 - A room is drawn as its terrain with its landmark on it: see [world standard types](/reference/sharpmush-help/world-tiles/#standard-types). A building stands beside the street, on the town's paving unless the room names a terrain. A landmark in `` ENVIRONMENT `` is drawn too, on the ground the set has for it.
 - A room with neither, or with words that are not standard ones and that the set does not list, is a plain street corner or an empty room.
 - The set fills the rest with houses, gardens, trees and lamps, or with rock and walls.
+- A town with a gate has a wall around it: see [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns).
 
 `` MAP`TILE `` on a room chooses what it is drawn as. It holds one of the set's grounds, or the name of a picture of any set, as in [world tile items](/reference/sharpmush-help/world-tiles/#items). In the portal, select the room in Edit map and choose under Picture on the map.
 
@@ -252,6 +307,73 @@ The Forge/MAP`TILE - Set.
 ```
 
 `` MAP`SEED `` on the map gives other houses and trees along the same streets.
+
+### Buildings with roofs
+
+Some sets put roofs on the rooms indoors, so that streets and the insides of houses are on one map. `tiles-fantasy/oak-and-thatch` does. Give each room indoors an indoor terrain, and join the rooms with exits named for their directions:
+
+```sharp
+> &MAP`TILES Bellhaven=tiles-fantasy/oak-and-thatch
+> &ENVIRONMENT here=inside
+> &MAP`LANDMARK here=inn
+```
+
+Output:
+```
+Bellhaven/MAP`TILES - Set.
+The Taproom/ENVIRONMENT - Set.
+The Taproom/MAP`LANDMARK - Set.
+```
+
+- The indoor terrains are `inside`, `corridor`, `kitchen`, `bedroom`, `bath`, `cellar` and `prison`, and the other words for them.
+- Indoor rooms that exits join are one building. A street between two of them makes two buildings.
+- A landmark on any of the rooms can choose the roof: an inn has tiles, a smithy slate.
+- The front has a door where an exit leads out to the south.
+
+A player in one of the rooms sees the inside of that building and the roofs of the others. In the 2.5D and 3D views its walls stay up. In the portal, click a building to look inside. A building with its roof on shows only the entrance as a place, with the number of everyone in the building. Edit map shows every building open.
+
+The inside is drawn with another set, which the outdoor set names. When that set is not installed, the roofs stay on.
+
+### Scale
+
+The scale of a set is how much ground one place covers. The Map tab shows it under the set's name, and its Scale buttons list the sets of one scale. The list of pictures can be narrowed by scale too.
+
+- `Galactic`: a star system in one place
+- `Planetary`: a country in one place
+- `Overworld`: a whole town or forest in one place
+- `District`: a building with its plot in one place
+- `Room`: a room, a stretch of street or a clearing in one place
+
+Streets, woods, houses and caves can all be drawn at Room scale. The scale only helps you choose a set: it changes nothing on the map.
+
+### A map inside a map
+
+A town on an island can have a map of its own. On the island's map it is a picture with its name, and a click on it in the portal opens the town's map. A character's own map changes too, when they walk from one to the other.
+
+In the portal, open the inner map, choose Edit map and its Map tab, and set Inside map. Then edit the outer map: the inner one waits below it. Drag it to its place, and choose its landmark or picture.
+
+In the game, zone the inner map to the outer one, and give it a place:
+
+```sharp
+> @chzone Bellhaven=Orla Isle
+> &MAP`COORDS`X Bellhaven=11
+> &MAP`COORDS`Y Bellhaven=6
+> &MAP`LANDMARK Bellhaven=castle
+```
+
+Output:
+```
+Zone changed.
+Bellhaven/MAP`COORDS`X - Set.
+Bellhaven/MAP`COORDS`Y - Set.
+Bellhaven/MAP`LANDMARK - Set.
+```
+
+- `` MAP`LANDMARK `` chooses what the map looks like from outside. Without one it is a town.
+- `` MAP`TILE `` names a picture of any set instead, such as `tiles-fantasy/overworld/statue`. `none` leaves only an outline.
+- One larger than a place is an outline until you choose. On indoor maps, all are.
+
+To let characters walk in, open exits between a room of the outer map and a room of the inner one.
 
 ### Streets and paths
 
@@ -420,7 +542,7 @@ A map inside another map takes the set in the other map's `` MAP`TILES ``, never
 
 An item is one picture on one place, from any installed tile set: a castle, a crashed ship, a portal. In the portal, Edit map has an Items tab: choose a picture from any set, click the map to place it, then name, size, move or remove it.
 
-Every picture has a category, such as Plants, Buildings or Vehicles, and tags such as `ruined` or `snow`. The portal's list of pictures can be narrowed by category, tags, tile set and words. The game itself adds the tags `moving`, `lit` and `large`. The same list is used to choose terrain for painting, what a type of the legend or a room is drawn as, and the picture of your own marker.
+Every picture has a category, such as Plants, Buildings or Vehicles, and tags such as `ruined` or `snow`. The portal's list of pictures can be narrowed by category, tags, tile set, scale and words. The game itself adds the tags `moving`, `lit` and `large`. The same list is used to choose terrain for painting, what a type of the legend or a room is drawn as, and the picture of your own marker.
 
 It is kept in the place's data under `render`, see [@world data](/reference/sharpmush-help/world-command/#a-places-data). The place needs a terrain.
 
@@ -452,8 +574,7 @@ In the portal, upload one under Items. Each is a JSON object in `` MAP`PICTURES`
 - `category`: `ground`, `water`, `roads`, `plants`, `rocks`, `homes`, `buildings`, `monuments`, `furniture`, `vehicles`, `objects` or `space`
 - `tags`: a list of up to 12 words to find it by, each at most 24 letters, digits and hyphens
 - `frames`: 2 or 4 when the file has that many pictures under each other, shown in turn
-- `depth`: how many tiles deep it is in the 2.5D and 3D views, 0 to 3. At 0, the default, it is flat; otherwise it has a front wall and a flat roof
-- `depth_picture`: a grey copy of the picture in the media library, for a shape other than a wall and a roof. Black is at the front, and white is `depth` tiles back, or 1 when `depth` is left out
+- `depth`, `depth_picture` or `roof`: its shape in the 2.5D and 3D views; see [world picture shapes](/reference/sharpmush-help/world-tiles/#shapes-of-your-own-pictures)
 - `float`: how many tiles above the ground it is, 0 to 4
 
 ```sharp
@@ -468,6 +589,26 @@ Set the data of 6,4,0.
 ```
 
 Use a PNG, GIF or WebP with a see-through background. A map can have 100.
+
+### Shapes of your own pictures
+
+The 2.5D and 3D views can make a solid thing of a flat picture. In the portal, choose its shape when you upload it. In the JSON object, write one of:
+
+- nothing: a flat picture that always faces the viewer, for trees, people and signs
+- `depth`: a block with a front wall and a flat roof, this many tiles deep, up to 3
+- `roof`: a house whose front wall is this many tiles high, up to 6. The rest of the picture is a roof that slopes up to a ridge. A house has no `float`
+- `depth_picture`: any other shape, from a grey copy of the picture in the media library. Black is at the front, and white is `depth` tiles back, or 1 when `depth` is left out
+
+```sharp
+> &MAP`PICTURES`COTTAGE Isle={"picture":"/api/wiki-assets/<id>/cottage.png","tiles":1.5,"roof":1}
+```
+
+Output:
+```
+Isle/MAP`PICTURES`COTTAGE - Set.
+```
+
+The flat map and `mapimage()` show the picture as it is.
 
 ### Palettes
 
@@ -786,10 +927,12 @@ The World map's 3D view draws the same tile pictures. High ground is raised, wit
 - Tile pictures: turns the pictures on and off.
 - 2.5D: looks from the south at a fixed slant, as console role-playing games do. Dragging moves the map, and higher levels are hidden.
 
+In a tile set with solid buildings, turn the 3D map and you see their sides and backs. In the other sets, buildings turn with you, as trees, people and signs always do.
+
 There is nothing to set on the map. The buttons are each viewer's own.
 
 ### Kinds of tile set
 
 A pixel set has small tiles and few colours, with hard edges. A smooth set has full-colour painted pictures, and its grounds blend into each other. Both draw square and hex maps, and are chosen the same way. A tile is 16 to 128 pixels wide, as the set says; larger ones are for maps seen close up. The portal loads smaller pictures when the map is zoomed out.
 
-A set is a package of `kind: tile_map`: PNG or WebP pictures, and a `package.yaml` that says which terrain types each one draws, and the category and tags of each. The package format reference in the SharpMUSH docs lists every key.
+A set is a package of `kind: tile_map`: PNG or WebP pictures, and a `package.yaml` that says the scale of the set, which terrain types each one draws, and the category and tags of each. The package format reference in the SharpMUSH docs lists every key.
