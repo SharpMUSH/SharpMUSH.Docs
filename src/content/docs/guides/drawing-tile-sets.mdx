@@ -146,7 +146,8 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
 - `shadow: cast` draws a shadow in the shape of the picture. It starts where the picture touches the ground and falls to the
   right and behind.
 - `depth: 0.6` makes the cottage 0.6 tiles deep in the 2.5D and 3D views. The top of the picture, 0.6 tiles high, is drawn as
-  the roof. The rest is the front wall. Leave `depth` out for trees and rocks: they stay flat pictures.
+  the roof. The rest is the front wall. Leave `depth` out for trees and rocks: they stay flat pictures. See
+  [Flat pictures and solid buildings](#flat-pictures-and-solid-buildings).
 - `roof: 1.5` in place of `depth` gives a house a sloping roof. The front wall is 1.5 tiles high. The rest of the picture is the
   roof, with its ridge along the middle, and anything above the roof is a chimney.
 - `float: 1.25` draws a picture 1.25 tiles above the ground, measured to its lowest pixel. Use it for a balloon or a floating
@@ -158,6 +159,30 @@ Trees, houses and mountains are **cover**. They stand on a ground and may be lar
 
 Draw each object so that it touches the ground at the middle of the picture's bottom edge. Leave the rest of the picture
 transparent.
+
+### Flat pictures and solid buildings
+
+You only draw flat pictures. In the 2.5D and 3D views, SharpMUSH makes solid buildings from them when you say what shape they
+have:
+
+| Write | What it becomes | Good for |
+| --- | --- | --- |
+| nothing | a flat picture that always faces the viewer | trees, people, signs, lamps, furniture |
+| `depth: 1.25` | a block, 1.25 tiles deep, with a flat roof | shops, offices, towers |
+| `roof: 1.5` | a house with a front wall 1.5 tiles high and a roof that slopes up to a ridge | cottages, barns |
+| `depth: tiles/castle-depth.png` | the shape in a second picture | castles, buildings with several roofs |
+
+The sides and the back of a solid building repeat the walls and windows of the front. The flat map, Edit map and `mapimage()`
+show your picture as you drew it.
+
+A picture with a depth is drawn in layers that turn with the viewer, and not as a solid building, when:
+
+- it has `soft`, as mountains do, or `float`
+- the building is drawn at an angle, so that you see two of its walls
+- you write `solid: false`
+
+`solid: false` can stand on one picture, or beside `id` and `name` for every picture in the set. With it on the set, `solid: true`
+on a picture makes that one solid. `solid` is part of package format 1.34.
 
 ### Buildings with more than one roof
 
@@ -174,8 +199,8 @@ front of the building it is, in pixels. Black (0) is the front. A grey of 30 is 
 - Paint an upright wall in one grey from top to bottom.
 - Paint a flat roof one step lighter with each row up.
 
-The 2.5D and 3D views use the greys to put each part of the castle at its own distance. They also draw the side walls, which
-the picture doesn't show, down to the ground.
+The 2.5D and 3D views use the greys to put each part of the castle at its own distance. They also draw the side walls and the back,
+which the picture doesn't show, down to the ground. For the best result, draw the building straight from the front.
 
 ### Floating islands
 
