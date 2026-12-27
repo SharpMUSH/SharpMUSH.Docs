@@ -628,7 +628,7 @@ Choose the set, give each room of the building an indoor terrain, and join the r
 &MAP`LANDMARK Inn kitchen=kitchen
 ```
 
-In the portal, pick **Edit map**, select the room, and set **Terrain** to `inside`. The **Landmark** furnishes the room. Edit map
+In the portal, pick **Edit map**, select the room, and set **Terrain** to `inside`. The **Landmark** gives the room its floor and furniture. Edit map
 shows every building open.
 
 - Indoor rooms that exits join are one building. With a street between them, they are two.
@@ -654,6 +654,9 @@ In the portal, pick **Edit map**, select the room, pick `gatehouse` under **Land
 The town now has a wall around it. The road goes through the wall at that room, and every other street that leaves the town has
 a gate too. Where the rooms at the edge of the town go up or down in steps, the wall runs diagonally past them. Rooms of water at
 the edge are outside it, and the wall is open there.
+
+A gatehouse between other rooms of the town, such as one at a corner, is inside the wall. When no exit leads from it out of the
+town, a short street does.
 
 ![A town of rooms with a wall around it. A road leaves through the gate on the east side.](../../../assets/guide/tile-maps-town-wall.webp)
 
