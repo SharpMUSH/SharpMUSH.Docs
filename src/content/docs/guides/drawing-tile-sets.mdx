@@ -162,8 +162,8 @@ transparent.
 
 ### Flat pictures and solid buildings
 
-You only draw flat pictures. In the 2.5D and 3D views, SharpMUSH makes solid buildings from them when you say what shape they
-have:
+You only draw flat pictures. In the 2.5D and 3D views, SharpMUSH can make solid buildings from them. Turn it on with
+`solid: true`, beside `id` and `name` for every picture in the set, or on one picture. Then say what shape each building has:
 
 | Write | What it becomes | Good for |
 | --- | --- | --- |
@@ -179,10 +179,10 @@ A picture with a depth is drawn in layers that turn with the viewer, and not as 
 
 - it has `soft`, as mountains do, or `float`
 - the building is drawn at an angle, so that you see two of its walls
-- you write `solid: false`
+- `solid` is not `true` for it
 
-`solid: false` can stand on one picture, or beside `id` and `name` for every picture in the set. With it on the set, `solid: true`
-on a picture makes that one solid. `solid` is part of package format 1.34.
+With `solid: true` on the set, `solid: false` on a picture keeps that one facing the viewer. A house with `roof` is always solid.
+`solid` is part of package format 1.34.
 
 ### Buildings with more than one roof
 
