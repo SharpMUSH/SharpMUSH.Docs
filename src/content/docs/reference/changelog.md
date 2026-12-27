@@ -81,6 +81,9 @@ Two version numbers matter:
   different ways. Trees of one kind stand together, bushes grow in thickets, flowers in beds and mushrooms in clusters and rings.
   Most outdoor sets draw two more terrain types, `flowers` and `bushes`. A tile set of your own can do the same with
   `kinds:`, `clump:` and `scatter:`, and a pixel set can have 127 colours instead of 120 (package format 1.34).
+- The furniture of a tile set can stand along the back wall of a room (`stands: wall`) or away from the walls and
+  from each other (`stands: apart`), so that rooms keep open floor for people (package format 1.34).
+- On tile maps a road goes straight through a gate, or any other picture it leads to from both sides, with no gap in the middle.
 - Tile maps draw water under bridges, roads several places wide, and rivers that turn at a corner. Edit map has **Ground
   under it** for a place with a road, a bridge or a picture; it is the `ground` of the place's `render` data. A tile set
   can say which grounds meet without an edge between them (`joins:`), which edge a ground has towards another (`edges:`),
@@ -108,6 +111,11 @@ Two version numbers matter:
   the portal and in the world functions. Places are marked as seen as characters walk. `@world/reveal`, `@world/forget` and
   `@world/share` change the marks, for characters or for everyone, and `worldexplored()` tells what a character has seen. Edit
   map has all of this too. See `help world explored`.
+- Maps with a tile set show how high the ground is. Where two places have different heights, the set draws a cliff between
+  them and a shadow beside it, and the 3D view raises the ground with everything that stands on it. Roads slope from one
+  height to the next, with a gap in the cliff, on square and hex maps. A place can have a height of its own, for a road on
+  a hill or a single rock: set Ground height under Selection in Edit map, or `height` in the `render` data of the place.
+  Copy and paste in Edit map keep it. It also counts for what people can see. See `help world tile heights`.
 - Line of sight on World maps. Terrain types can block the view and have a ground height, and walls block the view by
   default. `@world/sight` makes a window or a curtain on one side of a place. Each reality can have its own settings.
   `worldsight()` lists the places that can be seen from a place, and `worldline()` checks whether one place can be seen from
@@ -131,6 +139,13 @@ Two version numbers matter:
   villages and roads, or with a cave. You set how much there is of each and see the result on the map before you apply
   it. Another seed gives different land. New land connects to the land around the area, and named places, items and
   permanent rooms are kept. After you apply it, you can undo it. The map stores the settings in ``MAP`SEED`LAND``.
+- Edit map makes towns and buildings on compass and coordinates maps. The **Make** tab digs the rooms of a town, with
+  streets, shops, homes and special buildings, or the rooms inside one building, with up to 8 floors and a cellar. You draw
+  the area on the map, and the new rooms are joined to the rooms beside it. You see the rooms before you apply them, and
+  another seed gives a different town. There are 15 kinds of town, from a farming village to a neon district and a space
+  colony, and 22 kinds of building, among them a hospital, a factory and a starship. Any landmark can be a special building,
+  and each one looks for a place that suits it: a harbour by water, a hospital away from the factory. See
+  `help world towns` and `help world town kinds`.
 - On a wide screen, the controls of Edit map are beside the map, so the map stays in view while you use them.
 - `@world/paint/rows` paints many places with different terrain types in one step, and `worldrows()` returns the terrain
   of a rectangle of places in the same form. See `help @world paint rows` and `help worldrows()`.
@@ -154,7 +169,9 @@ Two version numbers matter:
   Painted Land, Blossom Valley, Gothic Moor, Middle Sea, Far Shores and Steamworks each have pictures of their own for
   an inn, a shop, a smithy, a temple, a library, a hall, a castle, barracks, a tower, a stable and a prison.
   Wasteland, Lost Jungle, Frontier, Front Line, City and Neon City have most of these buildings too, each in its own style.
-  A high-rise never stands right in front of the building of a room.
+  So do Storm Sky, Sky Isles, Skylands, Air Age, Cloud Colony and Skyline, and Overworld has all eleven.
+  A high-rise never stands in front of the building of a room.
+  A room's tall tower, such as Overworld's lighthouse, stands between two streets too.
   The plain houses of a town stand a little off the straight line, each its own way.
   Manor House draws a door for each exit, windows to the garden, and garden paths that lead to the doors, level with its hallways.
   Its rooms have each piece of furniture once, clear of the middle of the room and the ways out. Other sets of
@@ -166,6 +183,20 @@ Two version numbers matter:
   Behind a slanted map of a cave, a dungeon or space it is dark. A tile set names that colour with `beyond:`.
   `mapimage()` draws these maps for softcode. While a builder's planned changes move rooms or change exits, the pictures
   are hidden until the changes are applied. See `help world tiles rooms`.
+- Tile sets draw stairs and floors on maps of rooms. A room with an exit to another level has a picture of stairs up or down,
+  with a button on the World map and the Map card that shows the other level and selects the room there. An upper floor is
+  transparent where it has no rooms: the flat map, the Map card and `mapimage()` show the floor under it there, and the 3D
+  view shows the levels below. Painted levels above 0 are transparent where nothing is painted. Rooms under the ground
+  floor are in solid rock or wall. All the sets that come with the World map have stairs except Star Map, where the
+  button is in the corner of the room. A tile set names the pictures with `stairs_up` and `stairs_down` under
+  `rooms:` (package format 1.34). See `help world tiles stairs`.
+- Streets and paths of different widths on compass and coordinates maps drawn with a tile set: an exit's `ENVIRONMENT`
+  makes it an `alley`, an `avenue` or another way the set draws. ``MAP`SPACING`` on a map puts its rooms 4, 6 or 8 tiles
+  apart, and a room indoors can be smaller than its place, with ``MAP`SIZE`W`` and ``MAP`SIZE`H`` down to 0.25. With 6 or 8 tiles
+  between rooms, streets and paths can bend: ``MAP`STREETS`` is `bending` or `straight`, on the map or on the rooms of one part
+  of it. Edit map and the map's settings have choices for all of these. Houses have their front to the street they stand on, in the bundled sets that draw
+  houses; a tile set names its pictures for this with `facing:` under `rooms:` (package format 1.34). See
+  `help world tiles streets`, `help world tiles bends` and `help world tiles sizes`.
 - Each level of a map can have its own tile set, on painted maps and on maps of rooms: houses and streets above, a cave
   below. In Edit map, choose the level under Tile set for. It is stored in ``MAP`LEVEL`<level>`TILES`` on the map. See
   `help world tiles levels`.
@@ -196,10 +227,16 @@ Two version numbers matter:
 - A room on a World map has a terrain, such as `forest`, `snow` or `city`, and may have a landmark on it, such as `inn`,
   `smithy` or `kitchen`. The terrain is the room's `ENVIRONMENT`, and the landmark is the new attribute ``MAP`LANDMARK``. Tile
   sets draw the landmark on the terrain, and the `gmcp-mudforge` package sends both to MudForge. Edit map has a list for each.
-- World maps have 42 standard words for terrains and landmarks: those the MUD client MudForge draws, and six more. A tile set
+- World maps have 78 standard words for terrains and landmarks: those the MUD client MudForge draws, and more for places it
+  has no word for, such as a hospital, an office, a spaceport and a scrapyard. A tile set
   without a picture for one uses the nearest it has, so a smithy stays a shop when the map's tile set changes. Edit map lists
   them first, then the words of the map's own tile set, and says what a word is drawn as when the set has no picture for it.
   See `help world standard types`.
+- Edit map can copy, cut and paste. On a painted map a copy has the places with their names, items and walls; on a map of joined
+  places, the places and the ways between them; on a map of rooms, new rooms with the same names, terrain, signs and exits.
+  While you paste, the map shows where the copy will go, and buttons or the keys R, H and V turn and flip it: exits named
+  for a direction, such as `North;n`, get the name of the direction they then lead in. A copy can be pasted on another map of
+  the same kind. Ctrl+C, Ctrl+X and Ctrl+V work too. Rooms copied do not bring their descriptions.
 
 ### Changed
 
@@ -246,6 +283,9 @@ Two version numbers matter:
 
 ### Fixed
 
+- Switching a World map from Flat to 3D right after opening it no longer shows "An unhandled error has occurred".
+- On World maps drawn with a tile set, a road several places wide that ends at the edge of the map lies on the land beside it.
+  It showed a strip of the set's first ground there, such as beach.
 - A MUD client's mapper, such as Mudlet's, can draw Room Zero. GMCP sent it as room 0, which a mapper refuses; the `gmcp`
   package now sends 2147483647, as a room and as the room an exit leads to.
 - The portal addresses the reader formally in German, Spanish, Romanian, Croatian, Hungarian, Chinese, Bulgarian, Russian
@@ -263,6 +303,9 @@ Two version numbers matter:
   instead of the real clock.
 - The tests of the terminal's highlight rules no longer fail now and then in CI: they give a rule more time than the
   10 ms the portal does, which a busy machine can use up before the rule has run.
+- A room that a World map has just given to a place is no longer destroyed by the cleanup of unused rooms, which runs
+  every minute and could still count it as unused. Nor is it given to a second place when `@world/sweep` is used while
+  that cleanup runs, or when `@world/room` places it to stay during one.
 
 ## [1.3.0] - 2026-12-22
 

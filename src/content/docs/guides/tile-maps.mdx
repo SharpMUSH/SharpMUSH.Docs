@@ -73,15 +73,16 @@ these standard types, so a map keeps its pictures when you change its set:
 | Terrain | Ground | `field`, `farmland`, `forest`, `jungle`, `swamp`, `hills`, `mountain`, `rock`, `beach`, `desert`, `wasteland`, `tundra`, `ice`, `lava`, `water`, `cave`, `underground`, `crystal`, `ruins`, `air` |
 | Terrain | Town | `city`, `town` |
 | Terrain | Indoors | `inside`, `corridor` |
-| Landmark | Town | `home`, `building`, `shop`, `inn`, `smithy`, `temple`, `library`, `hall`, `castle`, `barracks`, `tower`, `stable`, `harbour` |
-| Landmark | Indoors | `kitchen`, `bedroom`, `bath`, `cellar`, `prison` |
+| Landmark | Town | `home`, `building`, `shop`, `inn`, `smithy`, `temple`, `library`, `hall`, `castle`, `barracks`, `tower`, `stable`, `harbour`, `school`, `theatre`, `arena`, `graveyard`, `healer`, `mill`, `camp`, `outpost` |
+| Landmark | Modern | `hospital`, `police`, `fire-station`, `office`, `restaurant`, `nightclub`, `museum`, `factory`, `warehouse`, `garage`, `station`, `airport`, `spaceport`, `laboratory`, `greenhouse`, `bunker`, `scrapyard`, `antenna` |
+| Landmark | Indoors | `kitchen`, `bedroom`, `bath`, `cellar`, `prison`, `storage`, `armoury`, `dining`, `lounge`, `classroom`, `ward`, `stage`, `control`, `reactor`, `airlock` |
 
 - A set without a picture for a type uses the nearest it has. `smithy` is drawn as a shop, and `tundra` as rock. The lists in
   **Edit map** say so beside the type.
 - Other words for a type work too: `grass` is a field, `village` a town, and `tavern` an inn.
-- The client MudForge draws nearly all of these types on its own map. See [MudForge's Map](/guides/mudforge/).
+- The client MudForge draws many of these types on its own map, and shows the others as a building or a room. See [MudForge's Map](/guides/mudforge/).
 
-Most sets have more types of their own, such as `reactor` on the space station. Another set may not know those.
+Most sets have more types of their own, such as `lift` on the space station. Another set may not know those.
 Most outdoor sets also draw `flowers`, a meadow in bloom, and `bushes`.
 
 You don't need to paint every flower. In most outdoor sets, a `field` has flower beds, mushrooms, bushes and a few clumps of
@@ -149,6 +150,32 @@ Paint `wall` and the places join into one wall, with a tower at each corner. Whe
 - A gate is at most two places wide. A wider road leaves a gap in the wall.
 - The wall is a picture and stops nobody. [`@world/wall`](/reference/sharpmush-help/world-command/#world-wall) closes the way between
   places.
+
+### Hills
+
+Where two places have different heights, the set draws a cliff between them. The 2.5D and 3D views raise the high ground.
+Roads slope from one height to the next.
+
+![One map drawn flat and in 3D: roads from every side climb a hill with cliffs around it.](../../../assets/guide/tile-maps-hills.webp)
+
+This makes a hill in the east of the island, with a road that climbs it:
+
+```sharp
+@world/paint Isle/13,3:18,6=hilltop
+&MAP`LEGEND`HILLTOP`TILE Isle=grass
+&MAP`LEGEND`HILLTOP`HEIGHT Isle=2
+@world/paint Isle/11,4:15,4=road
+@world/data/merge Isle/14,4={"render":{"height":1}}
+@world/data/merge Isle/15,4={"render":{"height":2}}
+```
+
+- `` MAP`LEGEND`<type>`HEIGHT `` is the height of every place of a type, from -1000 to 1000. The default is 0. In the portal,
+  this is **Ground height** on the type, under **Legend** on the **Map** tab.
+- `height` in the `render` data of a place is the height of that place only. In the portal, click the place and fill in
+  **Ground height** under **Selection**.
+- A road is a type of its own. Give each place of the road on the hill the height of the hill, or the road is drawn as a trench.
+- Heights also decide [what people can see](/guides/map-sight/#high-ground). They do not stop anyone from walking.
+- Maps of rooms are drawn level.
 
 ## 4. Change the colours
 
@@ -522,7 +549,7 @@ An attribute can also change what each place is drawn as: another terrain, anoth
 ## 11. Draw rooms as a town
 
 A tile set can also draw a [compass or coordinates map](/guides/world-map/#how-a-map-is-drawn), whose places are rooms. All
-eighteen sets that come with the World map can. Name the set on the map itself, because such a map does not use the set of the map
+the sets that come with the World map can. Name the set on the map itself, because such a map does not use the set of the map
 it is in:
 
 ```sharp
@@ -536,7 +563,7 @@ In the portal, open the map, pick **Edit map**, open the **Map** tab, then **Til
 *The same six rooms with `tiles-fantasy/overworld` and with `tiles-modern/manor-house`. Each circle is a room.*
 
 - An exit named for the compass direction it leads in, such as `North;n`, is a street or a corridor when both rooms are on the same
-  level. Other exits between them are lines over the picture. A room with an exit up or down shows an arrow instead.
+  level. Other exits between them are lines over the picture. A room with an exit to another level has [stairs](#stairs-and-floors).
 - While you move rooms or change exits in **Edit map**, the pictures are hidden. They come back when you apply the changes.
 - A room whose landmark or terrain the set has a building for gets that building beside it. The README of each tile package
   lists the types of its sets, and every set has a picture for the [standard types](#types-every-set-can-draw).
@@ -571,6 +598,35 @@ a gate too.
 
 ![A town of rooms with a wall around it. A road leaves through the gate on the east side.](../../../assets/guide/tile-maps-town-wall.webp)
 
+### Stairs and floors
+
+A room with an exit to a room on another level has a picture of stairs, going up or down. The exit may have any name. This
+puts a landing, #107, over the foyer of a house at 0, 0 and joins the two. You stand in the foyer:
+
+```sharp
+&MAP`COORDS`X #107=0
+&MAP`COORDS`Y #107=0
+&MAP`COORDS`Z #107=1
+@open Up;u=#107,Down;d
+```
+
+![The four floors of a manor house: an attic and a first floor with the floors under them showing around their rooms, the ground floor in a flower garden, and a cellar in solid rock.](../../../assets/guide/tile-maps-floors.webp)
+
+*Thornfield Manor, drawn with `tiles-modern/manor-house`. The arrows are buttons.*
+
+- The button on the stairs shows the other floor and selects the room there. Your character stays where they are.
+- `star-map` has no picture of stairs. There the button is in the corner of the room, as it is in a room without space for
+  stairs.
+- The ground floor is level 0, or the lowest level when that is above 0. With a set for indoor rooms, a level under 0
+  that has an outdoor room, such as a garden, is the ground floor.
+- An upper floor is transparent where it has no rooms. The flat map, the Map card and `mapimage()` show the floor under it
+  there, and the 3D view shows every level below. On a painted map, a level above 0 is transparent where nothing is
+  painted.
+- With the sets for indoor rooms, `manor-house`, `station`, `cavern` and `dungeon`, rooms under the ground floor are in solid
+  rock or wall. The 3D view leaves the rock out.
+
+A level can have a name in `` MAP`LEVEL`<level> ``, such as `Cellar`, and [a tile set of its own](#a-tile-set-for-one-level).
+
 ### Choose the picture of one room
 
 `` MAP`TILE `` on a room decides what it is drawn as, whatever its terrain and landmark are. It holds one of the set's grounds, or the
@@ -583,6 +639,75 @@ name of a picture of any installed set:
 
 In the portal, pick **Edit map**, select the room, and pick **Choose a picture**. The grounds of the map's own set are first in the
 list.
+
+### Streets, alleys and avenues
+
+An exit is drawn as an ordinary street or path. Its `ENVIRONMENT` can make it another kind: `alley` is narrow, `avenue` is wide,
+and any other way the set draws works too, such as `river`:
+
+```sharp
+> &ENVIRONMENT North=alley
+North/ENVIRONMENT - Set.
+> &ENVIRONMENT East=avenue
+East/ENVIRONMENT - Set.
+```
+
+In the portal, pick **Edit map**, select a room, and choose under **Streets and paths**. The list for each exit has every kind the
+map's set draws. The exit back is drawn as the same street, so one of the two is enough. When the two exits name different kinds,
+the wider one is drawn.
+
+Houses stand along the streets with their front to them, in the sets that have pictures of a house from each side.
+
+### More space between rooms
+
+`` MAP`SPACING `` on the map puts its rooms 4, 6 or 8 tiles apart. Without it, they are 4 apart. With more distance there is land
+for gardens and trees between the rows of houses, and rooms indoors are larger. In the portal it is **Distance between rooms**, on
+the **Map** tab under **Tile set and colours**.
+
+```sharp
+> &MAP`SPACING Old Quarter=6
+Old Quarter/MAP`SPACING - Set.
+```
+
+### Streets that bend
+
+With rooms 6 or 8 tiles apart, streets and paths can bend. `` MAP`STREETS `` is `bending` or `straight`:
+
+- on the map, it is for all rooms
+- on a room, it comes before what the map has
+
+A street bends when the rooms at both of its ends have `bending`. That way the paths of a wood can bend while the streets of the
+town beside it stay straight:
+
+```sharp
+> &MAP`STREETS Clearing=bending
+Clearing/MAP`STREETS - Set.
+> &MAP`STREETS Old Oak=bending
+Old Oak/MAP`STREETS - Set.
+```
+
+In the portal, select one or more rooms in **Edit map** and choose **Shape of streets and paths**. The **Map** tab has the same
+choice for the whole map. Diagonal streets, such as one to the northeast, and corridors indoors are always straight.
+
+![The same town drawn twice. On the left all streets are straight. On the right they bend, and the houses stand along the bends.](../../../assets/guide/tile-maps-bends.webp)
+
+*The same rooms, 6 tiles apart, without and with `` MAP`STREETS `` as `bending`.*
+
+### Small rooms
+
+Indoors, a room can be smaller than its place on the map. `` MAP`SIZE`W `` and `` MAP`SIZE`H `` go down to 0.25, and the corridor
+to the room gets longer:
+
+```sharp
+> &MAP`SIZE`W Pantry=0.5
+Pantry/MAP`SIZE`W - Set.
+> &MAP`SIZE`H Pantry=0.5
+Pantry/MAP`SIZE`H - Set.
+```
+
+In the portal, select the room and open **Position and size**. Outdoors, a size below 1 changes nothing.
+
+### Another look for the same rooms
 
 The same rooms always give the same picture. A number in `` MAP`SEED `` on the map gives other houses and trees along the same
 streets:
@@ -603,6 +728,7 @@ for each room. Its [help](/reference/sharpmush-help/mapimage-function/) shows ho
 | The colours do not change | `` MAP`PALETTE `` gives a name neither the set nor the map has | Evaluate it as yourself with [`u()`](/reference/sharpmush-help/u-function/) and compare the names |
 | "cannot be read" in the map settings | A palette's JSON has a mistake, which is named there | Correct it, or delete it |
 | An effect does not show | It is on another level, or the tile set lacks its `sprite` | Check `levels`, and the pictures listed under **In the air** |
+| Streets do not bend | The rooms are 4 tiles apart, or only one end of the street has `bending` | Set `` MAP`SPACING `` to 6 or 8, and `` MAP`STREETS `` on both rooms |
 | The map stays bright at night | The tile set has no `night` palette, the level is below 0, or the light is turned off | Check `+config world-map` and `` MAP`EFFECT`WORLD-MAP ``, and compare `think timeofday(room(%#))` with the hours of sunrise and sunset |
 | An item does not show | Its package was removed | Install the package again, or give the item another picture |
 | `mapimage()` returns `#-1 NO TILE SET` | The map has no tile set, or its package was removed | Choose a set as in step 3 |
