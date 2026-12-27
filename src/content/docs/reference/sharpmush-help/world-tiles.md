@@ -18,6 +18,7 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "standard-landmarks", "heading": "Standard landmarks", "lookup": "world standard landmarks", "aliases": ["landmark types"]},
     {"id": "bridges", "heading": "Bridges, roads and rivers", "lookup": "world tile bridges", "aliases": ["world bridges", "world tile roads", "world tile rivers"]},
     {"id": "walls", "heading": "Town walls", "lookup": "world tile walls", "aliases": ["world walls", "town walls", "city walls"]},
+    {"id": "wall-shapes", "heading": "Shapes of town walls", "lookup": "world tile wall shapes", "aliases": ["diagonal walls", "water gate"]},
     {"id": "gatehouse", "heading": "Walled towns", "lookup": "world tile gatehouse", "aliases": ["gatehouse", "world gates"]},
     {"id": "high-ground", "heading": "High ground", "lookup": "world tile heights", "aliases": ["world cliffs", "world hills"]},
     {"id": "high-ground-roads", "heading": "Roads on hills", "lookup": "world tile heights roads", "aliases": ["world slopes", "world ramps"]},
@@ -66,17 +67,16 @@ A tile set draws the World map as pictures, for a painted map or one of rooms. C
 
 Output: ``Wilds/MAP`TILES - Set.``
 
-- [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map), [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island): the sets, and an island
-- [world tile heights](/reference/sharpmush-help/world-tiles/#high-ground), [world tile scale](/reference/sharpmush-help/world-tiles/#scale): hills, and how close up
-- [world tile heights example](/reference/sharpmush-help/world-tiles/#a-hill-with-a-road), [world tile heights roads](/reference/sharpmush-help/world-tiles/#roads-on-hills): a hill, its road
-- [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers), [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types): roads, and terrain
-- [world standard types](/reference/sharpmush-help/world-tiles/#standard-types), [world standard landmarks](/reference/sharpmush-help/world-tiles/#standard-landmarks): types to use
-- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tile buildings](/reference/sharpmush-help/world-tiles/#buildings-with-roofs): rooms, and houses
-- [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings), [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town): towns
-- [world tile inner maps](/reference/sharpmush-help/world-tiles/#a-map-inside-a-map), [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set): maps in maps, sets
+- [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map), [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set), [world tile heights](/reference/sharpmush-help/world-tiles/#high-ground)
+- [world tile scale](/reference/sharpmush-help/world-tiles/#scale), [world tile inner maps](/reference/sharpmush-help/world-tiles/#a-map-inside-a-map): scale, maps in maps
+- [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island), [world tile heights example](/reference/sharpmush-help/world-tiles/#a-hill-with-a-road): an island, a hill
+- [world tile heights roads](/reference/sharpmush-help/world-tiles/#roads-on-hills), [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers): roads and bridges
+- [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types), [world standard types](/reference/sharpmush-help/world-tiles/#standard-types), [world tile items](/reference/sharpmush-help/world-tiles/#items)
+- [world standard landmarks](/reference/sharpmush-help/world-tiles/#standard-landmarks), [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town): buildings
+- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tile buildings](/reference/sharpmush-help/world-tiles/#buildings-with-roofs), [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings): houses
 - [world tiles streets](/reference/sharpmush-help/world-tiles/#streets-and-paths), [world tiles bends](/reference/sharpmush-help/world-tiles/#bends-in-streets-and-paths), [world tiles sizes](/reference/sharpmush-help/world-tiles/#distance-and-size-of-rooms): streets
 - [world tiles stairs](/reference/sharpmush-help/world-tiles/#stairs), [world tiles floors](/reference/sharpmush-help/world-tiles/#floors), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level): floors
-- [world tile walls](/reference/sharpmush-help/world-tiles/#town-walls), [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns), [world tile items](/reference/sharpmush-help/world-tiles/#items): walls, a castle
+- [world tile walls](/reference/sharpmush-help/world-tiles/#town-walls), [world tile wall shapes](/reference/sharpmush-help/world-tiles/#shapes-of-town-walls), [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns)
 - [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures), [world picture shapes](/reference/sharpmush-help/world-tiles/#shapes-of-your-own-pictures): your own
 - [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world light](/reference/sharpmush-help/world-tiles/#light): colours
 - [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d), [world tile effects](/reference/sharpmush-help/world-tiles/#effects), [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness): views
@@ -86,7 +86,7 @@ Output: ``Wilds/MAP`TILES - Set.``
 
 ### Sets that come with the map
 
-- `tiles-fantasy`: `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms`
+- `tiles-fantasy`: `overworld`, `land` (smooth), `walled-city` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms`
 - `tiles-modern`: `long-highway`, `city`, `manor-house`, `skyline`
 - `tiles-scifi`: `star-map`, `station`, `frontier`, `neon-city`, `cloud-colony`
 - `tiles-horror`: `gothic`, `storm-sky`
@@ -217,9 +217,30 @@ Painted 1 place as wall-tower.
 
 A gate is at most two places wide. A wider road leaves a gap in the wall. A road beside a wall has no gate.
 
+The wall can also run diagonally and open for a river: see [world tile wall shapes](/reference/sharpmush-help/world-tiles/#shapes-of-town-walls).
+
 All the sets for land and towns in [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map) draw such walls, except `long-highway`, `skyline` and `oak-and-thatch`. A wall is a picture and stops nobody. To close the way between two places, see [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways).
 
 On a map of rooms, see [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns).
+
+### Shapes of town walls
+
+A wall need not be a square. Paint its places from corner to corner and it runs diagonally:
+
+```sharp
+> @world/paint/rows Isle/7,12=w:wall c:city|2.4w/.w4cw/w6cw/w6cw/.w4cw/2.4w
+```
+
+Output: `Painted 36 places.`
+
+- Leave the steps between them empty. A wall that fills them goes around each one.
+- In Edit map, drag the brush at a slant.
+- A road through a diagonal wall has a gate too.
+- Water up to three places wide runs through the wall by a water gate. Wider water leaves a gap, and so does any water on a hex map. Paint the wall first and the river after it.
+
+On a map of rooms the wall runs diagonally where the rooms at the edge of the town go up or down in steps. Rooms of water at the edge are outside it, and the wall is open there.
+
+See also: [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns), [world tile rivers](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers)
 
 ### Walled towns
 
@@ -234,6 +255,8 @@ Output: `East Gate/ENVIRONMENT - Set.`
 The town then has a wall around it, with a gate at that room and wherever another street leaves the town. Several rooms may be gates. Without one, a town has no wall.
 
 In the portal, select the room in Edit map and choose `gatehouse` under Landmark.
+
+In `tiles-fantasy/walled-city`, rows of joined houses line the streets of the town, with or without a wall.
 
 The sets in [world tile walls](/reference/sharpmush-help/world-tiles/#town-walls) draw this. In `cavern`, `dungeon`, `station` and `manor-house`, `wall` is the wall between rooms.
 
@@ -287,7 +310,7 @@ On a compass or coordinates map with a `` MAP`TILES `` of its own, the tile set 
 
 - An exit named for its direction, such as `North` or `East;e`, is drawn as a street or a corridor. Other exits stay lines over the picture.
 - A room is drawn as its terrain with its landmark on it: see [world standard types](/reference/sharpmush-help/world-tiles/#standard-types). A building stands beside the street, on the town's paving unless the room names a terrain. A landmark in `` ENVIRONMENT `` is drawn too, on the ground the set has for it.
-- A room with neither, or with words that are not standard ones and that the set does not list, is a plain street corner or an empty room.
+- A room with neither, or with words the set does not list, is a plain street corner or an empty room.
 - The set fills the rest with houses, gardens, trees and lamps, or with rock and walls.
 - A town with a gate has a wall around it: see [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns).
 
