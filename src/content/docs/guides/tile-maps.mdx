@@ -207,6 +207,38 @@ This makes a hill in the east of the island, with a road that climbs it:
 - Heights also decide [what people can see](/guides/map-sight/#high-ground). They do not stop anyone from walking.
 - Maps of rooms are drawn level.
 
+### Bridges and waterfalls
+
+A road whose ground on both sides is at least 2 lower runs on a high bridge. The valley, a river or another road goes on under it.
+Water that comes to lower water falls down the cliff between them. Every tile set draws both, from the heights alone.
+
+![A gorge in the 2.5D view. A river falls down a cliff into it, and a road crosses it on a wooden bridge with a lower road and the river below.](../../../assets/guide/tile-maps-gorge.webp)
+
+This makes a small gorge with a river, a bridge and a waterfall:
+
+```sharp
+@create Gorge
+@world/create Gorge
+&MAP`TILES Gorge=tiles-fantasy/overworld
+&MAP`LEGEND`HILLTOP`TILE Gorge=grass
+&MAP`LEGEND`HILLTOP`HEIGHT Gorge=4
+&MAP`LEGEND`ROAD`HEIGHT Gorge=4
+&MAP`LEGEND`HIGHWATER`TILE Gorge=water
+&MAP`LEGEND`HIGHWATER`HEIGHT Gorge=4
+@world/paint Gorge/0,0:6,6=hilltop
+@world/paint Gorge/2,0:4,4=grass
+@world/paint Gorge/3,0:3,4=water
+@world/paint Gorge/3,5:3,6=highwater
+@world/paint Gorge/0,2:6,2=road
+```
+
+- Where the ground is only 1 lower, or low on one side only, the road has solid ground under it.
+- On a square map a bridge can be up to four places wide. A single road can turn on a bridge, or meet another bridge of the same
+  height.
+- A road that changes height, or runs from corner to corner, stands on solid ground there. So does the last place before a village.
+- Water next to dry lower land keeps the cliff. Let the river go on at the foot of it.
+- Lava and other liquids fall too. In a set for the sky, a river falls off the edge of an island.
+
 ## 4. Change the colours
 
 A set brings palettes, such as `autumn`, `winter` and `night`. Pick one under **Colours**, or name it:
