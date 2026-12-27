@@ -466,6 +466,7 @@ picture of the set, without its ending. From the front to the back of a building
   roof slopes up from the front and the back to the ridge, and the walls at the sides and the back look like the front.
 - For a level roof, as shops and offices have, add `flat: true` and leave out `ridge` and `behind`. The `roof` piece then fills every row
   between the front and the back, and `chimney` is a piece of roof with something standing on it, such as a water tank.
+  A level roof and a sloping one can't share a picture.
 - A building with a room of one of the `types` gets that entry. Any other building gets one of the entries without `types`.
 - `inside` names a set with `layout: indoors` in the same package, or `package/set` in another one.
   It has the same `style` as this set, and its `size` is the same or larger. Otherwise the roofs stay on.
