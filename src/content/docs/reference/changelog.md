@@ -111,6 +111,11 @@ Two version numbers matter:
   the portal and in the world functions. Places are marked as seen as characters walk. `@world/reveal`, `@world/forget` and
   `@world/share` change the marks, for characters or for everyone, and `worldexplored()` tells what a character has seen. Edit
   map has all of this too. See `help world explored`.
+- Maps with a tile set show how high the ground is. Where two places have different heights, the set draws a cliff between
+  them and a shadow beside it, and the 3D view raises the ground with everything that stands on it. Roads slope from one
+  height to the next, with a gap in the cliff, on square and hex maps. A place can have a height of its own, for a road on
+  a hill or a single rock: set Ground height under Selection in Edit map, or `height` in the `render` data of the place.
+  Copy and paste in Edit map keep it. It also counts for what people can see. See `help world tile heights`.
 - Line of sight on World maps. Terrain types can block the view and have a ground height, and walls block the view by
   default. `@world/sight` makes a window or a curtain on one side of a place. Each reality can have its own settings.
   `worldsight()` lists the places that can be seen from a place, and `worldline()` checks whether one place can be seen from
@@ -135,9 +140,12 @@ Two version numbers matter:
   it. Another seed gives different land. New land connects to the land around the area, and named places, items and
   permanent rooms are kept. After you apply it, you can undo it. The map stores the settings in ``MAP`SEED`LAND``.
 - Edit map makes towns and buildings on compass and coordinates maps. The **Make** tab digs the rooms of a town, with
-  streets, shops, homes and the special buildings you tick, or the rooms inside one building, with up to 8 floors and a
-  cellar. You draw the area on the map, and the new rooms are joined to the rooms beside it. You see the rooms before you
-  apply them, and another seed gives a different town. See `help world towns`.
+  streets, shops, homes and special buildings, or the rooms inside one building, with up to 8 floors and a cellar. You draw
+  the area on the map, and the new rooms are joined to the rooms beside it. You see the rooms before you apply them, and
+  another seed gives a different town. There are 15 kinds of town, from a farming village to a neon district and a space
+  colony, and 22 kinds of building, among them a hospital, a factory and a starship. Any landmark can be a special building,
+  and each one looks for a place that suits it: a harbour by water, a hospital away from the factory. See
+  `help world towns` and `help world town kinds`.
 - On a wide screen, the controls of Edit map are beside the map, so the map stays in view while you use them.
 - `@world/paint/rows` paints many places with different terrain types in one step, and `worldrows()` returns the terrain
   of a rectangle of places in the same form. See `help @world paint rows` and `help worldrows()`.
@@ -175,6 +183,13 @@ Two version numbers matter:
   Behind a slanted map of a cave, a dungeon or space it is dark. A tile set names that colour with `beyond:`.
   `mapimage()` draws these maps for softcode. While a builder's planned changes move rooms or change exits, the pictures
   are hidden until the changes are applied. See `help world tiles rooms`.
+- Tile sets draw stairs and floors on maps of rooms. A room with an exit to another level has a picture of stairs up or down,
+  with a button on the World map and the Map card that shows the other level and selects the room there. An upper floor is
+  transparent where it has no rooms: the flat map, the Map card and `mapimage()` show the floor under it there, and the 3D
+  view shows the levels below. Painted levels above 0 are transparent where nothing is painted. Rooms under the ground
+  floor are in solid rock or wall. All the sets that come with the World map have stairs except Star Map, where the
+  button is in the corner of the room. A tile set names the pictures with `stairs_up` and `stairs_down` under
+  `rooms:` (package format 1.34). See `help world tiles stairs`.
 - Streets and paths of different widths on compass and coordinates maps drawn with a tile set: an exit's `ENVIRONMENT`
   makes it an `alley`, an `avenue` or another way the set draws. ``MAP`SPACING`` on a map puts its rooms 4, 6 or 8 tiles
   apart, and a room indoors can be smaller than its place, with ``MAP`SIZE`W`` and ``MAP`SIZE`H`` down to 0.25. With 6 or 8 tiles
@@ -212,7 +227,8 @@ Two version numbers matter:
 - A room on a World map has a terrain, such as `forest`, `snow` or `city`, and may have a landmark on it, such as `inn`,
   `smithy` or `kitchen`. The terrain is the room's `ENVIRONMENT`, and the landmark is the new attribute ``MAP`LANDMARK``. Tile
   sets draw the landmark on the terrain, and the `gmcp-mudforge` package sends both to MudForge. Edit map has a list for each.
-- World maps have 42 standard words for terrains and landmarks: those the MUD client MudForge draws, and six more. A tile set
+- World maps have 78 standard words for terrains and landmarks: those the MUD client MudForge draws, and more for places it
+  has no word for, such as a hospital, an office, a spaceport and a scrapyard. A tile set
   without a picture for one uses the nearest it has, so a smithy stays a shop when the map's tile set changes. Edit map lists
   them first, then the words of the map's own tile set, and says what a word is drawn as when the set has no picture for it.
   See `help world standard types`.
@@ -267,6 +283,7 @@ Two version numbers matter:
 
 ### Fixed
 
+- Switching a World map from Flat to 3D right after opening it no longer shows "An unhandled error has occurred".
 - On World maps drawn with a tile set, a road several places wide that ends at the edge of the map lies on the land beside it.
   It showed a strip of the set's first ground there, such as beach.
 - A MUD client's mapper, such as Mudlet's, can draw Room Zero. GMCP sent it as room 0, which a mapper refuses; the `gmcp`
