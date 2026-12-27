@@ -19,11 +19,11 @@ This page builds a small island and then changes its look. Every command was run
 
 ## 1. Pick a set
 
-Twenty-seven sets come with the World map, in six packages:
+Twenty-eight sets come with the World map, in six packages:
 
 | Package | Sets |
 |---|---|
-| `tiles-fantasy` | `overworld`, `land` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms` |
+| `tiles-fantasy` | `overworld`, `land` (smooth), `walled-city` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms` |
 | `tiles-modern` | `long-highway`, `city`, `manor-house`, `skyline` |
 | `tiles-scifi` | `star-map`, `station`, `frontier`, `neon-city`, `cloud-colony` |
 | `tiles-horror` | `gothic`, `storm-sky` |
@@ -166,8 +166,16 @@ Paint `wall` and the places join into one wall, with a tower at each corner. Whe
 
 - `wall-tower` is a tower and `gatehouse` a gate, for places where you want one.
 - A gate is at most two places wide. A wider road leaves a gap in the wall.
+- A wall painted from corner to corner runs diagonally. Leave the steps between its places empty, or in the portal pick `wall`
+  and drag a brush one place wide at a slant.
+- Water up to three places wide runs through the wall by a water gate. Wider water leaves a gap, and so does any water on a
+  hex map. Paint the wall first and the river after it.
 - The wall is a picture and stops nobody. [`@world/wall`](/reference/sharpmush-help/world-command/#world-wall) closes the way between
   places.
+
+![A city on a low hill. Its wall has eight sides, four of them diagonal, with towers at the corners and three gates.](../../../assets/guide/tile-maps-wall-slanting.webp)
+
+*A walled city on a hill, drawn with `tiles-fantasy/walled-city`. In that set, places painted `houses` join into rows.*
 
 ### Hills
 
@@ -644,7 +652,8 @@ Give the room at the edge of the town the type `gatehouse`:
 In the portal, pick **Edit map**, select the room, pick `gatehouse` under **Landmark**, and apply the change.
 
 The town now has a wall around it. The road goes through the wall at that room, and every other street that leaves the town has
-a gate too.
+a gate too. Where the rooms at the edge of the town go up or down in steps, the wall runs diagonally past them. Rooms of water at
+the edge are outside it, and the wall is open there.
 
 ![A town of rooms with a wall around it. A road leaves through the gate on the east side.](../../../assets/guide/tile-maps-town-wall.webp)
 

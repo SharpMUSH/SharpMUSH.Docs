@@ -480,11 +480,25 @@ sides on which the wall goes on.
 | `tower` | towers, 16 pictures in the same order. One stands where the wall turns, ends or branches. `every` also puts one on straight parts, that many places apart, 0 to 32 |
 | `gate` | two pictures: a gate in a wall from west to east, and one in a wall from north to south. It is drawn where a road at most two places wide crosses the wall |
 | `hex`, `pointy` | 11 pictures for hex maps with flat and with pointed tops: a tower, a gate, the wall from the middle to each of the six sides, and the wall straight across from each of the first three sides. The sides go round to the left, from the northeast on flat tops and from the east on pointed ones. Without them, a hex map has a tower on each place |
+| `diagonal` | 18 pictures for a wall that runs from corner to corner of its places; see below. Without them, the wall joins only across the sides of its places |
+| `water` | four pictures of a water gate: in a wall from west to east, from north to south, from southwest to northeast, and from northwest to southeast. It is drawn where water at most three places wide runs through the wall, except on a hex map. Water is a `liquid` ground, or one with the type `river`. Where no water gate is drawn, the wall has a gap |
 | `joins` | other grounds, by `id`, that the wall runs up to, such as a castle |
 | `of`, `part` | in place of all the others: a `gate` or a `tower` of the wall of an earlier ground, for builders to paint |
 
-`file`, `tower`, `gate`, `hex` and `pointy` may each have a `depth` picture. The last four hold `file`, `depth` and `light`, as a
-cover does.
+The pictures of `diagonal`, from left to right:
+
+1. Four beside a tower: the wall from the middle of the place to its northeast, southeast, southwest and northwest corner.
+2. Two of a straight wall: from southwest to northeast, and from northwest to southeast.
+3. Eight that join a straight and a diagonal wall: from the north side to the southeast and to the southwest corner, from the
+   east side to the southwest and the northwest, from the south side to the northwest and the northeast, and from the west side to
+   the northeast and the southeast.
+4. Four gates: for a road from north to south, in each of the two straight walls, and then for a road from west to east.
+
+The lowest row of a picture in `diagonal` or `water` is an eighth of a tile south of the place, as the wall reaches past its
+corner.
+
+`file`, `tower`, `gate`, `hex`, `pointy`, `diagonal` and `water` may each have a `depth` picture. All but the first hold
+`file`, `depth` and `light`, as a cover does.
 
 A strip is a picture that repeats along the edge, one row of pixels for each step away from it: at most four tiles wide and
 one tile high. `foam` has one strip under another for each of its liquid's frames.
@@ -566,6 +580,7 @@ are rooms (format 1.34). The World map's settings list a set for such a map only
 | `buildings` | grounds, by `id`, whose picture stands beside the room, such as `inn`. List every home here, or it stands in the middle of the street. The picture of any other ground stands on the room itself |
 | `land` | grounds, by `id`, that also fill the land near the room, such as `hills` |
 | `houses` | pictures of plain houses for the free places along the streets |
+| `rows` | only `streets`: the ground, by `id`, whose `wall` is a row of joined houses. The rows stand along the streets in place of `houses`, which then stand only around a home on open land |
 | `facing` | for a picture in `houses`, the grounds, by `id`, that show it from another side: `cottages: { north: cottages-north, east: cottages-east, west: cottages-west }`. The picture itself is the one seen from the south. List these grounds under `buildings` too |
 | `gardens` | pictures that stand behind the houses at the edge of the town |
 | `corners` | small pictures for some street corners, such as a lamp |
