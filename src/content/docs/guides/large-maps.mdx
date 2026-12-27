@@ -631,7 +631,7 @@ Set the height of 10 places.
 |---|---|
 | `worldmap(<map>[, <field>])` | the map's space (`square`, `hex`, `pointy-hex` or `graph`), its sides, the directions `worldway()` takes there (on a graph map, its ways and their names), its levels and its painted box |
 | `worldcell(<map>, <x>, <y>[, <z>[, <field>]])` | a place's terrain, label, name, data, room, its ways on a graph map, and more |
-| `worldrows(<map>, <x>, <y>, <z>, <width>, <height>[, <detail>])` | the terrain of a rectangle of places, or their `height`, `tile`, `ground` or `decor`, as text that `@world/paint/rows` takes |
+| `worldrows(<map>, <x>, <y>, <z>, <width>, <height>[, <detail>])` | the terrain of a rectangle of places, or their `height`, `tile`, `ground` or `decor`, as text that `@world/paint/rows` takes for terrain, and `@world/paint/<detail>/rows` for a detail |
 | `worldway(<map>, <x>, <y>, <z>, <direction>[, <field>[, <mover>]])` | where a way out of a place leads, and whether it is open, for a mover if one is named; on a graph map, the way is named instead of a direction |
 | `worlddraw(<map>, <x>, <y>[, <z>[, <radius>[, <mark>]]])` | the places around one, drawn as text, as `+map` does |
 | `worldroom(<map>, <x>, <y>[, <z>])` | the room on a place, lending one if it has none |
