@@ -19,7 +19,7 @@ This page builds a small island and then changes its look. Every command was run
 
 ## 1. Pick a set
 
-Thirty-three sets come with the World map, in six packages:
+Thirty-five sets come with the World map, in six packages:
 
 | Package | Sets |
 |---|---|
@@ -28,7 +28,7 @@ Thirty-three sets come with the World map, in six packages:
 | `tiles-scifi` | `star-map`, `from-orbit`, `station`, `frontier`, `neon-city`, `neon-row`, `neon-row-rooms`, `cloud-colony` |
 | `tiles-horror` | `gothic`, `storm-sky` |
 | `tiles-historical` | `middle-sea`, `steamworks`, `front-line`, `air-age` |
-| `tiles-adventure` | `lost-jungle`, `wasteland`, `sky-isles` |
+| `tiles-adventure` | `lost-jungle`, `wasteland`, `tin-town`, `tin-town-rooms`, `sky-isles` |
 
 The **README** of each package, under **Admin → Packages → Installed**, shows a picture of every set with the terrain types it
 draws. Other packages can bring more sets: install them on the same page. This page uses `tiles-fantasy/overworld`.
@@ -616,8 +616,16 @@ Name the room by its dbref if you are not standing in it.
 ### Buildings that open
 
 Some sets put roofs on the rooms that are indoors, so that streets and the insides of buildings share one map.
-`tiles-fantasy/oak-and-thatch` does for a fantasy town, `tiles-modern/main-street` for a present-day one, and `tiles-scifi/neon-row` for a neon city. The roof comes off the
-building a player is in.
+These sets do:
+
+| Town | Streets and roofs | Rooms inside |
+|---|---|---|
+| Fantasy | `tiles-fantasy/oak-and-thatch` | `oak-and-thatch-rooms` |
+| Present day | `tiles-modern/main-street` | `main-street-rooms` |
+| Neon city | `tiles-scifi/neon-row` | `neon-row-rooms` |
+| Scrap town | `tiles-adventure/tin-town` | `tin-town-rooms` |
+
+Choose the set in the second column for the map. It brings the rooms with it. The roof comes off the building a player is in.
 
 ![A town map twice. On the left the inn a player stands in has no roof, and its rooms are furnished. On the right the player has clicked a shop as well. Its roof is off, and a panel lists its exits and the way there.](../../../assets/guide/tile-maps-buildings.webp)
 
@@ -644,8 +652,7 @@ shows every building open.
 - An open building shows only the rooms the player may see.
 - A room outdoors with the landmark `inn` is a street with an inn beside it. That inn has no rooms and doesn't open.
 
-`oak-and-thatch` draws the rooms with `oak-and-thatch-rooms`, `main-street` with `main-street-rooms`, and `neon-row` with `neon-row-rooms`. If the set for the rooms comes from another package and that package
-is not installed, the roofs stay on.
+If the set for the rooms comes from another package and that package is not installed, the roofs stay on.
 
 ### Put a wall around the town
 
