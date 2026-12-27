@@ -484,14 +484,14 @@ and paste there. To copy the places of a world map, see
 
 On grid and compass maps, the **Make** tab digs a whole town, or the rooms inside one building.
 
-![The World map while editing. A space colony with streets, houses, a spaceport, a hospital and a laboratory stands in a dashed outline beside West Gate and Gate Road. The Make tab on the right has the area, the kind of town, the shape and names of the streets, and the special buildings.](../../../assets/guide/world-map-make-town.webp)
+![The World map while editing. A garrison town with streets, houses, a castle, barracks and a gate on each side stands in a dashed outline. The Make tab on the right has the area, the kind of town, the shape and names of the streets, and the settings for avenues, alleys and a wall.](../../../assets/guide/world-map-make-town.webp)
 
 1. Open the **Make** tab and select **Choose the area and settings**.
 2. Choose **Town** or **Building**.
 3. Select **Draw the area on the map** and drag over it, or type its position and size. An area can have up to 256 cells,
    and at most 32 in one direction.
 4. For a town, choose a [kind of town](#kinds-of-town), then change what you like: the shape and names of its streets, its
-   special buildings, what stands on its square, and how many shops and homes there are. For a building, choose its type, its floors and whether it has a cellar.
+   [avenues, alleys and wall](#streets-and-wall-of-a-town), its special buildings, what stands on its square, and how many shops and homes there are. For a building, choose its type, its floors and whether it has a cellar.
 5. Select **Make the town** or **Make the building**. The rooms show on the map. When you change the area or a setting,
    they are made again.
 6. Select **Review and apply**, then **Apply**. The rooms are dug when you apply.
@@ -508,7 +508,7 @@ as soon as you apply it. Descriptions are left for you to write.
 
 #### Kinds of town
 
-A kind of town sets the shape and names of the streets, the special buildings, the shops and the homes. Street names you
+A kind of town sets the shape and names of the streets, the avenues, alleys and wall, the special buildings, the shops and the homes. Street names you
 typed yourself stay. The form starts with one that suits the map's tile set:
 
 | | Kinds |
@@ -531,13 +531,32 @@ Buildings look for a place that suits them:
   from nightclubs.
 - Homes stand together, near the square and away from factories, scrapyards and airports.
 
-![The same town, drawn with the Overworld tile set: paved streets with houses along them, a town hall, a temple, an inn and a smithy.](../../../assets/guide/world-map-made-town.webp)
+![A market town drawn with the Overworld tile set: paved streets with houses along them, a town hall, a temple, an inn and a smithy.](../../../assets/guide/world-map-made-town.webp)
 
 A building has corridors, with the main room and the kitchen on the ground floor and the stairs in the same place on every
 floor. It looks best with a set that draws the inside of a building, such as Manor House. For a building, the cells of the area
 times its floors can be at most 200, and a cellar counts as a floor.
 
 ![The ground floor of an inn, drawn with the Manor House tile set: a hall by the front, a kitchen, bedrooms and two corridors.](../../../assets/guide/world-map-made-inn.webp)
+
+#### Streets and wall of a town
+
+![A town inside a stone wall with towers. Two wide main streets cross in the middle, and each ends at a gate.](../../../assets/guide/world-map-walled-town.webp)
+
+Three settings on the **Make** tab decide what kinds of street the town has, and whether it has a wall:
+
+| Setting | What it does | Starts on for |
+|---|---|---|
+| **Wide main streets (avenues)** | The main streets, which cross at the square, are avenues | Modern towns, city centres, neon districts, space colonies |
+| **Narrow side streets (alleys)** | Side streets that end between the houses are alleys. Streets that go around a block or lead out of the town stay ordinary | Market, garrison and university towns, ports, haunted villages, city centres, neon districts |
+| **Wall around the town** | Each main street ends at a gate, and the tile set draws the wall from gate to gate | Garrison towns, military bases, wasteland settlements |
+
+The gates are rooms, called North Gate, East Gate, South Gate and West Gate, and a town with a wall is joined to the rest of the map
+only at its gates. A main street that leads to water has no gate, and a harbour can stand there. The outermost cells of the area are left for the wall,
+so a town with a wall needs at least 5 cells in each direction.
+
+To change one street, select a room at one end of it and choose under **Streets and paths**, before or after you apply. To take a gate
+away, remove its landmark. [Tile maps](/guides/tile-maps/#streets-alleys-and-avenues) shows what the kinds of street look like.
 
 ### Moving and resizing rooms
 
