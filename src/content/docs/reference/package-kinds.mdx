@@ -446,6 +446,7 @@ map is zoomed out.
 | `scatter` | up to 12 pictures of small things that lie on its places, such as flowers; see below. A ground that is `on` another has that one's when it has no `scatter` of its own (format 1.34) |
 | `overlay` | up to 8 pictures laid over its tiles in places, such as moss or worn stone, each over the one before: `tiles`, a picture the size of one frame of the ground's own, `size` in tiles across (1 to 32, normally 4), `chance`, the share of the ground they cover (normally 0.2), and `edge`; see below. Not for liquids. A ground that is `on` another has that one's and can't have its own (format 1.34) |
 | `cover` | up to 12 pictures that stand on its places |
+| `wall` | makes its places join into a wall; see below. Such a ground has no `tiles` or `cover`. It stands on the ground around it, or on the one it is `on` (format 1.34) |
 | `light` | light its places give off: `colour`, `reach` in tiles, 0.5 to 20, `strength` and `flicker`, 0 to 100 |
 | `category`, `tags` | what it is found by, see [Categories and tags](#categories-and-tags) (format 1.34) |
 
@@ -455,6 +456,34 @@ parts show the ground, so grass drawn along the joints of a paving grows between
 Without `edge`, or with 0, an overlay can lie anywhere on its ground. With an `edge` up to 1 tile it lies only that close to other
 dry land. `chance` is then how much it covers right at that edge, and it covers less further in. A shore does not count as an
 edge.
+
+**Walls.** A ground with `wall` is a town wall, a fence or a hedge (format 1.34). The server gives each place the picture for the
+sides on which the wall goes on.
+
+```yaml
+      - id: town-wall
+        types: [wall]
+        wall:
+          file: tiles/wall.png
+          depth: tiles/wall-depth.png
+          tower: { file: tiles/tower.png, every: 6 }
+          gate: { file: tiles/gate.png }
+      - { id: gatehouse, types: [gatehouse], wall: { of: town-wall, part: gate } }
+      - { id: wall-tower, types: [wall-tower], wall: { of: town-wall, part: tower } }
+```
+
+| Key | Holds |
+|---|---|
+| `file` | 16 pictures side by side, one for each way the wall can go on. Give each side a number, north 1, east 2, south 4 and west 8, and add up those on which it goes on. The sum is the picture's place in the row, counted from 0: a wall from west to east is 10, a corner to the south and east is 6 |
+| `looks` | up to three more pictures like `file`, so that the wall does not look the same all along. Each holds `file`, `depth` and `light`, and each place gets one of the looks |
+| `tower` | towers, 16 pictures in the same order. One stands where the wall turns, ends or branches. `every` also puts one on straight parts, that many places apart, 0 to 32 |
+| `gate` | two pictures: a gate in a wall from west to east, and one in a wall from north to south. It is drawn where a road at most two places wide crosses the wall |
+| `hex`, `pointy` | 11 pictures for hex maps with flat and with pointed tops: a tower, a gate, the wall from the middle to each of the six sides, and the wall straight across from each of the first three sides. The sides go round to the left, from the northeast on flat tops and from the east on pointed ones. Without them, a hex map has a tower on each place |
+| `joins` | other grounds, by `id`, that the wall runs up to, such as a castle |
+| `of`, `part` | in place of all the others: a `gate` or a `tower` of the wall of an earlier ground, for builders to paint |
+
+`file`, `tower`, `gate`, `hex` and `pointy` may each have a `depth` picture. The last four hold `file`, `depth` and `light`, as a
+cover does.
 
 A strip is a picture that repeats along the edge, one row of pixels for each step away from it: at most four tiles wide and
 one tile high. `foam` has one strip under another for each of its liquid's frames.
@@ -537,8 +566,10 @@ are rooms (format 1.34). The World map's settings list a set for such a map only
 | `gardens` | pictures that stand behind the houses at the edge of the town |
 | `corners` | small pictures for some street corners, such as a lamp |
 | `afloat` | pictures that float beside a room on water, such as a boat |
-| `door` | only `indoors`: the picture of a door seen from the front, for exits to the north and south. With it, a bed or a table stands in a corner of its room and not in front of the door |
-| `side_door` | only `indoors`: the picture of a door seen from its side, for exits to the east and west |
+| `wall` | only `streets`: the ground, by `id`, whose wall goes around a town that has a gate. A room is a gate when its type is a `part: gate` of that wall |
+| `wall_width` | only `indoors`: how wide the walls look from above, in pixels, up to `size`. The floor runs up to them. 0, or left out, is as wide as a place. The walls are the first ground of `around`, and its `cliff` is the face you see from the south |
+| `door` | only `indoors`: the picture of a door seen from the front, for exits to the north and south. In walls with a `wall_width` it hangs on the wall's face, so draw it a little lower than the `cliff`. With a door, a bed or a table stands in a corner of its room and not in front of the door |
+| `side_door` | only `indoors`: the picture of a door seen from its side, for exits to the east and west. Leave it out with `wall_width`: the wall has an opening there |
 | `front_door` | only `indoors`: the picture of a door in the south wall of the house, seen from the garden; `door` when left out |
 | `windows` | only `indoors`: pictures of windows for the walls that have the garden behind them |
 | `stairs_up` | the picture of the stairs in a room with an exit to a higher level, such as `steps-up`. `steps:2` is the second variant of the picture `steps` |
