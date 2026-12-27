@@ -483,14 +483,14 @@ and paste there. To copy the places of a world map, see
 
 On grid and compass maps, the **Make** tab digs a whole town, or the rooms inside one building.
 
-![The World map while editing. A town of streets, houses, shops and an inn stands in a dashed outline beside West Gate and Gate Road. The Make tab on the right has the area, the shape and names of the streets, the special buildings, and the number of shops and homes.](../../../assets/guide/world-map-make-town.webp)
+![The World map while editing. A space colony with streets, houses, a spaceport, a hospital and a laboratory stands in a dashed outline beside West Gate and Gate Road. The Make tab on the right has the area, the kind of town, the shape and names of the streets, and the special buildings.](../../../assets/guide/world-map-make-town.webp)
 
 1. Open the **Make** tab and select **Choose the area and settings**.
 2. Choose **Town** or **Building**.
 3. Select **Draw the area on the map** and drag over it, or type its position and size. An area can have up to 256 cells,
    and at most 32 in one direction.
-4. For a town, choose the shape of its streets, type their names, tick the special buildings it has, and set how many
-   shops and homes there are. For a building, choose its type, its floors and whether it has a cellar.
+4. For a town, choose a [kind of town](#kinds-of-town), then change what you like: the shape and names of its streets, its
+   special buildings, what stands on its square, and how many shops and homes there are. For a building, choose its type, its floors and whether it has a cellar.
 5. Select **Make the town** or **Make the building**. The rooms show on the map. When you change the area or a setting,
    they are made again.
 6. Select **Review and apply**, then **Apply**. The rooms are dug when you apply.
@@ -504,6 +504,31 @@ form says so: move the area beside a room you control, or open an exit yourself.
 
 Every room has a name, a terrain and a [landmark](/guides/tile-maps/#types-every-set-can-draw), so a tile set draws the town
 as soon as you apply it. Descriptions are left for you to write.
+
+#### Kinds of town
+
+A kind of town sets the shape and names of the streets, the special buildings, the shops and the homes. Street names you
+typed yourself stay. The form starts with one that suits the map's tile set:
+
+| | Kinds |
+|---|---|
+| Older | Market town, Farming village, Port, Mining town, Garrison town, University town, Haunted village |
+| Modern | Modern town, City centre, Industrial district, Military base, Expedition camp |
+| Future | Wasteland settlement, Neon district, Space colony |
+
+A **special building** can be any landmark: a [standard one](/guides/tile-maps/#types-every-set-can-draw), one the tile set has
+a picture for, or a word of your own. Choose or type it under **Add a building**, and add it twice to build two. Select a
+building in the list to remove it.
+
+Buildings look for a place that suits them:
+
+- The town hall and offices are on the square. Airports, castles and scrapyards are at the edge.
+- A harbour, a mill, a factory and a warehouse stand beside water if there is any.
+- Inns, stables, garages and outposts are near where a street comes into the town.
+- Temples, theatres and stations stand at the end of a street, where they are seen from all along it.
+- A smithy is near a stable, and a police station near the town hall. A hospital keeps away from factories, and a school
+  from nightclubs.
+- Homes stand together, near the square and away from factories, scrapyards and airports.
 
 ![The same town, drawn with the Overworld tile set: paved streets with houses along them, a town hall, a temple, an inn and a smithy.](../../../assets/guide/world-map-made-town.webp)
 
