@@ -603,12 +603,13 @@ from pictures of the set's `cover`, each one tile wide and named by its file wit
 | `types` | the terrain types and landmarks of rooms that give a building this look; left out, it is for any building |
 | `front` | required: the front wall, with the lowest row of the roof above it |
 | `roof` | required: a row of the roof in front of the ridge |
-| `ridge` | required: the top of the roof, with the ridge along the middle of the picture |
-| `behind` | required: a row of the roof behind the ridge |
+| `flat` | `true` for a level roof, as shops and offices have. It has no ridge, so leave out `ridge` and `behind` |
+| `ridge` | required for a sloping roof: its top, with the ridge along the middle of the picture |
+| `behind` | required for a sloping roof: a row of it behind the ridge |
 | `back` | required: the last row of the roof |
 | `door` | the front wall where an exit leads out to the south |
 | `window` | the front wall with a window |
-| `chimney` | the ridge with a chimney, whose foot is on the ridge |
+| `chimney` | the ridge with a chimney, whose foot is on the ridge. With `flat`, a row of the roof with what stands on it, such as a water tank |
 
 A required piece has at least three `variants`: the left end, the right end, and the rest to go between. All variants of the others go
 between the ends.
