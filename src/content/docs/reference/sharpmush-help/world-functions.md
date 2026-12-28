@@ -43,7 +43,7 @@ A place whose data hides it reads as bare terrain to anyone who may not examine 
 - [world output](/reference/sharpmush-help/world-functions/#several-fields-and-delimiters): several fields in one call, and delimiters
 - [world json](/reference/sharpmush-help/world-functions/#world-maps-as-json): the same fields as JSON
 - [worldrow()](/reference/sharpmush-help/world-functions/#worldrow): the fields of each place in a row, in one read
-- [worldrows()](/reference/sharpmush-help/world-functions/#worldrows): the terrain of a rectangle of places, to copy or save it
+- [worldrows()](/reference/sharpmush-help/world-functions/#worldrows): a rectangle of places, to copy or save it
 - [world layers](/reference/sharpmush-help/world-functions/#levels-as-layers): every level on its own, and the separator between them
 - [worldway()](/reference/sharpmush-help/world-functions/#worldway): whether a mover can go one way out of a place
 - [worlddraw()](/reference/sharpmush-help/world-functions/#worlddraw): the places around one, drawn as text, or the fields of each
@@ -123,7 +123,8 @@ Output: forest/Old Oak
 - `level`: its level
 - `x` and `y`: where it is, and `coords`: the same as `x,y,z`
 - `sight`: how its type affects the view (see [world sight](/reference/sharpmush-help/world-sight/#world-sight))
-- `height`: how high its ground is: its own height from its data's `render`, else its type's (see [world sight heights](/reference/sharpmush-help/world-sight/#high-ground))
+- `height`: how high its ground is, its own or its type's
+- `tile`, `ground` and `decor`: see [@world paint details](/reference/sharpmush-help/world-command/#painting-details)
 - `screens`: its sides that block the view. `panes`: its sides set with [@world sight](/reference/sharpmush-help/world-sight/#sight-at-one-side), as `<side>:<clear or blocked>`
 - `data`: the JSON [@world data](/reference/sharpmush-help/world-command/#a-places-data) keeps there
 - `permanent`: 1 when the room on it was placed there to stay, else 0
@@ -205,13 +206,15 @@ OOO
 <p class="help-since">Since SharpMUSH 1.3.0</p>
 
 
-`worldrows(<map>, <x>, <y>, <z>, <width>, <height>)`
+`worldrows(<map>, <x>, <y>, <z>, <width>, <height>[, <what>])`
 
 Returns the terrain of a rectangle of places, in the form that [@world paint rows](/reference/sharpmush-help/world-command/#painting-rows-of-places) takes. Use it to copy land to another map, or to save land before you change it.
 
 `<x>`, `<y>` is the northwest corner. The rectangle goes `<width>` places east and `<height>` places south, with at most 262144 places. An empty place is `-`, and so is a place you have not seen (see [world explored](/reference/sharpmush-help/world-explored/#world-explored)).
 
-The result has the terrain only, not names, walls or data. With `<map>/<reality>`, it has only the terrain painted for that reality, and `-` for all other places.
+`<what>` is `type` (the default), `height`, `tile`, `ground` or `decor`. The last four return that detail of each place, in the form that [@world paint details rows](/reference/sharpmush-help/world-command/#painting-details-in-rows) takes, and `-` where none is set.
+
+The result has no names, walls or data. With `<map>/<reality>`, it has only what is painted for that reality, and `-` for all other places.
 
 A width or height that is below 1 or too large returns `#-1 BAD WIDTH`.
 

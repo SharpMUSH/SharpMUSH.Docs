@@ -15,6 +15,8 @@ description: "SharpMUSH documentation for @world"
     {"id": "world-create", "heading": "Making a world map", "lookup": "@world create", "aliases": ["@world/create"]},
     {"id": "world-paint", "heading": "Painting places", "lookup": "@world paint", "aliases": ["@world/paint"]},
     {"id": "world-paint-rows", "heading": "Painting rows of places", "lookup": "@world paint rows", "since": "1.3.0", "aliases": ["@world/paint/rows"]},
+    {"id": "world-paint-details", "heading": "Painting details", "lookup": "@world paint details", "since": "unreleased", "aliases": ["@world/paint/height", "@world/paint/tile", "@world/paint/ground", "@world/paint/decor", "@world paint height"]},
+    {"id": "world-paint-details-rows", "heading": "Painting details in rows", "lookup": "@world paint details rows", "since": "unreleased", "aliases": ["@world/paint/height/rows"]},
     {"id": "world-wall", "heading": "Walls and ways", "lookup": "@world wall", "aliases": ["@world/wall"]},
     {"id": "world-lock", "heading": "Locks", "lookup": "@world lock", "aliases": ["@world/lock"]},
     {"id": "world-link", "heading": "Ways on a graph map", "lookup": "@world link", "aliases": ["@world/link"]},
@@ -41,14 +43,13 @@ A world map keeps its places itself, so a large grid needs no room for each one.
 - [@world create](/reference/sharpmush-help/world-command/#making-a-world-map): make an object a world map
 - [@world paint](/reference/sharpmush-help/world-command/#painting-places): paint places with a terrain type, or erase them
 - [@world paint rows](/reference/sharpmush-help/world-command/#painting-rows-of-places): paint many places of different types in one step
+- [@world paint details](/reference/sharpmush-help/world-command/#painting-details), [@world paint details rows](/reference/sharpmush-help/world-command/#painting-details-in-rows): heights, pictures
 - [world tiles](/reference/sharpmush-help/world-tiles/#world-tiles): draw the places as pictures in the portal
 - [world realities](/reference/sharpmush-help/world-realities/#world-realities): places and settings of one reality alone
-- [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways): walls, one-way sides and locks
+- [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways), [@world lock](/reference/sharpmush-help/world-command/#locks): walls, one-way and locked sides
 - [world sight](/reference/sharpmush-help/world-sight/#world-sight): which places can be seen from a place, and [@world sight](/reference/sharpmush-help/world-sight/#sight-at-one-side) to make a window or a curtain
 - [world explored](/reference/sharpmush-help/world-explored/#world-explored): show each character only the places they have seen
-- [@world lock](/reference/sharpmush-help/world-command/#locks): who passes a locked side
-- [@world link](/reference/sharpmush-help/world-command/#ways-on-a-graph-map): the named ways between a graph map's places
-- [@world move](/reference/sharpmush-help/world-command/#moving-places-on-a-graph-map): move a graph map's places, with their ways
+- [@world link](/reference/sharpmush-help/world-command/#ways-on-a-graph-map), [@world move](/reference/sharpmush-help/world-command/#moving-places-on-a-graph-map): ways and places of a graph map
 - [@world terrain](/reference/sharpmush-help/world-command/#terrain-locks): locks on moving into a terrain type
 - [@world place](/reference/sharpmush-help/world-command/#naming-places): give a place a name
 - [@world data](/reference/sharpmush-help/world-command/#a-places-data): JSON a place keeps, and how it is drawn
@@ -132,6 +133,61 @@ Output:
 ```
 Painted 13 places.
 grass|grass|grass|grass|water
+```
+
+### Painting details
+
+<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+
+
+A place can have four details besides its terrain type:
+
+- `@world/paint/height <map>/<x>,<y>[,<z>][:<x2>,<y2>]=[<number>|none]`: how high the ground is, from -1000 to 1000 (see [world tile heights](/reference/sharpmush-help/world-tiles/#high-ground))
+- `@world/paint/tile <map>/<x>,<y>[,<z>][:<x2>,<y2>]=[<picture>|none]`: the picture that stands there (see [world tile items](/reference/sharpmush-help/world-tiles/#items))
+- `@world/paint/ground <map>/<x>,<y>[,<z>][:<x2>,<y2>]=[<type>|none]`: the ground under a road, a bridge or a picture (see [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers))
+- `@world/paint/decor <map>/<x>,<y>[,<z>][:<x2>,<y2>]=[none|all]`: with `none`, a tile set draws only the ground, without trees, stones or houses
+
+An empty value removes the setting. `none` says that the place has no height, picture or ground of its own. The two differ only in a reality, where an empty value lets the ordinary setting show and `none` hides it.
+
+To paint places with different values, see [@world paint details rows](/reference/sharpmush-help/world-command/#painting-details-in-rows).
+
+```sharp
+> @world/paint/height Wilds/2,2:4,4=3
+> @world/paint/decor Wilds/0,0:9,1=none
+> think worldcell(Wilds, 3, 3, 0, height decor)
+```
+
+Output:
+```
+Set the height of 9 places.
+Set the decoration of 20 places.
+3|all
+```
+
+### Painting details in rows
+
+<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+
+
+`@world/paint/<detail>/rows <map>/<x>,<y>[,<z>]=<values>|<rows>`
+
+Paints one detail on many places with different values. `<detail>` is `height`, `tile`, `ground` or `decor`.
+
+It is written like [@world paint rows](/reference/sharpmush-help/world-command/#painting-rows-of-places), and each letter stands for a value. Write a space inside a value as `+`. In the rows, `.` skips a place and `-` removes its setting.
+
+[worldrows()](/reference/sharpmush-help/world-functions/#worldrows) returns a detail in this form when you name the detail last.
+
+```sharp
+> @world/paint/height/rows Wilds/0,9=a:1 b:2|2a2b/.3b/4-
+> think worldrows(Wilds, 0, 9, 0, 4, 2, height)
+> @world/paint/tile/rows Wilds/6,9=t:tiles-scifi/frontier/wreck+on+sand*2|t2.t
+```
+
+Output:
+```
+Set the height of 11 places.
+a:1 b:2|2a2b/-3b
+Set the picture of 2 places.
 ```
 
 ### Walls and ways
@@ -265,7 +321,7 @@ Output: Named 4,4,0 Old Oak.
 
 Keeps a JSON object on a place, taken as typed, at most as long as an attribute value may be. `/merge` merges it into what is there: a key set to `null` is removed, an object is merged into the object under its key. `/clear` removes it all.
 
-Two keys are read by the World map. `render` changes how the place is drawn: `icon`, `tone`, `label`, `badge`, `image`, `tile` and `tile_size` (a picture of a tile set, see [world tile items](/reference/sharpmush-help/world-tiles/#items)), `ground` (the ground under a road, a bridge or a picture, see [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers)), `height` (how high its ground is, in place of its type's height, see [world tile heights](/reference/sharpmush-help/world-tiles/#high-ground)), and `hidden` set to `true`, which draws it as bare terrain for whoever may not examine the map: no name, data, room or walls of its own. `info` is the panel it shows: an object of labels and values, or a list of `{"label": ..., "value": ...}`. Only these two keys show to whoever may not examine the map.
+Two keys are read by the World map. `render` changes how the place is drawn: `icon`, `tone`, `label`, `badge`, `image`, and `hidden` set to `true`, which draws it as bare terrain for whoever may not examine the map: no name, data, room or walls of its own. `info` is the panel it shows: an object of labels and values, or a list of `{"label": ..., "value": ...}`. Only these two keys show to whoever may not examine the map. `render` can also hold `height`, `tile`, `tile_size` and `ground`, which set the same as [@world paint details](/reference/sharpmush-help/world-command/#painting-details).
 
 ```sharp
 > @world/data Wilds/4,4={"render":{"icon":"T"},"info":{"Danger":"Low"}}
