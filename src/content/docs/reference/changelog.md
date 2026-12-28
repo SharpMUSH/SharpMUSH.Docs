@@ -32,6 +32,14 @@ Two version numbers matter:
 - Neon Row, a tile set for the streets of a neon city at Room scale, in Science Fiction Tiles. It has stacked homes, noodle
   bars, towers, clinics and workshops along wet streets with hover cars. Their roofs open, and Neon Row Rooms draws the
   insides with furniture of its own, such as sleeping capsules, healing pods and hoverbikes on a stand.
+- Colonnade, a tile set for a city of the ancient world, in Historical Tiles. It has tiled houses, blocks of flats,
+  temples, baths, a theatre and an arena along paved streets, and a wall for a town with a gate. Their roofs open, and
+  Colonnade Rooms draws the insides with mosaic floors and furniture of its own, such as dining couches, oil jars, a loom
+  and a water clock.
+- Candle Lane, a tile set for a town of horror stories, in Horror Tiles. It has crooked houses with slate roofs, a
+  church, graves, a laboratory, an asylum and a circus along foggy streets with gas lamps, and a wall for a town with a
+  gate. Their roofs open, and Candle Lane Rooms draws the insides with furniture of its own, such as an operating table,
+  coffins, a séance table and an attic full of sheets.
 - Tin Town, a tile set for a town built from scrap after the world ended, in Adventure Tiles. It has shacks, buses,
   containers and old concrete buildings along cracked streets, and a wall of scrap for a town with a gate. Their
   roofs open, and Tin Town Rooms draws the insides with furniture of its own, such as car seats, stoves made of drums and a
@@ -48,6 +56,9 @@ Two version numbers matter:
   every building. Alleys and avenues in Walled City are cobbled where they cross the town's paving, and the farm fields of the
   Overworld set lie flat in the 2.5D and 3D views. Dungeon and Oak and Thatch Rooms have stairs up and stairs down to paint.
   Station and Cavern draw more types of room, such as a kitchen or a library on a station.
+- The Make tab in Edit map can put a wall around the town it makes, with a named gate at the end of each main street, and
+  make the main streets avenues and the side streets alleys. See `help world town streets`.
+- Edit map can set the kind of street for exits that are still in the plan, too.
 - Town walls are solid in the 2.5D and 3D views, with their towers and gates and the joined houses of Walled City. Turn the
   map and you see their sides and backs.
 - Every tile set says its scale, how much ground one place covers: Galactic, Planetary, Overworld, District or Room. Edit
@@ -115,6 +126,8 @@ Two version numbers matter:
   kinds of effect, such as petals, sunbeams, neon rain, grave mist, smog and dust storms. A set in any package can name its
   `genres`, give the small land on its card in the map settings (`sample:`), draw four places as one large picture
   (`landmark:`) and let smoke rise from its pictures (`smoke:`), all in package format 1.34. See `help world tile list`.
+- The game keeps everything a tile set package says about its sets, including settings the server does not know yet. After an
+  update the server uses the ones it has learned, and the package need not be installed again.
 - The tile sets that come with the World map have new mountains, hills and grass, deserts with cactuses, bones and rocks, and
   ruins of many pieces. What stands on wild land no longer stands in rows, large mountains included, and the edge of a
   `patch:` in a pixel set bends within a tile, as it does in a smooth one.

@@ -34,6 +34,7 @@ description: "SharpMUSH documentation for World Tiles"
     {"id": "sizes", "heading": "Distance and size of rooms", "lookup": "world tiles sizes", "aliases": ["map`spacing", "room sizes"]},
     {"id": "towns", "heading": "Making towns and buildings", "lookup": "world towns", "aliases": ["world buildings", "make a town"]},
     {"id": "town-kinds", "heading": "Kinds of town", "lookup": "world town kinds", "aliases": ["special buildings"]},
+    {"id": "town-streets", "heading": "Streets and walls of a made town", "lookup": "world town streets", "aliases": ["make a wall", "world town walls"]},
     {"id": "stairs", "heading": "Stairs", "lookup": "world tiles stairs", "aliases": ["world stairs"]},
     {"id": "floors", "heading": "Floors", "lookup": "world tiles floors", "aliases": ["world floors"]},
     {"id": "levels", "heading": "A tile set for one level", "lookup": "world tiles levels", "aliases": ["level tile set"]},
@@ -70,20 +71,19 @@ A tile set draws the World map as pictures, for a painted map or one of rooms. C
 Output: ``Wilds/MAP`TILES - Set.``
 
 - [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map), [world tile sets](/reference/sharpmush-help/world-tiles/#kinds-of-tile-set), [world tile heights](/reference/sharpmush-help/world-tiles/#high-ground)
-- [world tile scale](/reference/sharpmush-help/world-tiles/#scale), [world tile inner maps](/reference/sharpmush-help/world-tiles/#a-map-inside-a-map): scale, maps in maps
+- [world tile scale](/reference/sharpmush-help/world-tiles/#scale), [world tile inner maps](/reference/sharpmush-help/world-tiles/#a-map-inside-a-map), [world tile buildings](/reference/sharpmush-help/world-tiles/#buildings-with-roofs)
 - [world tiles example](/reference/sharpmush-help/world-tiles/#a-small-island), [world tile heights example](/reference/sharpmush-help/world-tiles/#a-hill-with-a-road): an island, a hill
 - [world tile heights roads](/reference/sharpmush-help/world-tiles/#roads-on-hills), [world tile bridges](/reference/sharpmush-help/world-tiles/#bridges-roads-and-rivers): roads and bridges
 - [world tile high bridges](/reference/sharpmush-help/world-tiles/#high-bridges), [world tile waterfalls](/reference/sharpmush-help/world-tiles/#waterfalls): over valleys, cliffs
 - [world tile types](/reference/sharpmush-help/world-tiles/#terrain-types), [world standard types](/reference/sharpmush-help/world-tiles/#standard-types), [world tile items](/reference/sharpmush-help/world-tiles/#items)
-- [world standard landmarks](/reference/sharpmush-help/world-tiles/#standard-landmarks), [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town): buildings
-- [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world tile buildings](/reference/sharpmush-help/world-tiles/#buildings-with-roofs), [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings): houses
+- [world standard landmarks](/reference/sharpmush-help/world-tiles/#standard-landmarks), [world tiles rooms](/reference/sharpmush-help/world-tiles/#maps-of-rooms), [world light](/reference/sharpmush-help/world-tiles/#light)
+- [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings), [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town), [world town streets](/reference/sharpmush-help/world-tiles/#streets-and-walls-of-a-made-town): towns
 - [world tiles streets](/reference/sharpmush-help/world-tiles/#streets-and-paths), [world tiles bends](/reference/sharpmush-help/world-tiles/#bends-in-streets-and-paths), [world tiles sizes](/reference/sharpmush-help/world-tiles/#distance-and-size-of-rooms): streets
 - [world tiles stairs](/reference/sharpmush-help/world-tiles/#stairs), [world tiles floors](/reference/sharpmush-help/world-tiles/#floors), [world tiles levels](/reference/sharpmush-help/world-tiles/#a-tile-set-for-one-level): floors
 - [world tile walls](/reference/sharpmush-help/world-tiles/#town-walls), [world tile wall shapes](/reference/sharpmush-help/world-tiles/#shapes-of-town-walls), [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns)
-- [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures), [world picture shapes](/reference/sharpmush-help/world-tiles/#shapes-of-your-own-pictures): your own
-- [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world light](/reference/sharpmush-help/world-tiles/#light): colours
+- [world palettes](/reference/sharpmush-help/world-tiles/#palettes), [world own palettes](/reference/sharpmush-help/world-tiles/#your-own-palettes), [world picture shapes](/reference/sharpmush-help/world-tiles/#shapes-of-your-own-pictures)
 - [world tiles 3d](/reference/sharpmush-help/world-tiles/#3d-and-25d), [world tile effects](/reference/sharpmush-help/world-tiles/#effects), [world tile light](/reference/sharpmush-help/world-tiles/#light-and-darkness): views
-- [world fog](/reference/sharpmush-help/world-tiles/#fog), [world weather](/reference/sharpmush-help/world-tiles/#weather), [world sky](/reference/sharpmush-help/world-tiles/#birds-bats-and-snow): the air
+- [world fog](/reference/sharpmush-help/world-tiles/#fog), [world weather](/reference/sharpmush-help/world-tiles/#weather), [world sky](/reference/sharpmush-help/world-tiles/#birds-bats-and-snow), [world own pictures](/reference/sharpmush-help/world-tiles/#your-own-pictures)
 - [world tile night](/reference/sharpmush-help/world-tiles/#night), [world tile time](/reference/sharpmush-help/world-tiles/#light-by-the-time-of-day), [world tile edge](/reference/sharpmush-help/world-tiles/#past-the-edge): night, edges
 - [world tile effects softcode](/reference/sharpmush-help/world-tiles/#effects-from-softcode), [world tile effects packages](/reference/sharpmush-help/world-tiles/#effects-from-packages)
 
@@ -92,8 +92,8 @@ Output: ``Wilds/MAP`TILES - Set.``
 - `tiles-fantasy`: `overworld`, `land` (smooth), `walled-city` (smooth), `cavern`, `dungeon`, `blossom`, `far-shores`, `skylands`, `oak-and-thatch`, `oak-and-thatch-rooms`
 - `tiles-modern`: `long-highway`, `city`, `main-street`, `main-street-rooms`, `manor-house`, `skyline`
 - `tiles-scifi`: `star-map`, `from-orbit`, `station`, `frontier`, `neon-city`, `neon-row`, `neon-row-rooms`, `cloud-colony`
-- `tiles-horror`: `gothic`, `storm-sky`
-- `tiles-historical`: `middle-sea`, `steamworks`, `front-line`, `air-age`
+- `tiles-horror`: `gothic`, `candle-lane`, `candle-lane-rooms`, `storm-sky`
+- `tiles-historical`: `middle-sea`, `colonnade`, `colonnade-rooms`, `steamworks`, `front-line`, `air-age`
 - `tiles-adventure`: `lost-jungle`, `wasteland`, `tin-town`, `tin-town-rooms`, `sky-isles`
 
 `skylands`, `skyline`, `cloud-colony`, `storm-sky`, `air-age` and `sky-isles` are for a map in the sky. In those sets `sky` is open air and `cloud` is a bank of cloud. Any land you paint over them hangs in the air, and a `road` across the air is a bridge.
@@ -222,7 +222,7 @@ A gate is at most two places wide. A wider road leaves a gap in the wall. A road
 
 The wall can also run diagonally and open for a river: see [world tile wall shapes](/reference/sharpmush-help/world-tiles/#shapes-of-town-walls).
 
-All the sets for land and towns in [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map) draw such walls, except `long-highway`, `skyline` and `oak-and-thatch`. A wall is a picture and stops nobody. To close the way between two places, see [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways).
+All the sets for land and towns in [world tile list](/reference/sharpmush-help/world-tiles/#sets-that-come-with-the-map) draw such walls. A wall is a picture and stops nobody. To close the way between two places, see [@world wall](/reference/sharpmush-help/world-command/#walls-and-ways).
 
 On a map of rooms, see [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns).
 
@@ -257,7 +257,7 @@ Output: `East Gate/ENVIRONMENT - Set.`
 
 The town then has a wall around it, with a gate at that room. Every room that can be reached from the town without going through a gate is inside the wall, and the rooms past the gate are outside. So put a gate on each street that leaves the town, also when the street goes on to another town. Each town with a gate has its own wall, and a town without one has none. A gate between other rooms of the town, such as the one at a corner, gets a short street out through the wall when no exit leads out of it.
 
-In the portal, select the room in Edit map and choose `gatehouse` under Landmark.
+In the portal, select the room in Edit map and choose `gatehouse` under Landmark. To make a whole town with a wall, see [world town streets](/reference/sharpmush-help/world-tiles/#streets-and-walls-of-a-made-town).
 
 In `tiles-fantasy/walled-city`, rows of joined houses line the streets of the town, with or without a wall.
 
@@ -376,7 +376,7 @@ The Forge/MAP`TILE - Set.
 
 ### Buildings with roofs
 
-`tiles-fantasy/oak-and-thatch`, `tiles-modern/main-street`, `tiles-scifi/neon-row` and `tiles-adventure/tin-town` put roofs on the rooms indoors, so streets and the insides of houses are on one map. Give each room indoors an indoor terrain, and join the rooms with exits named for their directions:
+`oak-and-thatch`, `main-street`, `neon-row`, `tin-town`, `colonnade` and `candle-lane` put roofs on the rooms indoors, so streets and the insides of houses are on one map. Give each room indoors an indoor terrain, and join the rooms with exits named for their directions:
 
 ```sharp
 > &MAP`TILES Bellhaven=tiles-fantasy/oak-and-thatch
@@ -513,14 +513,14 @@ Edit map makes the rooms and exits of a whole town, or of the inside of one buil
 
 1. Pick Choose the area and settings, and choose Town or Building.
 2. Pick Draw the area on the map and drag over it, or type its position and size.
-3. For a town, choose a kind of town, see [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town). Then change what you like: the shape and names of its streets, its special buildings, what stands on its square, and how many shops and homes it has. For a building, choose its type and its floors, and whether it has a cellar.
+3. For a town, choose a kind of town, see [world town kinds](/reference/sharpmush-help/world-tiles/#kinds-of-town). Then change what you like: the shape and names of its streets, its special buildings, what stands on its square, how many shops and homes it has, and its wall, see [world town streets](/reference/sharpmush-help/world-tiles/#streets-and-walls-of-a-made-town). For a building, choose its type and its floors, and whether it has a cellar.
 4. Pick Make the town or Make the building. The rooms show on the map. When you change the area or a setting, they are made again.
 5. Pick Review and apply. The rooms are dug when you apply.
 
 - One of a town's streets goes on from a street beside the area, and a building's front door opens on one. Rooms that are in the area already stay.
 - Every room gets a name, a terrain and a landmark, see [world standard types](/reference/sharpmush-help/world-tiles/#standard-types). You can change them afterwards like those of any room.
 - Another seed gives other streets and buildings with the same settings.
-- An area can have up to 256 cells, and at most 32 in one direction. A town needs at least 3 cells each way. For a building, the cells of the area times its floors can be at most 200, and a cellar counts as a floor.
+- An area can have up to 256 cells, and at most 32 in one direction. A town needs at least 3 cells each way, or 5 with a wall. For a building, the cells of the area times its floors can be at most 200, and a cellar counts as a floor.
 
 ### Kinds of town
 
@@ -541,6 +541,18 @@ Each building looks for the place that suits it:
 - A smithy is near a stable; a hospital is away from a factory.
 - Homes stand together, near the square and away from factories and airports.
 - A word of your own goes about halfway between the square and the edge.
+
+### Streets and walls of a made town
+
+The Make tab in Edit map has three settings for the streets and the wall of a town, see [world towns](/reference/sharpmush-help/world-tiles/#making-towns-and-buildings). The kind of town sets them first, and you can change each:
+
+- **Wide main streets (avenues)**: the main streets, which cross at the square, are avenues. City centres and space colonies start with this on, for example
+- **Narrow side streets (alleys)**: side streets that end between the houses are alleys. Market towns and ports start with this on, for example. Streets that go around a block or lead out of the town stay ordinary
+- **Wall around the town**: each main street ends at a gate, and the tile set draws the wall from gate to gate, see [world tile gatehouse](/reference/sharpmush-help/world-tiles/#walled-towns). Garrison towns, military bases and wasteland settlements start with this on
+
+A town with a wall needs at least 5 cells each way, because the outermost cells of its area are left for the wall. Exits join the town to the rest of the map only at its gates. The gates are rooms, called North Gate, East Gate, South Gate and West Gate. A main street that leads to water has no gate, and a harbour can stand there.
+
+You can change the kind of one street before you apply the plan or later: select a room at one end of it, and choose under **Streets and paths**. To take a gate away, remove its landmark. See [world tiles streets](/reference/sharpmush-help/world-tiles/#streets-and-paths) for what the kinds of street look like.
 
 ### Stairs
 
