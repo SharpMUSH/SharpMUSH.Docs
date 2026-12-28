@@ -129,9 +129,12 @@ that the same repository holds, behind a line that counts that package's add-ons
 packages it joins. Search, the
 **Ships** filter and the category buttons narrow the list. **Queue install** adds a package to the
 queue at the bottom of the page and turns into **Queued**; select it again to take the package back
-out. Queueing a bridge also queues the packages it joins, and what those need, when they are neither
-installed nor queued yet: from the same repository, or from the packages that ship with the server.
-**Review queued changes** opens the queue as one batch to apply. A step with settings to choose asks for
+out. The packages it needs, and what those need, join the queue with it when they are neither installed
+nor queued yet. They come from the repository the package names, if the game has that remote, then from
+the one you are browsing, then from the packages that ship with the server. Each one reads **Needed by**
+and the package that needs it, and it leaves the queue when nothing in the queue needs it any more.
+**Review queued changes** opens the queue as one batch to apply. It adds anything the queued versions
+still need, and names a needed package that no remote of the game has, with the address it comes from. A step with settings to choose asks for
 them first; any other step can be applied as it stands, and **Full review** opens its changeset. If the
 server refuses the batch, the result says why and nothing is changed; **Review again** reviews the same
 changes as they stand now.
