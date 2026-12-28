@@ -8,14 +8,14 @@ description: "SharpMUSH documentation for throttle()"
   "corpus": "help",
   "id": "throttle-function",
   "lookup": "throttle()",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": [],
   "sections": []
 }
 -->
 ## throttle()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `throttle(<player>[, <limit>])`

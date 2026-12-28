@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for mapdraw()"
   "corpus": "help",
   "id": "mapdraw-function",
   "lookup": "mapdraw()",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": [
     "mapdraw"
   ],
@@ -54,7 +54,7 @@ description: "SharpMUSH documentation for mapdraw()"
 -->
 ## mapdraw()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `mapdraw([<target>[, <where>[, <width>[, <height>[, <kind>[, <mark>[, [<obj>/]<room-attr>[, [<obj>/]<exit-attr>[, <arg>...]]]]]]]]])`

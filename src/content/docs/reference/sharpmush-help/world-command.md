@@ -15,8 +15,8 @@ description: "SharpMUSH documentation for @world"
     {"id": "world-create", "heading": "Making a world map", "lookup": "@world create", "aliases": ["@world/create"]},
     {"id": "world-paint", "heading": "Painting places", "lookup": "@world paint", "aliases": ["@world/paint"]},
     {"id": "world-paint-rows", "heading": "Painting rows of places", "lookup": "@world paint rows", "since": "1.3.0", "aliases": ["@world/paint/rows"]},
-    {"id": "world-paint-details", "heading": "Painting details", "lookup": "@world paint details", "since": "unreleased", "aliases": ["@world/paint/height", "@world/paint/tile", "@world/paint/ground", "@world/paint/decor", "@world paint height"]},
-    {"id": "world-paint-details-rows", "heading": "Painting details in rows", "lookup": "@world paint details rows", "since": "unreleased", "aliases": ["@world/paint/height/rows"]},
+    {"id": "world-paint-details", "heading": "Painting details", "lookup": "@world paint details", "since": "1.3.1", "aliases": ["@world/paint/height", "@world/paint/tile", "@world/paint/ground", "@world/paint/decor", "@world paint height"]},
+    {"id": "world-paint-details-rows", "heading": "Painting details in rows", "lookup": "@world paint details rows", "since": "1.3.1", "aliases": ["@world/paint/height/rows"]},
     {"id": "world-wall", "heading": "Walls and ways", "lookup": "@world wall", "aliases": ["@world/wall"]},
     {"id": "world-lock", "heading": "Locks", "lookup": "@world lock", "aliases": ["@world/lock"]},
     {"id": "world-link", "heading": "Ways on a graph map", "lookup": "@world link", "aliases": ["@world/link"]},
@@ -137,7 +137,7 @@ grass|grass|grass|grass|water
 
 ### Painting details
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 A place can have four details besides its terrain type:
@@ -166,7 +166,7 @@ Set the decoration of 20 places.
 
 ### Painting details in rows
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `@world/paint/<detail>/rows <map>/<x>,<y>[,<z>]=<values>|<rows>`

@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for mapinfo()"
   "corpus": "help",
   "id": "mapinfo-function",
   "lookup": "mapinfo()",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": [
     "mapinfo"
   ],
@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for mapinfo()"
 -->
 ## mapinfo()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `mapinfo([<target>[, <where>[, <width>[, <height>[, <kind>[, <fields>[, <osep>]]]]]]])`

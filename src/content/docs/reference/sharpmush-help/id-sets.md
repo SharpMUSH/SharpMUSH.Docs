@@ -8,13 +8,13 @@ description: "SharpMUSH documentation for Id Sets"
   "corpus": "help",
   "id": "id-sets",
   "lookup": "id sets",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": ["id set"],
   "sections": [
-    {"id": "command", "heading": "@ids", "lookup": "@ids", "since": "unreleased", "aliases": ["@ids/add", "@ids/remove", "@ids/quiet"]},
-    {"id": "define", "heading": "Defining a set", "lookup": "@ids/define", "since": "unreleased", "aliases": ["@ids/undefine", "@ids/list"]},
-    {"id": "ids", "heading": "ids()", "lookup": "ids()", "since": "unreleased", "aliases": []},
-    {"id": "idscan", "heading": "idscan()", "lookup": "idscan()", "since": "unreleased", "aliases": []},
+    {"id": "command", "heading": "@ids", "lookup": "@ids", "since": "1.3.1", "aliases": ["@ids/add", "@ids/remove", "@ids/quiet"]},
+    {"id": "define", "heading": "Defining a set", "lookup": "@ids/define", "since": "1.3.1", "aliases": ["@ids/undefine", "@ids/list"]},
+    {"id": "ids", "heading": "ids()", "lookup": "ids()", "since": "1.3.1", "aliases": []},
+    {"id": "idscan", "heading": "idscan()", "lookup": "idscan()", "since": "1.3.1", "aliases": []},
     {"id": "writing", "heading": "Writing ids", "lookup": "id syntax", "aliases": []},
     {"id": "places", "heading": "Places such as x/y/z", "lookup": "id places", "aliases": []},
     {"id": "output", "heading": "What comes back", "lookup": "id output", "aliases": []},
@@ -26,7 +26,7 @@ description: "SharpMUSH documentation for Id Sets"
 -->
 ## Id Sets
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 An id set is a list of numbers stored on an object under a name. The numbers can be post numbers, or places such as x/y/z. Use one to remember which posts a player has read, or which places on a map they have seen. A set can hold millions of ids and still be fast to read.
@@ -48,7 +48,7 @@ An object can have any number of sets. They are not attributes: they do not coun
 
 ### @ids
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `@ids <object>[/<set>]`
@@ -83,7 +83,7 @@ Mira/SEEN (3): 1 4:5
 
 ### Defining a set
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `@ids/define[/quiet] <set>=<owner>`
@@ -114,7 +114,7 @@ Id set BOARD_POSTS is owned by News(#12T).
 
 ### ids()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `ids(<object>)`
@@ -142,7 +142,7 @@ SEEN
 
 ### idscan()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `idscan(<sets>, with|without, <sets>[, <ids>[, <output>]])`

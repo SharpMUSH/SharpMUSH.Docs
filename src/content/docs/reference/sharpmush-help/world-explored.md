@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for World Explored"
   "corpus": "help",
   "id": "world-explored",
   "lookup": "world explored",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": ["explored land", "fog of war", "map`explore"],
   "listedIn": ["@world"],
   "sections": [
@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for World Explored"
 -->
 ## World Explored
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 A world map can show each character only the places they have seen. The rest of the map stays blank for them, in the portal, in the [world functions](/reference/sharpmush-help/world-functions/#world-functions) and in the pictures of [mapimage()](/reference/sharpmush-help/mapimage-function/#mapimage).

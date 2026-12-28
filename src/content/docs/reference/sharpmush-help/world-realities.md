@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for World Realities"
   "corpus": "help",
   "id": "world-realities",
   "lookup": "world realities",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": ["map realities", "map`reality"],
   "listedIn": ["@world"],
   "sections": [
@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for World Realities"
 -->
 ## World Realities
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 A world map can differ from one [@reality](/reference/sharpmush-help/reality/#reality) layer to another: an umbral version of a forest, a bridge that only the dead can cross. It stays one map, with one set of rooms and attributes. Places are painted, and settings set, for one reality alone; everything else is the same in all of them.

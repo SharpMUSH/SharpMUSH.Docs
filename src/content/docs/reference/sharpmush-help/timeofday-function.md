@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for timeofday()"
   "corpus": "help",
   "id": "timeofday-function",
   "lookup": "timeofday()",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": [
     "timeofday",
     "ICTIME"
@@ -18,7 +18,7 @@ description: "SharpMUSH documentation for timeofday()"
 -->
 ## timeofday()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 `timeofday()`<br>

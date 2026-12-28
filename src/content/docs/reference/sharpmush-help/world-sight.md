@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for World Sight"
   "corpus": "help",
   "id": "world-sight",
   "lookup": "world sight",
-  "since": "unreleased",
+  "since": "1.3.1",
   "aliases": ["map sight", "line of sight", "map`sight"],
   "listedIn": ["@world"],
   "sections": [
@@ -24,7 +24,7 @@ description: "SharpMUSH documentation for World Sight"
 -->
 ## World Sight
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.3.1</p>
 
 
 On a square or hex world map, the server works out which places can be seen from any place. Softcode can use this, for example to find who can see a signal fire, or to check whether an archer has a clear shot.
