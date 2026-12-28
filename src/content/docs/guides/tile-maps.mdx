@@ -147,12 +147,12 @@ Where the map can't tell that the river passes under the road, choose it: pick *
 The same in the game:
 
 ```sharp
-@world/data/merge Isle/12,8={"render":{"ground":"water"}}
+@world/paint/ground Isle/12,8=water
 ```
 
 - The ground is a terrain type, such as `water`, or the `id` of one of the set's grounds. One that the set does not draw changes
   nothing.
-- **Same as around it**, or `null` in the command, lets the map choose again.
+- **Same as around it**, or an empty value in the command (`@world/paint/ground Isle/12,8=`), lets the map choose again.
 - It also works under a picture on a place, such as a shrine that stands on sand.
 - The place stays a road. Walking and text maps do not change.
 
@@ -195,14 +195,14 @@ This makes a hill in the east of the island, with a road that climbs it:
 &MAP`LEGEND`HILLTOP`TILE Isle=grass
 &MAP`LEGEND`HILLTOP`HEIGHT Isle=2
 @world/paint Isle/11,4:15,4=road
-@world/data/merge Isle/14,4={"render":{"height":1}}
-@world/data/merge Isle/15,4={"render":{"height":2}}
+@world/paint/height Isle/14,4=1
+@world/paint/height Isle/15,4=2
 ```
 
 - `` MAP`LEGEND`<type>`HEIGHT `` is the height of every place of a type, from -1000 to 1000. The default is 0. In the portal,
   this is **Ground height** on the type, under **Legend** on the **Map** tab.
-- `height` in the `render` data of a place is the height of that place only. In the portal, click the place and fill in
-  **Ground height** under **Selection**.
+- `@world/paint/height` sets the height of single places, or of a rectangle such as `Isle/13,3:18,6`. In the portal, click a
+  place and fill in **Ground height** under **Selection**, or [paint heights](#paint-heights-pictures-and-decoration).
 - A road is a type of its own. Give each place of the road on the hill the height of the hill, or the road is drawn as a trench.
 - Heights also decide [what people can see](/guides/map-sight/#high-ground). They do not stop anyone from walking.
 - Maps of rooms are drawn level.
@@ -524,14 +524,14 @@ The search looks at a picture's name, set, category, tags and terrain types: `sh
 
 The list below has every item on the part of the map you see. Pick one to resize, move or remove it.
 
-In the game, an item is part of the data of its place, which needs a terrain:
+In the game, put a picture on a place that has a terrain, with its size after a `*`:
 
 ```sharp
-@world/data/merge Isle/12,8={"render":{"tile":"tiles-scifi/frontier/wreck","tile_size":1.5}}
+@world/paint/tile Isle/12,8=tiles-scifi/frontier/wreck*1.5
 @world/place Isle/12,8=The Fallen Star
 ```
 
-`"tile":null` takes it away. An item on a place hidden from a player is hidden too.
+An empty value takes it away: `@world/paint/tile Isle/12,8=`. An item on a place hidden from a player is hidden too.
 
 ### Pictures of your own
 
@@ -541,7 +541,7 @@ many places wide it is. With a category and tags, separated by commas, the filte
 It is kept in `` MAP`PICTURES`<name> `` on the map, and its name in commands is `own/<name>`:
 
 ```sharp
-@world/data/merge Isle/6,4={"render":{"tile":"own/balloon"}}
+@world/paint/tile Isle/6,4=own/balloon
 ```
 
 The upload form has three more fields for the 2.5D and 3D views:
@@ -553,6 +553,32 @@ The upload form has three more fields for the 2.5D and 3D views:
   white is the back.
 
 ![A map in 2.5D: a floating island above a village, with its shadow on the ground, and a castle beside a lake.](../../../assets/guide/tile-maps-depth.webp)
+
+### Paint heights, pictures and decoration
+
+To change many places at once, pick **Edit map** and open the **Land** tab. Under **Paint**, choose what to paint:
+
+- **Height**: set a height, raise or lower the ground, or use the height of the terrain type.
+- **Pictures**: choose a picture, its size and how many places get it, from every place to about one in ten. **Remove
+  pictures** takes pictures away.
+- **Decoration**: **Draw only the ground** hides the trees, stones and houses that the set draws there. **Draw the
+  decoration** brings them back.
+
+![Edit map with Pictures chosen under Paint. Boulders lie on about a quarter of the places of two raised terraces.](../../../assets/guide/tile-maps-paint-pictures.webp)
+
+Then paint with **Brush**, **Box** or **Fill**, or fill in the corners under **Paint by coordinates**. One area can have up to
+20,000 places. The terrain stays as it is, and places without terrain are left out. To raise or lower the ground, the whole
+area has to be in view.
+
+The same in the game, for a rectangle of places:
+
+```sharp
+@world/paint/height Isle/13,3:18,6=2
+@world/paint/tile Isle/2,10:4,12=tiles-fantasy/overworld/statue
+@world/paint/decor Isle/5,8:9,11=none
+```
+
+An empty value takes the setting away. To give each place a value of its own, see `help @world paint details rows`.
 
 ### Every place of a type
 
