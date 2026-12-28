@@ -131,10 +131,11 @@ packages it joins. Search, the
 queue at the bottom of the page and turns into **Queued**; select it again to take the package back
 out. The packages it needs, and what those need, join the queue with it when they are neither installed
 nor queued yet. They come from the repository the package names, if the game has that remote, then from
-the one you are browsing, then from the packages that ship with the server. Each one reads **Needed by**
+the remote of the package that needs them, then from the packages that ship with the server. Each one reads **Needed by**
 and the package that needs it, and it leaves the queue when nothing in the queue needs it any more.
 **Review queued changes** opens the queue as one batch to apply. It adds anything the queued versions
-still need, and names a needed package that no remote of the game has, with the address it comes from. A step with settings to choose asks for
+still need. When it finds no source for a needed package, it names that package, with the address to add
+if the package that needs it gives one. A step with settings to choose asks for
 them first; any other step can be applied as it stands, and **Full review** opens its changeset. If the
 server refuses the batch, the result says why and nothing is changed; **Review again** reviews the same
 changes as they stand now.
