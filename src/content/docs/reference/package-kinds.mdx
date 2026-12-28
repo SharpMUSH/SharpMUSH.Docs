@@ -427,7 +427,8 @@ map is zoomed out.
 
 **Extensions.** `extensions` holds data for other packages and plugins, such as the cover a tabletop gives a wall (format 1.34). It can
 be on the set, on a ground, on a way, and on each picture under `cover`, `scatter` and `sky`. Each entry is a package id with a mapping
-under it. The server keeps the entries with the set and does not read them. Put a key of your own there and never beside the
+under it. The server keeps the entries with the set, together with any picture from the package that they name, and does nothing
+else with them. Those pictures count towards the 4 MB. Put a key of your own there and never beside the
 keys on this page, where a later format may use the same name.
 
 **Names with a slash.** A kind with a `/` in its name, such as the map effect `map-aurora/lights`, belongs to the package or plugin named
