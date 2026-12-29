@@ -21,6 +21,7 @@ how the approved characters split by gender.
 | A player | count or list characters | [Asking the census](#asking-the-census) |
 | A player | ask a narrower question | [Joining terms](#joining-terms) |
 | Staff | count by something new | [Adding a dimension](#adding-a-dimension) |
+| Staff | take a theme off the list | [Listed and unlisted values](#listed-and-unlisted-values) |
 | Staff | count only some characters | [Who is counted](#who-is-counted) |
 | Staff | install it | [Installing](#installing) |
 | A coder | count by something an attribute does not hold | [Adding a kind](#adding-a-kind) |
@@ -91,7 +92,8 @@ needs the `config.admin` permission. Each dimension has:
 - a **path**, what the kind reads, such as the attribute ``APP`THEME``;
 - **compare as**: `text`, `number` or `duration`;
 - **seen by**: `everyone`, or `staff`, the default;
-- an **order**, lower first.
+- an **order**, lower first;
+- **new** and **unlisted**, for [values that are not listed](#listed-and-unlisted-values).
 
 | Kind | Reads |
 |---|---|
@@ -135,6 +137,45 @@ index instead of every character:
 ```
 
 `help @attribute` in the game has more on indexes.
+
+## Listed and unlisted values
+
+Staff can take a value off the list, such as a theme the game no longer accepts. The characters who
+hold it keep it:
+
+```
+> +census/unlist theme=Marvel
+[CENSUS] Done: Marvel is unlisted now. +census leaves it out, and an exact name still finds it.
+```
+
+| Ask | With Marvel unlisted |
+|---|---|
+| `+census theme`, `+census theme=m*`, `+census theme!=` | leaves the Marvel characters out, and says how many under the box |
+| `+census theme=Marvel` | finds them |
+| `+census gender` | counts them, since it does not ask about themes |
+| `+census/all theme` | counts everyone, for staff |
+
+`+census/list theme=Marvel` puts it back. In both commands `*` and `?` match several of the values
+characters hold. Only a dimension that compares as `text` has unlisted values.
+
+`+census/unlisted theme` shows what is unlisted, how many characters hold each value, and the day staff
+unlisted it. Only staff see it until an administrator lets everyone:
+
+```
+> +config census/dimensions/theme/unlisted=everyone
+```
+
+A dimension can also leave each new value out until staff have looked at it:
+
+```
+> +config census/dimensions/theme/new=unlisted
+```
+
+A value staff have not decided on is then marked `new` in `+census/unlisted`, which shows it only to
+staff. `+census/list theme=*` lists every value in use at once, a good first step on a game that already
+has characters.
+
+Changing the list needs the `softcode.census.staff` permission, and the two settings need `config.admin`.
 
 ## Who is counted
 
@@ -181,18 +222,21 @@ work.
 ## Adding a kind
 
 A package adds a kind of dimension with an attribute named ``KIND`<NAME>`` on the
-**Census**. It is given a list of characters as `%0` and the dimension's path as `%1`, with
-the reader as `%#`, and returns each one's value as the reader may see it, one line each, in
+**Census**. It is given a list of characters as `%0`, the dimension's path as `%1` and
+the reader as `%2`, and returns each one's value as the reader may see it, one line each, in
 the same order. Reading the whole list in one call keeps a census on a big game fast.
 
 Two more attributes are optional:
 
 - ``KIND`<NAME>`TEST`` decides a filter itself. It gets the characters, the path, the
-  comparison and the value, and returns the characters it keeps. The `role` kind has one, so
+  comparison, the value and the reader, and returns the characters it keeps. The `role` kind has one, so
   `role=approved` finds an approved wizard too.
-- ``KIND`<NAME>`FIND`` gets the path, the comparison and the value, and returns the only
+- ``KIND`<NAME>`FIND`` gets the path, the comparison, the value and the reader, and returns the only
   characters that can match, or `#-1` to look at everyone. The `attribute` kind's reads an
   index.
 
 `census-finger` is one such package: its `finger` kind reads a field as `+finger` shows it to
 the reader. A kind a package attaches goes away when that package is uninstalled.
+
+Other packages can ask whether a value is listed: ``u({{census/census}}/API`LISTED,theme,Marvel)`` is `1`
+when it is, and `0` when staff unlisted it or it waits for them.
