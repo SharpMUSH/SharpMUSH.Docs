@@ -1,13 +1,13 @@
 ---
 title: Pose Summaries
-description: Summing up a long pose in one line for the room with +summary, and reading it later in the scene’s pose order.
+description: Summing up a long pose in one line for the room with +summary, and seeing everyone’s in the pose order while the scene runs.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 `+summary` tells the people in the room with you one line that sums up your last pose. It is part of the
-[Scene System](/guides/scenes/), and works in a scene or out of one. Use it after a long pose, so someone who
-arrives late or reads quickly can follow.
+[Scene System](/guides/scenes/), and works in a scene or out of one. Use it after a long pose, so they can see
+quickly whether there is something to respond to.
 
 ```
 > +summary Bars the door and will not let anyone leave.
@@ -15,14 +15,14 @@ arrives late or reads quickly can follow.
 ```
 
 - Only the room you are in hears it. Nobody elsewhere does.
-- In a scene, it is kept with your last pose, and `+pot` and `+scene/last` show it.
+- In a scene, `+pot` shows it beside your name until your next pose. It is never in the scene's log.
 - What you type is evaluated as you, as `say` is.
 
 | You are | You want to | Read |
 |---|---|---|
 | A player | sum up a pose | [Summing up a pose](#summing-up-a-pose) |
 | A player | know who sees it | [Who hears it](#who-hears-it) |
-| A player | read the summaries in a scene | [In a scene](#in-a-scene) |
+| A player | see the summaries in a scene | [In a scene](#in-a-scene) |
 | Staff | change the length limit | [The length limit](#the-length-limit) |
 | A coder | change the line | [Changing the line](#changing-the-line) |
 
@@ -73,30 +73,25 @@ are in the Salt Tavern, and Kit is in another room:
 
 ![Three panels. Mira types a long pose, then +summary Slides Bram the key, without a word, and the room is told the summary line with her name. Her empty +summary and her 230-character one are refused with warnings. Bram, in the same room, hears the pose and the summary. Kit, in the Harbour, hears nothing.](../../../assets/guide/summary-room.webp)
 
-A summary is not a pose. A scene running in the room records your poses, says and emits, but it does not
-record a summary as one, so `+scene/recall` shows only the pose.
+A summary is never in the scene's log. A scene running in the room records your poses, says and emits, and
+leaves the summary out, so `+scene/recall`, `+scene/log` and the website show only the pose.
 
 ![Mira creates a scene, poses, and sends +summary Gives Bram the key. The room sees the summary, but +scene/recall shows only the pose.](../../../assets/guide/summary-scene.webp)
 
 ## In a scene
 
-In a running scene you have joined, your summary is kept with your last pose. Someone who missed it can read it
-in two places:
-
-- `+pot` shows it beside your name, in the [pose order](/guides/scenes/#whose-turn-it-is).
-- `+scene/last` shows it under your pose, with [everyone's last pose](/guides/scenes/#everyones-last-pose).
-
-A new summary replaces the one before. Your next pose starts without one. Before your first pose in the scene,
-the room is told your summary and it is not kept:
+In a running scene you have joined, `+pot` shows your summary beside your name, in the
+[pose order](/guides/scenes/#whose-turn-it-is). It stays there until your next pose, or until the scene is
+finished. A new summary replaces the one before. Before your first pose in the scene, only the room is told:
 
 ```
 > +summary Watches the door.
 [SUMMARY] Mira: Watches the door.
-[SUMMARY] You have not posed in scene 1 yet, so your summary is not kept with a pose.
+[SUMMARY] You have not posed in scene 1 yet, so +pot does not show your summary.
 ```
 
 <Aside>
-Outside a scene, a summary is not kept anywhere.
+Outside a scene, only the people in the room see a summary.
 </Aside>
 
 ## The length limit

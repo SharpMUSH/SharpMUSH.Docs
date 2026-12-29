@@ -42,7 +42,7 @@ ID  Title                                         Where           Cast  Status
 1 scene
 ```
 
-A scene that only invited players may join has `[invite-only]` beside its title, and one with a player limit has
+A scene that only invited players may join has `[invite]` beside its title, and one with a player limit has
 the limit, such as `[cap 5]`. A finished scene shows neither.
 
 `+scene <id>` shows one scene: who runs it, where it is, its pitch and who is in it. The scene's
@@ -156,8 +156,8 @@ Tam                    not yet   19s  [observing]
   and out-of-character lines do not count.
 - **Turn** is empty for someone taking turns. Members who are `[observing]`, `[inactive]` (their poses are not being
   recorded) or only sent an `[RSVP]` are listed below, and then the others in the room, as `[not in scene]`.
-- **Summary** shows what each wrote with [`+summary`](/guides/summary/) about their last pose. The column is there
-  when someone has written one, and not on a narrow screen such as a phone.
+- **Summary** shows what each wrote with [`+summary`](/guides/summary/) about their last pose, until their next
+  pose or the end of the scene. The column is there when someone has written one, and not on a narrow screen such as a phone.
 
 | Command | What it does |
 |---|---|
@@ -167,15 +167,14 @@ Tam                    not yet   19s  [observing]
 
 ### Everyone's last pose
 
-`+scene/last` shows the last pose of each person in the scene, oldest first, with how long ago it was and
-their summary of it. `+scene/last <name>` shows one person's. The start of a name, or of a word in it, is enough.
+`+scene/last` shows the last pose of each person in the scene, oldest first, with how long ago it was.
+`+scene/last <name>` shows one person's. The start of a name, or of a word in it, is enough.
 
 ```
 > +scene/last corin
 ═╡ Corin · pose 9 ╞═════════════════════════════════════════════════════════════
 Corin slides the last shutter home and stands with his back to it, breathing hard.
 just now
-Summary: Closes the last shutter and stands guard.
 ════════════════════════════════════════════════════════════════════╡ Scene 1 ╞═
 ```
 
