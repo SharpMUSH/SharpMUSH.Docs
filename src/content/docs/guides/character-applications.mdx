@@ -194,7 +194,9 @@ Cora gets the approved role and sees this, or gets it by `@mail` if she is not c
 [APP] Done: Cora is not approved any more.
 ```
 
-Cora loses the role, and can change her application and submit it. The other reviewers who are
+Cora loses the role, and can change her application and submit it. If staff gave her the role with
+`@role/assign` while her application was waiting for a decision, it still waits for one, and she can take it back with
+`+app/withdraw` to change it. The other reviewers who are
 connected hear about both. `+app <name>` shows who approved a character and when, and every
 decision after that:
 
