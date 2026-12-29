@@ -189,6 +189,24 @@ Discord fetches the picture itself, so it must be on the internet:
 Avatars cost no extra requests to Discord: the picture rides on the post the line is in, so a
 busy channel posts no slower with them.
 
+### Files from Discord
+
+A picture or other file a member attaches in Discord reaches the game as a link, and a picture
+is drawn by clients that draw pictures. Discord's own links to files stop working after a day,
+so the line holds an address on your website, under `/api/discord/files/`. Opening it makes the
+bot read the message again and forwards the reader to the link Discord gives then. The game
+keeps no copy of the file.
+
+- Set `mud_url` to your website's address. Without it, files open only in the portal.
+- The bot needs its **Read Message History** permission, which the invite link asks for.
+- A file deleted on Discord no longer opens, nor does one in a channel the bot can't read.
+- Anyone who has a file's address can open it, as with Discord's own links.
+
+The game signs these addresses with the secret `discord.files`, which it makes itself. Clearing
+or changing the secret stops the files in earlier lines from opening.
+
+### Formatting
+
 Colour and other markup become Discord's own formatting where it has one, and are dropped
 where it doesn't. Characters Discord treats as formatting, such as `*` and `_`, are posted
 as typed. A line never pings anyone, even when it names `@everyone` or a role.
