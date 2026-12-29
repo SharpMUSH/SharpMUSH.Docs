@@ -25,6 +25,7 @@ quickly whether there is something to respond to.
 | A player | see the summaries in a scene | [In a scene](#in-a-scene) |
 | Staff | change the length limit | [The length limit](#the-length-limit) |
 | A coder | change the line | [Changing the line](#changing-the-line) |
+| Staff | move an existing game from the separate `summary` package | [Upgrading an existing game](#upgrading-an-existing-game) |
 
 In the game, `+help summary` has the same command in short form.
 
@@ -112,3 +113,20 @@ line. See [Package Slots](/guides/package-slots/).
 
 A game can do the same without a package, with an attribute named ``TRANSFORM`SUMMARY`<name>`` on the
 **Scene Logger**. It runs after the packages', in name order.
+
+## Upgrading an existing game
+
+A game that installed the separate `summary` package keeps that package's `+summary` when the Scene System is
+updated. The room still hears each summary, but `+pot` has no Summary column until staff uninstall the old package.
+Its settings and changes to the line do not move by themselves, so write them down first:
+
+1. Note the old length limit, which `+config summary/max-length` shows.
+2. Note what changes the old line. `@package/slot summary/line` lists the packages that fill the slot, and its
+   `Kept in` line starts with the number of the **Summary** object. Staff may also have set attributes of their own
+   there: ``examine <number>/TRANSFORM`SUMMARY`LINE`*`` shows them.
+3. Uninstall any package that fills `summary/line`, or update it to a version that fills `scene/summary`.
+4. In the portal, under Admin → Packages, uninstall `summary-help` and `summary-config`, then `summary`. The last one
+   cannot be uninstalled while the others need it.
+5. Set the limit again with `+config scene/summary-length=<number>`.
+6. Review your own changes to the line, and set the ones you still want on the **Scene Logger**, as in
+   [Changing the line](#changing-the-line). They get the same `%0`, `%1` and `%2`.
