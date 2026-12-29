@@ -377,14 +377,9 @@ attributes in it with `get()`, never `u()` or `s()`, so nothing a player typed i
 
 ### Staff
 
-Staff with the `softcode.relationships.see` permission see every relationship, the hidden ones
-too, marked `(hidden)`. The package gives it to nobody but the administrator, so a game hands it
-out:
-
-```
-> @role/allow wizard=softcode.relationships.see
-Role Wizard: allows softcode.relationships.see.
-```
+Wizards see every relationship, the hidden ones too, marked `(hidden)`. So does anyone with the
+`softcode.relationships.see` permission. Give it to one player with
+`@permission/allow <player>=softcode.relationships.see`.
 
 ### Where the data lives
 
