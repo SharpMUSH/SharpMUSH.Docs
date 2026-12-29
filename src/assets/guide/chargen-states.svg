@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 780 444" width="780" height="444" role="img" aria-labelledby="t d">
 <title id="t">How a character application moves</title>
-<desc id="d">An application starts as a Draft. Submit sends it to staff as Submitted, and Withdraw takes it back to Draft. From Submitted, staff ask for changes, which makes it Needs changes; the applicant submits again, which starts a new round. Staff approve a Submitted application. With a cap reached, approval puts it on the Waitlist, and it becomes Approved when a place opens. Retiring an Approved character makes it Retired and frees the place.</desc>
-<rect width="780" height="360" rx="12" style="fill:var(--dg-canvas)"/>
+<desc id="d">An application starts as a Draft. Submit sends it to staff as Submitted, and Withdraw takes it back to Draft. From Submitted, staff ask for changes, which makes it Needs changes; the applicant submits again, which starts a new round. Staff approve a Submitted application. With a cap reached, approval puts it on the Waitlist, and it becomes Approved when a place opens. Retiring an Approved character makes it Retired and frees the place. Taking the approval back makes it Not approved, and the player can submit it again.</desc>
+<rect y="-84" width="780" height="444" rx="12" style="fill:var(--dg-canvas)"/>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
     <path d="M0,0 L10,5 L0,10 z" style="fill:var(--dg-muted)"/>
@@ -20,6 +20,14 @@
   <text x="675" y="187" text-anchor="middle" font-weight="600">Waitlist</text>
   <rect x="600" y="270" width="150" height="44" rx="8" style="fill:var(--dg-canvas);stroke:var(--dg-line)"/>
   <text x="675" y="297" text-anchor="middle" font-weight="600">Retired</text>
+
+  <rect x="300" y="-64" width="150" height="44" rx="8" style="fill:var(--dg-amber-fill);stroke:var(--dg-amber-ink)"/>
+  <text x="375" y="-37" text-anchor="middle" font-weight="600">Not approved</text>
+  <path d="M675,60 C675,-10 620,-42 454,-42" fill="none" stroke-width="2" marker-end="url(#arrow)" style="stroke:var(--dg-muted)"/>
+  <text x="650" y="-14" font-size="13">approval</text>
+  <text x="664" y="2" font-size="13">taken back</text>
+  <line x1="375" y1="-20" x2="375" y2="56" stroke-width="2" marker-end="url(#arrow)" style="stroke:var(--dg-muted)"/>
+  <text x="384" y="22" font-size="13">submit again</text>
 
   <line x1="160" y1="74" x2="296" y2="74" stroke-width="2" marker-end="url(#arrow)" style="stroke:var(--dg-muted)"/>
   <text x="228" y="66" text-anchor="middle" font-size="13">submit</text>
