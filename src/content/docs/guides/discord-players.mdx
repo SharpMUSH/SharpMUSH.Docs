@@ -78,7 +78,10 @@ How a message reads in the game:
 | a custom emoji | its picture, the size of the text; `:name:` for a client that shows no pictures |
 | a sticker | its picture; `Sticker: <name>` for a client that shows no pictures, or for a Lottie sticker, which Discord draws as an animation rather than a picture |
 | a masked link `[text](https://...)` | a link |
-| an image | that picture, linked to the file; its file name for a client that shows no pictures |
+| an image | that picture, linked to the file; its address for a client that shows no pictures |
 | any other file | a link to it, named for the file |
 | a reply | `(replying to Name)` before the text |
 | code, spoilers, game code such as `[pemit(me,hi)]` | the text as typed; nothing is ever run |
+
+Images and files stay on Discord, and open in the game for as long as they are there, also from
+recall and logs. A file deleted on Discord no longer opens in the game.
