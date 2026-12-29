@@ -1,6 +1,6 @@
 ---
 title: Alts
-description: Listing the characters on your account with +alts, choosing whether anyone else may see them, and keeping one alt off the list.
+description: Listing the characters on your account with +alts, choosing whether anyone else may see them, keeping one alt off the list, and splitting them into groups.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -11,12 +11,15 @@ The **alts** package adds `+alts`, which lists the characters on your account: y
 - `+alts <name>` lists someone else's, when they have chosen to let others see them.
 - `+alts/public on` lets others see yours. Until you do, only you and staff can.
 - `+alts/hide <name>` keeps one of your characters off the list others see.
+- `+alts/group <name>=<number>` puts one of your characters in a group that others can't link to
+  the rest.
 
 | You are | You want to | Read |
 |---|---|---|
 | A player | see your own alts | [Your alts](#your-alts) |
 | A player | let others see them | [Making your list public](#making-your-list-public) |
 | A player | keep one alt to yourself | [Hiding an alt](#hiding-an-alt) |
+| A player | show some alts together, apart from others | [Groups](#groups) |
 | A player | see someone else's | [Someone else's alts](#someone-elses-alts) |
 | Staff | see any account's characters | [For staff](#for-staff) |
 | Staff | install it | [Running the package](#running-the-package) |
@@ -87,13 +90,50 @@ private.
 A hidden character is never linked to your others: anyone who asks about it is told its alts
 are private, exactly as if your whole list were.
 
-When a character leaves your account, the account forgets whether it was hidden. If it ever
-comes back, it is on your public list again until you hide it.
+When a character leaves your account, the account forgets whether it was hidden, and its group. If
+it ever comes back, it is in group 1 and on your public list until you change that.
+
+## Groups
+
+You can let people know that two of your characters are both yours, without telling them about a
+third. Every character starts in group 1, and others see only the characters in the same group
+together.
+
+| Type | To |
+|---|---|
+| `+alts/group <name>=<number>` | put one of your characters in a group, from 1 to 999999 |
+| `+alts/group <number>` | put the character you are playing in a group |
+| `+alts/group <name>` | see which group one is in |
+| `+alts <number>` | list your characters in that group |
+| `+alts/hide <number>` | keep everyone in that group off your public list |
+| `+alts/unhide <number>` | put them back on it |
+
+`+alts/set` is the same as `+alts/group`. Once any character is in a group other than 1, `+alts`
+shows you the group of each:
+
+![Mira puts Quill in group 2 and hides Nyx. +alts lists Mira and Vesper in group 1, Nyx in group 1 and hidden, and Quill in group 2.](../../../assets/guide/alts-groups.webp)
+
+Someone else who types `+alts Mira` sees only Vesper. They are not shown the number, or told that
+there are other groups:
+
+```
+> +alts Mira
+═══════════════════════════════╡ Alts of Mira ╞═══════════════════════════════
+Name                                                                    Online
+Vesper                                                                  -
+══════════════════════════════════════════════════════════════════════════════
++alts lists your own
+══════════════════════════════════════════════════════════════════════════════
+> +alts Quill
+[ALTS] Quill lists no other characters.
+```
 
 ## Someone else's alts
 
 `+alts <name>` lists another player's alts when their list is public and the character you
-named is on it. The character you asked about is not listed again, and a hidden one is left out:
+named is on it. If they use [groups](#groups), you see
+only those in the same group. The character you asked about is not listed again, and a hidden one
+is left out:
 
 ```
 > +alts Ariel
@@ -118,14 +158,14 @@ You are given the same sentence, `<name>'s alts are private.`, when:
 So `+alts` never tells you how many alts someone has, whether they have any, or which of these
 is the reason.
 
-A player whose list is public but who hid every other character is said to list no other
-characters.
+When their list is public but nobody else on it is in the same group, or every other character is
+hidden, `+alts` says that the character lists no other characters.
 
 ## For staff
 
 Staff with the `players.view` permission see every character on an account with
 `+alts <name>`, whatever the account chose. Hidden characters are marked, and the footer names
-the account and says whether its list is public:
+the account and says whether its list is public. An account that uses groups has a Group column too:
 
 ```
 > +alts Ariel
@@ -165,8 +205,11 @@ package is in. Nothing a player types after `+alts` is evaluated.
 
 It makes one object in the master room, **Alts**, which runs the command. Inside it are the
 **Alts Store**, which keeps each account's choices, and the object holding its `+help` topics.
-It also adds an attribute to the event handler, so that a character leaving an account is
-forgotten as hidden.
+It also adds an attribute to the event handler, so that the account forgets a character's group, and
+whether it was hidden, when the character leaves.
+
+Where the [watch list](/guides/watch) is installed too, players can follow someone's public alts with
+`+watch/alts`.
 
 See [Softcode Packages](/guides/packages) for how installing, upgrading and rolling back work.
 
@@ -179,5 +222,10 @@ choice made from one character holds for all of them:
 |---|---|
 | ``ACCOUNT`<key>`PUBLIC`` | `1` when the account's list is public. Unset is private. |
 | ``ACCOUNT`<key>`HIDDEN`<character>`` | One for each character the account hid. |
+| ``ACCOUNT`<key>`GROUP`<character>`` | The character's group. Unset is group 1. |
+
+A package that needs to know which characters anyone may know are together can call
+``u({{alts/alts}}/API`TOGETHER,<player>)``. It gives the player's public alts in the same group,
+the player among them, or nothing when the player's list is private or the player is hidden.
 
 `<key>` is `NODE_ACCOUNTS_<n>` for the `#acct:<n>` that `account()` gives.

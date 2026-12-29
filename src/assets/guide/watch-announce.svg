@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" width="780" height="430" role="img" aria-labelledby="t d">
 <title id="t">Who hears that a player connected</title>
-<desc id="d">When Mira connects, three checks about Mira come first: Mira has not hidden from watchers, is not DARK or connected hidden, and no connect of Mira's was announced in the last five minutes. If any fails, nobody is told. Then each person watching Mira is checked: they are connected, they have not muted their watch list, and Mira's page lock lets them through. Those who pass are told Mira has connected. Mira's disconnect is announced only when the connect was.</desc>
+<desc id="d">When Mira connects, three checks about Mira come first: Mira allows being watched, is not DARK or connected hidden, and no connect of Mira's was announced in the last five minutes. If any fails, nobody is told. Then each person watching Mira is checked: they are connected, they have not muted their watch list, and Mira's page lock lets them through. Those who pass are told Mira has connected. Mira's disconnect is announced only when the connect was.</desc>
 <rect width="780" height="430" rx="12" style="fill:var(--dg-canvas)"/>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -13,7 +13,7 @@
 
   <text x="40" y="96" font-size="15" font-weight="600">About Mira</text>
   <rect x="40" y="108" width="700" height="110" rx="8" style="fill:var(--dg-card);stroke:var(--dg-line-soft)"/>
-  <text x="60" y="138">1. Mira has not typed <tspan font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">+watch/hide</tspan>.</text>
+  <text x="60" y="138">1. Mira allows being watched.</text>
   <text x="60" y="166">2. Mira is not DARK, and did not connect hidden.</text>
   <text x="60" y="194">3. No connect of Mira's was announced in the last five minutes.</text>
   <text x="560" y="166" style="fill:var(--dg-red-ink)">Any fails: nobody</text>
