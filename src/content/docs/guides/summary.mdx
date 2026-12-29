@@ -5,9 +5,9 @@ description: Summing up a long pose in one line for the room with +summary, and 
 
 import { Aside } from '@astrojs/starlight/components';
 
-The **summary** package adds `+summary`, one line that sums up your last pose for the people
-in the room with you now. Use it after a long pose, so someone who arrives late or reads
-quickly can follow.
+`+summary` tells the people in the room with you one line that sums up your last pose. It is part of the
+[Scene System](/guides/scenes/), and works in a scene or out of one. Use it after a long pose, so someone who
+arrives late or reads quickly can follow.
 
 ```
 > +summary Bars the door and will not let anyone leave.
@@ -23,8 +23,8 @@ quickly can follow.
 | A player | sum up a pose | [Summing up a pose](#summing-up-a-pose) |
 | A player | know who sees it | [Who hears it](#who-hears-it) |
 | A player | read the summaries in a scene | [In a scene](#in-a-scene) |
-| Staff | install it, change the length limit | [Running the package](#running-the-package) |
-| A coder | change the line, or act on a summary | [Slots](#slots) |
+| Staff | change the length limit | [The length limit](#the-length-limit) |
+| A coder | change the line | [Changing the line](#changing-the-line) |
 
 In the game, `+help summary` has the same command in short form.
 
@@ -99,47 +99,21 @@ the room is told your summary and it is not kept:
 Outside a scene, a summary is not kept anywhere.
 </Aside>
 
-## Running the package
+## The length limit
 
-### Installing
-
-The summary package ships with the server but is not installed on a new game. An
-administrator installs it from the portal:
-
-1. Open **Packages** in the admin area and choose **Browse**.
-2. Install `summary`. Its `+help` topics and `+config` settings come with it, through the `summary-help` and `summary-config` bridges, wherever `+help` and `+config` are installed. With the Scene System installed, the `summary-scene` bridge comes too, and keeps summaries with scene poses.
-
-It adds the command `+summary` for everyone. It is a game command, which is matched before
-softcode `$`-commands, so a `+summary` your game already has in softcode stops running once
-the package is in.
-
-It makes one object in the master room, **Summary**, which runs the command and holds the
-setting, and puts its `+help` topics in an object inside it.
-
-See [Softcode Packages](/guides/packages) for how installing, upgrading and rolling back
-work.
-
-### Settings
-
-The one setting is set with `+config summary`:
-
-| Setting | What it changes | Default |
-|---|---|---|
-| `max-length` | The longest summary, in characters, from 20 to 2000. A longer one is refused, not cut. | `200` |
+Staff set the longest summary, in characters, with `+config scene/summary-length`. It takes a number from 20 to
+2000, and is 200 on a new game. A longer summary is refused, not cut.
 
 ```
-> +config summary/max-length=300
-[CONFIG] Done: summary/max-length is now 300, was 200.
+> +config scene/summary-length=300
+[CONFIG] Done: scene/summary-length is now 300, was 200.
 ```
 
-## Slots
+## Changing the line
 
-Another package can add to `+summary` by filling one of its slots, under `contributes:` in its manifest:
+A package changes the line the room is told by filling the slot `scene/summary`, under `contributes:` in its
+manifest. Its attribute gets the line so far as `%0`, the player as `%1` and the summary as `%2`, and returns the
+line. See [Package Slots](/guides/package-slots/).
 
-| Slot | When it runs | What it is given | What it returns |
-|---|---|---|---|
-| `summary/line` | before the room is told | `%0` the line so far, `%1` the player, `%2` the summary | the line |
-| `summary/given` | after the room is told | the arguments `player` and `text` | nothing |
-
-A game can change the line without a package, with an attribute named ``TRANSFORM`SUMMARY`LINE`<name>`` on the
-**Summary** object. It runs after the packages', in name order.
+A game can do the same without a package, with an attribute named ``TRANSFORM`SUMMARY`<name>`` on the
+**Scene Logger**. It runs after the packages', in name order.
