@@ -16,18 +16,36 @@ Two version numbers matter:
 
 ### Changed
 
+- Maps with tile pictures no longer spend time drawing what nobody can see. A map or minimap that is folded away, scrolled past or
+  in a background tab stops drawing. Torches, smoke, fog, moving water and local rain only play while they are in view.
+  The 2.5D and 3D views skip levels that are out of view. Maps look the same as before.
 - Queueing a package on the portal's Browse page also queues the packages it needs, from any source you have added or from
   the ones that come with the server. Each is marked with the package that needs it, and leaves the queue with it. The review
   adds the ones an update needs. Nothing is installed until you apply the reviewed changes.
+- Pull requests to the SharpMUSH repository run fewer automatic checks. The integration tests, the comparison with PennMUSH
+  and the RhostMUSH export tests run on the main branch, and on a pull request only when it changes those tests or tools.
 - The check that protects C# plugins from breaking changes compares with 1.3.1. Parts of the plugin contract marked
   experimental in that release may change without failing it.
+- The Compose files let the game server use up to 1536 MB of memory, or what `SHARPMUSH_SERVER_MEMORY` in `.env` says, and every
+  CPU core. Docker used to stop it at 768 MB, however much the machine had free. The one-click installer sets the limit to half
+  of the machine's memory. The limits of NATS and Caddy are 512 MB each.
 
 ### Fixed
 
+- Boats, crops and other objects on a World map are no longer partly under the water or the ground in the 2.5D and 3D views,
+  when the depth picture in their tile set starts too far back.
+- Adding a package to the queue in the portal, or removing one, no longer checks the tile sets already in the queue all over
+  again, so a long queue answers faster.
+- Reviewing several tile sets at once in the portal no longer runs the server out of memory. It answered with an error 500,
+  or restarted, on a server with little memory.
 - A RhostMUSH import keeps staff-only attributes staff-only: the names an `atrperms` line covers, and names that start
   with `_`. Those several objects hold get an `@attribute/lock/write` key, which staff can point at any role.
 - A RhostMUSH import no longer refuses a database in which an attribute's text ends in a line break.
 - A RhostMUSH import no longer fails at its last check when the game had destroyed objects it had not yet purged.
+- A RhostMUSH import reads emoji and other characters written with five or six digits, such as `%<u1f98b>`.
+- Packages with locks, Jobs among them, install on a game that uses RhostMUSH's staff levels. The Package Manager was a
+  Wizard there while the objects it installs are Immortals, so it was refused with "You do not control that object."
+- Hills near the bottom of the screen in the 2.5D and 3D map views no longer lose part of their ground picture.
 
 ## [1.3.1] - 2026-12-28
 
