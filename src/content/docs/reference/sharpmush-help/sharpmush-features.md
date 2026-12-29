@@ -148,7 +148,7 @@ A package is a set of softcode objects that installs, upgrades, rolls back and u
 
 - [Layout functions](/reference/sharpmush-help/layout/#layout-functions) draw boxes, tables, trees, gauges and panels, which each client gets at its own width, and the portal as layout. [layout themes](/reference/sharpmush-help/layout-themes/#layout-themes) colour them.
 - [MEDIA FUNCTIONS](/reference/sharpmush-help/media-functions/#media-functions) write a sound, picture or pane once for every client.
-- [JSON FUNCTIONS](/reference/sharpmush-help/json-functions/#json-functions) add `json_array()`, `json_fill()` and `json_group_by()`.
+- [JSON FUNCTIONS](/reference/sharpmush-help/json-functions/#json-functions) add `json_array()`, `json_fill()`, `json_get()`, `json_group_by()` and `json_merge()`.
 - [rendermarkdown()](/reference/sharpmush-help/render-markdown/#rendermarkdown) turns Markdown into game text.
 - [schema functions](/reference/sharpmush-help/schema-functions/#schemarender) check and draw JSON against a schema.
 - [gradient()](/reference/sharpmush-help/gradient-function/#gradient), [notice()](/reference/sharpmush-help/notice-function/#notice), [chain()](/reference/sharpmush-help/chain-function/#chain), [dateparse()](/reference/sharpmush-help/dateparse-function/#dateparse), [formq()](/reference/sharpmush-help/formq-function/#formq), [standin()](/reference/sharpmush-help/standin-function/#standin), [exitmap()](/reference/sharpmush-help/exitmap-function/#exitmap) and [activity()](/reference/sharpmush-help/activity-function/#activity) have no PennMUSH equivalent.

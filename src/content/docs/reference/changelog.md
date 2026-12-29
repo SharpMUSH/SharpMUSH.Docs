@@ -38,6 +38,9 @@ Two version numbers matter:
   live, and the page's address can be shared. Install the `census-profile`
   package and turn on a dimension's `page` setting, such as `+config census/dimensions/theme/page=yes`. No dimension is
   on until staff turn it on. A visitor sees only the dimensions and values `+census` shows everyone.
+- The portal's Characters page can show characters by group: a card for each group, with its logo and description, opens
+  its members by rank. Install the `groups-profile` package and set `+config groups/page=yes`. It is off until then.
+  Hidden groups and private member lists stay hidden from those who can't see them with `+group`.
 - Packages can add their own ways to arrange the Characters page through the `character-views` slot of `profile-handler`
   1.5.0, which its README describes.
 - The Characters page sorts by name, newest or who is online when a package has added a way to arrange it.
@@ -48,6 +51,10 @@ Two version numbers matter:
   and an object that is destroyed is removed from every list that holds it, so reading the list only gives objects that
   exist. Packages can set it with `objids: true` (package format 1.35). See `help @attribute objids`. The world's format
   becomes 6: an older server cannot open a world that this one has opened.
+- `json_get(<json>, <pointer>, <register>, ...)` reads several values from one piece of JSON and puts each in a register. See
+  `help json_get()`.
+- `json_merge(<json>, <json>, ...)` makes one JSON object with the members of several. See `help json_merge()`.
+- In `json_fill()`, a `?` after a pointer, as in `/hint?`, leaves that member out when its value is empty.
 
 ### Changed
 
@@ -84,9 +91,16 @@ Two version numbers matter:
 - Maps with tile pictures take less graphics memory: in a test, a map of 12,000 places took 36 MB instead of 100 as a flat map,
   and 71 MB instead of 146 in 3D. A tile set of smooth, full-colour pictures saves about a quarter. Zoomed in, a map also appears
   sooner on a slow connection, because less of the land out of view is loaded.
+- The bulletin boards, jobs, descriptions, relationships and notifications packages keep the fixed JSON of their portal
+  pages in separate attributes that are never evaluated, instead of inside their code. The pages are unchanged.
+- `json_array()` leaves out empty items, so an empty list gives `[]` with any separator. With a separator other than a space, an
+  empty list used to be an error.
 
 ### Fixed
 
+- `@editor` saves code that has several spaces in a row, such as indented lines. It answered "could not be saved". For the God
+  character (#1), which the editor can never save for, `@editor` says so before it opens, not when the code is saved.
+- `namelist()` finds players by name wherever they are, as `page` does, and no longer matches things or rooms by name.
 - Bulletin boards work on games with a hundred boards. `+bbread`, `+bbread/all`, `+bbscan` and the portal's new post and
   What's new pages could run into the limit on function calls.
 - Text beside a picture at the top of a card keeps its distance from the card's edge (MarkupString 2.37.4).
@@ -117,6 +131,8 @@ Two version numbers matter:
 - Packages with locks, Jobs among them, install on a game that uses RhostMUSH's staff levels. The Package Manager was a
   Wizard there while the objects it installs are Immortals, so it was refused with "You do not control that object."
 - Hills near the bottom of the screen in the 2.5D and 3D map views no longer lose part of their ground picture.
+- `@ids/list`, `@ids <object>` and `ids(<object>)` no longer answer with an internal error when the owner of an id set is
+  destroyed while they run.
 
 ## [1.3.1] - 2026-12-28
 
