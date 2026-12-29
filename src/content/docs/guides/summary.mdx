@@ -1,6 +1,6 @@
 ---
 title: Pose Summaries
-description: Summing up a long pose in one line for the room with +summary, kept nowhere and left out of scene logs.
+description: Summing up a long pose in one line for the room with +summary, and reading it later in the scene’s pose order.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -15,15 +15,16 @@ quickly can follow.
 ```
 
 - Only the room you are in hears it. Nobody elsewhere does.
-- It is kept nowhere. A scene running in the room does not record it.
-- What you type is shown as you typed it. Nothing in it is evaluated.
+- In a scene, it is kept with your last pose, and `+pot` and `+scene/last` show it.
+- What you type is evaluated as you, as `say` is.
 
 | You are | You want to | Read |
 |---|---|---|
 | A player | sum up a pose | [Summing up a pose](#summing-up-a-pose) |
 | A player | know who sees it | [Who hears it](#who-hears-it) |
+| A player | read the summaries in a scene | [In a scene](#in-a-scene) |
 | Staff | install it, change the length limit | [Running the package](#running-the-package) |
-| A coder | change the line the room sees | [Changing the line](#changing-the-line) |
+| A coder | change the line, or act on a summary | [Slots](#slots) |
 
 In the game, `+help summary` has the same command in short form.
 
@@ -39,8 +40,8 @@ Mira sets her glass down very slowly, glances at the door twice, then at Bram, a
 [SUMMARY] Mira: Slides Bram the key, without a word.
 ```
 
-The text is shown exactly as you typed it. Brackets, percent signs and semicolons are plain
-text, so `+summary Pays [twice] the price; 50% up front` shows just that.
+The text is evaluated as you typed it, as `say` and `pose` are. Write `\[`, `\]`, `\%` and `\;` for brackets,
+percent signs and semicolons.
 
 A summary is refused, and nobody hears it, when:
 
@@ -72,13 +73,30 @@ are in the Salt Tavern, and Kit is in another room:
 
 ![Three panels. Mira types a long pose, then +summary Slides Bram the key, without a word, and the room is told the summary line with her name. Her empty +summary and her 230-character one are refused with warnings. Bram, in the same room, hears the pose and the summary. Kit, in the Harbour, hears nothing.](../../../assets/guide/summary-room.webp)
 
-A summary is not part of the scene. A scene running in the room records your poses, says
-and emits, but not a summary: it is not in `+scene/recall`, and not in the scene archive.
+A summary is not a pose. A scene running in the room records your poses, says and emits, but it does not
+record a summary as one, so `+scene/recall` shows only the pose.
 
 ![Mira creates a scene, poses, and sends +summary Gives Bram the key. The room sees the summary, but +scene/recall shows only the pose.](../../../assets/guide/summary-scene.webp)
 
+## In a scene
+
+In a running scene you have joined, your summary is kept with your last pose. Someone who missed it can read it
+in two places:
+
+- `+pot` shows it beside your name, in the [pose order](/guides/scenes/#whose-turn-it-is).
+- `+scene/last` shows it under your pose, with [everyone's last pose](/guides/scenes/#everyones-last-pose).
+
+A new summary replaces the one before. Your next pose starts without one. Before your first pose in the scene,
+the room is told your summary and it is not kept:
+
+```
+> +summary Watches the door.
+[SUMMARY] Mira: Watches the door.
+[SUMMARY] You have not posed in scene 1 yet, so your summary is not kept with a pose.
+```
+
 <Aside>
-Nothing stores a summary, on you or anywhere else. Once the room has seen it, it is gone.
+Outside a scene, a summary is not kept anywhere.
 </Aside>
 
 ## Running the package
@@ -89,7 +107,7 @@ The summary package ships with the server but is not installed on a new game. An
 administrator installs it from the portal:
 
 1. Open **Packages** in the admin area and choose **Browse**.
-2. Install `summary`. Its `+help` topics and `+config` settings come with it, through the `summary-help` and `summary-config` bridges, wherever `+help` and `+config` are installed.
+2. Install `summary`. Its `+help` topics and `+config` settings come with it, through the `summary-help` and `summary-config` bridges, wherever `+help` and `+config` are installed. With the Scene System installed, the `summary-scene` bridge comes too, and keeps summaries with scene poses.
 
 It adds the command `+summary` for everyone. It is a game command, which is matched before
 softcode `$`-commands, so a `+summary` your game already has in softcode stops running once
@@ -114,11 +132,14 @@ The one setting is set with `+config summary`:
 [CONFIG] Done: summary/max-length is now 300, was 200.
 ```
 
-## Changing the line
+## Slots
 
-Another package can change the line the room is told with a filter on the **Summary** object:
-an attribute named ``FILTER`SUMMARY`LINE`<name>``. Filters run in name order with `chain()`.
-Each is given the line so far as `%0`, the player as `%1` and the summary as typed as `%2`,
-and returns the line.
+Another package can add to `+summary` by filling one of its slots, under `contributes:` in its manifest:
 
-A filter a package attaches to the Summary object goes away when that package is uninstalled.
+| Slot | When it runs | What it is given | What it returns |
+|---|---|---|---|
+| `summary/line` | before the room is told | `%0` the line so far, `%1` the player, `%2` the summary | the line |
+| `summary/given` | after the room is told | the arguments `player` and `text` | nothing |
+
+A game can change the line without a package, with an attribute named ``TRANSFORM`SUMMARY`LINE`<name>`` on the
+**Summary** object. It runs after the packages', in name order.

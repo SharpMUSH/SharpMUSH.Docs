@@ -30,6 +30,9 @@ The examples follow Mira and Tobin in the Harbour Tavern.
 `+scene` lists the scenes running now, `+scene/old` the finished ones, and `+scene/mine` the ones
 you have been in. A long list comes in pages: `+scene/old/2` is the second page.
 
+`+scene/with <name>` lists the scenes you and that character are both in, and `+scene/with <name>=<name>` the
+ones two other characters share. It lists only scenes you may see.
+
 ```
 > +scene
 ══════════════════════════════╡ Scenes: active ╞══════════════════════════════
@@ -124,17 +127,53 @@ ones you do not want to read.
 
 ### Whose turn it is
 
-`+pot`, the pose tracker, lists the people in your focused scene with how long ago each last posed.
-The one who posed longest ago is up next:
+`+pot`, the pose tracker, shows the pose order of the scene you are focused on, or of the one running
+in the room when you are not in one. The one who posed longest ago is up next:
 
 ```
 > +pot
-══════════════════════════╡ Pose Tracker - Scene 1 ╞══════════════════════════
-#  Name                                                       Last pose  Turn
-1  Mira                                                          8s ago  <- up
-2  Tobin                                                         2s ago
-══════════════════════════════════════════════════════════════════════════════
-2 in scene - oldest pose is up next
+═══════════════════════════╡ Pose Tracker · Scene 1 ╞═══════════════════════════
+Name                 Last pose  Idle  Turn        Summary
+Wren (The Stranger)  1h 2m ago   13s  <- up next  Arrives hooded and pays
+                                                  with old coins from a
+                                                  burned city.
+Oda                    25m ago   22s
+GM pose                25m ago
+Mira                   25m ago    0s              Finds the pier dark, and
+                                                  orders the shutters closed.
+Corin                 just now    0s              Closes the last shutter and
+                                                  stands guard.
+Tam                    not yet   19s  observing
+════════════════════════════════════════════════════════════════════════════════
+5 in scene · oldest pose first · those above GM pose have not posed since
+════════════════════════════════════════════════════════════════════════════════
+```
+
+- **Last pose** is green for the first 20 minutes, yellow up to an hour, and red after that. Deleted poses
+  and out-of-character lines do not count.
+- **Turn** is empty for someone taking turns. Members who are `observing`, `inactive` (they left the scene) or
+  only sent an `RSVP` are listed below, and then the others in the room, as `not in scene`.
+- **Summary** shows what each wrote with [`+summary`](/guides/summary/) about their last pose. The column is there
+  when someone has written one, and not on a narrow screen such as a phone.
+
+| Command | What it does |
+|---|---|
+| `+pot/observe` | You are watching. You are out of the order until your next pose, or until you type it again. |
+| `+pot/gm` | Marks that the GM has posed, and tells everyone in the scene. A `GM pose` line shows who has posed since: those above it have not. It stays until the next `+pot/gm`. Anyone in the scene can use it. |
+| `+pot/brief` | The order without the summaries, this once. |
+
+### Everyone's last pose
+
+`+scene/last` shows the last pose of each person in the scene, oldest first, with how long ago it was and
+their summary of it. `+scene/last <name>` shows one person's. The start of a name, or of a word in it, is enough.
+
+```
+> +scene/last corin
+═╡ Corin · pose 9 ╞═════════════════════════════════════════════════════════════
+Corin slides the last shutter home and stands with his back to it, breathing hard.
+just now
+Summary: Closes the last shutter and stands guard.
+════════════════════════════════════════════════════════════════════╡ Scene 1 ╞═
 ```
 
 ### Fixing a pose
