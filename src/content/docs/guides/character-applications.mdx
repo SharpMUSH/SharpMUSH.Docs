@@ -202,6 +202,22 @@ decision after that:
 
 `+approve` and `+unapprove` are aliases of `+app/approve` and `+app/unapprove`.
 
+#### When an approval is refused
+
+The message says why, in the game and in the portal:
+
+| The message says | What to do |
+|---|---|
+| You need the `softcode.chargen.review` permission | Ask staff for the `application-reviewer` role |
+| The character's account already has as many approved characters as the game allows | Retire one of them, or raise `chargen/account-cap` |
+| The character's highest role is not below the Chargen object's, as with a Wizard | Someone who ranks above them gives the role with `@role/assign` |
+| The Chargen object needs the `roles.admin` permission | Give it with the `@permission/allow` command in the message |
+| The approved role is guarded, or is not below the Chargen object's highest role | Choose another with `+config chargen/approved-role` |
+| Their account holds the role, when you take an approval back | Take it from the account with the `@role/unassign/account` command in the message |
+
+A character on the waitlist who is refused the role when a place opens stays on the waitlist, and the reviewers who are
+connected are told why.
+
 #### Characters who are already approved
 
 The approved role is what makes a character approved. One who has it from `@role/assign`, an
