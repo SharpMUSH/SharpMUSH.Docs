@@ -15,6 +15,8 @@ sidebar:
 
   testlock() evaluates the lock from the caller's perspective.
 
+  A `role^` or `perm^` key needs a `<victim>` whose roles you may see (see [roles seeing](/reference/sharpmush-help/roles/#who-sees-which-roles-someone-holds)). For anyone else testlock() returns `#-1 PERMISSION DENIED`.
+
   Example:
 ```sharp
 think testlock(TYPE^PLAYER&FLAG^WIZARD, *Gandalf)

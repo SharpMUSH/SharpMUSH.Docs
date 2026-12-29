@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for lockfilter()"
 
 lockfilter() goes through `<dbrefs>` and tests them all against the lock `<key>`, returning a list of all dbrefs that pass the `<key>`.
 
-`<key>` is evaluated from the caller's perspective.
+`<key>` is evaluated from the caller's perspective. A `role^` or `perm^` key needs dbrefs whose roles you may see (see [roles seeing](/reference/sharpmush-help/roles/#who-sees-which-roles-someone-holds)). If any of them is not, lockfilter() returns `#-1 PERMISSION DENIED`.
 
 This is equivalent to `filter(#lambda/testlock\(<key>\, \%0\), <dbrefs>)` but much more efficient, as the lock `<key>` is only parsed/compiled once.
 

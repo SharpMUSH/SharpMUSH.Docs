@@ -13,7 +13,9 @@ sidebar:
 
   Returns the short names of the roles `<object>` holds, its own and its account's, highest priority first, with `everyone` last. With `<category>`, only the roles in that category.
 
-  A player holding `game.hide.roles` hides its roles from players ranked below it, and they get only `everyone`; hasrole() still answers them. See [roles](/reference/sharpmush-help/roles/#roles).
+  You may ask only about an object whose roles you may see: yourself, and what you control. Staff may ask about anyone, and an object may ask about whoever its owner may. Otherwise the answer is `#-1 PERMISSION DENIED`. See [roles seeing](/reference/sharpmush-help/roles/#who-sees-which-roles-someone-holds).
+
+  A player holding `game.hide.roles` hides its roles from staff ranked below it, and they get only `everyone`; hasrole() still answers them. See [roles hidden](/reference/sharpmush-help/roles/#hidden-roles).
 
   Example:
 ```sharp
