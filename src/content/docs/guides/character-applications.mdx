@@ -1,6 +1,6 @@
 ---
 title: Character Applications
-description: Applying for a character with +app, reviewing applications with comments, rounds and an optional waitlist, and approving a character with +approve.
+description: Applying for a character with +app, reviewing applications with comments, rounds and an optional waitlist, approving a character by name, and limits on how many are approved.
 ---
 
 import SharpieIllustration from '../../../components/SharpieIllustration.astro';
@@ -166,18 +166,18 @@ Comments belong to a section, so the applicant reads them next to the answers th
 
 - `+app/return <name>=<what to change>` sends it back. The message is required.
 - `+app/approve <name>[=<message>]` approves it and gives the character the approved role.
+- `+app/unapprove <name>[=<reason>]` takes an approval back. The character can change the application and submit it again.
 - `+app/retire <name>` takes an approved character out of play: it loses the role.
 
 Nobody decides their own application, even a wizard.
 
 ### Approving a character by name
 
-`+approve <name>` approves a character who never wrote an application, such as a staff character or
-someone you talked to another way. If they submitted one, it is approved too. Text after `=` is a
-message to them:
+`+app/approve <name>` also approves a character who never wrote an application, such as a staff character or
+someone you talked to another way. Text after `=` is a message to them:
 
 ```
-> +approve Cora=Welcome to the city. Your rooms are above the bakery.
+> +app/approve Cora=Welcome to the city. Your rooms are above the bakery.
 [APP] Done: Approved Cora.
 ```
 
@@ -187,10 +187,10 @@ Cora gets the approved role and sees this, or gets it by `@mail` if she is not c
 [APP] You are approved. Tess said: Welcome to the city. Your rooms are above the bakery.
 ```
 
-`+unapprove <name>` takes the approval back, with the reason after `=`:
+`+app/unapprove <name>` takes the approval back, with the reason after `=`:
 
 ```
-> +unapprove Cora=Your background names a district we closed. Tell us where she lives now.
+> +app/unapprove Cora=Your background names a district we closed. Tell us where she lives now.
 [APP] Done: Cora is not approved any more.
 ```
 
@@ -199,6 +199,8 @@ connected hear about both. `+app <name>` shows who approved a character and when
 decision after that:
 
 ![+app Cora: approved by Tess, the approval taken back by Tess, and approved again by Wren, each with its message](../../../assets/guide/chargen-approve-history.webp)
+
+`+approve` and `+unapprove` are aliases of `+app/approve` and `+app/unapprove`.
 
 #### Characters who are already approved
 
@@ -215,7 +217,7 @@ APPROVED, give them the role in one line. The list has them the next time staff 
 > @dolist lsearch(all,type,player)={@if hasattr(##,APPROVED)={@role/assign ##=approved}}
 ```
 
-`+unapprove` is for a character who may come back to play after a change. Use `+app/retire` for one
+`+app/unapprove` is for a character who may come back to play after a change. Use `+app/retire` for one
 who has stopped playing.
 
 ### In the portal
@@ -235,7 +237,7 @@ and **Approve**:
 
 ![The History section of a reviewer's page: the Background answer, a table with its round 1 and round 2 text side by side, and the comments under it](../../../assets/guide/chargen-portal-diff.webp)
 
-**Approve a character** does what `+approve` does:
+**Approve a character** does what `+app/approve` does:
 
 ![The Approve a character page: a box for the character's name, one for a message to them, and an Approve button](../../../assets/guide/chargen-portal-approve.webp)
 
@@ -258,6 +260,27 @@ taking its approval back, gives its place to the first one waiting, at once:
 
 Raising the cap admits the waitlist into the new places straight away. `+config chargen/cap=0`
 turns the cap off.
+
+### A cap per account
+
+A game can also limit how many approved characters one account has. It is off until you set it:
+
+```
+> +config chargen/account-cap=1
+[CONFIG] Done: chargen/account-cap is now 1, was 0.
+```
+
+At the cap, the account's other characters cannot be submitted or approved. Here Cora is approved, and
+Dara is on the same account:
+
+```
+> +app/approve Dara
+[APP] Warning: Dara's account already has 1 other approved character, and this game allows 1 per account.
+```
+
+Reviewers are not told which characters share the account. Dara's draft is kept, and can be submitted once
+Cora is retired or her approval is taken back. Characters on the waitlist count too. A character on no
+account is never refused.
 
 ## Changing the form
 
@@ -361,7 +384,7 @@ Applications ship with the server but are not installed on a new game. An admini
 them from the portal:
 
 1. Open **Packages** in the admin area and choose **Browse**.
-2. Install `chargen`, which gives `+app`, `+apps`, `+approve` and `+unapprove`. It needs `http-handler`, which a new game
+2. Install `chargen`, which gives `+app` and `+apps`, and the aliases `+approve` and `+unapprove`. It needs `http-handler`, which a new game
    already has. Its `+help` topics and `+config` settings come with it, through the `chargen-help` and `chargen-config` bridges, wherever `+help` and `+config` are installed.
 3. Install `chargen-app` for the portal page. It asks for the lowest portal role that may open the
    page, **player** by default.
@@ -375,6 +398,7 @@ The first-run setup also offers both.
 | Setting | Default | What it does |
 |---|---|---|
 | `cap` | 0 | The most characters with the approved role. 0 is no cap. |
+| `account-cap` | 0 | The most approved characters one account may have, counting those on the waitlist. 0 is no cap. |
 | `approved-role` | approved | The role approval gives, and what the cap counts. |
 | `show-queue` | yes | Applicants see their place and the typical wait, and anyone can use `+apps/queue`. |
 | `wait-sample` | 20 | How many of the latest decisions the typical wait is the middle of. |
