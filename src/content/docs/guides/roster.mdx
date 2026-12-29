@@ -113,19 +113,12 @@ Without roster-jobs, the line under `+roster` says how your game wants you to as
 
 ## Staff
 
-Staff with the `softcode.roster.manage` permission look after the roster. The package makes a
-`roster-admin` role that allows it, and gives it to nobody, so a game hands it out. To one player:
+Wizards look after the roster. So does anyone with the `softcode.roster.manage` permission, which
+the package's `roster-admin` role allows. To let one player help:
 
 ```
 > @role/assign Tobin=roster-admin
 Tobin now holds roster-admin.
-```
-
-Or to every wizard, through their role:
-
-```
-> @role/allow wizard=softcode.roster.manage
-Role Wizard: allows softcode.roster.manage.
 ```
 
 Anyone else who tries a staff switch is refused:

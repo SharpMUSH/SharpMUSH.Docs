@@ -269,15 +269,9 @@ A page past the end says how many there are:
 
 ## Staff
 
-Staff with the `softcode.info.staff` permission look after players' writing. The package gives it to
-nobody but the administrator, so a game hands it out. To every wizard, through their role:
-
-```
-> @role/allow wizard=softcode.info.staff
-Role Wizard: allows softcode.info.staff.
-```
-
-Or to one player, with `@permission/allow <player>=softcode.info.staff`.
+Wizards look after players' writing. So does anyone with the `softcode.info.staff` permission. Give it
+to one player with `@permission/allow <player>=softcode.info.staff`, or to everyone with a role with
+`@role/allow <role>=softcode.info.staff`.
 
 They can:
 

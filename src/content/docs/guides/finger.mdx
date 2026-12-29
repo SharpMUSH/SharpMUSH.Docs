@@ -230,15 +230,8 @@ with `` &DATA`PICTURE`SIZE <Finger object>=<width> <lines> ``.
 
 ## Staff
 
-Staff with the `softcode.finger.edit` permission look after profiles. The package gives it to
-nobody but the administrator, so a game hands it out. To every wizard, through their role:
-
-```
-> @role/allow wizard=softcode.finger.edit
-Role Wizard: allows softcode.finger.edit.
-```
-
-Or to one player:
+Wizards look after profiles. So does anyone with the `softcode.finger.edit` permission. To give it to
+one player:
 
 ```
 > @permission/allow Tomas=softcode.finger.edit
