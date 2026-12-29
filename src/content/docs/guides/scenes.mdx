@@ -537,16 +537,19 @@ Four permissions, which the scene package defines, decide what a character may d
 | Permission | Lets a character | Given to |
 |---|---|---|
 | `scene.view` | Read scenes they are not in: `+scene`, `+scene/old`, `+scene/upcoming`, a scene's card and its log, in the game and on the website | everyone |
-| `scene.join` | Join a scene, RSVP to one, and mark poses | the `approved` role, royalty, wizards |
-| `scene.pose` | Have their poses recorded, pose from the website, and fix their own poses | the `approved` role, royalty, wizards |
-| `scene.create` | Start and schedule scenes, and run the ones they own | the `approved` role, royalty, wizards |
+| `scene.join` | Join a scene, RSVP to one, and mark poses | every player except guests |
+| `scene.pose` | Have their poses recorded, pose from the website, and fix their own poses | every player except guests |
+| `scene.create` | Start and schedule scenes, and run the ones they own | every player except guests |
 
 A scene a character is in stays readable to them without `scene.view`. Change who holds a permission
 as you would any other, with `@role/allow` and `@role/deny`, or on the **Roles** page of the admin
-area. To let every character join and pose, approved or not:
+area.
+
+The `approved` role, royalty and wizards hold these permissions in their own right. To have staff approve
+characters before they take part in scenes, clear them on the `player` role:
 
 ```
-> @role/allow player=scene.join scene.pose
+> @role/clear player=scene.join scene.pose scene.create
 ```
 
 To keep guests out of the scene logs:

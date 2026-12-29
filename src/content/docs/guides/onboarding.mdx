@@ -50,8 +50,8 @@ again, or +welcome/hide to stop it showing at login.`
 ║                                      and topics. Done? +welcome/done 2     ║
 ║ 3  [To do]  Describe your character  @desc me=<what others see when they   ║
 ║                                      look at you>                          ║
-║ 4  [To do]  Get approved             Staff approve characters before they  ║
-║                                      join scenes. Ask staff how to apply.  ║
+║ 4  [To do]  Get approved             Staff look over new characters and    ║
+║                                      approve them. Ask staff how to apply. ║
 ╠════════════════════════════════════════════════════════════════════════════╣
 ║ 3 steps to go. +welcome <number> tells you more about a step.              ║
 ║ +welcome/hide stops it showing at login.                                   ║
@@ -69,7 +69,20 @@ channel step shows only when there is a channel to join. The numbers follow your
 `+welcome <number>` shows one step: whether it is done, how to do it, and more about it when the
 game has written more.
 
-![Ada types +welcome 4. A box titled 4. Get approved shows To do, the one-line hint, a paragraph on why games approve characters and where to ask how to apply, and a footer saying the step ticks itself off once it is done.](../../../assets/guide/onboarding-step-terminal.webp)
+```
+> +welcome 4
+╔═════════════════════════════╡ 4. Get approved ╞════════════════════════════╗
+║ [To do]                                                                    ║
+║                                                                            ║
+║ Staff look over new characters and approve them. Ask staff how to apply.   ║
+║                                                                            ║
+║ Many games have staff look over a new character before it takes part in    ║
+║ the story, to check it fits the setting. How you apply differs from game   ║
+║ to game: the game's policies, its wiki or a member of staff can tell you.  ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║ This ticks itself off once it is done · +welcome lists every step          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+```
 
 The step's name works as well as its number: `+welcome approval` shows the same.
 
