@@ -1,6 +1,6 @@
 ---
 title: Character Applications
-description: Applying for a character with +app, and reviewing applications as drafts with comments, rounds and an optional waitlist.
+description: Applying for a character with +app, reviewing applications with comments, rounds and an optional waitlist, and approving a character with +approve.
 ---
 
 import SharpieIllustration from '../../../components/SharpieIllustration.astro';
@@ -17,6 +17,7 @@ staff approve it. The same application is in the game with `+app` and in the web
 |---|---|---|
 | A player | apply for a character | [Applying](#applying) |
 | Staff | read, comment on and decide applications | [Reviewing](#reviewing) |
+| Staff | approve a character, with or without an application | [Approving a character by name](#approving-a-character-by-name) |
 | Staff | limit how many characters play at once | [A cap and a waitlist](#a-cap-and-a-waitlist) |
 | Staff | change the questions | [Changing the form](#changing-the-form) |
 | Staff | let a background run over several attributes | [Fields in chapters](#fields-in-chapters) |
@@ -26,7 +27,7 @@ In the game, `+help app` has the same commands in short form.
 
 ## How an application moves
 
-![Draft goes to Submitted on submit and back on withdraw. Submitted goes to Needs changes when staff ask for changes, and back to Submitted, as a new round, when the player submits again. Submitted goes to Approved, or to the Waitlist when every place is taken. Retiring an approved character frees its place for the waitlist.](../../../assets/guide/chargen-states.svg)
+![Draft goes to Submitted on submit and back on withdraw. Submitted goes to Needs changes when staff ask for changes, and back to Submitted, as a new round, when the player submits again. Submitted goes to Approved, or to the Waitlist when every place is taken. Retiring an approved character frees its place for the waitlist. Taking an approval back makes it Not approved, and the player can submit it again.](../../../assets/guide/chargen-states.svg)
 
 - **Draft**: the player's to change. Staff cannot see it until it is first submitted.
 - **Submitted**: staff have it. The player can still comment, and can withdraw it to change
@@ -36,6 +37,8 @@ In the game, `+help app` has the same commands in short form.
 - **Approved**: the character gets the approved role and plays.
 - **Waitlist**: approved, but every place is taken. It gets the next place that opens. Only when
   the game sets a cap.
+- **Not approved**: staff took the approval back. The character loses the role and its place, and
+  the player can change the application and submit it again.
 - **Retired**: the character stopped playing and gave up its place.
 
 Every submission is kept as a **round**, on the character. Staff see what changed since the round
@@ -120,7 +123,8 @@ about, each with a box to reply. **Save draft** keeps your changes without sendi
 
 ## Reviewing
 
-Reviewers hold the `application-reviewer` role:
+Reviewers have the `softcode.chargen.review` permission. Wizards and royalty have it, and the
+`application-reviewer` role gives it to anyone else:
 
 ```
 > @role/assign *Tess=application-reviewer
@@ -166,12 +170,60 @@ Comments belong to a section, so the applicant reads them next to the answers th
 
 Nobody decides their own application, even a wizard.
 
+### Approving a character by name
+
+`+approve <name>` approves a character who never wrote an application, such as a staff character or
+someone you talked to another way. If they submitted one, it is approved too. Text after `=` is a
+message to them:
+
+```
+> +approve Cora=Welcome to the city. Your rooms are above the bakery.
+[APP] Done: Approved Cora.
+```
+
+Cora gets the approved role and sees this, or gets it by `@mail` if she is not connected:
+
+```
+[APP] You are approved. Tess said: Welcome to the city. Your rooms are above the bakery.
+```
+
+`+unapprove <name>` takes the approval back, with the reason after `=`:
+
+```
+> +unapprove Cora=Your background names a district we closed. Tell us where she lives now.
+[APP] Done: Cora is not approved any more.
+```
+
+Cora loses the role, and can change her application and submit it. The other reviewers who are
+connected hear about both. `+app <name>` shows who approved a character and when, and every
+decision after that:
+
+![+app Cora: approved by Tess, the approval taken back by Tess, and approved again by Wren, each with its message](../../../assets/guide/chargen-approve-history.webp)
+
+#### Characters who are already approved
+
+The approved role is what makes a character approved. One who has it from `@role/assign`, an
+[imported database](/guides/pennmush-migration/) or from before applications were installed counts as
+approved, with no reviewer or date:
+
+![+apps/decided listing Bram and Cora as approved, with a dash for when and by whom, and Mara approved by Tess](../../../assets/guide/chargen-approve-holders.webp)
+
+On an imported game whose approved characters carry a mark of their own, such as an attribute named
+APPROVED, give them the role in one line. The list has them the next time staff open it:
+
+```
+> @dolist lsearch(all,type,player)={@if hasattr(##,APPROVED)={@role/assign ##=approved}}
+```
+
+`+unapprove` is for a character who may come back to play after a change. Use `+app/retire` for one
+who has stopped playing.
+
 ### In the portal
 
-For a reviewer, the application's sidebar lists **Waiting** (the queue), **Waitlist**, **Open**
-and **Decided**. Waiting and Waitlist show how many are in them:
+For a reviewer, the application's sidebar lists **Waiting** (the queue), **Waitlist**, **Open**,
+**Decided** and **Approve a character**. Waiting and Waitlist show how many are in them:
 
-![The Character Application page with its sidebar: My application, then under Review the Waiting, Waitlist, Open and Decided lists](../../../assets/guide/chargen-portal-sidebar.webp)
+![The Character Application page with its sidebar: My application, then under Review the Waiting, Waitlist, Open and Decided lists and Approve a character](../../../assets/guide/chargen-portal-sidebar.webp)
 
 The queue:
 
@@ -183,6 +235,12 @@ and **Approve**:
 
 ![The History section of a reviewer's page: the Background answer, a table with its round 1 and round 2 text side by side, and the comments under it](../../../assets/guide/chargen-portal-diff.webp)
 
+**Approve a character** does what `+approve` does:
+
+![The Approve a character page: a box for the character's name, one for a message to them, and an Approve button](../../../assets/guide/chargen-portal-approve.webp)
+
+An approved character's page has **Take approval back** and **Retire** at the end.
+
 ## A cap and a waitlist
 
 A game can limit how many characters play at once. The cap counts holders of the approved role,
@@ -193,8 +251,8 @@ and is off until you set it:
 [CONFIG] Done: chargen/cap is now 40, was 0.
 ```
 
-With every place taken, approving puts the application on the waitlist. Retiring a character
-gives its place to the first one waiting, at once:
+With every place taken, approving puts the character on the waitlist. Retiring a character, or
+taking its approval back, gives its place to the first one waiting, at once:
 
 ![+app/approve Ilse puts her first on the waitlist; +app/retire Cora gives Ilse the place](../../../assets/guide/chargen-waitlist.webp)
 
@@ -303,7 +361,7 @@ Applications ship with the server but are not installed on a new game. An admini
 them from the portal:
 
 1. Open **Packages** in the admin area and choose **Browse**.
-2. Install `chargen`, which gives `+app` and `+apps`. It needs `http-handler`, which a new game
+2. Install `chargen`, which gives `+app`, `+apps`, `+approve` and `+unapprove`. It needs `http-handler`, which a new game
    already has. Its `+help` topics and `+config` settings come with it, through the `chargen-help` and `chargen-config` bridges, wherever `+help` and `+config` are installed.
 3. Install `chargen-app` for the portal page. It asks for the lowest portal role that may open the
    page, **player** by default.
@@ -333,6 +391,7 @@ Approval gives the role and nothing else. To do more, set one of these attribute
 | ``ON`RETURN`` | staff ask for changes |
 | ``ON`APPROVE`` | a character is approved, including from the waitlist |
 | ``ON`WAITLIST`` | an approval goes on the waitlist |
+| ``ON`UNAPPROVE`` | staff take an approval back |
 | ``ON`RETIRE`` | a character is retired |
 
 Each runs as the Chargen object with `%<character>` the applicant's objid. The decisions also get
