@@ -39,6 +39,7 @@ Test
 - [:](/reference/sharpmush-help/pose/)
 - [@emit](/reference/sharpmush-help/emit-command/#emit)
 - [@chatformat](/reference/sharpmush-help/chatformat-command/#chatformat)
+- [@hearformat](/reference/sharpmush-help/hearformat-command/#hearformat)
 - [@pageformat](/reference/sharpmush-help/pageformat-command/#pageformat)
 - [\](/reference/sharpmush-help/emit-command/#emit)
 - [say](/reference/sharpmush-help/quote/)

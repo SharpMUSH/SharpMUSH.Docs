@@ -47,6 +47,7 @@ Each value is passed by position and by the name shown (see [named arguments](/r
 - [page](/reference/sharpmush-help/page/#page)
 - [speak()](/reference/sharpmush-help/speak/#speak)
 - [@chatformat](/reference/sharpmush-help/chatformat-command/#chatformat)
+- [@hearformat](/reference/sharpmush-help/hearformat-command/#hearformat)
 - [@SPEECHMOD](/reference/sharpmush-help/speechmod-command/#speechmod)
 - [@message](/reference/sharpmush-help/message-command/#message)
 

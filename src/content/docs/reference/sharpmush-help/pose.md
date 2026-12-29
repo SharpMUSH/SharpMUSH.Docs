@@ -47,6 +47,7 @@ If you have a SPEECHMOD attribute set, it will be evaluated with `<action>` as %
 
 - ["](/reference/sharpmush-help/quote/)
 - [@emit](/reference/sharpmush-help/emit-command/#emit)
+- [@hearformat](/reference/sharpmush-help/hearformat-command/#hearformat)
 - [@SPEECHMOD](/reference/sharpmush-help/speechmod-command/#speechmod)
 
 </nav>

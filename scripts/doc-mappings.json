@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2026-12-29T15:21:53.884Z",
+    "generatedAt": "2026-12-29T18:24:46.426Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -178,6 +178,7 @@
       "hasdepower-function.md",
       "hasquota-function.md",
       "hastoggle-function.md",
+      "hearformat-command.md",
       "help-search.md",
       "hook.md",
       "http-command.md",
@@ -509,7 +510,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1629
+    "totalMappings": 1630
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -688,6 +689,7 @@
     "HASDEPOWER()": "hasdepower-function",
     "HASQUOTA()": "hasquota-function",
     "HASTOGGLE()": "hastoggle-function",
+    "@HEARFORMAT": "hearformat-command",
     "HELP SEARCH": "help-search",
     "@HOOK": "hook",
     "@HTTP": "http-command",
@@ -3197,6 +3199,12 @@
       {
         "original": "hastoggle()",
         "normalized": "HASTOGGLE()"
+      }
+    ],
+    "hearformat-command": [
+      {
+        "original": "@hearformat",
+        "normalized": "@HEARFORMAT"
       }
     ],
     "help-search": [

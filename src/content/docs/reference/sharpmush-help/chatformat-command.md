@@ -48,6 +48,7 @@ Output: when Walker says Hello. on Public, you see `<Public> Walker: Hello.`
 
 - [@chat](/reference/sharpmush-help/chat-command/#chat)
 - [@pageformat](/reference/sharpmush-help/pageformat-command/#pageformat)
+- [@hearformat](/reference/sharpmush-help/hearformat-command/#hearformat)
 - [@message](/reference/sharpmush-help/message-command/#message)
 - [speak()](/reference/sharpmush-help/speak/#speak)
 - [@CHANNEL ADMIN](/reference/sharpmush-help/channel-admin-command/#channel-admin)

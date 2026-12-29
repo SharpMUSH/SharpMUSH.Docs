@@ -203,6 +203,7 @@ A hook can't refuse its command, so when a command named with `...` is given an 
 ### Arguments formats and queries name
 
 - @pageformat and @outpageformat: `%<message>`, `%<type>`, `%<alias>`, `%<recipients>`, `%<default>` (see [@pageformat](/reference/sharpmush-help/pageformat-command/#pageformat)).
+- @hearformat: `%<type>`, `%<default>`, `%<speaker>` (see [@hearformat](/reference/sharpmush-help/hearformat-command/#hearformat)).
 - @speechmod: `%<message>`, `%<type>` (see [@speechmod](/reference/sharpmush-help/speechmod-command/#speechmod)).
 - @mailfilter: `%<sender>`, `%<subject>`, `%<body>`, `%<flags>` (see [@mailfilter](/reference/sharpmush-help/mailfilter-command/#mailfilter)).
 - Look formats: @nameformat's `%<object>` and `%<name>`, @descformat's and @idescformat's `%<description>`, @conformat's `%<contents>` and `%<names>`, @exitformat's `%<exits>` (see [@nameformat](/reference/sharpmush-help/nameformat-command/#nameformat)).
