@@ -1,6 +1,6 @@
 ---
 title: Watch List
-description: Hearing when the people you play with connect and leave, with +watch and +friend.
+description: Hearing when the people you play with connect and leave, choosing whether others can watch you, and following someone's public alts.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -11,7 +11,10 @@ which of them are on now, where they are, and their status from `+who`.
 | You are | You want to | Read |
 |---|---|---|
 | A player | follow the people you play with | [Watching someone](#watching-someone) |
-| A player | keep others from tracking you | [Privacy](#privacy) |
+| A player | watch them from all your characters | [One list for your account](#one-list-for-your-account) |
+| A player | hear about their alts too | [Watching someone's alts](#watching-someones-alts) |
+| A player | choose who can watch you | [Who can watch you](#who-can-watch-you) |
+| Staff | make players opt in | [Opting in or out by default](#opting-in-or-out-by-default) |
 | Staff | install it and change its settings | [Running the watch list](#running-the-watch-list) |
 
 In the game, `+help watch` has the same commands in short form.
@@ -41,15 +44,15 @@ Mira    4s  The Old Mill  LFRP: Stacking wood by the mill, glad...
 ══════════════════╡ 1 of 1 on · +watch/list shows them all ╞══════════════════
 > +watch/list
 ══════════════════════════════════╡ Watched ╞═════════════════════════════════
-Name  Last on
-Mira  on now
+Name  Last on  On the list of
+Mira  on now   this character
 ═════════════════╡ 1 watched · +watch/mute stops the notices ╞════════════════
 ```
 
 The Status column shows what `+who` shows, from [Status](/guides/status) or any other
 package that adds to `+who`.
 
-![+watch/add, +watch, +watch/watchers and a connect notice in a terminal](../../../assets/guide/watch.webp)
+![Ariel types +watch/add Tomas and is told they watch Tomas now. +watch then lists Tomas, idle for 3 seconds, in Room Zero.](../../../assets/guide/watch.webp)
 
 When you log in, you hear which of the people you watch are already on:
 
@@ -67,29 +70,96 @@ disconnect.
 ### Coming from +watch or +friend
 
 The commands follow the FRIEND global many games already run. `+friend` is the same
-command as `+watch`, so `+friend/add`, `+friend/del` and `+friend/delete` work, and so do
-`/hide` and `/mute`.
+command as `+watch`, so `+friend/add`, `+friend/del`, `+friend/rem`, `+friend/who`,
+`+friend/hide` and `+friend/mute` work.
 
-## Privacy
+## One list for your account
 
-You decide whether others can follow you:
+Your account has a list of its own. Every character on the account watches the people on it,
+including characters you add later:
 
-- `+watch/watchers` shows who watches you.
-- `+watch/hide` stops anyone hearing when you connect or leave, and leaves you out of
-  their `+watch`. `+watch/unhide` undoes it.
-- Someone your page lock keeps out is never told when you connect. See `help @lock/page`
-  in the game.
-- Nobody hears of you while you are DARK or connected hidden.
-- Someone who cannot locate you sees `-` where your room would be.
+- `+watch/accadd <name>` adds someone to your account's list.
+- `+watch/accdel <name>` takes them off it, from any of your characters.
+
+![Ariel types +watch/accadd Mira and is told every character on the account watches Mira, whose +watch/watchers names only Ariel. +watch/list shows Mira on the list of your account.](../../../assets/guide/watch-account.webp)
+
+`+watch/list` says whether someone is on this character's own list or your account's.
+
+The person you watch sees only the name of the character who added them, marked `(account)`.
+They are never told who your other characters are. If that character leaves your account, the
+people it added leave the list.
+
+A character on no account has only its own list.
+
+## Watching someone's alts
+
+`+watch/alts <name>` watches someone and every alt on their public list, the one
+`+alts <name>` shows you (see [Alts](/guides/alts)). When one of them connects, the line says
+whose alt it is:
+
+![Ariel types +watch/alts Mira and is told they watch Mira and their public alts, which is Vesper. A line says that Vesper has connected and is an alt of Mira. +watch lists Mira, and Vesper as an alt of Mira.](../../../assets/guide/watch-alts.webp)
+
+`+watch/alts <name>=off` goes back to watching only that person. If they are on your account's
+list, the change is for every character on your account.
+
+You never follow, or hear about:
+
+- an alt they keep off their public list, or in another group than the character you named;
+- any alt, while their list is private;
+- an alt who does not allow being watched, or whose page lock keeps you out;
+- any of their alts, while the person you named does not allow being watched or has a page
+  lock that keeps you out.
+
+When there is nobody to follow, the answer is the same whether they have alts or not:
+
+```
+> +watch/alts Tomas
+[WATCH] Done: You watch Tomas and their public alts now. You can follow none at the moment. Alts they make public later are added, and ones they make private are dropped.
+```
+
+## Who can watch you
+
+`+watch/watchers` shows who watches you. Someone who watches you through their account's list
+is marked `(account)`, and someone who watches you as an alt is shown with the character they
+follow:
 
 ```
 > +watch/watchers
 ═══════════════════════════════╡ Watching you ╞═══════════════════════════════
-Ilse   Tomas
-════════════╡ 2 watching · +watch/hide stops them hearing of you ╞════════════
-> +watch/hide
-[WATCH] Done: Nobody hears when you connect or leave, and you are left out of everyone's +watch. +watch/unhide undoes it.
+Ariel (account) through Mira
+═══════════╡ 1 watching · +watch/optout stops them hearing of you ╞═══════════
 ```
+
+You decide whether you can be watched at all:
+
+| Type | To |
+|---|---|
+| `+watch/optout` | stop anyone watching this character |
+| `+watch/optin` | let people watch this character |
+| `+watch/accoptout` | stop anyone watching any character on your account, including ones you add later |
+| `+watch/accoptin` | let people watch the characters on your account, except any that opted out themselves |
+
+While your whole account is opted out, `+watch/optin` on one character doesn't let people watch it:
+type `+watch/accoptin` first.
+
+While you are opted out, nobody can add you, nobody hears when you connect or leave, and
+`+watch` and `+watch/list` don't show when you are or were on. People who watched you keep you
+on their list, so it works again if you opt in.
+
+![Mira types +watch/optout and is told nobody can watch them now. +watch/watchers shows Ariel and Drifter, and says they hear nothing. +watch/optin lets people watch Mira again.](../../../assets/guide/watch-optout.webp)
+
+`+watch/hide` and `+watch/unhide` are the same as `/optout` and `/optin`, and `/acchide` and
+`/accunhide` the same as `/accoptout` and `/accoptin`.
+
+Whether people can watch you before you choose is up to the game. `+help watch` says which it
+is.
+
+Some other things keep people from hearing about you:
+
+- Someone your page lock keeps out is not told when you connect. If they added you to their
+  account's list, none of their characters is. See `help @lock/page` in the game.
+- Nobody hears of you while you are DARK or connected hidden.
+- Someone who cannot locate you sees `-` where your room would be.
 
 ![Who hears that Mira connected: three checks about Mira, then three about each person watching](../../../assets/guide/watch-announce.svg)
 
@@ -119,15 +189,32 @@ It adds the commands `+watch` and `+friend` for everyone. They are game commands
 matched before softcode `$`-commands, so a `+watch` or `+friend` your game already has in
 softcode stops running once the package is in.
 
+The `watch-alts` package, which adds `+watch/alts`, is installed by itself wherever `watch` and
+[`alts`](/guides/alts) both are.
+
+### Opting in or out by default
+
+On a new game, everyone can be watched until they opt out. To make it so that nobody can be
+watched until they opt in:
+
+```
+> +config watch/optin=yes
+[CONFIG] Done: watch/optin is now yes, was no.
+```
+
+A player's own choice always comes before this setting. When you turn it on, nobody
+hears of people who have not opted in. They stay on the lists they are on, and those work again
+once they opt in.
+
 ### Settings
 
-Each setting is an attribute on the **Watch** object in the master room. Find its number
-with `@find Watch`; the first is the Watch object, the others its store and its help.
+`+config watch` shows the settings, and `+config watch/<setting>=<value>` changes one:
 
-| Attribute | What it is | Default |
+| Setting | What it is | Default |
 |---|---|---|
-| ``DATA`WATCH`MAX`` | How many people one player may watch. | 100 |
-| ``DATA`WATCH`QUIET`` | Seconds before a player's connect is announced again. | 300 |
+| `optin` | Whether players must opt in before anyone can watch them. | no |
+| `max` | How many people a character's own list may hold, and an account's. | 100 |
+| `quiet` | How long after a player's connect is announced before another one is. | 5m |
 
 `+help watch staff` in the game says the same.
 
