@@ -19,6 +19,7 @@ The **info** package gives players three places to write things down:
 | A player | write something long | [Writing a line at a time](#writing-a-line-at-a-time) |
 | A player | keep a journal | [Journals](#journals) |
 | Staff | read and lock players' files | [Staff](#staff) |
+| Staff | add a command for another kind of file, such as `+spell` | [More kinds of file](#more-kinds-of-file) |
 | Staff | install it and change its settings | [Running the package](#running-the-package) |
 
 In the game, `+help info` and `+help journal` have the same commands in short form.
@@ -37,13 +38,13 @@ files:
 
 ```
 > +info
-═════════════════════════════╡ Mara · info files ╞════════════════════════════
-File                                                  Updated           Locked
-Background                                            2026-10-15 06:55  -
-Contacts                                              2026-10-15 06:55  -
-══════════════════════════════════════════════════════════════════════════════
-+info <file> reads one · +info <file>=<text> sets one
-══════════════════════════════════════════════════════════════════════════════
+╔════════════════════════════╡ Mara · info files ╞═══════════════════════════╗
+║ File        Updated                                                        ║
+║ Background  2026-10-15 06:55                                               ║
+║ Contacts    2026-10-15 06:55                                               ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║ +info <file> reads one · +info <file>=<text> sets one                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
 ```
 
 `+info <file>` reads one. The start of its name is enough when only one file starts with it, and
@@ -68,6 +69,39 @@ Updated 2026-10-15 06:55 by Mara
 A name on its own is tried as a player first, so `+info Mara` lists Mara's files even if you have
 a file called Mara. `+info me/Mara` reads your own.
 
+`+info/all <name>` reads all of someone's files at once.
+
+### Summaries and order
+
+`+info/summary <file>=<text>` says in a line what a file is about. The list shows it beside the
+name, and the file shows it above the text:
+
+```
+> +info/summary Contacts=Two people who help her
+[INFO] Done: The summary of your info file Contacts is saved.
+> +info
+╔════════════════════════════╡ Mara · info files ╞═══════════════════════════╗
+║ File        Summary                                             Updated    ║
+║ Background                                                      2026-10-15 ║
+║ Contacts    Two people who help her                             2026-10-15 ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║ +info <file> reads one · +info <file>=<text> sets one                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+```
+
+`+info/summary <file>=` with nothing after it takes the summary away.
+
+Files are listed by name until you choose an order. `+info/reorder` puts the files you name first,
+in the order you name them:
+
+```
+> +info/reorder Contacts|Background
+[INFO] Done: Your files are listed in this order now: Contacts and Background.
+```
+
+The rest follow by name. `+info/order <file>=<number>` gives one file a place, from 0 to 9999, and
+`+info/order <file>=` takes it away. `+info <number>` reads the file with that place.
+
 ### Private files
 
 `+pinfo` takes every command `+info` does, and keeps the files to you and staff:
@@ -87,7 +121,7 @@ Anyone else is refused:
 ### Changing a file
 
 - `+info/get <file>` shows the command that saves the file again, with its text exactly as
-  stored. Copy it, change it and send it back.
+  stored, and the one that saves its summary. Copy it, change it and send it back.
 - `+info/rename <file>=<new name>` renames one.
 - `+info/delete <file>` deletes one, and `+info/delete <file>|<file>` several.
 
@@ -100,7 +134,7 @@ What you type is kept as you typed it. Brackets and percent signs are plain text
 `[OOC: open to plots about this.]` above is stored and shown just as it is.
 
 A file's name is up to 30 characters and cannot hold a slash, a bar, an equals sign, a comma or a
-backtick. Its text is up to 8000 characters. A game can change both.
+backtick. Its text is up to 8000 characters, and its summary up to 500. A game can change all three.
 
 Text is shown as Markdown: `*emphasis*`, a dash at the start of a line for a list, and an empty
 line between paragraphs. See the next section for writing more than one line.
@@ -132,6 +166,7 @@ Writing your info file Contacts. Type it a line at a time, with an empty line be
 ══════════════════════════════╡ Mara · Contacts ╞═════════════════════════════
 * Tobin, a dock clerk who owes her a favour.
 * Old Hesk, who sells charts and asks no questions.
+
 Ask either about the night market.
 ══════════════════════════════════════════════════════════════════════════════
 Updated 2026-10-15 06:55 by Mara
@@ -175,14 +210,14 @@ The list's Read by column says who reads each entry:
 
 ```
 > +journal
-══════════════════════════════╡ Mara · journal ╞══════════════════════════════
-#  Written     Title                                             Read by
-2  2026-10-15  Forty crowns                                      you and staff
-1  2026-10-15  The night market                                  Tobin
-══════════════════════════════════════════════════════════════════════════════
-+journal <number> reads one · +journal <title>=<text> writes one ·
-+journal/share <number>=<names> shares it
-══════════════════════════════════════════════════════════════════════════════
+╔═════════════════════════════╡ Mara · journal ╞═════════════════════════════╗
+║ #  Written     Title                                         Read by       ║
+║ 2  2026-10-15  Forty crowns                                  you and staff ║
+║ 1  2026-10-15  The night market                              Tobin         ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║ +journal <number> reads one · +journal <title>=<text> writes one ·         ║
+║ +journal/share <number>=<names> shares it                                  ║
+╚════════════════════════════════════════════════════════════════════════════╝
 ```
 
 `+journal/unshare <number>=<names>` takes some players off, and `+journal/unshare <number>` keeps
@@ -200,12 +235,12 @@ entry. You see only `you` or `everyone` in the Read by column, never who else it
 
 ```
 > +journal Mara
-══════════════════════════════╡ Mara · journal ╞══════════════════════════════
-#  Written     Title                                                   Read by
-1  2026-10-15  The night market                                        you
-══════════════════════════════════════════════════════════════════════════════
-+journal Mara/<number> reads one
-══════════════════════════════════════════════════════════════════════════════
+╔═════════════════════════════╡ Mara · journal ╞═════════════════════════════╗
+║ #  Written     Title                                               Read by ║
+║ 1  2026-10-15  The night market                                    you     ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║ +journal Mara/<number> reads one                                           ║
+╚════════════════════════════════════════════════════════════════════════════╝
 > +journal Mara/2
 [INFO] Warning: There is no entry '2' in Mara's journal that you can read.
 ```
@@ -261,14 +296,17 @@ and locks it in one step. `+pinfo` takes the same switches.
 > +info/lock Mara/Background
 [INFO] Done: Mara's info file Background is locked: only staff change it now.
 > +info Mara
-═════════════════════════════╡ Mara · info files ╞════════════════════════════
-File                                                  Updated           Locked
-Background                                            2026-10-15 06:55  locked
-Contacts                                              2026-10-15 06:55  -
-══════════════════════════════════════════════════════════════════════════════
-+info Mara/<file> reads one
-══════════════════════════════════════════════════════════════════════════════
+╔════════════════════════════╡ Mara · info files ╞═══════════════════════════╗
+║ File        Updated           Locked                                       ║
+║ Background  2026-10-15 06:55  locked                                       ║
+║ Contacts    2026-10-15 06:55  -                                            ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║ +info Mara/<file> reads one                                                ║
+╚════════════════════════════════════════════════════════════════════════════╝
 ```
+
+The Locked column is there when one of the files is locked. `+info/lockall <name>` locks all of a
+character's `+info` files, and `+info/unlockall <name>` frees them.
 
 Mara is told, and is refused if she tries to change it:
 
@@ -279,6 +317,80 @@ Mara is told, and is refused if she tries to change it:
 
 To leave every file of an approved character to staff, turn on the `approval-lock` setting. See
 [Settings](#settings).
+
+## More kinds of file
+
+A game can have more kinds of file beside `+info` and `+pinfo`, each with a command of its own. Every
+`+info` switch works with them.
+
+### Adding one
+
+With the `config.admin` permission, add an entry to the `kinds` setting. The entry's name is the
+command, and its value is the title of the list. This one keeps a character's spells:
+
+```
+> +config/add info/kinds/spell=Spells
+[CONFIG] Done: Added info/kinds/spell. +config info/kinds/spell shows it.
+[INFO] Done: +spell keeps files now, and takes every +info switch.
+> +config info/kinds/spell/noun=spell
+[CONFIG] Done: info/kinds/spell/noun is now spell, was file.
+> +config info/kinds/spell/value=Rank
+[CONFIG] Done: info/kinds/spell/value is now Rank, was none.
+> +config info/kinds/spell/approval=lock
+[CONFIG] Done: info/kinds/spell/approval is now lock, was setting.
+```
+
+Only the first line is needed. The others set how the kind works:
+
+| Field | What it sets | Default |
+|---|---|---|
+| `title` | The heading of the list. | |
+| `noun` | What messages call one of the files. | file |
+| `aliases` | More command words for the same files, with spaces between them. | none |
+| `private` | Only the character and staff read the files. | no |
+| `approval` | `lock` leaves the files to staff once the character is approved, `open` leaves them to the player, and `setting` does what `approval-lock` says. | setting |
+| `value` | What the number on each file is called. Empty, the files have no number. | none |
+| `order` | The place of this kind among the kinds. | 0 |
+
+If the game has a command with that name already, a warning says so. Choose another name, or both may
+answer.
+
+### Using it
+
+Players write these files the way they write `+info` files:
+
+```
+> +spell Fair Wind=Calls a steady breeze for as long as she whistles.
+[INFO] Done: Your spell Fair Wind is saved.
+```
+
+Staff with `softcode.info.staff` set the number, which can be below zero:
+
+```
+> +spell/value Mara/Fair Wind=2
+[INFO] Done: Mara's spell Fair Wind has rank +2 now.
+> +spell Mara
+╔══════════════════════════════╡ Mara · Spells ╞═════════════════════════════╗
+║ File       Rank  Updated                                                   ║
+║ Fair Wind  +2    2026-10-15 06:55                                          ║
+╠════════════════════════════════════════════════════════════════════════════╣
+║ +spell Mara/<file> reads one                                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+```
+
+### Removing one
+
+`+config/remove` takes the command away. The files stay on their characters, so a kind added again
+under the same name has them back:
+
+```
+> +config/remove info/kinds/spell
+[CONFIG] Done: Removed info/kinds/spell.
+[INFO] Done: +spell is gone. The files are still on their characters, and come back with a kind of the same name.
+```
+
+A package can add kinds too, and can keep the files on something other than a character, such as a
+room. The package's readme has an example.
 
 ## Running the package
 
@@ -306,8 +418,10 @@ See [Softcode Packages](/guides/packages) for how installing, upgrading and roll
 |---|---|---|
 | `name-length` | The longest name of a file or title of an entry, in characters, 1 to 60. | 30 |
 | `length` | The longest text of a file or entry, in characters. | 8000 |
+| `summary-length` | The longest summary of a file, in characters, 1 to 4000. | 500 |
 | `approval-lock` | Once a character is approved, only staff add, change or delete their `+info` and `+pinfo` files. | no |
 | `markdown` | Show the text of files and entries as Markdown. Off shows it as typed. | yes |
+| `kinds` | More kinds of file. See [More kinds of file](#more-kinds-of-file). | none |
 
 ```
 > +config info/approval-lock=yes
@@ -324,7 +438,9 @@ Files and journal entries are attributes on the character, so they move with it:
 | Attribute | What it holds |
 |---|---|
 | ``INFOFILE`<n>`NAME``, ``TEXT``, ``SET``, ``BY``, ``LOCKED``, ``LOCKEDAT`` | `+info` file `<n>` |
+| ``INFOFILE`<n>`SUMMARY``, ``ORDER``, ``VALUE`` | the file's summary, place in the list and number, when it has them |
 | ``PINFOFILE`<n>`...`` | `+pinfo` file `<n>`, the same leaves |
+| ``<WORD>FILE`<n>`...`` | a file of another kind, such as ``SPELLFILE`1`TEXT``, the same leaves |
 | ``JOURNAL`<n>`TITLE``, ``TEXT``, ``AT``, ``EDITED``, ``SHARE`` | journal entry `<n>`; `SHARE` is empty, `all`, or the readers' object ids |
 
 The package flags each of these trees `wizard` and `no_command` the first time it writes one, so a
