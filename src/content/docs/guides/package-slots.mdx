@@ -219,9 +219,9 @@ objects:
       HINT`CHARGEN-HELP`COMMANDS: |-
         +help app lists the commands.
       HINT`CHARGEN-HELP`FORM: |-
-        +help app form has the rest.
+        +help app/form has the rest.
       HINT`CHARGEN-HELP`OPTIONS: |-
-        +help app form lists them.
+        +help app/form lists them.
 ```
 
 The host reads an entry's leaves when it has any, and the entry itself when it has none. chargen's
@@ -235,7 +235,7 @@ FUN`HINT: iter(setunion(v(SLOT`HINTS),iter(lattr(%!/HINT`*),%!/%i0),,keep),iter(
 
 An entry does not have to be on the host's object. A package that adds `+help` topics to another
 package keeps them on an object of its own. It then fills that package's `<package>/topics` slot with an
-attribute whose value is the object. highlights adds `+help scene highlights` this way:
+attribute whose value is the object. highlights adds `+help scene/highlights` this way:
 
 ```yaml
 contributes:

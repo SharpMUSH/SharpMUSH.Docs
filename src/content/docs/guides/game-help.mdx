@@ -29,42 +29,33 @@ whatever its staff have written down. The server's own commands are documented
 separately, under help.
 
 Everything below is what this game actually has installed. Read a topic by
-name: +help scene, or +help scene join for a topic several words long.
-
-Staff: this page is itself a topic. Replace it with +help/write index=<text>,
-and add your own with +help/write <topic>=<text> — see write.
+name: +help scene, or +help scene/join for a subtopic of it.
 ══════════════════════════════╡ Available help ╞══════════════════════════════
-Source       Covers
-plus-config  Game settings that softcode systems keep for themselves.
-plus-help    Reading and writing this game's help.
-scene        Shared scenes: joining one, posing in it, and reading the log.
+onboarding  plus-help   scene       typing
 ══════════════════════════════════════════════════════════════════════════════
 +help <topic> · +help/list [<source>] · +help/search <text> · +help/sources
 ```
 
-`+help <topic>` reads one. A topic name can be several words, and a topic lists its subtopics and
-the topics it points to:
+`+help <topic>` reads one. A topic lists its subtopics and the topics it points to:
 
 ```
-> +help scene join
-═════════════════════════════╡ scene/scene join ╞═════════════════════════════
-+scene/join <id> puts you in a scene and makes it your focus — the scene your
-poses are recorded into. +scene lists the ids.
+> +help jobs
+═════════════════════════════════╡ jobs/jobs ╞════════════════════════════════
+Jobs are how you ask staff for something and how staff keep track of it: an
+application, a room fix, a bug, a plot idea. Each job lives in a bucket, and
+each has a running conversation.
+...
+See also: request · buckets
 
-* +scene/tag <id> — RSVP to a scheduled scene without joining it yet
-* +scene/untag <id> — withdraw the RSVP
-* +scene/leave — leave the focused scene; if you never posed, you leave no
-trace
-* +scene/deactivate — stay a member but stop recording; +scene/activate <id>
-resumes
-
-Joining needs an approved character.
-
-See also: scene pose · pot
+Subtopics: api · format
 ══════════════════════════════════════════════════════════════════════════════
-+help/list scene
++help/list jobs
 ```
 
+A `/` separates a topic from its subtopic: `+help jobs/format` reads the subtopic "format" of "jobs".
+A name can have spaces, as in `+help house rules/pets`.
+
+- `+help jobs format`, with a space for the `/`, finds the same topic.
 - `*` and `?` are wildcards: `+help scene*`.
 - A command finds the topic that shows it, so `+help +scene/join` works.
 - A word that is no topic's name finds the topics whose names start with it or hold it.
@@ -78,11 +69,21 @@ whose names or text hold it:
 > +help/search rsvp
 ═══════════════════════════════╡ Search: rsvp ╞═══════════════════════════════
 Topic                 Summary
-scene/scene join      +scene/join <id> puts you in a scene and makes it...
-scene/scene schedule  A scene can be announced before it happens, so...
+scene/pot             +pot shows the pose order of your scene: who is in it,
+                      how long ago each of them last posed, and whose turn it
+                      is. The one who posed longest ago is at the top, marked
+                      [next].
+scene/scene/invite    The owner of a scene, or staff, invites players to it:
+scene/scene/join      +scene/join <id> puts you in a scene and makes it your
+                      focus — the scene your poses are recorded into. +scene
+                      lists the ids.
+scene/scene/schedule  A scene can be announced before it happens, so people
+                      can plan around it.
 ══════════════════════════════════════════════════════════════════════════════
-2 topics - page 1 of 1
+4 topics - page 1 of 1
 ```
+
+The first word of each name is the source: `scene/scene/join` is the topic `scene/join` from `scene`.
 
 A long listing comes in pages, and the page is a last switch: `+help/list/2`, `+help/search/3 combat`.
 A switch can be shortened to any start no other switch shares: `+help/l` is `+help/list`.
@@ -91,35 +92,43 @@ A switch can be shortened to any start no other switch shares: `+help/l` is `+he
 
 Wizards and royalty write the game's own topics, such as house rules or how to apply:
 
-- `+help/write <topic>=<text>` creates or replaces a topic.
+- `+help/write <topic>=<text>` creates or replaces a topic. `+help/add` does the same.
+- `+help/rename <topic>=<new name>` changes a topic's name.
 - `+help/delete <topic>` removes one.
 
-A topic name is words of letters, digits, `_`, `.` and `-`. A topic of several words is a subtopic of
-the one its first words name:
+A topic name is words of letters, digits, `.` and `-`, with spaces between them. A `/` makes a
+subtopic:
 
 ```
-> +help/write rules=Be kind. Keep IC and OOC apart.
-[HELP] Done: Wrote game/rules.
-> +help/write rules conduct=Ask before you fight another character.
-[HELP] Done: Wrote game/rules conduct.
+> +help/write house rules=Be kind. Keep IC and OOC apart. For fights, see `+help house rules/conduct`.
+[HELP] Done: Wrote game/house rules.
+> +help/write house rules/conduct=Ask before you fight another character.
+[HELP] Done: Wrote game/house rules/conduct.
 ```
 
 A player then reads it:
 
 ```
-> +help rules
-════════════════════════════════╡ game/rules ╞════════════════════════════════
-Be kind. Keep IC and OOC apart.
+> +help house rules
+═════════════════════════════╡ game/house rules ╞═════════════════════════════
+Be kind. Keep IC and OOC apart. For fights, see +help house rules/conduct.
 
 Subtopics: conduct
 ══════════════════════════════════════════════════════════════════════════════
 +help/list game
 ```
 
+A `+help` command in backticks becomes a link to that topic, for clients that show links.
+
 The text is markdown, and it is evaluated each time someone reads it, so a topic can show the
 reader's own name with `[name(%#)]` or colour with `tone()`. The line you type is evaluated once on
 the way in, as `&attr obj=...` is: escape code you want run for each reader. `\[`, `\(` and `\)`
-show the character, and `%%` shows a `%`.
+show the character, and `%%` shows a `%`. The text of a topic [on the wiki](#topics-on-the-wiki) is
+shown as written instead.
+
+`+help` itself shows the topic `index`. Write your own with `+help/write index=<text>`; a topic
+the game writes wins over a package's of the same name. Upgrading a package never changes the
+game's topics.
 
 ## Topics for staff only
 
@@ -134,12 +143,29 @@ covers its subtopics too.
 The lock is any key `@lock` takes, such as `role^wizard|role^royalty` or `perm^config.admin`. One
 that cannot be read is refused. Someone who passes the lock sees it at the foot of the topic:
 
-![A wizard writes game/rules and game/rules staff, restricts rules staff to role^wizard|role^royalty, and reads it with "Shown only to: role^wizard|role^royalty" at its foot; +help rules lists staff as a subtopic](../../../assets/guide/help-locks-staff.webp)
+```
+> +help/write house rules/staff=A complaint goes to a job in the Requests bucket. Answer within a day.
+[HELP] Done: Wrote game/house rules/staff.
+> +help/restrict house rules/staff=role^wizard|role^royalty
+[HELP] Done: game/house rules/staff is now shown only to: role^wizard|role^royalty
+> +help house rules/staff
+══════════════════════════╡ game/house rules/staff ╞══════════════════════════
+A complaint goes to a job in the Requests bucket. Answer within a day.
 
-A player reading the same help finds `rules` with no subtopics, no `rules staff`, and no `+config`
-help at all:
+Shown only to: role^wizard|role^royalty
+══════════════════════════════════════════════════════════════════════════════
++help/list game
+```
 
-![A player reads +help rules with no subtopics line; +help rules staff and +help/list plus-config both answer that there is no such topic or source](../../../assets/guide/help-locks-player.webp)
+A player's `+help house rules` lists only `conduct` as a subtopic, and asking for the staff topic or
+the `+config` help finds nothing:
+
+```
+> +help house rules/staff
+[HELP] Warning: No local topic 'house rules/staff'. Try help house rules/staff or +help/search house rules/staff.
+> +help/list plus-config
+[HELP] Warning: No such help source: plus-config. Try +help/sources.
+```
 
 Packages lock their own staff topics. `+config`'s help is for those with `config.admin`, and
 `+health`'s for those with `players.view`, because those are what the commands need. A package's
@@ -148,18 +174,74 @@ about writing code against a package are for those with `packages.admin`, and th
 help itself for wizards and royalty.
 
 The jobs package's staff topics are for whoever works a bucket, whichever bucket that is. A player
-who files jobs sees only the topics about filing them:
+who files jobs sees only the subtopics `api` and `format`. Someone who works the Requests bucket sees
+every subtopic, with `Shown only to: Jobs staff` at the foot of each staff topic.
 
-![A player reads +help jobs with only api and format as subtopics; +help jobs hooks answers that there is no such topic](../../../assets/guide/help-locks-jobs-player.webp)
+## Topics on the wiki
 
-Someone who works the Requests bucket sees every subtopic, and `Shown only to: Jobs staff` at the
-foot of each staff topic:
+Topics can be pages of the game's [wiki](/guides/writing-the-wiki/). Staff then edit them on the
+website, and players read the same text there or with `+help`.
 
-![A bucket worker reads +help jobs with every subtopic listed, and +help jobs hooks with "Shown only to: Jobs staff" at its foot](../../../assets/guide/help-locks-jobs-staff.webp)
+1. Install **+help on the wiki** (`plus-help-wiki`) from the portal's package page.
+2. Install the wiki package of each system whose topics you want there. Its name ends in
+   `-help-wiki`, such as `jobs-help-wiki`. No system's wiki package installs by itself.
 
-`+help` itself shows the topic `index`. Write your own with `+help/write index=<text>`; a topic
-the game writes wins over a package's of the same name. Upgrading a package never changes the
-game's topics.
+The pages are in the wiki category **+help files**. It shows a card for each system, then the topics
+the game wrote itself:
+
+![The category +help files: cards for +help, Jobs and Scene System, and below them the pages House rules, House rules/Conduct and House rules/Pets](../../../assets/guide/help-wiki-category.webp)
+
+`+help` names the page in the last line of a topic:
+
+```
+> +help house rules
+═════════════════════════════╡ game/house rules ╞═════════════════════════════
+Be kind. Keep IC and OOC apart. For fights, see +help house rules/conduct.
+
+Subtopics: conduct · pets
+══════════════════════════════════════════════════════════════════════════════
++help/list game · @wiki help:house_rules
+```
+
+![The page House rules on the website, with a link to +help house rules/conduct in its text and the subpages Conduct and Pets below it](../../../assets/guide/help-wiki-topic.webp)
+
+A topic without a page is shown from the game, so the topics staff wrote before stay in `+help`.
+Write one again with `+help/write` to make its page.
+
+### Changing a topic
+
+Changing a page needs `wiki.admin`. Edit it in the portal or with `@wiki/edit`, and `+help` shows the
+new text at once. When a package update changes the same lines as staff did, the review asks which to
+keep.
+
+- `+help/write <topic>=<text>` makes the topic's page or replaces its text. The text is shown as
+  written: softcode in it does not run for the reader.
+- `+help/delete <topic>` deletes the page.
+- To add a topic in the portal, make a page in the Help namespace and put it in the category
+  `plus_help`. A subpage is a subtopic: `Help:House Rules/Pets` is read with `+help house rules/pets`.
+- A page keeps its name. To rename a topic, write it again under the new name and delete the old one.
+
+`+help/write` turns `` `+help house rules/conduct` `` into a link when that topic has a page, so write
+the topic you link to first. In the editor, write the link as
+`[[the conduct rules|help:house_rules/conduct]]`. It works on the website and in `+help`.
+
+### Pages only staff can read
+
+`+help/restrict` and `+help/unrestrict` lock the page. Players who fail the lock cannot open it on the
+website, and find no such topic in `+help`. Wizards can do the same on the wiki:
+`@wiki/require help:jobs.request=read role^storyteller|flag^wizard`. The staff topics of a package have
+the same lock as pages as they have in `+help`.
+
+### Settings
+
+`+config help` has two settings:
+
+| Command | What it does |
+|---|---|
+| `+config help/wiki=no` | `+help` shows only the built-in topics. The pages stay on the wiki |
+| `+config/add help/builtin=jobs` | `+help` shows the built-in topics of one system, here jobs |
+| `+config/remove help/builtin=jobs` | `+help` shows that system's pages again |
+| `+config/add help/builtin=game` | `+help/write` keeps the game's own topics off the wiki |
 
 ## Where topics come from
 
@@ -169,14 +251,27 @@ topics are the `game` source:
 ```
 > +help/sources
 ═══════════════════════════════╡ Help sources ╞═══════════════════════════════
+Source       Covers
+game         This game's own help: house rules, policy, and anything belonging
+             to no package.
+onboarding   The getting-started checklist: +welcome.
+plus-config  Game settings that softcode systems keep for themselves.
+plus-help    Reading and writing this game's help.
+scene        Shared scenes: joining one, posing in it, and reading the log.
+typing       Who in the room is typing.
+═════════════════════════════════╡ Registry ╞═════════════════════════════════
 Source       Object  Name                                               Topics
 game         #12     Game Help                                               0
+onboarding   #21     Onboarding Help                                         3
 plus-config  #14     Config Help                                             3
-plus-help    #11     Help Librarian's Help                                   5
-scene        #16     Scene Help                                             10
+plus-help    #11     Help Librarian's Help                                   6
+scene        #16     Scene Help                                             15
+typing       #18     Typing Help                                             2
 ══════════════════════════════════════════════════════════════════════════════
 +help/source <name>=<object>
 ```
+
+With topics on the wiki, a last line names the sources that have pages.
 
 For softcode that no package installed, staff can register its help object by hand:
 `+help/source <name>=<object>` reads that object's `HELP` tree as a source, and
@@ -203,7 +298,7 @@ objects:
       HELP`MYTHING: |-
         What `+mything` does.
       HELP`MYTHING`ADVANCED: |-
-        The topic "mything advanced", and a subtopic of "mything".
+        The topic "mything/advanced", a subtopic of "mything".
       SEE`MYTHING: |-
         scene|rules
 
@@ -216,8 +311,9 @@ objects:
 
 - `HELP` is the line `+help` shows for the source. It must be set, or the topics under it are not
   found.
-- Each `` HELP`<TOPIC> `` is a topic, and the attribute tree makes the subtopics.
-- `` SEE`<TOPIC> `` lists the topics it points to, split by `|`.
+- Each `` HELP`<TOPIC> `` is a topic, and the attribute tree makes the subtopics. A `_` in the
+  name is a space: ``HELP`HOUSE_RULES`PETS`` is "house rules/pets".
+- `` SEE`<TOPIC> `` lists the topics it points to, split by `|`: `scene/join|pot`.
 - `` LOCK`<TOPIC> `` is a lock key: only a reader who passes it sees that topic and its subtopics.
   `LOCK` on its own locks every topic on the object, which hides the whole source.
 

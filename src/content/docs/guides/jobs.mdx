@@ -27,8 +27,8 @@ approved, denied, completed or canceled.
 | Staff | change what a bucket does, or who works it | [Buckets](#buckets) |
 | Staff | install it | [Running Jobs](#running-jobs) |
 
-In the game, `+help jobs` has the player commands in short form, `+help jobs staff` the staff ones,
-`+help jobs commands` every switch, and `+help buckets` the bucket settings. `+job`, `+jobs`,
+In the game, `+help jobs` has the player commands in short form, `+help jobs/staff` the staff ones,
+`+help jobs/commands` every switch, and `+help buckets` the bucket settings. `+job`, `+jobs`,
 `+myjob`, `+myjobs`, `+ticket` and `+tickets` are all the same command, so use the one you know.
 A switch can be cut short to any start only it has: `/rep` is `/reply`.
 
@@ -82,7 +82,7 @@ into Plots and `+apply` into Applications.
 
 Messages are markdown, so `**bold**` and lists work. Nothing you write is run as code, so brackets
 and percent signs are safe. To show text exactly as typed, such as a piece of code, add `/softcode`:
-`+bug/softcode <title>=<text>`. `+help jobs format` has the rest.
+`+bug/softcode <title>=<text>`. `+help jobs/format` has the rest.
 
 ## Following your jobs
 
@@ -491,7 +491,7 @@ She now hears of new Building jobs and can work them:
 
 A role of your own can allow the same permission: `@role/allow helper=softcode.jobs.requests`.
 What is actually checked is the bucket's work lock, which `+bucket/lock <bucket>/work=<lock>` can
-change; `/file` sets who may file there. `+help jobs roles` has more.
+change; `/file` sets who may file there. `+help jobs/roles` has more.
 
 ### Making and removing buckets
 
@@ -510,7 +510,7 @@ there first. `+bucket/rename` renames one, and `+bucket/disable` stops new jobs 
 ones there are worked as before. Requests can be neither disabled nor deleted.
 
 A bucket can also run code when its jobs change, in `` ON`<EVENT> `` attributes such as
-`` ON`APPROVE ``. `+help jobs hooks` lists them.
+`` ON`APPROVE ``. `+help jobs/hooks` lists them.
 
 ## Running Jobs
 
