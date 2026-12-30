@@ -21,20 +21,20 @@ It takes [datatable() options](/reference/sharpmush-help/datatable-function/#opt
 ### Examples
 ```sharp
 > think ldatatable({{"width":30}},Name|>Score,iter(Ann:10 Bob:7,[before(##,:)]|[after(##,:)]))
-Name  Score
------------
-Ann      10
-Bob       7
+Name                     Score
+------------------------------
+Ann                         10
+Bob                          7
 ```
 
 Cells that hold spaces need another delimiter between the rows:
 
 ```sharp
 > think ldatatable({{"width":30}},Name|Doing,Mannaz|Hooooo?%rRaya|Writing a scene,%r)
-Name    Doing
------------------------
-Mannaz  Hooooo?
-Raya    Writing a scene
+Name        Doing
+------------------------------
+Mannaz      Hooooo?
+Raya        Writing a scene
 ```
 
 <nav class="help-see-also help-see-also-names" aria-label="See also">
