@@ -137,14 +137,14 @@ Output: orange to violet through a soft dusty rose. Without the `space` option, 
 
 ### Theme colour examples
 
-A stop that is a [TONE()](/reference/sharpmush-help/tone-function/#tone) name, such as `primary`, `info` or `muted`, is the game's [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes) colour for it, or a standard colour when the game has no theme, so the blend runs between colours the theme was made to read well with. Changing the theme changes every gradient written this way. Theme and fixed colours mix: `primary|#ffffff`. A hue name such as `red` is the theme's red.
+A stop that is a [TONE()](/reference/sharpmush-help/tone-function/#tone) name, such as `primary`, `info` or `muted`, is each reader's own colour for it: from their portal theme on the portal, and from their [@THEME](/reference/sharpmush-help/theme-command/#theme) on telnet. A telnet reader without a theme gets the game's [LAYOUT THEMES](/reference/sharpmush-help/layout-themes/#layout-themes) colour, or a standard colour when the game has no theme. Theme and fixed colours mix: `primary|#ffffff`. A hue name such as `red` is the theme's red.
 
 ```sharp
 > think gradient(Welcome to the Gate,primary|info)
 Welcome to the Gate
 ```
 
-Output: the theme's primary colour at the W to its info colour at the e.
+Output: the reader's primary colour at the W to their info colour at the e.
 
 ```sharp
 > think gradient(box(All quiet.,Status,20),success|info,{{"flow":"diagonal"}})

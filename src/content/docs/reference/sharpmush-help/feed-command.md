@@ -57,6 +57,12 @@ description: "SharpMUSH documentation for @feed"
       "lookup": "@feed tie-in arguments"
     },
     {
+      "id": "feed-play",
+      "heading": "Showing a kind in Play",
+      "lookup": "@feed play",
+      "aliases": ["@feed portal"]
+    },
+    {
       "id": "feed-taps",
       "heading": "Taps",
       "lookup": "@feed taps",
@@ -101,6 +107,7 @@ A feed belongs to a **kind**, such as `radio`, and is named `<kind>/<key>`: `rad
 - [@feed delivery](/reference/sharpmush-help/feed-command/#what-happens-to-a-line): what happens to a line
 - [@feed tie-ins](/reference/sharpmush-help/feed-command/#tie-in-attributes): the ROUTE, DELIVER and FORMAT attributes
 - [@feed tie-in arguments](/reference/sharpmush-help/feed-command/#tie-in-arguments): what each tie-in and tap receives
+- [@feed play](/reference/sharpmush-help/feed-command/#showing-a-kind-in-play): listing a kind beside the channels on the web portal
 - [@feed taps](/reference/sharpmush-help/feed-command/#taps): other systems that hear every line of a kind
 - [@feed settings](/reference/sharpmush-help/feed-command/#settings): limits on lines, and purging them
 - [@feed locks](/reference/sharpmush-help/feed-command/#locks): who may be joined and who may speak
@@ -215,6 +222,17 @@ Each tie-in reads what it needs by name (see [named arguments](/reference/sharpm
 | `%<executor>` | the objid of the object whose code sent it | | | | %9 |
 
 `%<origin>` and `%<picture>` are empty for a line sent in the game. A system that sends lines on the kind it taps can skip its own by comparing `%<executor>` with its objid. The positions are there for code written before the names; new code is easier to read with the names.
+
+### Showing a kind in Play
+
+The web portal's Play page can list a kind's feeds in a section of their own and use them as it uses channels: unread counts, history, a member list and a box to talk in. The `radio-play` package does this for `+radio`. Two more tie-ins on the kind's owner give the portal what it shows. Both return a value and are evaluated as the owner.
+
+- `FEED`&lt;KIND&gt;`MESSAGE` is evaluated for each stored line a member reads back, and returns that line as a JSON object: `from` (the name to show), `text`, and optionally `fromObjid` (whose portrait to show), `style`, `markup` and `picture`. It gets `%<id>`, `%<key>`, `%<recipient>`, `%<speaker>`, `%<style>`, `%<text>`, `%<name>`, `%<picture>` and `%<time>` (milliseconds since 1970). A line it returns nothing for is not shown. It decides what a reader learns about a line, so leave the speaker's real name and `fromObjid` out where the system hides them.
+- `FEED`&lt;KIND&gt;`WHO` returns the objids of who is listening, separated by spaces. It gets `%<key>` and `%<recipient>`, the player who asked.
+
+The portal serves a kind only when its owner has `FEED`&lt;KIND&gt;`MESSAGE`, and what is said on a feed only to its members. The lines of such a kind also count as channel lines on the Play page: **Hide channel messages**, sounds and highlights treat them as they treat a channel's. Lines that a `FEED`&lt;KIND&gt;`DELIVER` sends itself do not.
+
+The list itself, and each new line as it is said, are sent by a package that fills the `comm-feed/sources` slot (`@package/slot comm-feed/sources`).
 
 ### Taps
 

@@ -65,7 +65,7 @@ description: "SharpMUSH documentation for Roles"
       "id": "roles-seeing",
       "heading": "Who sees which roles someone holds",
       "lookup": "roles seeing",
-      "since": "unreleased"
+      "since": "1.4.0"
     },
     {
       "id": "roles-hidden",
@@ -233,7 +233,7 @@ Each can carry a reach (see [@permission reach](/reference/sharpmush-help/permis
 
 ### Who sees which roles someone holds
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.4.0</p>
 
 
 These may see the roles, overrides and permissions an object holds:

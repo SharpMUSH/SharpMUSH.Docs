@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for json_get()"
   "corpus": "help",
   "id": "json-get-function",
   "lookup": "json_get()",
-  "since": "unreleased",
+  "since": "1.4.0",
   "aliases": [
     "json_get"
   ],
@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for json_get()"
 -->
 ## json_get()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.4.0</p>
 
 
 `json_get(<json>, <pointer>, <register>[, <pointer>, <register>, ...])`

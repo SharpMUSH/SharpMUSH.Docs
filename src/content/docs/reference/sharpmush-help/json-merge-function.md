@@ -8,7 +8,7 @@ description: "SharpMUSH documentation for json_merge()"
   "corpus": "help",
   "id": "json-merge-function",
   "lookup": "json_merge()",
-  "since": "unreleased",
+  "since": "1.4.0",
   "aliases": [
     "json_merge"
   ],
@@ -23,7 +23,7 @@ description: "SharpMUSH documentation for json_merge()"
 -->
 ## json_merge()
 
-<p class="help-since">Unreleased: in the next SharpMUSH release</p>
+<p class="help-since">Since SharpMUSH 1.4.0</p>
 
 
 `json_merge(<json>[, <json>, ...])`
