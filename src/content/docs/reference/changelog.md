@@ -16,10 +16,19 @@ Two version numbers matter:
 
 ### Added
 
-- `+help` can show wiki pages. Install the `plus-help-wiki` package, then the wiki package of each system whose topics you want
-  on the wiki: `jobs-help-wiki` and `scene-help-wiki` are bundled. The pages are in the wiki category "+help files", where
-  staff edit them and players read them. `+help/write` makes a page. `+config help/wiki=no` goes back to the built-in topics,
-  and `+config/add help/builtin=jobs` does so for one system.
+- `+help` can show wiki pages. Install the `plus-help-wiki` package, then the wiki package of each system whose topics you
+  want on the wiki, such as `jobs-help-wiki`. Every bundled system with topics in `+help` has one. The pages are in the wiki
+  category "+help files", where staff edit them and players read them. `+help/write` makes a page, and a
+  subtopic is a subpage. `+config help/wiki=no` goes back to the built-in topics, and `+config/add help/builtin=jobs` does
+  so for one system.
+- A wiki page can have subpages. `Help:House Rules/Pets` is below `Help:House Rules`: the page above lists it, it links back
+  up, and both show only the pages the reader may open. This works for every page, on the portal and in `@wiki`, and
+  `wiki(<page>, subpages)` and `wiki(<page>, above)` return the same pages. Packages can bring them (package format 1.36).
+- Help topics on the wiki link to each other, and the same links work in `+help`. Text saved with `+help/write` links to a
+  topic wherever it says `` `+help <topic>` ``, and `+help` makes that text a link in built-in topics too.
+- On the portal, a wiki category's page lists its subcategories first, each with a line about it and its number of pages,
+  then the pages in none of them. "+help files" shows a card for each system, then the game's own topics. Pages
+  without pictures are listed one to a line with the start of their text.
 - A wiki page, category or namespace can require a lock, written as `@lock` takes it:
   `@wiki/require staff_notes=read role^storyteller|flag^wizard`. The permissions form on the wiki takes one too, and
   `wiki(<page>, lock)` returns what a page requires of its readers. `+help/restrict` puts any lock on a topic's page and on
@@ -95,6 +104,9 @@ Two version numbers matter:
   `+bbdelete`, `+bbrename`, `+bbexamine` and `+bbunlock`, and `PostLock` and `AdminLock` for a board's or a bucket's locks
   (`ReadLock` for a board's). `+job/unassign` takes one person off a job, `+bucket/grant` and `+bucket/revoke` give and take a bucket's role,
   `+bucket/describe` sets its description, `+bucket/unlock` clears a lock, and `+job/due` reads `8d 5h`.
+- `+jobs`, `+job` and `+buckets` can be clicked in clients that draw links. A job's number reads it, a bucket's name lists
+  its jobs, and a job's title has a menu: staff find Claim, Watch, Put on hold, Reopen and the like there, whichever the
+  job can take at that moment. Staff tick a checklist step by clicking its box.
 - `+who/conn` lists the longest connected first, and `+config who-where/who-order` takes `conn`. `+help/rename` changes the
   name of one of a game's own help topics, and `+help/add` is another name for `+help/write`.
 - Players can be told who reads their `+finger` or `+oocfinger`. Staff allow it with `+config finger/notify=yes`, and each
@@ -159,6 +171,21 @@ Two version numbers matter:
 
 ### Changed
 
+- `/` separates a `+help` topic from its subtopics, so a topic's name can have spaces: `+help scene/join` is the subtopic
+  "join" of "scene", and `+help/write house rules/pets=<text>` writes "pets" under "house rules". `+help scene join` still
+  finds "scene/join". For package authors: a topic is a level of its `HELP` tree and `_` is a space, so
+  ``HELP`HOUSE_RULES`PETS`` is "house rules/pets". Write `/` in `SEE` lists and in `[topic]` links. A topic your staff
+  wrote as "house rules" is "house/rules". `+help/rename house/rules=house rules` changes it.
+- `/wiki/<namespace>/<category>/<page>`, an old address of a wiki page, no longer leads to it. It is the address of a
+  subpage.
+- `+job/create <bucket>/<title>=<text>` files a job for anyone who may file in that bucket, as `+request` does. Before, only
+  staff who work the bucket could. `+job/new` with a bucket, title and text does the same (`jobs` 1.25.0).
+- Pictures and other files attached to Discord messages keep opening in the game for as long as they are on Discord. The
+  line holds an address on the game's website (`mud_url`), which forwards to a new Discord link each time. Discord's own
+  links, which lines held before, stop working after a day; lines already in recall keep those.
+- Wizards can use the staff commands of every bundled package without being given a role first. New for them are those of achievements,
+  bulletin boards, `+finger`, `+info`, relationships, the roster, `+status` and the Discord link. On a game with RhostMUSH's
+  staff levels, immortals can too. To take one away again: `@role/clear wizard=softcode.roster.manage`.
 - `+scene/types` and `+scene/type <type>` need the `layout.admin` permission. `+scene/hide` alone lists the pose types for
   everyone.
 - The Wizard and Royalty roles can review character applications. Before, only players with the Application Reviewer
@@ -219,6 +246,16 @@ Two version numbers matter:
 
 ### Fixed
 
+- `+help` lists the topics a game writes below a package's topic, such as `scene/house rules` under `scene`, and a subtopic
+  whose middle level has no topic of its own.
+- The game takes input again by itself after its machine loses power or is stopped without a shutdown. NATS could come
+  back having lost its place, and then nobody could connect or send a command although the website worked. The shipped
+  setups now run NATS 2.14 and save its state to the disk every second. An existing game gets both when it takes the new
+  Compose file and `nats.conf` and recreates its `nats` container.
+- On a game with many jobs, the Jobs package goes on checking for overdue jobs and removing old closed ones after a restart.
+  The first check could run out of processor time, and then no other followed.
+- A linked picture in a line sent to Discord, such as one repeated from another Discord channel, goes out as its address.
+  It went out as `[address](address)`, which Discord shows with the brackets.
 - A line of output too large to send is replaced by a notice that says so. The reader used to see nothing.
 - The wiki's sidebar shows a category's own picture, as its card on the wiki's front page does. It showed the picture of
   one of the category's pages.
@@ -280,6 +317,11 @@ Two version numbers matter:
 - Hills near the bottom of the screen in the 2.5D and 3D map views no longer lose part of their ground picture.
 - `@ids/list`, `@ids <object>` and `ids(<object>)` no longer answer with an internal error when the owner of an id set is
   destroyed while they run.
+- On a game with RhostMUSH's staff levels, immortals, councilors and architects have the permissions a package gives
+  wizards, royalty and builders. Before, an immortal could not work jobs, review applications or pose in a scene unless
+  each permission was given by hand. An immortal's staff level on the portal is Wizard.
+- Installing a package that gives a role a permission no longer clears the limits set on that role.
+- `+census` counts attributes flagged `mortal_dark` for wizards and royalty, who can read them.
 
 ## [1.3.1] - 2026-12-28
 

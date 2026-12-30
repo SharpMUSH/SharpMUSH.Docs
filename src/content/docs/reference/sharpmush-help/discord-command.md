@@ -64,6 +64,11 @@ description: "SharpMUSH documentation for @discord"
       "lookup": "@discord avatars"
     },
     {
+      "id": "discord-files",
+      "heading": "Files",
+      "lookup": "@discord files"
+    },
+    {
       "id": "discord-roles",
       "heading": "Roles",
       "lookup": "@discord roles",
@@ -98,7 +103,7 @@ description: "SharpMUSH documentation for @discord"
 
 The Discord plugin links channels on a Discord server to the game, through a bot the game runs itself. Each linked channel is a feed, `discord/<channel id>`: every line sent on that feed is posted in the channel under the speaker's name, and a linked member's message in the channel comes back as a line on the feed, spoken by the character they chose.
 
-`@discord` alone shows the bot's connection and the linked channels. The portal's Discord page, under Build & manage, does the same as these commands. Everything but `@discord/speak` needs the `discord.admin` permission. Nobody holds it until it is given, wizards included: `@role/assign <player>=discord-admin` gives the discord package's Discord Admin role, which allows it.
+`@discord` alone shows the bot's connection and the linked channels. The portal's Discord page, under Build & manage, does the same as these commands. Everything but `@discord/speak` needs the `discord.admin` permission. Wizards have it, and `@role/assign <player>=discord-admin` gives it to someone else with the discord package's Discord Admin role.
 
 Discord ids are numbers. With Developer Mode on (User Settings, Advanced), right-click a channel, role or server and choose Copy ID.
 
@@ -110,6 +115,7 @@ Discord ids are numbers. With Developer Mode on (User Settings, Advanced), right
 - [@discord members](/reference/sharpmush-help/discord-command/#linking-members): linking Discord accounts to game accounts
 - [@discord speak](/reference/sharpmush-help/discord-command/#speaking-from-discord): choosing who speaks for you in a channel
 - [@discord avatars](/reference/sharpmush-help/discord-command/#avatars): the pictures shown with lines, both ways
+- [@discord files](/reference/sharpmush-help/discord-command/#files): pictures and other files members attach to a message
 - [@discord roles](/reference/sharpmush-help/discord-command/#roles): Discord roles that follow game roles
 - [@discord bans](/reference/sharpmush-help/discord-command/#game-bans): banning on Discord when banned in the game
 - [@discord events](/reference/sharpmush-help/discord-command/#scheduled-events): the game's events in Discord's Events tab
@@ -254,6 +260,19 @@ A line posted in Discord carries its speaker's portrait as its avatar: the chara
 - With no `mud_url`, or a picture on a local or private address, the post has the webhook's avatar, since Discord could not fetch it.
 
 In the portal, a line from Discord shows the character's portrait, or the member's Discord avatar when the character has none or the member has no game account. A telnet client gets the text only.
+
+### Files
+
+A picture or other file attached to a message on Discord reaches the game as a link under its file name. A picture is drawn by clients that draw pictures.
+
+Discord's own links to files stop working after a day, so the line holds an address on the game's website (`mud_url`) instead. Opening it gets a new link from Discord and forwards to it, so the file still opens from recall and from logs later on. The file stays on Discord; the game keeps no copy.
+
+- A file deleted on Discord no longer opens. Neither does one in a channel the bot can no longer read.
+- While the bot is not connected, a file may not open until it is again.
+- Without `mud_url`, files open only in the portal.
+- Anyone who has a file's address can open it, as with Discord's own links.
+
+The addresses are signed with the secret `discord.files`, which the game makes itself. If it is cleared or changed, files in earlier lines no longer open.
 
 ### Roles
 
