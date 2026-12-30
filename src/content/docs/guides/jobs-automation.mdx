@@ -20,8 +20,8 @@ This guide covers the parts that save staff from typing the same thing twice:
 
 Everything here is a bucket setting, changed with `+bucket/set <bucket>/<setting>=<value>` by a
 Job Admin or by someone who works that bucket, or on the bucket's page under **Bucket
-settings** in the portal. In the game, `+help buckets`, `+help jobs checklist` and
-`+help jobs audit` have the same in short form.
+settings** in the portal. In the game, `+help buckets`, `+help jobs/checklist` and
+`+help jobs/audit` have the same in short form.
 
 ![What happens when a job is filed: a bucket with audit on approves it at once if the filer passes its audit lock; otherwise the bucket sends its first reply and staff take it from there](../../../assets/guide/jobs-arrival-flow.svg)
 
@@ -294,7 +294,7 @@ A bucket with `audit` on and no `` ON`REVERT `` can still be reverted: the job s
 
 ## Hooks for this
 
-Two bucket hooks belong to these features, alongside the ones `+help jobs hooks` lists:
+Two bucket hooks belong to these features, alongside the ones `+help jobs/hooks` lists:
 
 | Hook | Runs after | Named arguments |
 |---|---|---|
