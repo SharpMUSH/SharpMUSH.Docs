@@ -28,6 +28,8 @@ Two version numbers matter:
   off by default. `+scene/deactivate` still stops the recording of one's own poses (`scene` 1.35.0).
 - `+bb <text>` adds a line to an open draft when it names no board, as in Myrddin's boards. `+bbedit body=<old>/<new>`
   is the same as `text=`, and `+bbedit title=<title>` retitles the draft (`bboards` 1.19.0).
+- A theme can draw boxes without sides, with `"look":{"side":""}`, and give table headings a colour of their own, with
+  `"colors":{"heading":2}` (`help layout themes`).
 - `dateparse()`, and so `+scene/schedule`, reads a date with the year last, such as `Jan 20 19:00 2027`.
 
 ### Changed
@@ -48,6 +50,10 @@ Two version numbers matter:
 
 ### Fixed
 
+- Updating a package keeps the names the game gave its objects. An update of `jobs` changed renamed ticket buckets back
+  to the package's names, so `+ticket/create` no longer found them. The package's new name is used only for an object
+  the game has not renamed. The first update after this one keeps every name as it is.
+- A large package can be updated. The update of `bboards` was refused with "Review exceeds the size limit".
 - A name somebody coloured with `@ansiname` on RhostMUSH keeps its colours after an import. The codes were stored as an
   `ansi()` call, which `@moniker` shows as nothing. Groups draw their leaders and members in these colours (`groups`).
 - A new board post or comment is announced in parts, fifty readers at a time. With a few hundred players online it ran
