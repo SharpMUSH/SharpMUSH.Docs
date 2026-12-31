@@ -16,6 +16,29 @@ Two version numbers matter:
 
 ### Added
 
+- Traefik can serve the website in place of Caddy: `docker-compose.traefik.yml` after `docker-compose.prod.yml`. Caddy
+  stays the default.
+- `SHARPMUSH_WEB_EDGE=cloudflare` in `.env` is for a website behind Cloudflare's proxy (the orange cloud), with Caddy or
+  Traefik. The server uses a Cloudflare origin certificate, and the game sees each visitor's own address instead of
+  Cloudflare's.
+- The nightly backup takes the key pair of an S3 service (Amazon S3, Cloudflare R2, DigitalOcean Spaces) from `.env`:
+  `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
+
+## [1.4.1] - 2026-12-31
+
+The world stays at format 6, the same as in 1.4.0.
+
+New in this release: a calendar for the scene schedule that shows when players are free, a web page for `+avail`, letters
+before bulletin board numbers, the game's own colours for names and speech, and tables that fill the width of the screen.
+
+Two things change by themselves when a game updates. Public `+alts` lists show only approved characters and staff, so a
+game that doesn't approve characters should set `+config alts/show-lock=#true`. New characters start in the room that
+`player_start` names, not the one that `default_home` names. Both are described below.
+
+### Added
+
+- A landmark in a tile set may be up to 10 tiles wide and 18 high, for a tower or a mountain that rises over the places
+  behind it. Other pictures that stand on a place stay at most 4 tiles wide and 5 high.
 - The account page can leave a character out of the character switcher and the lists on Play and in the client: the eye
   beside it hides it, and shows it again. The character stays on the account and on that page.
 - `+config alts/show-lock` is a lock that says which characters the public lists of `+alts` show: approved characters and
@@ -23,8 +46,9 @@ Two version numbers matter:
   owner and staff. `#true` shows every character, as before.
 - A bulletin board's number can start with letters, such as `CoS1` or `MED4`. `+bbcategory/prefix <category>=<letters>` numbers
   a category's boards that way, from 1, and `+bbconfig <board>/prefix=<letters>` sets one board's. The website's
-  Categories page has the prefix too (`bboards` 1.21.0). The boards of a group with an abbreviation start with it when the
-  group gets its first board or a new abbreviation (`groups-bboards` 1.1.0, `groups` 1.7.0 with the slot
+  Categories page has the prefix too. The letters can have colours, which every number that starts with them shows
+  (`bboards` 1.21.1). The boards of a group with an abbreviation start with it, in its colours, when the
+  group gets its first board or a new abbreviation (`groups-bboards` 1.1.1, `groups` 1.7.1 with the slot
   `groups/on-abbreviation`).
 - `+config scene/edit-changes=yes`: the message about an edited pose shows the text before and after the edit, as in
   `Pose 34 edited: "teh" to "the".`, to its editor and to those told about it. Undo, redo and the website's Edit show it too
@@ -66,9 +90,8 @@ Two version numbers matter:
 - `+group <group>` lists the members in a table with their rank, title and idle time (`groups` 1.6.1).
 - Tables and grids take the whole width by default: `grid()`, `datatable()`, `ldatatable()`, `datacolumns()` and the
   server's own listings share the spare width between their columns.
-- `+staff` shows each person's duty text, and whether they are on or off duty beside the name (`staff` 1.2.0).
-- `+staff` shows Off duty and Offline as coloured badges, as On duty is: green on duty, yellow off duty, red offline
-  (`staff` 1.2.1).
+- `+staff` shows each person's duty text, and a coloured badge beside the name: green for on duty, yellow for off duty and
+  red for offline (`staff` 1.2.1).
 - `+config scene/private-scenes=no` turns private scenes off: `+scene/private` and `+scene/schedule/private` refuse, and
   the portal's scene forms have no choice for them. It is on unless staff change it, and a scene that is private already
   stays so until its owner makes it public (`scene` 1.38.0).
@@ -86,10 +109,10 @@ Two version numbers matter:
   commands print the same text. The softcode skill explains when braces work and when `%,` is still needed.
 - A group's abbreviation may have up to 6 letters, and keeps its colours and capitals, so a list shows `(ASCAP)` in green
   (`groups` 1.4.0).
-- The check that protects C# plugins from breaking changes compares with 1.4.0.
 
 ### Fixed
 
+- `+approve` and `+unapprove` name a character who never sent in an application, instead of showing a dash (`chargen` 2.14.3).
 - Updating a package keeps the names the game gave its objects. An update of `jobs` changed renamed ticket buckets back
   to the package's names, so `+ticket/create` no longer found them. The package's new name is used only for an object
   the game has not renamed. The first update after this one keeps every name as it is.
@@ -114,7 +137,6 @@ Two version numbers matter:
   and `@pcreate` put it in `default_home`.
 - Packages that need each other can be installed from the portal in one go. A system's `+help` topics and wiki pages were
   refused when the system was queued with them.
-- For developers: the RhostMUSH export tests no longer fail now and then with "Text file busy".
 - The list of channels and feeds is only made for players on the portal or a GMCP client (`comm-feed` 1.6.1). It was also
   made for everyone else and then thrown away, so with many plain telnet players online, a change to a radio frequency
   held up the game's queue.
@@ -1115,7 +1137,8 @@ updating if you may want to go back.
 - Reverse video on `tone()` text in the portal draws a block in the tone's theme colour, with the text in the terminal's background colour, as telnet does. It no longer draws a pale block with coloured text. This works whichever of `ansi(i,...)` and `tone()` is outside.
 - A pose button a package refuses without giving a reason now says the game did not allow it, instead of showing an empty warning or nothing. Moving to another scene while the last one's buttons are still loading no longer leaves the last scene's buttons in place.
 
-[Unreleased]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.2.4...v1.3.0
