@@ -588,10 +588,11 @@ RESTIC_REPOSITORY=b2:my-bucket:sharpmush RESTIC_PASSWORD='a long password' \
 Without the backup password the backups cannot be read. Store it in a password manager.
 </Aside>
 
-Create the repository once, before the first nightly run at 03:30:
+The backup container creates the repository when it starts, and makes the first backup at 03:30. To see that it can
+reach the storage, list the backups:
 
 ```bash
-cd /opt/sharpmush && docker compose run --rm backup restic init
+cd /opt/sharpmush && docker compose run --rm backup snapshots
 ```
 
 [Backups](/guides/deployment#backups) covers checking and restoring them.

@@ -30,8 +30,8 @@ This replaces the container's nightly 03:30 run. Never run both against one repo
 <Steps>
 
 1. Turn on backups and create the repository as the [Backups](/guides/deployment#backups) section
-   describes: fill in the restic settings in `.env`, set `COMPOSE_PROFILES=backup`, and run
-   `restic init` once. The portal never creates a repository.
+   describes: fill in the restic settings in `.env`, set `COMPOSE_PROFILES=backup`, and list the
+   backups once with `docker compose run --rm backup snapshots`, which creates it. The portal never creates a repository.
 
 2. Make a token for the worker and add it to `.env`:
 
