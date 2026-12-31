@@ -3,7 +3,7 @@ title: Updating from the Portal
 description: Update the renderer, the game server and the connection server from the portal's Server page, or move the game to another release.
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
 The **Updates** panel on the portal's **Server** page (`/admin/server`) shows which version of each
 part of the game is running and whether a newer one is out. It can update one part, all of them, or
@@ -33,7 +33,9 @@ same Compose files the game was started with.
 
 The agent only ever replaces those three containers, and it only accepts release versions
 (`1.2.0`, `1.2.0-rc.1`), `latest` or `dev`. It talks to the game server with a token that the two
-share. Anyone holding that token can ask for these updates, so keep `.env` readable by root only.
+share, which the agent makes when it first starts. If you set your own as
+`SHARPMUSH_UPDATE_AGENT_TOKEN` in `.env`, keep that file readable by root only, because anyone holding
+the token can ask for these updates.
 
 Every update is recorded in the audit log as `server.update`.
 
@@ -79,43 +81,51 @@ it after that. So the version list offers only releases newer than the one runni
 follows `dev` cannot move to a release from the panel. Take a backup before moving to a new release.
 </Aside>
 
-## Turning it on
+## Which games have it
 
-One-click installs include the agent; there is nothing to do. To add it to a game installed before
-the agent existed, run the install command again on the server. It keeps your earlier answers.
+One-click installs and the Compose files in `deploy/` include the update agent, with nothing to set. If
+the panel says that the game has no update agent, the game was installed with older files:
 
-```sh
-curl -fsSL https://get.sharpmush.com | sudo bash
-```
+- **One-click install:** run the install command again on the server. It keeps your earlier answers.
 
-For the Compose stacks in `deploy/`, run these commands from the `deploy` folder on the host:
+  ```sh
+  curl -fsSL https://get.sharpmush.com | sudo bash
+  ```
 
-<Steps>
+- **Compose files:** from the `deploy` folder, with the Compose file you use, run the commands below.
+  The last one restarts the connection server when it has a new version, which disconnects players.
 
-1. Add two lines to `.env`: a random token, and the full path of the `deploy` folder.
+  ```bash
+  git pull
+  docker compose -f docker-compose.prod.yml pull
+  docker compose -f docker-compose.prod.yml up -d
+  ```
 
-   ```bash
-   echo "SHARPMUSH_UPDATE_AGENT_TOKEN=$(openssl rand -hex 32)" >> .env
-   echo "SHARPMUSH_DEPLOY_DIR=$PWD" >> .env
-   ```
+The agent has access to Docker on the host. To run a Compose stack without it, set
+`SHARPMUSH_UPDATE_AGENT=0` in `.env` and run `docker compose up -d` with your usual files.
 
-2. Add the update agent's file to your stack and start the agent and the game server, so the game
-   server reads the token. Players see a restart notice and stay connected.
+A game you built from source with `--build` is not updated from the panel, because the published
+version may be older than yours. Update it with `git pull` and the same `--build` command.
 
-   ```bash
-   # Start with docker-compose.cloudflare.yml instead if that is your stack.
-   export COMPOSE_FILE=docker-compose.prod.yml:docker-compose.update-agent.yml
-   docker compose up -d --build update-agent
-   docker compose up -d sharpmush-server
-   ```
+## Automatic updates with Watchtower
 
-   Keep `docker-compose.update-agent.yml` in `COMPOSE_FILE` from now on. The agent runs Compose with
-   the files the game was last started with.
+A game that follows releases (`latest`, or a version such as `1.4.2`) gets a new version only when an
+administrator asks for it here. A game that follows `dev` updates itself: a container named Watchtower
+checks every 5 minutes, and replaces the game server and the renderer when a new build is out.
 
-3. Open **Server** in the portal. The **Updates** panel shows the three parts once the agent has
-   checked in.
+You can turn Watchtower on for a game that follows `latest`. A fixed version such as `1.4.2` never
+changes, so Watchtower has nothing to install there.
 
-</Steps>
+- **One-click install:** run `sharpmush-configure` and answer `yes` to "Install new versions
+  automatically". Answer `no` to turn it off.
+- **Compose files:** set `SHARPMUSH_WATCHTOWER=1` in `.env`, or `0` to turn it off, and run
+  `docker compose up -d` with your usual files. When it is not set, it is off in
+  `docker-compose.prod.yml` and on in `docker-compose.cloudflare.yml`, which follows `dev`. If you
+  set `SHARPMUSH_IMAGE_TAG=latest` with the Cloudflare file, set `SHARPMUSH_WATCHTOWER=0` too, unless you
+  want automatic updates.
+
+Watchtower never replaces the connection server, because that disconnects every player. Update it from
+the panel soon after the other two: parts from different versions can disagree.
 
 To move between releases, the Compose files must take their version from `SHARPMUSH_IMAGE_TAG` in
 `.env`, as the supplied files do. A file that names a fixed version shows its parts, and they can

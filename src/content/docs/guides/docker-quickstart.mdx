@@ -53,7 +53,7 @@ Pick your entry point based on how you terminate TLS:
 3. Bring the stack up.
 
    ```bash
-   docker compose -f docker-compose.prod.yml up -d --build
+   docker compose -f docker-compose.prod.yml up -d
    ```
 
    The portal comes up on `https://<your-domain>`, and telnet on port **4201**.
@@ -89,8 +89,8 @@ The [Deployment Reference](/guides/deployment) has the details for each of these
   `4201` is plaintext telnet; [telnet over TLS](/guides/deployment#telnet-over-tls) on `4203` is
   optional. Behind a Cloudflare Tunnel, telnet needs its own DNS-only record:
   [Part B: the telnet side](/guides/deployment#part-b-the-telnet-side).
-- **Updates.** The Caddy stack is updated by hand; the Cloudflare stack updates the game server and
-  renderer itself. See [Updating](/guides/deployment#updating).
+- **Updates.** Install them from the portal's **Server** page, or have the game server and renderer
+  update by themselves. See [Updating](/guides/deployment#updating).
 - **Starting on boot.** The supplied `sharpmush.service` unit:
   [Starting on boot](/guides/deployment#starting-on-boot).
 - **Backups.** Turning on nightly encrypted off-machine backups, and restoring them:
