@@ -50,8 +50,8 @@ cp .env.example .env
 # The backup container creates the encrypted repository when it first starts.
 #   openssl rand -base64 32   # makes a RESTIC_PASSWORD. Keep it safe: without it the backups cannot be read.
 
-# Build and start everything:
-docker compose -f docker-compose.prod.yml up -d --build
+# Download and start everything:
+docker compose -f docker-compose.prod.yml up -d
 ```
 
 The web portal comes up at `https://<your-domain>` and telnet on port `4201`.
@@ -300,7 +300,7 @@ public. Hiding it needs Cloudflare Spectrum or another TCP proxy.
 ```bash
 cd deploy
 cp .env.example .env      # fill in CLOUDFLARE_TUNNEL_TOKEN and your domain
-docker compose -f docker-compose.cloudflare.yml up -d --build
+docker compose -f docker-compose.cloudflare.yml up -d
 ```
 
 Check the tunnel with `docker compose -f docker-compose.cloudflare.yml logs -f cloudflared` (you want
@@ -362,7 +362,8 @@ systemctl enable --now sharpmush.service
 
 It pulls images first, so a boot also picks up an image the machine missed while it was off, and it
 still starts the game if the image registry is down. Edit `WorkingDirectory` and the Compose file name
-in the unit if your copy is not at `/opt/SharpMUSH` or you use the Caddy stack.
+in the unit if your copy is not at `/opt/SharpMUSH` or you use the Caddy stack. On a game you update from
+the portal, delete the `ExecStartPre` line, so that a reboot does not install a new release.
 
 This does not replace Watchtower, which handles updates while the machine is running (see
 [Updating](#updating)).
@@ -528,17 +529,23 @@ logs and history retention are on [Storage and History Retention](/guides/storag
 
 ## Updating
 
-**The Caddy stack does not update itself.** `docker-compose.prod.yml` builds its images from your
-checkout and runs no Watchtower. To update it, from `deploy/`:
+**A game that follows releases is updated from the portal.** `docker-compose.prod.yml` follows
+`latest`. When a new release is out, install it on the portal's **Server** page: see
+[Updating from the Portal](/guides/component-updates). To have the game server and the renderer update
+by themselves instead, set `SHARPMUSH_WATCHTOWER=1` in `.env` and run `docker compose up -d` with your
+usual files.
+
+To run images built from your own checkout, add `--build`, and run the same command after each
+`git pull`. It recreates the connection server, which disconnects players:
 
 ```bash
 git pull
 docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-Do this in an announced window: it recreates the connection server, which disconnects players.
-
-**The Cloudflare stack updates itself.** Every change merged into SharpMUSH runs the full test suite
+**A game that follows `dev` updates itself.** `docker-compose.cloudflare.yml` follows `dev` unless
+`SHARPMUSH_IMAGE_TAG` says otherwise. If you set that to `latest` or a release, set
+`SHARPMUSH_WATCHTOWER=0` too, and update from the portal. Every change merged into SharpMUSH runs the full test suite
 and then publishes new images to Docker Hub: `sharpmush/sharpmush-server:dev` for the game server,
 `sharpmush/sharpmush-renderer:dev` for the renderer, and
 `sharpmush/sharpmush-socketserver:dev` for the connection server. The `watchtower` container checks

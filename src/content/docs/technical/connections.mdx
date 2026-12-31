@@ -47,10 +47,10 @@ that did arrive could otherwise run twice.
 
 ## Keeping updates from disconnecting players
 
-The Cloudflare Compose file runs Watchtower, which updates the game server and renderer
-automatically and leaves the connection server alone (`com.centurylinklabs.watchtower.enable=false`).
-The Caddy file runs no Watchtower; update it by hand, as in the
-[Deployment Reference](/guides/deployment#updating). Replace the connection server yourself, during an
+An administrator updates each part from the portal, which can warn players before it replaces the
+connection server: see [Updating from the Portal](/guides/component-updates). Where Watchtower is on, it
+updates the game server and renderer by itself and leaves the connection server alone
+(`com.centurylinklabs.watchtower.enable=false`). To replace the connection server by hand, during an
 announced window:
 
 ```bash
