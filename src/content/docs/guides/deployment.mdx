@@ -46,10 +46,9 @@ cp .env.example .env
 # Edit .env: set your domain.
 
 # OPTIONAL: backups. Skip this whole block and the stack runs fine without them.
-# Set the restic and storage-bucket credentials in .env, uncomment COMPOSE_PROFILES=backup,
-# then create the encrypted backup repository once:
+# Set the restic and storage-bucket credentials in .env and uncomment COMPOSE_PROFILES=backup.
+# The backup container creates the encrypted repository when it first starts.
 #   openssl rand -base64 32   # makes a RESTIC_PASSWORD. Keep it safe: without it the backups cannot be read.
-docker compose -f docker-compose.prod.yml run --rm backup restic init
 
 # Build and start everything:
 docker compose -f docker-compose.prod.yml up -d --build
@@ -301,7 +300,6 @@ public. Hiding it needs Cloudflare Spectrum or another TCP proxy.
 ```bash
 cd deploy
 cp .env.example .env      # fill in CLOUDFLARE_TUNNEL_TOKEN and your domain
-docker compose -f docker-compose.cloudflare.yml run --rm backup restic init   # optional, once, for backups
 docker compose -f docker-compose.cloudflare.yml up -d --build
 ```
 
@@ -421,14 +419,14 @@ by `:`.
 
 ```bash
 # List snapshots:
-docker compose run --rm backup restic snapshots
+docker compose run --rm backup snapshots
 
 # Back up right now:
-docker compose run --rm backup backup
+docker compose run --rm --entrypoint backup backup
 
 # Restore the latest snapshot into a scratch volume to look at it:
 docker compose run --rm -v restore:/restore backup \
-  restic restore latest --target /restore
+  restore latest --target /restore
 ```
 
 ### Restoring for real
@@ -454,7 +452,7 @@ docker compose stop sharpmush-server socketserver &&
 #    without it restic writes into the container itself and they are lost.
 docker volume create "$RESTORE_VOLUME" &&
 docker compose run --rm -v "$RESTORE_VOLUME:/restore" backup \
-  restic restore latest --target /restore &&
+  restore latest --target /restore &&
 
 # 2. See which copies the snapshot holds, and pick one.
 docker compose run --rm --no-deps -v "$RESTORE_VOLUME:/restore" --entrypoint sh sharpmush-server \
