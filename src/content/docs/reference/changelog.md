@@ -14,6 +14,13 @@ Two version numbers matter:
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-31
+
+The world stays at format 6, the same as in 1.4.0 and 1.4.1.
+
+New in this release: the game's own look for out-of-character lines, Traefik in place of Caddy, a website behind
+Cloudflare's proxy, and newer versions of the packages that come with SharpMUSH between releases.
+
 ### Added
 
 - Traefik can serve the website in place of Caddy: `docker-compose.traefik.yml` after `docker-compose.prod.yml`. Caddy
@@ -23,7 +30,6 @@ Two version numbers matter:
   Cloudflare's.
 - The nightly backup takes the key pair of an S3 service (Amazon S3, Cloudflare R2, DigitalOcean Spaces) from `.env`:
   `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
-
 - `+config colors/ooc-number` gives the scene's number in `<OOC · 12>` a colour of its own when OOC has a colour,
   and `+config colors/ooc-names=no` leaves names and quoted words in out-of-character lines plain (`colors` 1.2.0).
 - "Check for updates" on the Packages page also finds newer versions of the packages that come with SharpMUSH, when one
@@ -39,12 +45,17 @@ Two version numbers matter:
 
 ### Fixed
 
+- A telnet client that shows no pictures gets the address of a picture once. A picture with a long description, such as a
+  room's, had its address on every line that the description would have taken.
+- The backup and restore commands in `deploy/README.md` run as written. They named `restic` once too often, which stopped
+  a restore after the game had been stopped.
 - The Packages page no longer warns that a release tag moved, or withholds the update, for a package that was installed
   from a repository's branch and has the same files as its release.
 - Players can colour their own names with `@moniker`. Only wizards could, and everybody else was told "Moniker set." and
   kept a plain name. A moniker without a colour is refused, as in PennMUSH.
 - On a game imported from RhostMUSH, `@ansiname me=<coloured name>` sets the coloured name itself instead of storing the
   code it was typed with.
+- On Play, the "Who is online" button in the Here card is no longer cut off in a window about 1300 pixels wide or narrower.
 
 ## [1.4.1] - 2026-12-31
 
@@ -1159,7 +1170,8 @@ updating if you may want to go back.
 - Reverse video on `tone()` text in the portal draws a block in the tone's theme colour, with the text in the terminal's background colour, as telnet does. It no longer draws a pale block with coloured text. This works whichever of `ansi(i,...)` and `tone()` is outside.
 - A pose button a package refuses without giving a reason now says the game did not allow it, instead of showing an empty warning or nothing. Moving to another scene while the last one's buttons are still loading no longer leaves the last scene's buttons in place.
 
-[Unreleased]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/SharpMUSH/SharpMUSH/compare/v1.3.0...v1.3.1
