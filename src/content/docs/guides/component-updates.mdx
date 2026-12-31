@@ -92,14 +92,18 @@ the panel says that the game has no update agent, the game was installed with ol
   curl -fsSL https://get.sharpmush.com | sudo bash
   ```
 
-- **Compose files:** from the `deploy` folder, with the Compose file you use, run the commands below.
-  The last one restarts the connection server when it has a new version, which disconnects players.
+- **Compose files:** run the commands below from the `deploy` folder. If your game uses another file than
+  `docker-compose.prod.yml`, such as `docker-compose.cloudflare.yml`, name that one instead. The last
+  command restarts the connection server when it has a new version, which disconnects players.
 
   ```bash
   git pull
   docker compose -f docker-compose.prod.yml pull
   docker compose -f docker-compose.prod.yml up -d
   ```
+
+  If you built the game from source, leave out the `pull` command and add `--build` to the last one.
+  Otherwise the published version replaces yours.
 
 The agent has access to Docker on the host. To run a Compose stack without it, set
 `SHARPMUSH_UPDATE_AGENT=0` in `.env` and run `docker compose up -d` with your usual files.
