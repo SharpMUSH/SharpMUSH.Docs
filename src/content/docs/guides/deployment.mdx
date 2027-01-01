@@ -395,6 +395,7 @@ always finds a recent one. The live world at `/data/lightning` is deliberately l
 | `SHARPMUSH_BACKUP_INTERVAL` | unset (no scheduled copies) | How often a copy is made: `6h`, `90m`, `1h30m`, or a number of seconds. |
 | `SHARPMUSH_BACKUP_KEEP` | `2` | How many copies stay on disk. Each is a whole world, so this is a disk-space decision. |
 | `SHARPMUSH_BACKUP_PACKAGE_KEEP` | `2` | How many of the copies made before a portal package install, rollback or uninstall stay on disk. They are kept in `pre-package/`, counted separately, so they never push out the copies above. `0` turns them off. |
+| `SHARPMUSH_BACKUP_UPDATE_KEEP` | `2` | How many of the copies made before an update of the game server stay on disk. They are kept in `pre-update/`, counted separately. `0` turns them off. See [Going back after an update](/guides/component-updates#going-back-after-an-update). |
 | `SHARPMUSH_BACKUP_PATH` | `<world>.backups` | Where copies go. Both stacks set it to `data/backup`. |
 | `SHARPMUSH_LIGHTNING_BACKUP_COMPACT` | on | Leave out unused space: smaller copies that take longer to make. `false` turns it off. |
 

@@ -68,6 +68,11 @@ server update will drop.
 While an update runs, the panel shows which part it is on. The page loses the game server for a few
 seconds when that part restarts, then picks up where it was.
 
+When the game server is part of the update, the game first copies its world. The update starts when the
+copy is complete, and players are warned only then. If the copy fails, for example because the disk is
+full, nothing is updated and the panel says why. [Going back after an update](#going-back-after-an-update)
+says where the copies are.
+
 The agent downloads every new image before it replaces anything, so a failed download, for example
 Docker Hub refusing it, changes nothing and the game stays on its version. After it replaces a part,
 the agent waits for that part to come back up before it moves on. If the new game server does not
@@ -78,8 +83,62 @@ the reason for any failure.
 <Aside type="caution">
 A game's data is upgraded when a newer game server first opens it, and an older game server refuses
 it after that. So the version list offers only releases newer than the one running, and a game that
-follows `dev` cannot move to a release from the panel. Take a backup before moving to a new release.
+follows `dev` cannot move to a release from the panel. To return to
+an older release, you also need the copy of the world from before the update.
 </Aside>
+
+## Going back after an update
+
+The copies are in the `pre-update` folder of the game's backup folder, and the two newest stay there.
+`@backup/list` shows them in the game. The game makes one:
+
+- before an update from the portal that replaces the game server.
+- before a new game server converts the world to a newer format, if there is no copy from the last hour.
+  This covers updates by Watchtower or by hand. If that copy fails, the log says so and the game starts.
+
+To change how many stay, set `SHARPMUSH_BACKUP_UPDATE_KEEP` on `sharpmush-server`. `0` turns the copies off.
+
+Going back loses whatever happened in the game after the copy was made. The copy holds the world only: an
+installed plugin's folder is not in it.
+
+1. In `.env`, set `SHARPMUSH_IMAGE_TAG` to the release you ran before, such as `1.4.2`.
+2. Run these commands from the folder with your Compose files, with the copy's name from `@backup/list` in place
+   of `REPLACE_WITH_SELECTED_TIMESTAMP`. If your game uses another file than `docker-compose.prod.yml`, name
+   that one.
+
+   ```bash
+   docker compose -f docker-compose.prod.yml stop sharpmush-server socketserver &&
+   docker compose -f docker-compose.prod.yml run --rm --no-deps --entrypoint sh sharpmush-server -c '
+     set -eu
+     data=/app/data
+     copy="$data/backup/pre-update/REPLACE_WITH_SELECTED_TIMESTAMP"
+     if [ ! -f "$copy/data.mdb" ]; then
+       echo "That copy has no data.mdb; nothing was changed." >&2
+       exit 1
+     fi
+     if [ -e "$data/lightning.after-update" ]; then
+       echo "$data/lightning.after-update is in the way; move or delete it first." >&2
+       exit 1
+     fi
+     mv "$data/lightning" "$data/lightning.after-update"
+     cp -a "$copy" "$data/lightning"' &&
+   docker compose -f docker-compose.prod.yml up -d
+   ```
+
+The world you left stays in `lightning.after-update` until you delete it.
+
+## The update agent's own version
+
+The panel lists the update agent below the three parts. The agent cannot replace itself, so it has no
+button. When a newer one is out, the panel shows the command that installs it. Run it on the host, in the
+folder with your Compose files, with the `-f` options you normally use:
+
+```sh
+docker compose pull update-agent && docker compose up -d --no-deps update-agent
+```
+
+An older agent keeps working with a newer game server. If it ever becomes too old, the panel says so and
+shows the same command.
 
 ## Which games have it
 
