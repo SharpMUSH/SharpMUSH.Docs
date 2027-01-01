@@ -93,8 +93,8 @@ The copies are in the `pre-update` folder of the game's backup folder, and the t
 `@backup/list` shows them in the game. The game makes one:
 
 - before an update from the portal that replaces the game server.
-- before a new game server converts the world to a newer format, if there is no copy from the last hour.
-  This covers updates by Watchtower or by hand. If that copy fails, the log says so and the game starts.
+- before a new game server converts the world to a newer format, if there is no copy from the last hour
+  in the same format. This covers updates by Watchtower or by hand. If that copy fails, the log says so and the game starts.
 
 To change how many stay, set `SHARPMUSH_BACKUP_UPDATE_KEEP` on `sharpmush-server`. `0` turns the copies off.
 
