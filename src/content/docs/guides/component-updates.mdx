@@ -107,11 +107,12 @@ installed plugin's folder is not in it.
    that one.
 
    ```bash
-   docker compose -f docker-compose.prod.yml stop sharpmush-server socketserver &&
+   docker compose -f docker-compose.prod.yml stop &&
    docker compose -f docker-compose.prod.yml run --rm --no-deps --entrypoint sh sharpmush-server -c '
      set -eu
+     cd /app
      data=/app/data
-     copy="$data/backup/pre-update/REPLACE_WITH_SELECTED_TIMESTAMP"
+     copy="${SHARPMUSH_BACKUP_PATH:-data/backup}/pre-update/REPLACE_WITH_SELECTED_TIMESTAMP"
      if [ ! -f "$copy/data.mdb" ]; then
        echo "That copy has no data.mdb; nothing was changed." >&2
        exit 1
@@ -120,10 +121,16 @@ installed plugin's folder is not in it.
        echo "$data/lightning.after-update is in the way; move or delete it first." >&2
        exit 1
      fi
+     rm -rf "$data/lightning.restoring"
+     cp -a "$copy" "$data/lightning.restoring"
      mv "$data/lightning" "$data/lightning.after-update"
-     cp -a "$copy" "$data/lightning"' &&
+     mv "$data/lightning.restoring" "$data/lightning"' &&
    docker compose -f docker-compose.prod.yml up -d
    ```
+
+The first command stops every part of the game, so that no update starts the server during the restore. If a
+command fails, for example because the disk is full, the world you had is still in place. Fix the cause and
+run the commands again, or start the game with the last one.
 
 The world you left stays in `lightning.after-update` until you delete it.
 
