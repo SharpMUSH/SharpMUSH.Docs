@@ -102,9 +102,17 @@ Going back loses whatever happened in the game after the copy was made. The copy
 installed plugin's folder is not in it.
 
 1. In `.env`, set `SHARPMUSH_IMAGE_TAG` to the release you ran before, such as `1.4.2`.
-2. Run these commands from the folder with your Compose files, with the copy's name from `@backup/list` in place
-   of `REPLACE_WITH_SELECTED_TIMESTAMP`. If your game uses another file than `docker-compose.prod.yml`, name
-   that one.
+2. Find the copy's name with `@backup/list`. If the game does not start, run this in the folder with your Compose
+   files instead:
+
+   ```bash
+   docker compose -f docker-compose.prod.yml run --rm --no-deps --entrypoint sh sharpmush-server -c '
+     ls "${SHARPMUSH_BACKUP_PATH:-data/backup}/pre-update"'
+   ```
+
+   In this command and the next ones, use every `-f` option you normally use. A file you leave out, such as
+   `docker-compose.telnet-tls.yml`, takes what it adds out of the game.
+3. Run these commands in the same folder, with the copy's name in place of `REPLACE_WITH_SELECTED_TIMESTAMP`.
 
    ```bash
    docker compose -f docker-compose.prod.yml stop &&
