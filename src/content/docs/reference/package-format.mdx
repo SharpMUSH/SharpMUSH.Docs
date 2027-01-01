@@ -140,7 +140,7 @@ The sections below cover the manifest itself. The blocks from `categories:` on, 
 
 `format:` names the version of this format the manifest is written for. A server warns about a newer
 minor version and ignores the keys it doesn't know; it refuses a newer major version. This server reads
-format 1.34.
+format 1.37.
 
 | Format | Adds |
 |---|---|
@@ -179,6 +179,9 @@ format 1.34.
 | 1.32 | [Style packs](/reference/package-kinds#style-packs): `kind: theme_style` and `theme_styles:` |
 | 1.33 | [Tile map packages](/reference/package-kinds#tile-map-packages): `kind: tile_map` and `tile_maps:` |
 | 1.34 | [Map effects](/reference/package-kinds#map-effects): `map_effects:` and the slot `engine/map-effect`; `scale` (required), `genres`, `sample`, `landmark`, `smoke`, `category`, `tags`, `rooms` and `extensions` in a tile set |
+| 1.35 | `objids:` on an [attribute entry](/reference/package-declarations) that stores object IDs only |
+| 1.36 | `wiki_collection:`, one wiki collection shared by several packages |
+| 1.37 | [Patterns in `grants:`](/reference/package-declarations#patterns-format-137) |
 
 Write `"1.10"`, `"1.20"`, `"1.22"` and `"1.30"` in quotes, so YAML tools don't read them as 1.1 and 1.2.
 
