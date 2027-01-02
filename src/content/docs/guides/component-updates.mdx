@@ -20,7 +20,9 @@ one-click install, and the stacks in the [Deployment Reference](/guides/deployme
 | Game server | Runs the game and the portal | Players see a restart notice and stay connected. The portal reconnects. |
 | Connection server | Holds every telnet and web terminal connection | Every player is disconnected and has to reconnect. |
 
-An update always runs in that order, so the connection server goes last.
+An update always runs in that order, so the connection server goes last. A part that already runs the
+newest build is left alone. Many releases change nothing in the connection server, and moving to one of those
+disconnects nobody.
 
 ## How it works
 
@@ -51,7 +53,7 @@ one of three states:
 From there:
 
 - **Update** on a row fetches the newest image of the current tag for that part.
-- **Update all** does that for all three, in order.
+- **Update all** does that for every part that has a newer build, in order.
 - **Version** and **Move to this version** switch all three parts to another release. The game moves
   as one piece: a connection server and a renderer from different builds can disagree.
 - **Warn players before the connection server restarts** sets how long players are warned when the
@@ -62,11 +64,18 @@ From there:
   GAME: The connection server will be updated in 5 minutes. You will be disconnected; reconnect a minute later.
   ```
 
+  If the new release turns out to have the same connection server, they are then told that they stay connected.
+
 Before anything starts, the panel asks you to confirm and says how many connections the connection
 server update will drop.
 
 While an update runs, the panel shows which part it is on. The page loses the game server for a few
 seconds when that part restarts, then picks up where it was.
+
+When the game server is part of the update, the game first copies its world. The update starts when the
+copy is complete, and players are warned only then. If the copy fails, for example because the disk is
+full, nothing is updated and the panel says why. [Going back after an update](#going-back-after-an-update)
+says where the copies are.
 
 The agent downloads every new image before it replaces anything, so a failed download, for example
 Docker Hub refusing it, changes nothing and the game stays on its version. After it replaces a part,
@@ -78,8 +87,81 @@ the reason for any failure.
 <Aside type="caution">
 A game's data is upgraded when a newer game server first opens it, and an older game server refuses
 it after that. So the version list offers only releases newer than the one running, and a game that
-follows `dev` cannot move to a release from the panel. Take a backup before moving to a new release.
+follows `dev` cannot move to a release from the panel. To return to
+an older release, you also need the copy of the world from before the update.
 </Aside>
+
+## Going back after an update
+
+The copies are in the `pre-update` folder of the game's backup folder, and the two newest stay there.
+`@backup/list` shows them in the game. The game makes one:
+
+- before an update from the portal that replaces the game server.
+- before a new game server converts the world to a newer format, if there is no copy from the last hour
+  in the same format. This covers updates by Watchtower or by hand. If that copy fails, the log says so and the game starts.
+
+To change how many stay, set `SHARPMUSH_BACKUP_UPDATE_KEEP` on `sharpmush-server`. `0` turns the copies off.
+
+Going back loses whatever happened in the game after the copy was made. The copy holds the world only: an
+installed plugin's folder is not in it.
+
+1. In `.env`, set `SHARPMUSH_IMAGE_TAG` to the release you ran before, such as `1.4.2`.
+2. Find the copy's name with `@backup/list`. If the game does not start, run this in the folder with your Compose
+   files instead:
+
+   ```bash
+   docker compose -f docker-compose.prod.yml run --rm --no-deps --entrypoint sh sharpmush-server -c '
+     ls "${SHARPMUSH_BACKUP_PATH:-data/backup}/pre-update"'
+   ```
+
+   In this command and the next ones, use every `-f` option you normally use. A file you leave out, such as
+   `docker-compose.telnet-tls.yml`, takes what it adds out of the game.
+3. Run these commands in the same folder, with the copy's name in place of `REPLACE_WITH_SELECTED_TIMESTAMP`.
+
+   ```bash
+   docker compose -f docker-compose.prod.yml stop &&
+   docker compose -f docker-compose.prod.yml run --rm --no-deps --entrypoint sh sharpmush-server -c '
+     set -eu
+     cd /app
+     data=/app/data
+     copy="${SHARPMUSH_BACKUP_PATH:-data/backup}/pre-update/REPLACE_WITH_SELECTED_TIMESTAMP"
+     if [ ! -f "$copy/data.mdb" ]; then
+       echo "That copy has no data.mdb; nothing was changed." >&2
+       exit 1
+     fi
+     if [ -e "$data/lightning.after-update" ]; then
+       echo "$data/lightning.after-update is in the way; move or delete it first." >&2
+       exit 1
+     fi
+     rm -rf "$data/lightning.restoring"
+     cp -a "$copy" "$data/lightning.restoring"
+     mv "$data/lightning" "$data/lightning.after-update"
+     mv "$data/lightning.restoring" "$data/lightning" || {
+       mv "$data/lightning.after-update" "$data/lightning"
+       exit 1
+     }' &&
+   docker compose -f docker-compose.prod.yml up -d
+   ```
+
+The first command stops every part of the game, so that no update starts the server during the restore. If a
+command fails, for example because the disk is full, the world you had is still in place. Fix the cause and
+run the commands again. To keep that world instead, set `SHARPMUSH_IMAGE_TAG` back to what it was before step 1,
+because an older server does not open a world in a newer format, and start the game with the last command.
+
+The world you left stays in `lightning.after-update` until you delete it.
+
+## The update agent's own version
+
+The panel lists the update agent below the three parts. The agent cannot replace itself, so it has no
+button. When a newer one is out, the panel shows the command that installs it. Run it on the host, in the
+folder with your Compose files, with the `-f` options you normally use:
+
+```sh
+docker compose pull update-agent && docker compose up -d --no-deps update-agent
+```
+
+An older agent keeps working with a newer game server. If it ever becomes too old, the panel says so and
+shows the same command.
 
 ## Which games have it
 
