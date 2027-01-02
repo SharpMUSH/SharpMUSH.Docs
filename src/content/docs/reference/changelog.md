@@ -23,6 +23,9 @@ Two version numbers matter:
 
 ### Changed
 
+- Setting an attribute to the value it already has no longer saves it again, which saves disk writes on games whose code
+  sets the same values over and over. `mtime()` and `msecs()` show when the value last changed.
+  `@config/set skip_unchanged_attrs=no` saves every set, as PennMUSH does. See `help @config unchanged attributes`.
 - The `groups` package allows `group.*` on the wizard role, so wizards have every group's permissions without the role
   `groups-wizards`, which the update removes (`groups` 1.8.0). Someone who is allowed `game.wizard` by another role or by
   an override is given group permissions with `@role/allow <role>=softcode.groups.admin group.*`.

@@ -3,10 +3,11 @@ title: "Configuration"
 description: "SharpMUSH documentation for Configuration"
 ---
 
-Each of these 10 help topics has a page of its own.
+Each of these 11 help topics has a page of its own.
 
 <ul class="help-topic-index">
 <li><a class="help-topic-moved" id="config-attribs" href="/reference/sharpmush-help/config-attribs-command/">@config attribs</a></li>
+<li><a class="help-topic-moved" id="config-unchanged-attributes" href="/reference/sharpmush-help/config-unchanged-attributes-command/">@config unchanged attributes</a></li>
 <li><a class="help-topic-moved" id="config-chat" href="/reference/sharpmush-help/config-chat-command/">@config chat</a></li>
 <li><a class="help-topic-moved" id="config-cmds" href="/reference/sharpmush-help/config-cmds-command/">@config cmds</a></li>
 <li><a class="help-topic-moved" id="config-costs" href="/reference/sharpmush-help/config-costs-command/">@config costs</a></li>

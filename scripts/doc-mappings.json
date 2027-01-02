@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "generatedAt": "2027-01-02T15:20:47.717Z",
+    "generatedAt": "2027-01-02T18:22:08.571Z",
     "sourceFiles": [
       "accent-function.md",
       "accents.md",
@@ -510,7 +510,7 @@
       "zones.md",
       "zsearch-function.md"
     ],
-    "totalMappings": 1630
+    "totalMappings": 1631
   },
   "mappings": {
     "ACCENT()": "accent-function",
@@ -1218,6 +1218,7 @@
     "LOCALE": "sharpcode",
     "TRANSLATION": "sharpcode",
     "@CONFIG ATTRIBS": "sharpconf",
+    "@CONFIG UNCHANGED ATTRIBUTES": "sharpconf",
     "@CONFIG CHAT": "sharpconf",
     "@CONFIG CMDS": "sharpconf",
     "@CONFIG COSTS": "sharpconf",
@@ -5753,6 +5754,10 @@
       {
         "original": "@config attribs",
         "normalized": "@CONFIG ATTRIBS"
+      },
+      {
+        "original": "@config unchanged attributes",
+        "normalized": "@CONFIG UNCHANGED ATTRIBUTES"
       },
       {
         "original": "@config chat",

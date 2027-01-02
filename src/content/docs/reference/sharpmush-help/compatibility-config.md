@@ -73,6 +73,14 @@ description: "SharpMUSH documentation for Compatibility Config"
       ]
     },
     {
+      "id": "modification-times-skip-unchanged-attrs",
+      "heading": "Modification times: `skip_unchanged_attrs`",
+      "lookup": "compatibility config modification times skip unchanged attrs",
+      "aliases": [
+        "skip_unchanged_attrs"
+      ]
+    },
+    {
       "id": "logical-functions-mux-logic",
       "heading": "Logical functions: `mux_logic`",
       "lookup": "compatibility config logical functions mux logic",
@@ -355,6 +363,22 @@ With the option off, `%q<status>` is empty there, and `%<status>` gives 200 eith
 ```
 
 **No example.** The order shows only while the SQL server is slow to answer, which no example can rely on.
+
+### Modification times: `skip_unchanged_attrs`
+
+**A choice.** On by default.
+
+**PennMUSH** moves an object's modification time each time one of its attributes is set.<br>
+**SharpMUSH**, with `skip_unchanged_attrs` on, does not save an attribute that is set to the value it already has, so mtime() and msecs() stay at the last real change.<br>
+**Why.** A modification time says when something was modified, and code that sets the same values over and over costs no disk writes.<br>
+**Workaround.** Turn `skip_unchanged_attrs` off if your code uses modification times to see when something last ran. See [@config unchanged attributes](/reference/sharpmush-help/config-unchanged-attributes-command/#config-unchanged-attributes).
+
+```sharp
+> &WEATHER me=Rain
+> think setq(0,msecs(me/WEATHER,ms))[set(me,WEATHER:Rain)][eq(%q0,msecs(me/WEATHER,ms))]
+1
+> &WEATHER me
+```
 
 ### Logical functions: `mux_logic`
 
