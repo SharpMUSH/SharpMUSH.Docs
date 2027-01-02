@@ -77,6 +77,16 @@ Role Storyteller is now at priority 14.
 Role Storyteller: allows wiki.delete, media.admin.
 ```
 
+To allow every custom permission whose name starts the same way, end it with a star. This one covers
+`scene.close` and any other `scene.` permission, those defined later included:
+
+```
+> @role/allow storyteller=scene.*
+Role Storyteller: allows scene.*.
+```
+
+Only wizards can allow a pattern, and it never covers the permissions built into the game.
+
 `@permission` lists every permission a role can allow. Priority only decides who may manage whom:
 you can change roles, and the people holding them, only below your own highest role. It never
 decides what someone may do.
