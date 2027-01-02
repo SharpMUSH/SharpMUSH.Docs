@@ -20,7 +20,9 @@ one-click install, and the stacks in the [Deployment Reference](/guides/deployme
 | Game server | Runs the game and the portal | Players see a restart notice and stay connected. The portal reconnects. |
 | Connection server | Holds every telnet and web terminal connection | Every player is disconnected and has to reconnect. |
 
-An update always runs in that order, so the connection server goes last.
+An update always runs in that order, so the connection server goes last. A part that already runs the
+newest build is left alone. Many releases change nothing in the connection server, and moving to one of those
+disconnects nobody.
 
 ## How it works
 
@@ -51,7 +53,7 @@ one of three states:
 From there:
 
 - **Update** on a row fetches the newest image of the current tag for that part.
-- **Update all** does that for all three, in order.
+- **Update all** does that for every part that has a newer build, in order.
 - **Version** and **Move to this version** switch all three parts to another release. The game moves
   as one piece: a connection server and a renderer from different builds can disagree.
 - **Warn players before the connection server restarts** sets how long players are warned when the
@@ -61,6 +63,8 @@ From there:
   ```
   GAME: The connection server will be updated in 5 minutes. You will be disconnected; reconnect a minute later.
   ```
+
+  If the new release turns out to have the same connection server, they are then told that they stay connected.
 
 Before anything starts, the panel asks you to confirm and says how many connections the connection
 server update will drop.
